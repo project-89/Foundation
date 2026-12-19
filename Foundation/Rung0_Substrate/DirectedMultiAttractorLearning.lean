@@ -34,6 +34,12 @@ The probability theorem uses pairwise independence and identical distributions
 within each cue. The readout has an exact Clifford Mother energy representation
 with quadratic maintenance. The signed observation work and difference from
 the bulk CLR cost are retained explicitly. This is conditional driven learning.
+
+Formation removes the cue list in a different model. It recovers histories
+from a raw binary stream under exact deterministic consistency, proves a
+sharp distinction between the next answer and the whole future, and feeds
+completed matches into the same living learner. It does not infer a finite
+order from noise, or derive the history search itself from oscillator flow.
 -/
 namespace Foundation.Rung0.DirectedMultiAttractorLearning
 open Filter Topology ContextReversal ChiralSurvival
@@ -1141,3 +1147,878 @@ def node_gradient_split : NodeMeta :=
     paper := "DirectedMultiAttractorLearning.lean" }
 
 end Foundation.Rung0.DirectedMultiAttractorLearning.Observation
+
+namespace Foundation.Rung0.DirectedMultiAttractorLearning.Formation
+open Filter Topology Observation
+noncomputable section
+
+/-! ## Discovering predictive histories from one stream
+
+At time n only positions below n are available. Candidate d uses every
+overlapping window of length d followed by an observed bit. Pick the
+shortest d with no conflicting continuations. No period, label, reset,
+cue boundary or number of classes is supplied to the algorithm. This is
+a deterministic consistency rule, not a statistical test for noise. -/
+
+abbrev Stream := ℕ → Bool
+def word (x : Stream) (d i : ℕ) : Fin d → Bool := fun k => x (i+k.val)
+
+/-- Only completed examples can vote. At d=n there are none. -/
+def Fits (x : Stream) (n d : ℕ) : Prop :=
+  ∀ i ∈ Finset.range (n-d), ∀ j ∈ Finset.range (n-d),
+    word x d i = word x d j → x (i+d) = x (j+d)
+
+instance (x : Stream) (n d : ℕ) : Decidable (Fits x n d) := by
+  unfold Fits
+  infer_instance
+
+private theorem available (x : Stream) (n : ℕ) : ∃ d, Fits x n d :=
+  ⟨n,by simp [Fits]⟩
+
+def depth (x : Stream) (n : ℕ) := Nat.find (available x n)
+def Memory (x : Stream) (d : ℕ) : Prop :=
+  ∀ i j, word x d i = word x d j → x (i+d) = x (j+d)
+
+private theorem fit (x : Stream) (n : ℕ) : Fits x n (depth x n) :=
+  Nat.find_spec (available x n)
+
+private theorem least {x : Stream} {n d : ℕ} (h : Fits x n d) : depth x n ≤ d :=
+  Nat.find_min' (available x n) h
+
+private theorem earlier {x : Stream} {m n d : ℕ} (hm : m ≤ n) (h : Fits x n d) :
+    Fits x m d := fun i hi j hj =>
+  h i (Finset.range_mono (Nat.sub_le_sub_right hm _) hi)
+    j (Finset.range_mono (Nat.sub_le_sub_right hm _) hj)
+
+theorem depth_mono (x : Stream) : Monotone (depth x) :=
+  fun _ _ h => least (earlier h (fit x _))
+
+theorem depth_le (x : Stream) (n : ℕ) : depth x n ≤ n :=
+  least (by simp [Fits])
+
+def past (x : Stream) (n : ℕ) := word x (depth x n) (n-depth x n)
+def hits (x : Stream) (n : ℕ) :=
+  (Finset.range (n-depth x n)).filter fun i => word x (depth x n) i = past x n
+def replies (x : Stream) (n : ℕ) :=
+  (hits x n).image fun i => x (i+depth x n)
+def count (x : Stream) (n : ℕ) :=
+  ((Finset.range (n-depth x n)).image (word x (depth x n))).card
+
+/-- A novel history can have no prior reply. Two contradictory past
+answers are never simultaneously returned at the chosen depth. -/
+theorem unambiguous (x : Stream) (n : ℕ) {a b : Bool}
+    (ha : a ∈ replies x n) (hb : b ∈ replies x n) : a = b := by
+  obtain ⟨i,hi,rfl⟩ := Finset.mem_image.mp ha
+  obtain ⟨j,hj,rfl⟩ := Finset.mem_image.mp hb
+  obtain ⟨hi,ei⟩ := Finset.mem_filter.mp hi
+  obtain ⟨hj,ej⟩ := Finset.mem_filter.mp hj
+  exact fit x n i hi j hj (ei.trans ej.symm)
+
+/-- The learner deepens exactly when the just observed bit contradicts
+an earlier reply to the current suffix. A new suffix alone does not force it. -/
+theorem deepen_iff (x : Stream) (n : ℕ) :
+    depth x n < depth x (n+1) ↔ ∃ b ∈ replies x n, b ≠ x n := by
+  have hd := depth_le x n
+  constructor
+  · intro grows
+    by_contra missing
+    push Not at missing
+    have agrees : ∀ i, i < n-depth x n → word x (depth x n) i = past x n →
+        x (i+depth x n) = x n := by
+      intro i hi ei
+      exact missing _ (Finset.mem_image.mpr
+        ⟨i,Finset.mem_filter.mpr ⟨Finset.mem_range.mpr hi,ei⟩,rfl⟩)
+    apply (not_le.mpr grows)
+    apply least
+    intro i hi j hj eq
+    rw [Finset.mem_range] at hi hj
+    rcases lt_or_eq_of_le (show i ≤ n-depth x n by omega) with a|a <;>
+      rcases lt_or_eq_of_le (show j ≤ n-depth x n by omega) with b|b
+    · exact fit x n i (Finset.mem_range.mpr a) j (Finset.mem_range.mpr b) eq
+    · subst j; rw [Nat.sub_add_cancel hd]; exact agrees i a eq
+    · subst i; rw [Nat.sub_add_cancel hd]; exact (agrees j b eq.symm).symm
+    · rw [a,b]
+  · rintro ⟨b,hb,ne⟩
+    obtain ⟨i,hi,rfl⟩ := Finset.mem_image.mp hb
+    obtain ⟨hi,ei⟩ := Finset.mem_filter.mp hi
+    rw [Finset.mem_range] at hi
+    by_contra! h
+    have eq := le_antisymm h (depth_mono x (Nat.le_succ n))
+    have ok := fit x (n+1)
+    rw [eq] at ok
+    have forced := ok i (Finset.mem_range.mpr (by omega)) (n-depth x n)
+      (Finset.mem_range.mpr (by omega)) ei
+    rw [Nat.sub_add_cancel hd] at forced
+    exact ne forced
+
+private theorem trunc {x y : Stream} {n d i : ℕ} (h : ∀ k < n, x k = y k)
+    (hi : i+d ≤ n) : word x d i = word y d i :=
+  funext fun k => h _ (by omega)
+
+private theorem transfer {x y : Stream} {n d : ℕ} (h : ∀ k < n, x k = y k)
+    (f : Fits x n d) : Fits y n d := by
+  intro i hi j hj e
+  have a := Finset.mem_range.mp hi
+  have b := Finset.mem_range.mp hj
+  rw [← h (i+d) (by omega),← h (j+d) (by omega)]
+  apply f i hi j hj
+  rw [trunc h (show i+d ≤ n by omega),trunc h (show j+d ≤ n by omega),e]
+
+theorem causal {x y : Stream} (n : ℕ) (h : ∀ k < n, x k = y k) :
+    depth x n = depth y n ∧ count x n = count y n ∧
+      hits x n = hits y n ∧ replies x n = replies y n := by
+  have eq := le_antisymm (least (transfer (fun k hk => (h k hk).symm) (fit y n)))
+    (least (transfer h (fit x n)))
+  have hd := depth_le y n
+  have same : hits x n = hits y n := by
+    unfold hits past
+    rw [eq,trunc h (show n-depth y n+depth y n ≤ n by omega)]
+    apply Finset.filter_congr
+    intro i hi
+    have := Finset.mem_range.mp hi
+    rw [trunc h (show i+depth y n ≤ n by omega)]
+  refine ⟨eq,?_,same,?_⟩
+  · unfold count
+    rw [eq]
+    congr 1
+    apply Finset.image_congr
+    intro i hi
+    have := Finset.mem_range.mp hi
+    exact trunc h (by omega)
+  · unfold replies
+    rw [eq,same]
+    apply Finset.image_congr
+    intro i hi
+    have := Finset.mem_range.mp (Finset.mem_filter.mp hi).1
+    exact h _ (by omega)
+
+private theorem forever {x : Stream} {d : ℕ} (h : Memory x d) (n : ℕ) : Fits x n d :=
+  fun i _ j _ => h i j
+
+/-- Every false proposed order has a finite counterexample, after which
+it is permanently eliminated. -/
+theorem reject {x : Stream} {d : ℕ} (h : ¬ Memory x d) :
+    ∀ᶠ n in atTop, ¬ Fits x n d := by
+  unfold Memory at h
+  push Not at h
+  obtain ⟨i,j,w,ne⟩ := h
+  exact eventually_atTop.2 ⟨i+j+d+1,fun n hn f => ne
+    (f i (Finset.mem_range.mpr (by omega)) j (Finset.mem_range.mpr (by omega)) w)⟩
+
+theorem no_finite_order {x : Stream} (h : ∀ d, ¬ Memory x d) :
+    Tendsto (depth x) atTop atTop := by
+  refine tendsto_atTop.2 fun d => ?_
+  have a : ∀ᶠ n in atTop, ∀ k : Fin d, ¬ Fits x n k.val :=
+    eventually_all.mpr fun k => reject (h k.val)
+  filter_upwards [a] with n hn
+  exact le_of_not_gt fun lt => hn ⟨depth x n,lt⟩ (fit x n)
+
+theorem stabilize {x : Stream} {d : ℕ} (ok : Memory x d)
+    (minimal : ∀ k < d, ¬ Memory x k) :
+    ∀ᶠ n in atTop, depth x n = d := by
+  have a : ∀ᶠ n in atTop, ∀ k : Fin d, ¬ Fits x n k.val :=
+    eventually_all.mpr fun k => reject (minimal k.val k.isLt)
+  filter_upwards [a] with n hn
+  exact le_antisymm (least (forever ok n)) (le_of_not_gt fun lt =>
+    hn ⟨depth x n,lt⟩ (fit x n))
+
+/-- Sufficient memory predicts the whole continuation by induction. -/
+theorem propagate {x : Stream} {d i j : ℕ} (ok : Memory x d)
+    (same : word x d i = word x d j) (k : ℕ) : x (i+k) = x (j+k) := by
+  induction k using Nat.strong_induction_on with
+  | h k ih =>
+    by_cases small : k < d
+    · exact congrFun same ⟨k,small⟩
+    have h : word x d (i+(k-d)) = word x d (j+(k-d)) := by
+      funext a
+      simp only [word,Nat.add_assoc]
+      exact ih _ (by omega)
+    simpa only [Nat.add_assoc, Nat.sub_add_cancel (le_of_not_gt small)] using
+      ok _ _ h
+
+/-- A primitive cycle is a sufficient condition for the finite detection
+bound. Neither p nor its minimality appears in the learner. -/
+structure Cycle (x : Stream) (p : ℕ) : Prop where
+  pos : 0 < p
+  lap : ∀ i, x (i+p) = x i
+  primitive : ∀ q, 0 < q → q < p → ¬ (∀ i, x (i+q) = x i)
+
+variable {x : Stream} {p : ℕ}
+
+private theorem laps (h : Cycle x p) (i m : ℕ) : x (i+m*p) = x i := by
+  induction m with
+  | zero => simp
+  | succ m ih => rw [Nat.succ_mul,← Nat.add_assoc,h.lap,ih]
+
+private theorem residue (h : Cycle x p) (i k : ℕ) : x (i%p+k) = x (i+k) := by
+  have s := laps h (i%p+k) (i/p)
+  rw [show i%p+k+i/p*p = i+k by
+    rw [Nat.mul_comm (i/p), Nat.add_right_comm, Nat.mod_add_div]] at s
+  exact s.symm
+
+private theorem repeat_word (h : Cycle x p) (i d : ℕ) :
+    word x d (i%p) = word x d i := funext fun k => residue h i k.val
+
+private theorem period_memory (h : Cycle x p) : Memory x p := by
+  intro i j eq
+  rw [h.lap,h.lap]
+  simpa [word] using congrFun eq ⟨0,h.pos⟩
+
+/-- At most two periods are needed to certify the minimum sufficient
+history on a stream known externally to repeat. -/
+theorem two_laps (h : Cycle x p) {n : ℕ} (hn : 2*p ≤ n) :
+    Memory x (depth x n) ∧ ∀ k, Memory x k → depth x n ≤ k := by
+  have le : depth x n ≤ p := least (forever (period_memory h) n)
+  refine ⟨?_,fun k ok => least (forever ok n)⟩
+  intro i j eq
+  have a := Nat.mod_lt i h.pos
+  have b := Nat.mod_lt j h.pos
+  rw [← residue h i, ← residue h j]
+  exact fit x n _ (Finset.mem_range.mpr (by omega)) _ (Finset.mem_range.mpr (by omega))
+    ((repeat_word h _ _).trans (eq.trans (repeat_word h _ _).symm))
+
+/-- Two compressed histories coincide exactly when every future bit
+coincides. A phase repeated later in the cycle supplies the converse. -/
+theorem predictive_iff (h : Cycle x p) {n : ℕ} (hn : 2*p ≤ n) (i j : ℕ) :
+    word x (depth x n) i = word x (depth x n) j ↔
+      ∀ k, x (i+depth x n+k) = x (j+depth x n+k) := by
+  constructor
+  · intro eq k
+    rw [Nat.add_assoc,Nat.add_assoc]
+    exact propagate (two_laps h hn).1 eq _
+  · intro future
+    have le : depth x n ≤ p := (two_laps h hn).2 p (period_memory h)
+    funext k
+    have e := future (p+k.val-depth x n)
+    rw [show i+depth x n+(p+k.val-depth x n) = i+k.val+p by omega,
+        show j+depth x n+(p+k.val-depth x n) = j+k.val+p by omega,h.lap,h.lap] at e
+    exact e
+
+private theorem distinct (h : Cycle x p) {d : ℕ} (ok : Memory x d)
+    {i j : ℕ} (lt : i < j) (small : j < p) : word x d i ≠ word x d j := by
+  intro eq
+  apply h.primitive (j-i) (by omega) (by omega)
+  intro k
+  have same := propagate ok eq (k+p-i)
+  rw [show i+(k+p-i) = k+p by omega,show j+(k+p-i) = k+(j-i)+p by omega,
+    h.lap,h.lap] at same
+  exact same.symm
+
+theorem exact_count (h : Cycle x p) {n : ℕ} (hn : 2*p ≤ n) : count x n = p := by
+  obtain ⟨ok,minimal⟩ := two_laps h hn
+  have le := minimal p (period_memory h)
+  have eq : (Finset.range (n-depth x n)).image (word x (depth x n)) =
+      (Finset.range p).image (word x (depth x n)) := by
+    apply Finset.Subset.antisymm
+    · intro w hw
+      obtain ⟨i,_,rfl⟩ := Finset.mem_image.mp hw
+      exact Finset.mem_image.mpr ⟨i%p,Finset.mem_range.mpr (Nat.mod_lt i h.pos),
+        repeat_word h _ _⟩
+    · exact Finset.image_mono _ (Finset.range_mono (show p ≤ n-depth x n by omega))
+  have inj : Set.InjOn (word x (depth x n)) ↑(Finset.range p) := by
+    intro i hi j hj e
+    rcases lt_trichotomy i j with a|a|a
+    · exact (distinct h ok a (Finset.mem_range.mp hj) e).elim
+    · exact a
+    · exact (distinct h ok a (Finset.mem_range.mp hi) e.symm).elim
+  rw [count,eq,Finset.card_image_of_injOn inj,Finset.card_range]
+
+/-- Every finite deterministic predictor with an exact transition and
+readout along this orbit needs at least as many states. -/
+theorem minimal_machine {S : Type} [Fintype S] (h : Cycle x p)
+    {n : ℕ} (hn : 2*p ≤ n) (s : ℕ → S) (move : S → S) (out : S → Bool)
+    (hs : ∀ i, s (i+1) = move (s i)) (ho : ∀ i, out (s i) = x i) :
+    count x n ≤ Fintype.card S := by
+  rw [exact_count h hn,← Fintype.card_fin p]
+  apply Fintype.card_le_of_injective (fun i : Fin p => s i.val)
+  intro i j eq
+  have cont : ∀ k, s (i.val+k) = s (j.val+k) := by
+    intro k
+    induction k with
+    | zero => exact eq
+    | succ k ih => rw [← Nat.add_assoc,← Nat.add_assoc,hs,hs,ih]
+  have w : word x p i.val = word x p j.val := by
+    funext k
+    unfold word
+    rw [← ho,← ho,cont]
+  rcases lt_trichotomy i.val j.val with a|a|a
+  · exact (distinct h (period_memory h) a j.isLt w).elim
+  · exact Fin.ext a
+  · exact (distinct h (period_memory h) a i.isLt w.symm).elim
+
+theorem support (h : Cycle x p) (n m : ℕ) (enough : depth x n + m*p ≤ n) :
+    m ≤ (hits x n).card := by
+  let f := fun k : ℕ => n-depth x n-(k+1)*p
+  have bound : ∀ k ∈ Finset.range m, (k+1)*p ≤ n-depth x n := by
+    intro k hk
+    exact (Nat.mul_le_mul_right p (Finset.mem_range.mp hk)).trans (by omega)
+  rw [← Finset.card_range m]
+  apply Finset.card_le_card_of_injOn f
+  · intro k hk
+    have a := bound k hk
+    have b : 0 < (k+1)*p := Nat.mul_pos (Nat.succ_pos k) h.pos
+    refine Finset.mem_filter.mpr ⟨Finset.mem_range.mpr (by unfold f; omega),?_⟩
+    funext j
+    have e := laps h (f k+j.val) (k+1)
+    rw [Nat.add_right_comm, show f k+(k+1)*p = n-depth x n from Nat.sub_add_cancel a] at e
+    exact e.symm
+  · intro i hi j hj e
+    have a := bound i hi
+    have b := bound j hj
+    unfold f at e
+    have eq : (i+1)*p = (j+1)*p := by omega
+    exact Nat.succ.inj (Nat.eq_of_mul_eq_mul_right h.pos eq)
+
+/-- Before the next bit is observed, the past determines it uniquely. -/
+theorem forecast (h : Cycle x p) {n : ℕ} (hn : 2*p ≤ n) :
+    replies x n = {x n} := by
+  obtain ⟨ok,minimal⟩ := two_laps h hn
+  have hd := minimal p (period_memory h)
+  have answer : ∀ i ∈ hits x n, x (i+depth x n) = x n := by
+    intro i hi
+    have e := ok i (n-depth x n) (Finset.mem_filter.mp hi).2
+    rwa [Nat.sub_add_cancel (depth_le x n)] at e
+  have pos := support h n 1 (by rw [one_mul]; omega)
+  obtain ⟨i,hi⟩ := Finset.card_pos.mp pos
+  ext b
+  rw [Finset.mem_singleton,replies,Finset.mem_image]
+  constructor
+  · rintro ⟨j,hj,rfl⟩
+    exact answer j hj
+  · rintro rfl
+    exact ⟨i,hi,answer i hi⟩
+
+/-- One late exception defeats every shorter suffix, however long the
+preceding silence. No finite quiet prefix certifies a constant world. -/
+theorem surprise (n : ℕ) (h : ∀ i < n, x i = false) (atN : x n = true) :
+    depth x n = 0 ∧ depth x (n+1) = n := by
+  constructor
+  · apply Nat.eq_zero_of_le_zero
+    apply least
+    intro i hi j hj _
+    rw [Finset.mem_range] at hi hj
+    rw [h _ (by omega),h _ (by omega)]
+  · apply le_antisymm
+    · apply least
+      intro i hi j hj _
+      rw [Finset.mem_range] at hi hj
+      rw [show i = j by omega]
+    · by_contra! lt
+      set d := depth x (n+1)
+      have eq : word x d 0 = word x d (n-d) := by
+        funext k
+        unfold word
+        rw [h _ (by omega),h _ (by omega)]
+      have e := fit x (n+1) 0 (Finset.mem_range.mpr (by omega)) (n-d)
+        (Finset.mem_range.mpr (by omega)) eq
+      change x (0+d) = x (n-d+d) at e
+      rw [Nat.sub_add_cancel lt.le,atN,h _ (by omega)] at e
+      contradiction
+
+/-- A single raw bit is ambiguous on 0011. Its last two bits suffice,
+yet four distinct continuations must be distinguished. -/
+def pulse (n : ℕ) := decide (2 ≤ n%4)
+
+theorem pulse_witness {n : ℕ} (hn : 8 ≤ n) :
+    depth pulse n = 2 ∧ count pulse n = 4 ∧ replies pulse n = {pulse n} ∧
+    pulse 0 = pulse 1 ∧ pulse 1 ≠ pulse 2 := by
+  have h : Cycle pulse 4 := by
+    refine ⟨by decide,fun i => by simp [pulse],?_⟩
+    intro q hp hq hpulse
+    have a := hpulse 0
+    have b := hpulse 1
+    simp only [pulse,decide_eq_decide] at a b
+    omega
+  refine ⟨?_,exact_count h hn,forecast h hn,rfl,by decide⟩
+  obtain ⟨ok,minimal⟩ := two_laps h hn
+  apply le_antisymm
+  · apply minimal
+    intro i j eq
+    have e : pulse i = pulse j := congrFun eq (0 : Fin 2)
+    simp only [pulse,decide_eq_decide] at e ⊢
+    omega
+  · by_contra! lt
+    generalize depth pulse n = d at ok lt
+    interval_cases d
+    · exact (show pulse 0 ≠ pulse 2 by decide) (ok 0 2 (funext fun k => Fin.elim0 k))
+    · exact (show pulse 1 ≠ pulse 2 by decide) (ok 0 1 (by funext k; fin_cases k; rfl))
+
+/-- Recurring stretches of silence ending in a pulse exhaust every
+fixed exact-order budget. The obstruction needs no stochastic model. -/
+theorem unbounded_silences
+    (gaps : ∀ d : ℕ, ∃ i, (∀ k ≤ d, x (i+k) = false) ∧ x (i+d+1) = true) :
+    Tendsto (depth x) atTop atTop := by
+  apply no_finite_order
+  intro d ok
+  obtain ⟨i,quiet,hit⟩ := gaps d
+  have eq : word x d i = word x d (i+1) := by
+    funext k
+    unfold word
+    rw [Nat.add_assoc,quiet _ k.isLt.le,quiet _ (by omega)]
+  have e := ok i (i+1) eq
+  rw [Nat.add_right_comm i 1 d,quiet _ le_rfl,hit] at e
+  contradiction
+
+/-- If a contradiction forces a deeper history, the two observations
+must separate there whenever both still have a complete history. -/
+theorem separated {n i : ℕ} (hit : i ∈ hits x n)
+    (conflict : x (i+depth x n) ≠ x n) (old : depth x (n+1) ≤ i+depth x n) :
+    word x (depth x (n+1)) (i+depth x n-depth x (n+1)) ≠
+      word x (depth x (n+1)) (n-depth x (n+1)) := by
+  have b := Finset.mem_range.mp (Finset.mem_filter.mp hit).1
+  intro eq
+  have s := fit x (n+1) _ (Finset.mem_range.mpr (by omega)) _
+    (Finset.mem_range.mpr (by omega)) eq
+  rw [Nat.sub_add_cancel old,Nat.sub_add_cancel (by omega)] at s
+  exact conflict s
+
+/-- In the recovered partition, the return after one period adds exactly
+the just completed example and retains all previous examples. -/
+theorem return_hits (h : Cycle x p) {n : ℕ} (hn : 2*p ≤ n) :
+    hits x (n+p) = insert (n-depth x n) (hits x n) := by
+  obtain ⟨ok,small⟩ := two_laps h hn
+  obtain ⟨next,mn⟩ := two_laps h (show 2*p ≤ n+p by omega)
+  have stable := le_antisymm (mn _ ok) (small _ next)
+  have hd := depth_le x n
+  have per : word x (depth x n) (n+p-depth x n) = past x n := by
+    funext k
+    unfold past word
+    rw [show n+p-depth x n+k.val = n-depth x n+k.val+p by omega,h.lap]
+  ext i
+  simp only [hits,Finset.mem_insert,Finset.mem_filter,Finset.mem_range,past]
+  rw [stable]
+  unfold past at per
+  rw [per]
+  have hp := h.pos
+  constructor
+  · rintro ⟨limit,e⟩
+    rcases lt_trichotomy i (n-depth x n) with a|a|a
+    · exact Or.inr ⟨a,e⟩
+    · exact Or.inl a
+    exfalso
+    set j := n-depth x n
+    apply h.primitive (i-j) (by omega) (by omega)
+    intro k
+    have bound : j ≤ j*p := by simpa using Nat.mul_le_mul_left j hp
+    have same := propagate ok e (k+j*p-j)
+    rw [show i+(k+j*p-j) = k+(i-j)+j*p by omega,show j+(k+j*p-j) = k+j*p by omega,
+      laps h,laps h] at same
+    exact same
+  · rintro (rfl|⟨a,e⟩)
+    · exact ⟨by omega,rfl⟩
+    · exact ⟨by omega,e⟩
+
+/-- At fixed depth an unseen suffix adds one entry. Revisiting a known
+suffix adds evidence only. A change of depth rebuilds the partition. -/
+theorem new_entry {n : ℕ} (fixed : depth x (n+1) = depth x n) :
+    count x (n+1) = count x n + if hits x n = ∅ then 1 else 0 := by
+  have le := depth_le x n
+  let book := (Finset.range (n-depth x n)).image (word x (depth x n))
+  have old : past x n ∈ book ↔ (hits x n).Nonempty := by
+    simp only [book,Finset.mem_image,hits,Finset.Nonempty,Finset.mem_filter]
+  unfold count
+  rw [fixed,show n+1-depth x n = n-depth x n+1 by omega,Finset.range_add_one,
+    Finset.image_insert]
+  change (insert (past x n) book).card = book.card + _
+  by_cases empty : hits x n = ∅
+  · have fresh : past x n ∉ book := by simp [old,empty]
+    rw [Finset.card_insert_of_notMem fresh,if_pos empty]
+  · have seen := old.mpr (Finset.nonempty_iff_ne_empty.mpr empty)
+    rw [Finset.insert_eq_of_mem seen,if_neg empty,Nat.add_zero]
+
+/-- Any finite silence also admits a periodic completion with a different
+next bit. The completed catalogues cannot be certified from silence alone. -/
+def metronome (p n : ℕ) := decide (n%p = p-1)
+
+theorem any_size {q : ℕ} (pos : 0 < q) :
+    Cycle (metronome q) q ∧ ∀ n, 2*q ≤ n → count (metronome q) n = q := by
+  have h : Cycle (metronome q) q := by
+    refine ⟨pos,fun i => by simp [metronome],?_⟩
+    intro d hd hs rep
+    have e := rep (q-1-d)
+    have a : q-1 < q := by omega
+    have b : q-1-d < q := by omega
+    rw [show q-1-d+d = q-1 by omega] at e
+    have left : metronome q (q-1) = true := by simp [metronome,Nat.mod_eq_of_lt a]
+    have right : metronome q (q-1-d) = false := by
+      unfold metronome
+      rw [Nat.mod_eq_of_lt b,decide_eq_false_iff_not]
+      omega
+    rw [left,right] at e
+    contradiction
+  exact ⟨h,fun _ hn => exact_count h hn⟩
+
+theorem indistinguishable_prefix (n : ℕ) :
+    let x := metronome (n+1)
+    let y := metronome (n+2)
+    (∀ i < n, x i = y i) ∧ replies x n = replies y n ∧ x n ≠ y n ∧
+    ∀ m ≥ 2*(n+2), count x m ≠ count y m := by
+  have hpast : ∀ i < n, metronome (n+1) i = metronome (n+2) i := by
+    intro i hi
+    simp only [metronome,Nat.mod_eq_of_lt (show i < n+1 by omega),
+      Nat.mod_eq_of_lt (show i < n+2 by omega),decide_eq_decide]
+    omega
+  refine ⟨hpast,(causal n hpast).2.2.2,?_,?_⟩
+  · simp [metronome,Nat.mod_eq_of_lt (show n < n+1 by omega),
+      Nat.mod_eq_of_lt (show n < n+2 by omega)]
+  · intro m hm
+    rw [(any_size (show 0 < n+1 by omega)).2 m (by omega),
+      (any_size (show 0 < n+2 by omega)).2 m hm]
+    omega
+
+/-! ## Living readout in the recovered histories
+
+The response at n is obtained by replaying only completed matches, in
+the current history partition. All these matches have the same sign by
+construction. Repartitioning can require replay. No constant-space or
+zero-cost storage claim is made. The contrast is clipped: its sign
+predicts the deterministic bit, its magnitude is not a calibrated odds
+estimate for such a source. -/
+
+def sign (b : Bool) : ℝ := if b then 1 else -1
+def targetBit (b : Bool) := sign b / 4
+def reply (x : Stream) (n : ℕ) : Bool := decide (true ∈ replies x n)
+def trace (x : Stream) (n : ℕ) : ℕ → ℝ := fun _ => sign (reply x n)
+def cell (x : Stream) (n : ℕ) := learn (trace x n) (hits x n).card
+
+theorem cell_causal {y : Stream} (n : ℕ) (h : ∀ k < n, x k = y k) :
+    cell x n = cell y n := by
+  obtain ⟨_,_,a,b⟩ := causal n h
+  unfold cell trace reply
+  rw [a,b]
+
+/-- Each consumed record in this replay is an actual observation. -/
+theorem faithful {n i : ℕ} (hit : i ∈ hits x n) :
+    reply x n = x (i+depth x n) := by
+  have mem : x (i+depth x n) ∈ replies x n := Finset.mem_image.mpr ⟨i,hit,rfl⟩
+  unfold reply
+  by_cases b : true ∈ replies x n
+  · simpa [b] using unambiguous x n b mem
+  · cases e : x (i+depth x n) with
+    | false => simp [b]
+    | true => exact (b (e ▸ mem)).elim
+
+private theorem clipped_sign (b : Bool) (k : ℕ) :
+    clip (mean (fun _ => sign b) (k+1)) = targetBit b := by
+  have avg : mean (fun _ => sign b) (k+1) = sign b := by
+    simp only [mean,Finset.sum_const,Finset.card_range,nsmul_eq_mul]
+    field_simp
+  rw [avg]
+  cases b <;> norm_num [clip,targetBit,sign]
+
+private theorem target_bound (b : Bool) : |targetBit b| ≤ 1/4 := by
+  cases b <;> norm_num [targetBit,sign]
+
+theorem replay_bound (b : Bool) (k : ℕ) :
+    risk (targetBit b) (learn (fun _ => sign b) k) ≤ (5/8:ℝ)^k/16 := by
+  induction k with
+  | zero => cases b <;> norm_num [risk,targetBit,sign,learn]
+  | succ k ih =>
+    have pow := pow_le_one₀ (show (0:ℝ) ≤ 5/8 by norm_num) (by norm_num) (n := k)
+    have ok : basin (targetBit b) (learn (fun _ => sign b) k) :=
+      ⟨target_bound b, by linarith⟩
+    rw [learn,clipped_sign,pow_succ]
+    linarith [(contraction ok).2]
+
+theorem evidence_bound (h : Cycle x p) {n m : ℕ} (hn : 2*p ≤ n)
+    (hm : (m+1)*p ≤ n) :
+    risk (targetBit (x n)) (cell x n) ≤ (5/8:ℝ)^m/16 := by
+  have hd := (two_laps h hn).2 p (period_memory h)
+  rw [Nat.add_mul,one_mul] at hm
+  have card := support h n m (by omega)
+  have e : reply x n = x n := by
+    rw [reply,forecast h hn]; cases x n <;> simp
+  unfold cell trace
+  rw [e]
+  exact (replay_bound _ _).trans (div_le_div_of_nonneg_right
+    (pow_le_pow_of_le_one (by norm_num) (by norm_num) card) (by norm_num))
+
+theorem predictive_sign (h : Cycle x p) {n : ℕ} (hn : 2*p ≤ n) :
+    (0 < (cell x n).x ↔ x n = true) ∧ (cell x n).x ≠ 0 := by
+  have a := evidence_bound h hn (m := 1) (by omega)
+  have b := sq_nonneg (cell x n).y
+  cases e : x n <;> rw [e] at a <;> norm_num [risk,targetBit,sign] at a ⊢
+  · have neg : (cell x n).x < 0 := by nlinarith [sq_nonneg (cell x n).x]
+    exact ⟨neg.le,neg.ne⟩
+  · have pos : 0 < (cell x n).x := by nlinarith [sq_nonneg (cell x n).x]
+    exact ⟨pos,pos.ne'⟩
+
+theorem vanishing_risk (h : Cycle x p) :
+    Tendsto (fun n => risk (targetBit (x n)) (cell x n)) atTop (𝓝 0) := by
+  have decay := (tendsto_pow_atTop_nhds_zero_of_lt_one
+    (show (0:ℝ) ≤ 5/8 by norm_num) (by norm_num)).div_const 16
+  rw [zero_div] at decay
+  refine Metric.tendsto_nhds.mpr fun ε pos => ?_
+  obtain ⟨m,small⟩ := (decay.eventually (gt_mem_nhds pos)).exists
+  refine eventually_atTop.2 ⟨max (2*p) ((m+1)*p),fun n hn => ?_⟩
+  rw [Real.dist_eq,sub_zero,abs_of_nonneg (by unfold risk; positivity)]
+  exact lt_of_le_of_lt (evidence_bound h (le_of_max_le_left hn) (le_of_max_le_right hn)) small
+
+/-- A next observation in a recovered cell advances the direct oscillator
+and its clamped spine capital simultaneously. This is a local visit, not
+the transition between two different selected cells. -/
+theorem live_visit (x : Stream) (n : ℕ) :
+    let s := cell x n
+    let a := targetBit (reply x n)
+    (step a s).angle ≥ s.angle + 1/16 ∧
+    Observation.capital a (step a s) - Observation.capital a s ≥ 3/16 * risk a s ∧
+    ChiralSurvival.chiralStep (skew s) (sample a s) = skew (step a s) := by
+  dsimp only
+  have ok : safe (cell x n) := (stream_bounds _ _).1
+  have gain := ascent ok (target_bound (reply x n))
+  refine ⟨?_,gain.2.trans gain.1.symm.le,plastic_transport _ _⟩
+  simp only [step,update,rate]
+  linarith [(abs_le.mp ok.1).1]
+
+/-- Compare one shared state with two separate states on opposite
+completed outcomes under equal use. This accounts for the new readout's
+extra price c explicitly. It does not charge for discovering the split. -/
+def benefit (plus minus shared : State) (c : ℝ) :=
+  Observation.capital (1/4) plus + Observation.capital (-1/4) minus -
+    (Observation.capital (1/4) shared + Observation.capital (-1/4) shared) - c
+
+theorem split_balance {a b s : State} (ha : safe a) (hb : safe b) (hs : safe s) (c : ℝ) :
+    benefit a b s c = 1/16 + risk 0 s - (risk (1/4) a + risk (-1/4) b)/2 - c := by
+  unfold benefit
+  rw [score_identity ha (by norm_num),score_identity hb (by norm_num),
+      score_identity hs (by norm_num),score_identity hs (by norm_num)]
+  unfold risk; ring
+
+/-- The two learned states beat even the best pooled state once their
+residual loss and the new price fit inside the separation gain. -/
+theorem affordable (k j : ℕ) {s : State} (hs : safe s) (c : ℝ) :
+    1/16 - ((5/8:ℝ)^k+(5/8:ℝ)^j)/32 - c ≤
+      benefit (learn (fun _ => sign true) k) (learn (fun _ => sign false) j) s c := by
+  rw [split_balance (stream_bounds _ _).1 (stream_bounds _ _).1 hs]
+  have a := replay_bound true k
+  have b := replay_bound false j
+  norm_num [targetBit,sign] at a b ⊢
+  linarith [show 0 ≤ risk 0 s by unfold risk; positivity]
+
+/-- At the rotating centers the exact break-even price is 1/16. -/
+theorem break_even (a b s c : ℝ) :
+    0 < benefit ⟨1/4,0,a⟩ ⟨-1/4,0,b⟩ ⟨0,0,s⟩ c ↔ c < 1/16 := by
+  rw [split_balance (by norm_num [safe]) (by norm_num [safe]) (by norm_num [safe])]
+  norm_num [risk]
+
+/-- For the original Bessel maintenance law the signed bill also includes
+the change in the cost difference on each use, with shared use counted twice. -/
+theorem bulk_price (r c : ℝ) (a b s : State) :
+    bulk r (1/4) a + bulk r (-1/4) b -
+      (bulk r (1/4) s + bulk r (-1/4) s) - c =
+      benefit a b s c - (premium r a + premium r b - 2*premium r s) := by
+  simp only [bulk_identity,benefit]; ring
+
+/-- Once the partition is stable, a full replay and one incremental
+living update are exactly equal on the next visit to this history. -/
+theorem return_step (h : Cycle x p) {n : ℕ} (hn : 2*p ≤ n) :
+    cell x (n+p) = step (targetBit (x n)) (cell x n) := by
+  have no : n-depth x n ∉ hits x n := by simp [hits]
+  have curr : reply x n = x n := by rw [reply,forecast h hn]; cases x n <;> simp
+  have later : reply x (n+p) = x n := by
+    rw [reply,forecast h (by omega),h.lap]; cases x n <;> simp
+  unfold cell trace
+  rw [later,curr,return_hits h hn,Finset.card_insert_of_notMem no,learn,clipped_sign]
+
+/-- Directed time and score gain at successive returns. Bulk capital
+must pay the change in Bessel maintenance relative to quadratic cost. -/
+theorem return_balance (h : Cycle x p) {n : ℕ} (hn : 2*p ≤ n) (r : ℝ) :
+    let a := targetBit (x n)
+    (cell x n).angle + 1/16 ≤ (cell x (n+p)).angle ∧
+    3/16 * risk a (cell x n) ≤ Observation.capital a (cell x (n+p)) - Observation.capital a (cell x n) ∧
+    bulk r a (cell x (n+p)) - bulk r a (cell x n) =
+      internalGain a (cell x n) - (premium r (cell x (n+p))-premium r (cell x n)) := by
+  have ok : safe (cell x n) := (stream_bounds _ _).1
+  have curr : reply x n = x n := by rw [reply,forecast h hn]; cases x n <;> simp
+  have live := live_visit x n
+  dsimp only at live ⊢
+  rw [curr] at live
+  rw [return_step h hn]
+  refine ⟨live.1,live.2.1,?_⟩
+  simpa using work_balance r ok (target_bound (x n)) (target_bound (x n))
+
+end
+
+open Foundation.Meta
+
+def node_depth_mono : NodeMeta :=
+  { decl := ``depth_mono, rung := 0, kind := .proven, root := .mathematics,
+    title := "A refuted suffix depth cannot be restored by more data",
+    paper := "DirectedMultiAttractorLearning.lean" }
+
+def node_depth_le : NodeMeta :=
+  { decl := ``depth_le, rung := 0, kind := .proven, root := .mathematics,
+    title := "The shortest compatible history never exceeds the sample length",
+    paper := "DirectedMultiAttractorLearning.lean" }
+
+def node_unambiguous : NodeMeta :=
+  { decl := ``unambiguous, rung := 0, kind := .proven, root := .mathematics,
+    title := "Only one reply can have occurred for the selected history",
+    paper := "DirectedMultiAttractorLearning.lean" }
+
+def node_deepen_iff : NodeMeta :=
+  { decl := ``deepen_iff, rung := 0, kind := .proven, root := .mathematics,
+    title := "An observed contradiction is necessary and sufficient for increasing depth",
+    paper := "DirectedMultiAttractorLearning.lean" }
+
+def node_causal : NodeMeta :=
+  { decl := ``causal, rung := 0, kind := .proven, root := .mathematics,
+    title := "Cues, support and replies are unaffected by the next bit and its future",
+    paper := "DirectedMultiAttractorLearning.lean" }
+
+def node_reject : NodeMeta :=
+  { decl := ``reject, rung := 0, kind := .proven, root := .mathematics,
+    title := "Every false finite order has a finite refutation",
+    paper := "DirectedMultiAttractorLearning.lean" }
+
+def node_no_finite_order : NodeMeta :=
+  { decl := ``no_finite_order, rung := 0, kind := .proven, root := .mathematics,
+    title := "A stream without deterministic finite order forces unbounded search depth",
+    paper := "DirectedMultiAttractorLearning.lean" }
+
+def node_stabilize : NodeMeta :=
+  { decl := ``stabilize, rung := 0, kind := .proven, root := .mathematics,
+    title := "Every finite deterministic order is eventually recovered at its minimum",
+    paper := "DirectedMultiAttractorLearning.lean" }
+
+def node_propagate : NodeMeta :=
+  { decl := ``propagate, rung := 0, kind := .proven, root := .mathematics,
+    title := "Agreement at a sufficient depth determines all subsequent bits",
+    paper := "DirectedMultiAttractorLearning.lean" }
+
+def node_two_laps : NodeMeta :=
+  { decl := ``two_laps, rung := 0, kind := .proven, root := .mathematics,
+    title := "Two periods suffice to recover the minimum order without supplying the period",
+    paper := "DirectedMultiAttractorLearning.lean" }
+
+def node_predictive_iff : NodeMeta :=
+  { decl := ``predictive_iff, rung := 0, kind := .proven, root := .mathematics,
+    title := "Recovered histories agree exactly when all of their future continuations agree",
+    paper := "DirectedMultiAttractorLearning.lean" }
+
+def node_exact_count : NodeMeta :=
+  { decl := ``exact_count, rung := 0, kind := .proven, root := .mathematics,
+    title := "The learned catalogue has exactly as many entries as the least period",
+    paper := "DirectedMultiAttractorLearning.lean" }
+
+def node_minimal_machine : NodeMeta :=
+  { decl := ``minimal_machine, rung := 0, kind := .proven, root := .mathematics,
+    title := "No exact autonomous deterministic predictor on this orbit has fewer states",
+    paper := "DirectedMultiAttractorLearning.lean" }
+
+def node_support : NodeMeta :=
+  { decl := ``support, rung := 0, kind := .proven, root := .mathematics,
+    title := "Each additional full cycle supplies another past example of the current cue",
+    paper := "DirectedMultiAttractorLearning.lean" }
+
+def node_forecast : NodeMeta :=
+  { decl := ``forecast, rung := 0, kind := .proven, root := .mathematics,
+    title := "The causal history forecast is unique and correct after two periods",
+    paper := "DirectedMultiAttractorLearning.lean" }
+
+def node_surprise : NodeMeta :=
+  { decl := ``surprise, rung := 0, kind := .proven, root := .mathematics,
+    title := "A late exception can force the entire observed past into the next depth",
+    paper := "DirectedMultiAttractorLearning.lean" }
+
+def node_pulse_witness : NodeMeta :=
+  { decl := ``pulse_witness, rung := 0, kind := .proven, root := .mathematics,
+    title := "A two-bit suffix distinguishes four futures even with only two immediate answers",
+    paper := "DirectedMultiAttractorLearning.lean" }
+
+def node_unbounded_silences : NodeMeta :=
+  { decl := ``unbounded_silences, rung := 0, kind := .proven, root := .mathematics,
+    title := "Arbitrarily long quiet stretches ending in a pulse rule out bounded exact depth",
+    paper := "DirectedMultiAttractorLearning.lean" }
+
+def node_separated : NodeMeta :=
+  { decl := ``separated, rung := 0, kind := .proven, root := .mathematics,
+    title := "Conflicting examples that retain complete histories separate upon refinement",
+    paper := "DirectedMultiAttractorLearning.lean" }
+
+def node_return_hits : NodeMeta :=
+  { decl := ``return_hits, rung := 0, kind := .proven, root := .mathematics,
+    title := "The returning cue adds exactly the completed example one lap earlier",
+    paper := "DirectedMultiAttractorLearning.lean" }
+
+def node_new_entry : NodeMeta :=
+  { decl := ``new_entry, rung := 0, kind := .proven, root := .mathematics,
+    title := "At fixed depth the catalogue grows precisely on an unseen history",
+    paper := "DirectedMultiAttractorLearning.lean" }
+
+def node_any_size : NodeMeta :=
+  { decl := ``any_size, rung := 0, kind := .proven, root := .mathematics,
+    title := "Every positive finite predictive class count occurs on a binary stream",
+    paper := "DirectedMultiAttractorLearning.lean" }
+
+def node_indistinguishable_prefix : NodeMeta :=
+  { decl := ``indistinguishable_prefix, rung := 0, kind := .proven, root := .mathematics,
+    title := "Two periodic worlds can match any quiet prefix but disagree next and need different state counts",
+    paper := "DirectedMultiAttractorLearning.lean" }
+
+def node_cell_causal : NodeMeta :=
+  { decl := ``cell_causal, rung := 0, kind := .proven, root := .mathematics,
+    title := "The living state selected at prediction time depends only on earlier events",
+    paper := "DirectedMultiAttractorLearning.lean" }
+
+def node_faithful : NodeMeta :=
+  { decl := ``faithful, rung := 0, kind := .proven, root := .mathematics,
+    title := "Replaying the chosen sign reproduces each matching completed response",
+    paper := "DirectedMultiAttractorLearning.lean" }
+
+def node_replay_bound : NodeMeta :=
+  { decl := ``replay_bound, rung := 0, kind := .proven, root := .mathematics,
+    title := "Repeated visits contract the driven risk around the clipped sign target",
+    paper := "DirectedMultiAttractorLearning.lean" }
+
+def node_evidence_bound : NodeMeta :=
+  { decl := ``evidence_bound, rung := 0, kind := .proven, root := .mathematics,
+    title := "Past cycles give a geometric risk guarantee on the actively selected cell",
+    paper := "DirectedMultiAttractorLearning.lean" }
+
+def node_predictive_sign : NodeMeta :=
+  { decl := ``predictive_sign, rung := 0, kind := .proven, root := .mathematics,
+    title := "The living contrast predicts the next sign after two complete cycles",
+    paper := "DirectedMultiAttractorLearning.lean" }
+
+def node_vanishing_risk : NodeMeta :=
+  { decl := ``vanishing_risk, rung := 0, kind := .proven, root := .mathematics,
+    title := "The rotating readout converges to its clipped target despite changes of active cue",
+    paper := "DirectedMultiAttractorLearning.lean" }
+
+def node_live_visit : NodeMeta :=
+  { decl := ``live_visit, rung := 0, kind := .proven, root := .rooted,
+    title := "Each replay visit advances the phase, the clamped capital and the signed link",
+    paper := "DirectedMultiAttractorLearning.lean" }
+
+def node_split_balance : NodeMeta :=
+  { decl := ``split_balance, rung := 0, kind := .proven, root := .rooted,
+    title := "The exact separation gain includes residual prediction errors and the new state price",
+    paper := "DirectedMultiAttractorLearning.lean" }
+
+def node_affordable : NodeMeta :=
+  { decl := ``affordable, rung := 0, kind := .proven, root := .rooted,
+    title := "Finite observations give a lower bound on the benefit over a pooled response",
+    paper := "DirectedMultiAttractorLearning.lean" }
+
+def node_break_even : NodeMeta :=
+  { decl := ``break_even, rung := 0, kind := .proven, root := .rooted,
+    title := "The break-even charge for opposite rotating centers with equal use is one sixteenth",
+    paper := "DirectedMultiAttractorLearning.lean" }
+
+def node_bulk_price : NodeMeta :=
+  { decl := ``bulk_price, rung := 0, kind := .proven, root := .rooted,
+    title := "The Bessel cost correction for two separate responses counts the shared state twice",
+    paper := "DirectedMultiAttractorLearning.lean" }
+
+def node_return_step : NodeMeta :=
+  { decl := ``return_step, rung := 0, kind := .proven, root := .mathematics,
+    title := "Replaying the entire recovered history agrees with one incremental update at return",
+    paper := "DirectedMultiAttractorLearning.lean" }
+
+def node_return_balance : NodeMeta :=
+  { decl := ``return_balance, rung := 0, kind := .proven, root := .rooted,
+    title := "Successive visits advance the directed angle with an exact bulk capital balance",
+    paper := "DirectedMultiAttractorLearning.lean" }
+
+end Foundation.Rung0.DirectedMultiAttractorLearning.Formation

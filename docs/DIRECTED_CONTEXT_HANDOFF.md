@@ -8,7 +8,10 @@ The memories can trade answers after a rule change without starting over.
 We first gave the learner the correct odds. We then removed that help.
 With repeated observations it can discover which visible cues predict the
 same outcome when the cues fall into two groups with different odds.
-The next question is what happens when those odds coincide.
+We then removed the cue list in a separate setting. On a repeating
+stream, the learner can distinguish moments that look alike and have
+the same next answer when their later futures differ. The open challenge
+is deciding which surprises justify keeping a new distinction.
 
 ## Technical details and receipts
 
@@ -124,11 +127,105 @@ score after opposite outcomes. No unconditional bulk ascent, physical sensing
 cost, spontaneous acquisition of the phase gaps or derivation of this update
 from bulk CLR is claimed.
 
-**Remaining frontier.** Can a learner find the visible cues and the number
-of groups for itself, or use past events to distinguish histories with the
-same one-step prediction? Identical observations cannot force incompatible
-answers from a deterministic decoder (`aliased`). A useful next test is
-whether a longer history separates such cases.
+### Forming predictive states from a single stream
+
+**PROVEN (Lean 4)** in
+[`DirectedMultiAttractorLearning.Formation`](../Foundation/Rung0_Substrate/DirectedMultiAttractorLearning.lean).
+This is a separate deterministic setting. The input is a sequence of bits.
+The algorithm receives no cue identities, episode boundaries, period,
+target frequencies or number of classes. The clock and binary alphabet
+are given. A concept here means a set of pasts with the same future
+continuation. This definition concerns prediction. It carries no claim
+about semantic understanding.
+
+**What counts as a cue?** At time n try lengths d starting at zero.
+Compare every pair of completed d-bit windows in the first n bits. If
+identical windows ever had different next bits, reject d. Use the shortest
+remaining length and look up the last d bits in that catalogue. Only
+positions with an observed successor can vote. The reply set is empty or
+a singleton. The learner has no directional prediction on a cold read.
+`causal` and `cell_causal` prove that replacing the entire unseen future
+cannot change the catalogue size, choice of length, matches, reply or
+learned state at n.
+
+**When does experience change the catalogue?** At fixed depth, seeing
+the first completed example of a history adds exactly one entry
+(`new_entry`). Another example of a familiar history can instead refute
+its old answer. `deepen_iff` proves that this is precisely when the depth
+grows. The new windows separate both conflicting examples when both have
+enough recorded past (`separated`). The catalogue is rebuilt at a depth
+change. Count need not be monotone. A late exception after a long silence
+can force the new depth all the way to the length of that silence.
+
+**A case where the next answer hides a distinction.** Consider repeating
+`0011`. After eight bits the minimum depth is two and there are four
+predictive states (`pulse_witness`). The table gives the continuations
+of this particular stream.
+
+| Recent history | Next bit | Next four bits |
+| --- | --- | --- |
+| `00` | `1` | `1100` |
+| `01` | `1` | `1001` |
+| `11` | `0` | `0011` |
+| `10` | `0` | `0110` |
+
+**Why the count is exact.** For any stream with finite deterministic
+order, every wrong shorter length has a finite counterexample. Hence the
+minimum sufficient order eventually stabilizes. For an exactly periodic
+stream of least positive period p, all phase positions have been tested at
+every candidate length up to p by time 2p. From there:
+
+- `two_laps` gives the minimum sufficient length, and `forecast` gives
+  the correct next bit before it is observed.
+- `predictive_iff` says that two recovered words agree exactly when
+  every future bit agrees. The continuation proof iterates the
+  deterministic next-bit law.
+- `exact_count` gives p distinct predictive states. `minimal_machine`
+  proves the lower bound for any finite autonomous deterministic state
+  machine producing this orbit. It is a bound on predictive states,
+  with no bound on the bits or computation needed for discovery.
+- `any_size` constructs a binary stream realizing each positive finite
+  count. `indistinguishable_prefix` gives two periodic completions of
+  any finite silence with different next bits and different eventual
+  counts. The 2p guarantee uses the actual period in the proof only.
+  There is no general internal certificate that enough data have arrived.
+
+**Connection to living coherence.** Each current history selects the
+earlier matching windows. Their observed successors all have one sign
+(`faithful`). Replay their signed observations through the existing
+`Observation.learn` update. This permits a change of partition to use
+earlier data, at a storage and replay cost. The recovered cell's sign is
+correct by 2p. After m prior complete matches its risk is bounded by
+(5/8)ᵐ/16 about the clipped target ±1/4. This is a sign readout. The
+clipping prevents calibration to a deterministic probability of zero or one.
+
+Once the partition is recovered, the same history returns one period
+later with exactly one additional example. `return_step` proves exact
+equality between replay and advancing the previous state once. The
+phase advances by at least 1/16 on that visit. `return_balance` bounds
+the clamped quadratic capital gain below by 3/16 of the prior risk and
+retains the signed difference in bulk maintenance. This uses the same
+[Clifford Mother energy](../Foundation/Rung0_Substrate/CliffordMotherPrimitive.lean)
+via `Observation.field_on_spine`, `score_identity` and `work_balance`.
+The search over lengths is algorithmic. No claim is made that free
+oscillator dynamics generate the search, or that a revisit resets
+the oscillator to equilibrium.
+
+**Is a split worth paying for?** For one use of each opposite target,
+separate centered predictions earn 1/16 more quadratic capital than the
+best shared prediction. `split_balance` charges residual errors and an
+explicit extra price. `affordable` bounds the benefit after finite replay.
+`break_even` proves strict advantage at the centers exactly below that
+price. `bulk_price` adds the Bessel maintenance correction. This comparison
+does not price memory search or demonstrate an immediate gain from splitting
+two histories with identical next answers. The rule enforces consistency,
+even when the economic test would reject a split.
+
+**Open.** A single outlier can cause over-refinement. `unbounded_silences`
+shows why no fixed order suffices for arbitrarily long silences ending
+in pulses. Can noisy data support a reversible merge or split that pays
+for storing the past and values predictive differences beyond one step?
+Can the changing bonds perform the search themselves?
 
 ### Stage 2 import manifest
 
@@ -154,6 +251,11 @@ For observation-based learning use the same module import with namespace
 points are `online`, `consistent`, `after_switch`, `discover`,
 `almost_sure_discovery` and `parity_witness`. Use `driven`, `field_on_spine`,
 `gradient_split`, `ascent` and `stream_ascent_iff` for the physical bridges.
+
+For raw binary histories use `Foundation.Rung0.DirectedMultiAttractorLearning.Formation`
+in that same import. Start with `deepen_iff`, `causal`, `stabilize`, `two_laps`,
+`predictive_iff`, `minimal_machine`, `return_step`, `return_balance` and
+`bulk_price`. Check `indistinguishable_prefix` before using a stopping rule.
 
 ### Deduplication and limits
 

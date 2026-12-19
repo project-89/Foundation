@@ -92,9 +92,19 @@ so you know the exact baselines and controls.
    Mother energy. Changes in the observation and the extra bulk maintenance
    enter the [exact work balance](docs/DIRECTED_CONTEXT_HANDOFF.md).
 
-   **Open.** Can the system discover the cue identities and the number of
-   groups, separate histories with equal one-step odds, and acquire its own
-   phase lock? Arbitrary unpartitioned directed dynamics, autonomous multi-hop
+   **PROVEN (Lean 4) for deterministic binary streams.** Without a cue
+   list or state count, the minimum consistent history length converges
+   whenever a finite deterministic order exists. On an exactly repeating
+   stream, after two periods it distinguishes all future continuations
+   using the minimum number of predictive states. The period is unknown
+   to the learner. On a return, replay agrees with one living update.
+   The [construction and limits](docs/DIRECTED_CONTEXT_HANDOFF.md#forming-predictive-states-from-a-single-stream)
+   include a sharp split price for opposite answers and an obstruction to
+   deciding from a quiet prefix when the catalogue is complete.
+
+   **Open.** Can noisy observations justify creating, merging and forgetting
+   predictive states under a finite memory budget? Can the substrate itself
+   search for the histories and acquire the phase lock? Autonomous multi-hop
    control and continuous-time barrier-crossing rates remain open.
 
 7. **Matched External Baselines.**
