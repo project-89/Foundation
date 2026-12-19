@@ -1,11 +1,11 @@
 {"totals_by_semantic_tier":
  {"unrooted": 310,
-  "standalone_mathematics": 2221,
+  "standalone_mathematics": 2224,
   "spine_law_strict": 436,
   "spine_conjunction_bundle": 140,
   "scaffold": 39,
   "primitive_mention_only": 49,
-  "eft_interface_bridged": 67,
+  "eft_interface_bridged": 69,
   "controller": 130},
  "summary_by_rung":
  [{"total": 2938,
@@ -30,16 +30,16 @@
     "primitive_mention_only": 0,
     "eft_interface_bridged": 0,
     "controller": 0}},
-  {"total": 452,
+  {"total": 457,
    "rung": 2,
    "by_semantic_tier":
    {"unrooted": 7,
-    "standalone_mathematics": 352,
+    "standalone_mathematics": 355,
     "spine_law_strict": 4,
     "spine_conjunction_bundle": 22,
     "scaffold": 0,
     "primitive_mention_only": 0,
-    "eft_interface_bridged": 67,
+    "eft_interface_bridged": 69,
     "controller": 0}}],
  "spine_conjunction_bundle_nodes":
  [{"total_conjuncts": 4,
@@ -1278,7 +1278,7 @@
    "Foundation.Rung2.ZeroParameterDiophantineSpectrumSu5QuantizationAndRadiativeResonance.clr_zero_parameter_reduction_master_bridge"}],
  "schema_version": 1,
  "rung2_breakdown":
- {"total": 452,
+ {"total": 457,
   "nodes":
   [{"uses_typed_bridge": true,
     "total_conjuncts": 21,
@@ -3152,6 +3152,66 @@
     "kind": "proven",
     "decl":
     "Foundation.Rung2.LivingFRSpinStatisticsKogutSusskindElectrostaticsAndSkyrmionNuclei.skyrmion_valley_and_nonlinear_ks_nuclear_sensitivity_law"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 4,
+    "title":
+    "PART 2 (MOD 115) — AUTONOMOUS 3D FLUID REWIRING TRACE LAW & UNWEIGHTED RAW-`HOP` DOUBLING",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingFluidRewiringResolutionScalingWepAndCdtFssLaw.autonomous_3d_fluid_rewiring_isotropic_covariance_and_raw_hop_doubling_law"},
+   {"uses_typed_bridge": true,
+    "total_conjuncts": 1,
+    "title":
+    "PART 4A (MOD 115) — `.rooted` RESOLUTION, FLUID REWIRING, WEP & 4D CDT FSS BRIDGE (`eft_interface_bridged`)",
+    "spine_conjuncts": 1,
+    "semantic_tier": "eft_interface_bridged",
+    "root": "rooted",
+    "reaches_spine_law": true,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingFluidRewiringResolutionScalingWepAndCdtFssLaw.canonical_living_fluid_rewiring_resolution_wep_and_cdt_fss_bridge"},
+   {"uses_typed_bridge": true,
+    "total_conjuncts": 1,
+    "title":
+    "PART 4B (MOD 115) — NON-VACUOUS RESOLUTION, REWIRING, WEP & CDT FSS WITNESS (`.rooted`, `eft_interface_bridged`)",
+    "spine_conjuncts": 1,
+    "semantic_tier": "eft_interface_bridged",
+    "root": "rooted",
+    "reaches_spine_law": true,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingFluidRewiringResolutionScalingWepAndCdtFssLaw.canonical_living_fluid_rewiring_resolution_wep_and_cdt_fss_witness"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 4,
+    "title":
+    "PART 1 (MOD 115) — MULTI-SEED `O(h²)` RESOLUTION SCALING, RICHARDSON EXTRAPOLATION & DENOMINATOR INFLATION",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingFluidRewiringResolutionScalingWepAndCdtFssLaw.multiseed_resolution_scaling_richardson_and_denominator_inflation_law"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 3,
+    "title":
+    "PART 3 (MOD 115) — DIFFUSIVE-FLUX COMPOSITION WEP & 4D CDT `C_b` CONTINUUM-VS-CROSSOVER FSS DICHOTOMY",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingFluidRewiringResolutionScalingWepAndCdtFssLaw.unified_diffusive_flux_wep_and_4d_cdt_fss_dichotomy_law"},
    {"uses_typed_bridge": true,
     "total_conjuncts": 1,
     "title":
@@ -6599,12 +6659,12 @@
     "decl": "Foundation.Rung2.weighted_pairwise_sqDist3_reflection_invariant"}],
   "by_semantic_tier":
   {"unrooted": 7,
-   "standalone_mathematics": 352,
+   "standalone_mathematics": 355,
    "spine_law_strict": 4,
    "spine_conjunction_bundle": 22,
    "scaffold": 0,
    "primitive_mention_only": 0,
-   "eft_interface_bridged": 67,
+   "eft_interface_bridged": 69,
    "controller": 0}},
  "primitive_mention_only_nodes":
  [{"title":
@@ -6942,7 +7002,7 @@
    "root": "rooted",
    "kind": "proven",
    "decl": "Foundation.Rung0.bareCoupling_does_not_determine_topology"}],
- "node_count": 3392,
+ "node_count": 3397,
  "eft_interface_bridged_nodes":
  [{"total_conjuncts": 21,
    "title":
@@ -7151,6 +7211,24 @@
    "kind": "proven",
    "decl":
    "Foundation.Rung2.LivingFRSpinStatisticsKogutSusskindElectrostaticsAndSkyrmionNuclei.canonical_living_fr_ks_periodic_table_substrate_bridge"},
+  {"total_conjuncts": 1,
+   "title":
+   "PART 4A (MOD 115) — `.rooted` RESOLUTION, FLUID REWIRING, WEP & 4D CDT FSS BRIDGE (`eft_interface_bridged`)",
+   "spine_conjuncts": 1,
+   "rung": 2,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung2.LivingFluidRewiringResolutionScalingWepAndCdtFssLaw.canonical_living_fluid_rewiring_resolution_wep_and_cdt_fss_bridge"},
+  {"total_conjuncts": 1,
+   "title":
+   "PART 4B (MOD 115) — NON-VACUOUS RESOLUTION, REWIRING, WEP & CDT FSS WITNESS (`.rooted`, `eft_interface_bridged`)",
+   "spine_conjuncts": 1,
+   "rung": 2,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung2.LivingFluidRewiringResolutionScalingWepAndCdtFssLaw.canonical_living_fluid_rewiring_resolution_wep_and_cdt_fss_witness"},
   {"total_conjuncts": 1,
    "title":
    "PART 4A (MOD 110) — `.rooted` LIVING FLUID SPIN-2 & PPN `γ = +1` MASTER BRIDGE (`eft_interface_bridged`)",
