@@ -10,8 +10,18 @@ With repeated observations it can discover which visible cues predict the
 same outcome when the cues fall into two groups with different odds.
 We then removed the cue list in a separate setting. On a repeating
 stream, the learner can distinguish moments that look alike and have
-the same next answer when their later futures differ. The open challenge
-is deciding which surprises justify keeping a new distinction.
+the same next answer when their later futures differ. Looking beyond a
+single next step then lets the learner price a candidate split by its
+future usefulness: below a price-dependent encounter floor rare noise
+cannot pay for a permanent split at centered quadratic capital, delayed
+distinctions that look identical today can justify keeping two memories
+apart when a differing future lag carries positive weight, and a living
+Bessel CLR gate bond driven by the empirical surplus can ignite above
+cost, dissolve below cost, and cross back in either direction after a
+rule change without a reset. The open challenge is having the physical
+oscillators discover candidate histories, acquire phase locking, and
+reallocate memory autonomously without a supplied search, cue list, or
+comparator.
 
 ## Technical details and receipts
 
@@ -163,8 +173,12 @@ the first completed example of a history adds exactly one entry
 its old answer. `deepen_iff` proves that this is precisely when the depth
 grows. The new windows separate both conflicting examples when both have
 enough recorded past (`separated`). The catalogue is rebuilt at a depth
-change. Count need not be monotone. A late exception after a long silence
-can force the new depth all the way to the length of that silence.
+change, and `count_mono` proves that its cardinality is always monotone
+nondecreasing even across depth increases (every prior completed `d`-word
+occurs before the newest `(e-1)`-window and therefore prefixes a completed
+`e`-word; formalized from the Astra R1 review observation). A late
+exception after a long silence can still force the new depth all the way
+to the length of that silence.
 
 **A case where the next answer hides a distinction.** Consider repeating
 `0011`. After eight bits the minimum depth is two and there are four
@@ -238,11 +252,188 @@ does not price search, storage, replay or detuning. It gives no immediate gain f
 two histories with identical next answers. The rule enforces consistency,
 even when the economic test would reject a split.
 
-**Open.** A single outlier can cause over-refinement. `unbounded_silences`
-shows why no fixed order suffices for arbitrarily long silences ending
-in pulses. Can noisy data support a reversible merge or split that pays
-for storing the past and values predictive differences beyond one step?
-Can the changing bonds perform the search themselves?
+**Open.** A single outlier can cause over-refinement under exact
+deterministic consistency. `unbounded_silences` shows why no fixed order
+suffices for arbitrarily long silences ending in pulses. The `Valuation`
+section below addresses multi-step valuation, outlier suppression,
+reversible noisy split/merge decisions, and a living CLR gate bond; having
+the changing bonds perform the history search itself remains open.
+
+### Valuing memories by future usefulness and living Bessel CLR gating
+
+**PROVEN (Lean 4)** in
+[`DirectedMultiAttractorLearning.Valuation`](../Foundation/Rung0_Substrate/DirectedMultiAttractorLearning.lean).
+This section extends the living readout across a finite future horizon
+`H` with nonnegative horizon weights `γ : Fin H → ℝ`, connects it to a
+single composite Clifford Mother bond graph, prices memory splits under
+noisy streams and finite slot budgets, and couples the empirical surplus
+into a living Bessel CLR gate bond (`Spine.clr`).
+
+**Composite Clifford Mother graph and Coherence Ascent.** A horizon-`H`
+bank `Fin H → State` lives on one composite `BondGraph (3*H) (2*H)` with
+three oscillators and two nonnegative bonds per future lag (strictly
+positive when `γ h > 0` and `S` is safe).
+`bank_field_on_spine` and `bank_field_value` prove that its single
+[Clifford Mother energy](../Foundation/Rung0_Substrate/CliffordMotherPrimitive.lean)
+equals unit-amplitude `Spine.energy` and decomposes into
+`-∑ h, γ h * (1 + (S h).x) * a h`. `bank_capital_identity` identifies
+the discounted quadratic capital with minus composite spine energy less
+weighted quadratic maintenance. At unit horizon weights (`γ ≡ 1`),
+`bank_bulk_eq_freeCapital_unit` proves exact equality with
+[JointCoherenceAscent.freeCapital](../Foundation/Rung0_Substrate/JointCoherenceAscent.lean);
+for general `γ`, `bankBulk` sums the `γ`-weighted per-horizon bulk
+capitals explicitly because Bessel maintenance `clrCost` is nonlinear in
+bond strength. `bank_ascent` and `bank_work_balance` extend clamped
+capital ascent (`≥ 3/16` of discounted risk), persistent phase rotation,
+chiral updates, and the signed observation-work balance to all horizons.
+As in `Observation`, the phase gaps `arccos(a h)` and `π/2` are
+prescribed rather than spontaneously acquired.
+
+**Exact multi-horizon split-value law and outlier tradeoff.** For two
+candidate memories with positive weights `p, q`, admissible profiles
+`tu, tv`, safe banks `Su, Sv, Ss`, and explicit slot price `c`,
+`split_value_identity` proves that the net multi-horizon split benefit
+equals
+`sepVal γ p q tu tv = (p*q)/(2*(p+q)) * ∑ h, γ h * (tu h - tv h)^2`
+plus pooled tracking error minus separate residual risk minus `c`.
+Delayed divergence produces positive separation value only when at least
+one differing lag carries positive weight `γ h > 0`.
+`split_break_even` gives the exact iff threshold `c < sepVal` at the
+rotating centers, and `bulk_split_balance` retains the exact Bessel
+maintenance correction. Because the harmonic factor satisfies
+`p*q/(p+q) ≤ min p q` and `|tu h - tv h| ≤ 1/2`, `rare_outlier_bound`
+caps `sepVal` at `(min p q / 8) * ∑ γ`, and `outlier_unprofitable` proves
+that merging strictly beats splitting below that price-dependent
+frequency floor at the rotating centers in quadratic capital. This
+suppresses rare noisy outliers asymptotically at centered quadratic
+capital (without bounding transient live estimates, general bulk capital,
+or exact-consistency catalogue refinement), while exposing the dual
+tradeoff: genuinely rare true events below that floor also fail to pay
+for a permanent slot under unweighted quadratic capital.
+
+**Breaking `register_collision` and the strict horizon hierarchy.** For a
+raw binary stream `x`, `lagHits x n h` keeps only completed matches whose
+`(h+1)`-step outcome lies strictly before `n`, and `lagCell x n h` replays
+their chronological observed signs (`lagCell_causal`; empty `lagHits`
+returns the cold state). At lag `0`,
+`lagCell_zero_eq_cell` matches `Formation.cell` unconditionally on every
+stream and time. On any primitive `Cycle x p`, `lagEvidence_bound` gives
+geometric risk contraction at every lag once `2*p ≤ n` and
+`(m+1)*p + h ≤ n`, and `lagReturn_step` proves exact equality between
+replay and one incremental living update at return for every lag `h`
+(including `h ≥ p`) once `2*p + h ≤ n`. On `pulse = 0011...`,
+`pulse_collision_resolved` proves that at `n = 10` (`00`) and `n = 11`
+(`01`), lag-0 cells still collide identically and a myopic (`H = 1`)
+economist scores the split at `0` (rejecting it for all `c > 0`), whereas
+lag-1 cells strictly separate with opposite signs and a 2-horizon
+economist with `γ 1 > 0` scores the split at `γ 1 / 32 > 0`. Conversely,
+`horizon_hierarchy_obstruction` proves that NO fixed finite horizon
+eliminates collisions: for every `H ≥ 1`, on `metronome (H + 2)` at
+`3(H+2)` and `3(H+2) + 1`, the entire horizon-`H` living register banks
+(including all `H` angles) collide identically with zero `H`-horizon
+value, while horizon `H + 1` separates their `(H+1)`-th bit with opposite
+signs.
+
+**Noisy empirical valuation, tail recovery, and admissible knife-edge
+boundary.** Given two supplied candidate cues with lag-indexed observation
+streams and visit clocks `Nu, Nv`, `empVal` computes the separation value
+from the live oscillator contrasts and empirical frequencies (no oracle
+targets or true frequencies; if `Nu n + Nv n = 0` or one cue has zero
+visits, Lean evaluates `empFreq = 0` or `1` and `empVal = 0`).
+`empVal_tendsto` and `noisy_split_or_merge` require BOTH clocks to
+diverge (`Nu, Nv → ∞`), the relative frequency `empFreq` to converge to
+`p`, and all limiting means to be admissible (`|t| ≤ 1/4`).
+`almost_sure_valuation` establishes almost-sure optimality under
+deterministic diverging clocks with convergent `empFreq` and
+pairwise-independent, identically distributed integrable observations
+within each supplied `(cue, lag)` stream (allowing arbitrary cross-cue
+and cross-lag dependence; adaptive closed-loop clocks and causal lag
+availability of supplied streams are not proved there). Because
+`Observation.after_switch` forgets finite prefixes without resetting
+oscillators or accumulators, `reversible_split_merge` proves conditional
+tail recovery of `empVal` after any finite prefix `(ku, kv)`.
+`knife_edge_boundary` proves profile-space sensitivity within the
+admissible domain: at exact equality `sepVal = c` with interior slack
+(`|tu h₀| < 1/4`) on some positively weighted differing lag, arbitrarily
+small admissible perturbations (`bankAdmissible tu'`) flip the discrete
+threshold test in both directions (under nonnegative weights, profiles
+attaining opposite admissible endpoints `±1/4` on every positively
+weighted lag already reach the admissible ceiling and admit only
+non-increasing admissible perturbations, whereas equal endpoints such as
+`(1/4, 1/4)` vs `(-1/4, 1/4)` can still increase separation by moving
+inward on a matching lag; stochastic oscillation is not claimed).
+
+**Living Bessel CLR memory-partition gate (`Spine.clr`).** Coupling a
+surplus sequence `v - c` into physical alignment
+`gateAlign r β c v = min 1 (max 0 (4/r + β*(v - c))) = cos(gateGap)`
+drives a genuine `Spine.clr` bond `k' = k + Spine.clr η r⁻¹ gateGap k`.
+`gate_is_spine_clr_gradient` roots its increment on `Spine.clr`, the von
+Mises potential gradient, and the bulk CLR mobility gradient of
+single-bond free capital. For `0 < η` and `2η < r`,
+`gate_invariant_pos_bounded` keeps every positive seed `k₀ > 0` strictly
+positive and bounded in `(0, max k₀ (r/2)]` for arbitrary surplus streams.
+`gate_zero_and_frozen_control` proves both that `k₀ = 0` cannot self-ignite
+and that the frozen-bond control (`η = 0`, `dK/dt = 0`) remains immobile
+at `k₀` (strict separation from the frozen control holds for the
+demonstrated non-fixed-point ignition and dissolution transitions; a
+positive constant-input fixed point of `Spine.clr` coincides with its
+frozen control). For `r > 4` (so `4/r ∈ (0, 1)`), `β > 0`, and `k₀ > 0`,
+`gate_dissolves` proves geometric collapse to `0` whenever `v → V < c`,
+`gate_ignites_and_persists` proves finite-time crossing and eternal
+persistence above the explicit positive floor `gateFloor r β c V` (with no
+unique-fixed-point convergence claim) whenever `v → V > c`, and
+`gate_reversible_after_switch` plus `empirical_gate_reversibility` prove
+conditional tail recovery when `empVal` drives `gateTraj` directly across
+any finite prefix without reset. `switched_stream_gate_witness`
+demonstrates actual threshold crossings in BOTH directions on spliced
+deterministic floor-difference `±1` streams (`Observation.signs`, `n + 1`
+clocks, exact frequency `1/2`, `γ = ![1, 1/2]`, `c = 3/256`, `η = 1, r = 8,
+β = 16`): one pair dissolves from `1/2` to `< 1/100` (with `empVal < c`)
+and then re-ignites upward above `1/3` after switching without reset; the
+other ignites upward from `1/100` above `1/3` (with `c < empVal`) and then
+dissolves to `0` after switching without reset. The surplus-to-gap
+transduction map `gateGap` is prescribed; no claim is made that unforced
+oscillator dynamics synthesize the comparator or transducer, or that the
+gate autonomously reorganizes a memory partition.
+
+**Finite memory budget allocation and myopic vs. horizon-2 witness.**
+`budget_allocation_optimal` proves (for arbitrary additive scalar scores,
+assuming non-overlapping, non-interacting candidate splits) that any
+feasible subset `A*` (`A*.card ≤ K`) of strictly profitable top-value
+splits that either fills the slot cap (`A*.card = K`) or includes every
+profitable split (`∀ b ∉ A*, V b ≤ c`) maximizes additive net value over
+all feasible subsets `A` with `A.card ≤ K`.
+`physical_budget_allocation_optimal` specializes this to additive
+independent candidate splits evaluated at their rotating centers in
+`splitBenefit` on the composite Clifford Mother graph (under the same
+feasibility and budget-saturation/all-profitable condition).
+`noisy_budget_winner` proves eventual empirical ranking and profitability
+of the stronger split. `myopic_vs_horizon_witness` uses deterministic
+floor-difference `±1` streams (`Observation.signs`, separate supplied lag
+streams on identical `n + 1` clocks giving exact empirical frequency `1/2`)
+realizing Split `A` (`tuA = ![1/8, 0]`, `tvA = ![-1/8, 0]`, `V₁ = V₂ =
+1/128`) and Split `B` (`tuB = ![1/4, 1/4]`, `tvB = ![1/4, -1/4]`,
+`V₁ = 0`, `V₂ = 1/64` at `γ₂ = ![1, 1/2]`):
+1. *Budget-1 purchase reversal at `cComp = 1/256`*: `{A}` is strictly
+   profitable (`+1/256`) and uniquely optimal over all `S.card ≤ 1` under
+   myopic (`H = 1`) valuation, whereas `{B}` (`+3/256`) strictly beats
+   `{A}` and is uniquely optimal under 2-horizon valuation; both empirical
+   1-horizon and 2-horizon living scores eventually recover those exact
+   rankings and profitabilities.
+2. *Independent-gate separation at `cGate = 3/256` from tiny seed
+   `k₀ = 1/100`*: both myopic gates and `A`'s 2-horizon gate dissolve to
+   `0`, whereas `B`'s 2-horizon living Bessel CLR gate ignites upward from
+   `1/100` above `1/3 < gateFloor` forever, strictly separating from the
+   frozen-bond control (`η = 0`, stuck at `1/100`). (At `cComp = 1/256`,
+   `A` remains profitable on its own, so suppressing `A` under a shared
+   slot cap would require a separate competitive mechanism beyond
+   independent gates.)
+
+**Open.** Unsupervised noisy history discovery without supplied cue pairs,
+autonomous oscillator-driven history search, phase-gap acquisition, and
+competitive multi-gate budget reallocation, adaptive closed-loop sampling
+under non-i.i.d. exploration, and pricing rare catastrophic events beyond
+unweighted quadratic capital remain open.
 
 ### Stage 2 import manifest
 
@@ -270,9 +461,21 @@ points are `online`, `consistent`, `after_switch`, `discover`,
 `gradient_split`, `ascent` and `stream_ascent_iff` for the physical bridges.
 
 For raw binary histories use `Foundation.Rung0.DirectedMultiAttractorLearning.Formation`
-in that same import. Start with `deepen_iff`, `causal`, `stabilize`, `two_laps`,
-`predictive_iff`, `minimal_machine`, `return_step`, `return_balance` and
-`bulk_price`. Check `indistinguishable_prefix` before using a stopping rule.
+in that same import. Start with `deepen_iff`, `causal`, `count_mono`,
+`stabilize`, `two_laps`, `predictive_iff`, `minimal_machine`,
+`return_step`, `return_balance` and `bulk_price`. Check
+`indistinguishable_prefix` before using a stopping rule.
+
+For multi-horizon valuation, budget allocation and living Bessel CLR gating
+use `Foundation.Rung0.DirectedMultiAttractorLearning.Valuation` in that same
+import. Start with `bank_field_on_spine`, `bank_capital_identity`,
+`bank_bulk_eq_freeCapital_unit`, `split_value_identity`, `split_break_even`,
+`rare_outlier_bound`, `pulse_collision_resolved`,
+`horizon_hierarchy_obstruction`, `empVal_tendsto`, `almost_sure_valuation`,
+`reversible_split_merge`, `gate_is_spine_clr_gradient`, `gate_dissolves`,
+`gate_ignites_and_persists`, `empirical_gate_reversibility`,
+`switched_stream_gate_witness`, `budget_allocation_optimal`,
+`physical_budget_allocation_optimal` and `myopic_vs_horizon_witness`.
 
 ### Deduplication and limits
 
@@ -305,6 +508,30 @@ clarifies the phase, clock and cost assumptions. The witness uses prefix
 lengths 10 and 11, correcting the proposed example's indexing. The reviewer
 did not run the kernel checks or certify integration.
 
+For the `Valuation` and `Formation.count_mono` pass, two bounded read-only
+GPT-6.3 Astra rounds audited the new proofs and claims:
+
+- **Round 1 (`FATAL`):** Caught an unprofitable myopic winner in the initial
+  budget witness (`c = 3/256 > 1/128`) and seed above the gate floor,
+  missing budget feasibility `Astar.card ≤ K` on `budget_allocation_optimal`,
+  missing composed/switched-stream reversibility witness, omitted
+  statistical/gate caveats, out-of-domain perturbations in
+  `knife_edge_boundary`, and a false nonmonotonicity claim on
+  `Formation.count`. All six findings were repaired in Lean and docs
+  (adding `Formation.count_mono`, `empirical_gate_reversibility`,
+  `switched_stream_gate_witness`, `physical_budget_allocation_optimal`,
+  admissible `knife_edge_boundary`, and the separated budget-1 reversal +
+  upward ignition witness from seed `1/100`).
+- **Round 2 (theorem bodies clean; 2 prose/comment findings + 2 P2 notes):**
+  Independently confirmed all repaired Lean theorem bodies and witnesses,
+  and flagged two prose/comment overstatements (omitting the budget
+  saturation / all-profitable hypothesis `hfull` in the allocation summary,
+  and stating the knife-edge ceiling caveat for all extreme corners rather
+  than opposite endpoints on every positively weighted lag) plus two
+  docstring/overview precision notes. All four prose/comment items were
+  corrected before final build and inventory regeneration. Neither round
+  replaced formal integration certification.
+
 ### Kernel checks
 
 The initial 118 theorem names were queried individually with `#print axioms`.
@@ -326,6 +553,17 @@ through the aggregate import covered all 181 additions across the five
 modules. Of these, 178 use the full standard set, `Formation.propagate`
 uses only `propext` and `Quot.sound`, and the other two exceptions are
 listed above.
+
+The 35 additional theorems (`Formation.count_mono` plus the 34
+`Valuation` theorems) were queried individually with `#print axioms`
+from `import Foundation`. All 35 depend only on `propext`,
+`Classical.choice` and `Quot.sound` (zero `sorry`, zero custom axioms).
+`lake exe gen_views` updated the compiled registry from 3,819 to 3,854
+entries (3,853 proven + 1 existing imported assumption `K_BKT`, with all
+3,819 prior entries preserved verbatim, for 216 total additions across
+this branch). The semantic bridge audit added 17 strict spine laws,
+3 conjunction bundles, 1 primitive mention (`bank_field_value`) and
+14 standalone mathematical results (0 unrooted).
 
 The full Lake build completed. Each new module and the umbrella were checked
 with warnings fatal. The separate repository-wide `lake --wfail` check failed

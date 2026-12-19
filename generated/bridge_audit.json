@@ -1,22 +1,22 @@
 {"totals_by_semantic_tier":
  {"unrooted": 310,
-  "standalone_mathematics": 2551,
-  "spine_law_strict": 544,
-  "spine_conjunction_bundle": 155,
+  "standalone_mathematics": 2565,
+  "spine_law_strict": 561,
+  "spine_conjunction_bundle": 158,
   "scaffold": 39,
-  "primitive_mention_only": 50,
+  "primitive_mention_only": 51,
   "eft_interface_bridged": 40,
   "controller": 130},
  "summary_by_rung":
- [{"total": 3445,
+ [{"total": 3480,
    "rung": 0,
    "by_semantic_tier":
    {"unrooted": 303,
-    "standalone_mathematics": 2250,
-    "spine_law_strict": 540,
-    "spine_conjunction_bundle": 133,
+    "standalone_mathematics": 2264,
+    "spine_law_strict": 557,
+    "spine_conjunction_bundle": 136,
     "scaffold": 39,
-    "primitive_mention_only": 50,
+    "primitive_mention_only": 51,
     "eft_interface_bridged": 0,
     "controller": 130}},
   {"total": 2,
@@ -237,6 +237,33 @@
    "kind": "proven",
    "decl":
    "Foundation.Rung0.DirectedMultiAttractorLearning.Observation.gradient_split"},
+  {"total_conjuncts": 4,
+   "title":
+   "Simultaneous multi-horizon update keeps all pairs turning and recovers at least 3/16 of discounted risk",
+   "spine_conjuncts": 2,
+   "rung": 0,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung0.DirectedMultiAttractorLearning.Valuation.bank_ascent"},
+  {"total_conjuncts": 2,
+   "title":
+   "Above slot price the living Bessel CLR memory gate ignites in finite time and persists above threshold",
+   "spine_conjuncts": 1,
+   "rung": 0,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung0.DirectedMultiAttractorLearning.Valuation.gate_ignites_and_persists"},
+  {"total_conjuncts": 8,
+   "title":
+   "Horizon-2 living banks break the pulse register collision and justify the split missed at horizon 1",
+   "spine_conjuncts": 1,
+   "rung": 0,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung0.DirectedMultiAttractorLearning.Valuation.pulse_collision_resolved"},
   {"total_conjuncts": 2,
    "title":
    "Simultaneous bulk Euler steps preserve a strong rectangle without clipping",
@@ -5837,6 +5864,13 @@
    "decl":
    "Foundation.Rung0.DirectedMultiAttractorLearning.Observation.field_value"},
   {"title":
+   "Composite Clifford Mother energy decomposes into discounted per-horizon alignment fields",
+   "rung": 0,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung0.DirectedMultiAttractorLearning.Valuation.bank_field_value"},
+  {"title":
    "SLAM DRIFT DOORWAY APERTURE THRESHOLD & UNIVERSAL PINCHING IMPOSSIBILITY (SPATIAL CONDUCTANCE ROOTING): bounded SLAM pose drift |delta| <= eps and scar radius r_cut smear wall scars across [a - r_cut - eps, a + r_cut + eps] and [b - r_cut - eps, b + r_cut + eps], contracting the un-cut doorway to (a + r_cut + eps, b - r_cut - eps) of width w_eff = (b - a) - 2*eps - 2*r_cut; for h > 0, phase-universal un-cut cell existence holds iff h <= w_eff/2, yielding positive psi*(inl 1) and doorway flux across all bounded drifts for any window shift k_off covering a contracted fitting cell (with phase-universal existence of such k_off when h <= w_eff/2 and 1 <= N), while h > w_eff/2 causes g = 0 blackout (psi*(inl 1) = 0, zero flux) at explicit opposite-sign drift (eps, -eps) and adversarial midpoint phase (a + b - h)/2; above two-pass threshold eps >= ((b - a) - 2*r_cut)/2, scars cover [a, b] and (eps, -eps) forces g = 0 and psi*(inl 1) = 0 at every h > 0 and phase x0; for a single rigid offset d, driftedRight - driftedLeft = (b - a) - r_cut - max(|d|, r_cut) (sign-invariant in d), pinching iff (b - a) - r_cut <= max(|d|, r_cut)",
    "rung": 0,
    "root": "rooted",
@@ -6059,7 +6093,7 @@
    "root": "rooted",
    "kind": "proven",
    "decl": "Foundation.Rung0.bareCoupling_does_not_determine_topology"}],
- "node_count": 3819,
+ "node_count": 3854,
  "eft_interface_bridged_nodes":
  [{"total_conjuncts": 21,
    "title":

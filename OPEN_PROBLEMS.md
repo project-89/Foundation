@@ -104,10 +104,42 @@ so you know the exact baselines and controls.
    include a sharp split price for opposite answers and an obstruction to
    deciding from a quiet prefix when the catalogue is complete.
 
-   **Open.** Can noisy observations justify creating, merging and forgetting
-   predictive states under a finite memory budget? Can the substrate itself
-   search for the histories and acquire the phase lock? Autonomous multi-hop
-   control and continuous-time barrier-crossing rates remain open.
+   **PROVEN (Lean 4) for multi-horizon memory valuation and living CLR gating.**
+   In `DirectedMultiAttractorLearning.Valuation`, a horizon-`H` living bank
+   lives on one composite Clifford Mother `BondGraph (3*H) (2*H)` (matching
+   `JointCoherenceAscent.freeCapital` at unit horizon weights). For arbitrary
+   positive encounter weights and admissible profiles, an exact variance-weighted
+   split-value law (`sepVal`) separates memories whose immediate next answers
+   match when a positively weighted later lag diverges (resolving the `pulse`
+   register collision at `H = 2`), caps centered quadratic split value at
+   `(min p q / 8) * ∑ γ`, and exhibits a strict collision hierarchy on
+   `metronome (H + 2)` for every finite `H ≥ 1` (while `Formation.count_mono`
+   proves exact catalogue-size monotonicity across depth increases). Under
+   diverging clocks, convergent relative encounter frequencies, and admissible
+   limiting means (with `empVal = 0` when a cue has zero visits), the empirical
+   live-oscillator valuation converges (almost surely for deterministic clocks
+   and per-`(cue, lag)` pairwise-independent, identically distributed
+   integrable streams) and recovers post-switch regimes without reset. Coupling
+   the empirical surplus through a prescribed physical phase-gap map into a
+   living Bessel CLR gate bond (`Spine.clr`, `r > 4`, `0 < 2η < r`, `β > 0`,
+   `k₀ > 0`) yields finite-time crossing and eternal persistence above an
+   explicit positive floor above slot price, geometric dissolution to zero
+   below price, and end-to-end switched-stream crossings in both directions
+   without reset. Additive finite-budget allocation
+   (`physical_budget_allocation_optimal` for independent splits, requiring
+   feasibility plus either a full slot cap or inclusion of every profitable
+   split) and `myopic_vs_horizon_witness` separate a genuine budget-1
+   myopic-vs-horizon-2 purchase reversal (at `c = 1/256`) from
+   independent-gate upward Bessel CLR ignition vs. dissolution and frozen-bond
+   immobility on that non-fixed-point transition (at `c = 3/256` from seed
+   `1/100`) on deterministic binary `±1` streams.
+
+   **Open.** Unsupervised discovery of candidate histories directly from noisy
+   streams without supplied cue pairs, autonomous oscillator-driven search,
+   phase-gap acquisition, and competitive multi-gate budget reallocation
+   (without a prescribed comparator/transducer), adaptive closed-loop sampling,
+   autonomous multi-hop control, and continuous-time barrier-crossing rates
+   remain open.
 
 7. **Matched External Baselines.**
    Compare the small Resonant Organism head-to-head on its own reward-only
