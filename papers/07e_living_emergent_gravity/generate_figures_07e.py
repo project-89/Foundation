@@ -444,13 +444,13 @@ def make_fig03():
     y2_12 = np.mean([r["r2_yukawa_vs_G0"] for r in c2["L12_far_blocks"]])
     y2_16 = np.mean([r["r2_yukawa_vs_G0"] for r in c2["L16_far_blocks"]])
     y2_24 = np.mean([r["r2_yukawa_vs_G0"] for r in l24])
-    ax.text(0.44, 0.96,
+    ax.text(0.97, 0.96,
             f"$R^2$ FluxOn / FluxOff:\n"
             f"$L=12$ ($n=16$): {r2_12:.5f} / {y2_12:.3f}\n"
             f"$L=16$ ($n=16$): {r2_16:.5f} / {y2_16:.3f}\n"
             f"$L=24$ ($n=4$): {r2_24:.5f} / {y2_24:.3f}\n"
             f"$G_N$ slope $L_{{24}}/L_{{12}}={c2['scale_invariance_GN_L24_over_L12']:.3f}$",
-            transform=ax.transAxes, va="top", ha="left", fontsize=6.4,
+            transform=ax.transAxes, va="top", ha="right", fontsize=6.4,
             bbox=dict(boxstyle="round,pad=0.28", fc="#EBF5FB", ec=C_BLUE, lw=0.7))
 
     # --- Panel C: H3 L=32 Transonic Acoustic Horizon Profile c_out(r) ---
@@ -467,12 +467,13 @@ def make_fig03():
     rH_arr = np.array([b["r_H_on"] for b in hb])
     rH_mean, rH_se = float(np.mean(rH_arr)), float(np.std(rH_arr, ddof=1) / 4.0)
     kcore_on = float(np.mean([b["K_core_on_ratio"] for b in hb]))
+    kcore_off = float(np.mean([b["K_core_off_ratio"] for b in hb]))
     min_k_c3 = d["summary"]["min_K_c3"]
 
     ax.axhline(0.0, color="black", ls="-", lw=1.1)
     ax.axhspan(-0.65, 0.0, color="#FADBD8", alpha=0.35, label="Trapped supersonic interior ($c_{\\mathrm{out}} < 0$)")
     ax.plot(rs_h, m_frz, "^--", color=C_GRAY, ms=4.0, label="Frozen control ($\\min c_{\\mathrm{out}} = +0.28$, no horizon)")
-    ax.errorbar(rs_h, m_off, yerr=ci_off, fmt="s-", color=C_ORANGE, ms=4.0, capsize=2.5, label=f"Matched FluxOff ($\\min = +{m_off.min():.3f}$, no horizon)")
+    ax.errorbar(rs_h, m_off, yerr=ci_off, fmt="s-", color=C_ORANGE, ms=4.0, capsize=2.5, label=f"Matched FluxOff (shell $\\min = +{m_off.min():.3f}$, no horizon)")
     ax.errorbar(rs_h, m_on, yerr=ci_on, fmt="o-", color=C_BLUE, ms=4.5, capsize=2.5, label=f"Living FluxOn ($r_H = {rH_mean:.2f}\\pm {rH_se:.2f}$ SE)")
     ax.axvline(rH_mean, color=C_BLUE, ls=":", lw=1.3)
     ax.set_xlabel("Radius $r$ on $L=32$ lattice (prescribed subsonic river $|v|_{\\max}=0.72$)")
@@ -480,8 +481,8 @@ def make_fig03():
     ax.set_xlim(0.7, 13.3)
     ax.set_ylim(-0.62, 1.15)
     ax.set_title("C. Flux-Isolated Acoustic Analog Horizon ($H_3$)")
-    ax.legend(loc="lower right", fontsize=6.3)
-    ax.text(0.03, 0.96, f"Deep core: $K_{{\\mathrm{{core}}}}/K_\\infty={kcore_on:.3f}$\n($\\min K={min_k_c3:.3f}$ vs. FluxOff $0.823$)",
+    ax.legend(loc="lower right", fontsize=6.2)
+    ax.text(0.03, 0.96, f"Deep core: $K_{{\\mathrm{{core}}}}/K_\\infty={kcore_on:.3f}$\n($\\min K={min_k_c3:.3f}$ vs. FluxOff ${kcore_off:.3f}$)",
             transform=ax.transAxes, va="top", ha="left", fontsize=6.2,
             bbox=dict(boxstyle="round,pad=0.22", fc="#FEF9E7", ec=C_GOLD, lw=0.6))
 
@@ -704,7 +705,7 @@ def make_fig05():
     ax.text(0.32, 0.96,
             f"Mean-$|\\cdot|$ cut: ${sh_abs_cut:.1f}\\times$ shear, ${qk_abs_cut:.1f}\\times$ $Q_K$\n"
             f"Bulk $\\Delta K_{{\\mathrm{{liv}}}}={dk_bulk:+.3f}$ vs. $0$ Frozen\n"
-            f"$H_1$ FAILED prereg. rule (blks 3,5,6)\n"
+            f"$H_1$ FAILED pre-set rule (blks 3,5,6)\n"
             f"(post-hoc descriptive $p_{{\\mathrm{{Holm}}}}=0.0106$)",
             transform=ax.transAxes, va="top", ha="left", fontsize=6.2,
             bbox=dict(boxstyle="round,pad=0.26", fc="#FEF9E7", ec=C_GOLD, lw=0.7))
@@ -896,10 +897,10 @@ def make_fig06():
     ax.set_title("C. Zero-ADM 3D Delaunay Bending vs. Shapiro Deficit ($F_3$)")
     ax.legend(loc="upper right", fontsize=6.2)
     ax.text(0.02, 0.97,
-            f"Bending $2.12\\times$ (odd ${b0c['odd_full_over_konly_th']:.2f}\\times$) supports $\\gamma\\approx 1$\n"
-            f"Shapiro shortfall: ${sh_m[2]:.2f}\\times$ (odd ${b0c['odd_full_over_konly_shap']:.2f}\\times$, near vDVZ)\n"
+            f"Bending ${th_m[2]:.2f}\\times$ (blk-0 odd ${b0c['odd_full_over_konly_th']:.2f}\\times$) supports $\\gamma\\approx 1$\n"
+            f"Shapiro shortfall: ${sh_m[2]:.2f}\\times$ (blk-0: $A/2$ ${b0c['half_amp_full_over_konly_shap']:.2f}\\times$, odd ${b0c['odd_full_over_konly_shap']:.2f}\\times$)\n"
             f"Coupled F2B+F3A; Frozen dev $= 0.000$",
-            transform=ax.transAxes, va="top", ha="left", fontsize=6.1,
+            transform=ax.transAxes, va="top", ha="left", fontsize=6.0,
             bbox=dict(boxstyle="round,pad=0.25", fc="#FEF9E7", ec=C_GOLD, lw=0.7))
 
     # --- Panel D: F4 Bare Conformal UV Growth vs Conditional Unimodular Decoupling ---
