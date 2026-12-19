@@ -4,7 +4,7 @@
 
 Foundation is the mathematical backbone and open laboratory of [Coherence Lattice](https://coherence.greenloom.org/). We study networks of oscillators whose connections change as they interact. An experience can end, the oscillators can fall quiet, and the pattern of connections can still change how the network responds next time. We want to know when that trace becomes useful knowledge, when it disappears, and what it costs to keep.
 
-The [Lean 4 library](generated/registry.yaml) contains **3,637 machine-checked proofs**. A result about a single connection can become a premise in a proof about a whole network. Lean checks each inference, so researchers working on memory, geometry or molecular structure can see exactly which assumptions they share and where their models diverge.
+The [Lean 4 library](generated/registry.yaml) contains **3,755 machine-checked proofs**. A result about a single connection can become a premise in a proof about a whole network. Lean checks each inference, so researchers working on memory, geometry or molecular structure can see exactly which assumptions they share and where their models diverge.
 
 The [experimental record](experiments/README.md) shows what happened when we put those ideas to the test. We keep the questions, runnable models, comparisons, raw results, independent reviews and failed attempts together. You can follow an idea from its first equation to the experiment that made us reconsider it.
 
@@ -62,7 +62,7 @@ The theorem concerns a finite graph of unit-amplitude oscillators with the same 
 - **Explore it** · The [interactive proof explorer](https://coherence.greenloom.org/lean/) offers another route through the mathematics. Its published snapshot may differ from your checkout.
 - **Verify it** · Follow the [Lean build instructions](CONTRIBUTING.md#verify-the-mathematics). The [compiled registry](generated/registry.yaml) records each declaration, status and axiom basis. The [bridge audit](generated/BRIDGE_AUDIT.md) describes its relationship to the underlying laws.
 
-The [registry](generated/registry.yaml) lists **3,638 entries**. Lean checked 3,637 proofs, and [one imported value](Foundation/Rung1_EM_2D/Critical.lean) is explicitly marked as assumed. The audit found no `sorry` placeholders and only the [standard allowlisted axioms](AXIOM_ALLOWLIST.txt). The larger conjecture remains open.
+The [registry](generated/registry.yaml) lists **3,756 entries**. Lean checked 3,755 proofs, and [one imported value](Foundation/Rung1_EM_2D/Critical.lean) is explicitly marked as assumed. The audit found no `sorry` placeholders and only the [standard allowlisted axioms](AXIOM_ALLOWLIST.txt). The larger conjecture remains open.
 
 ## Teach an oscillator network
 
