@@ -2205,12 +2205,14 @@ def make_figure(data: Dict[str, Any]) -> None:
     ax.bar(x + w / 2, br_v, width=w, color="#1B7A43", edgecolor="#222222", alpha=0.92, label="Free-Breathing (P_ext = 0, Bound)")
     ax.axhline(0.0, color="#222222", lw=1.1)
     for i, (rv, bv) in enumerate(zip(rig_v, br_v)):
-        off_r = 0.0007 if rv >= 0 else -0.0007
+        off_r = 0.0007 if rv >= 0 else -0.0008
         va_r = "bottom" if rv >= 0 else "top"
-        off_b = 0.0007 if bv >= 0 else -0.0007
+        off_b = 0.0007 if bv >= 0 else -0.0008
         va_b = "bottom" if bv >= 0 else "top"
-        ax.text(i - w / 2, rv + off_r, f"{rv:+.4f}", ha="center", va=va_r, fontsize=7.0, fontweight="bold", color="#901B1B")
-        ax.text(i + w / 2, bv + off_b, f"{bv:+.4f}", ha="center", va=va_b, fontsize=7.0, fontweight="bold", color="#145A32")
+        dx_r = -0.07 if i == 0 else 0.0
+        dx_b = +0.07 if i == 0 else 0.0
+        ax.text(i - w / 2 + dx_r, rv + off_r, f"{rv:+.4f}", ha="center", va=va_r, fontsize=7.0, fontweight="bold", color="#901B1B")
+        ax.text(i + w / 2 + dx_b, bv + off_b, f"{bv:+.4f}", ha="center", va=va_b, fontsize=7.0, fontweight="bold", color="#145A32")
     ax.set_xticks(x); ax.set_xticklabels(cats, fontsize=8.4)
     ylo = min(min(rig_v), min(br_v)) - 0.004
     yhi = max(max(rig_v), max(br_v)) + 0.0055
@@ -2242,10 +2244,11 @@ def make_figure(data: Dict[str, Any]) -> None:
     ax.set_title("B. Anisotropic Radial HOP No-Go vs. Isotropic Fluid Cure", fontweight="bold")
     ax.legend(loc="upper left", fontsize=7.8, frameon=True, facecolor="white")
     ax.grid(axis="y", alpha=0.25)
+    pred_3psi_mean = float(np.mean([blk["hop"]["pred_3psi"] for blk in data["blocks"]]))
     note_b = (f"Shell [2.0, 4.5] Edge Covariance:\n"
               f"Edge flips = {100*s['edge_flip_frac']['mean']:.2f}%\n"
               f"δΣ_rr = {s['dS_rr']['mean']:+.4f} (pred 0)\n"
-              f"δΣ_tt = {s['dS_tt']['mean']:+.4f} (pred {3*s['dS_tt']['mean']/s['dS_tt_over_3psi']['mean']:+.4f})")
+              f"δΣ_tt = {s['dS_tt']['mean']:+.4f} (pred {pred_3psi_mean:+.4f})")
     ax.text(0.97, 0.05, note_b, transform=ax.transAxes, ha="right", va="bottom", fontsize=7.6,
             bbox=dict(boxstyle="round,pad=0.35", facecolor="#F8F9FA", edgecolor="#BBBBBB"))
 
@@ -2265,7 +2268,10 @@ def make_figure(data: Dict[str, Any]) -> None:
     ax.axhline(2.0, color="#1B7A43", ls="--", lw=1.2, label="GR 2× eikonal doubling")
     ax.axhline(1.0, color="#555555", ls=":", lw=1.0)
     for i, m in enumerate(s_m):
-        ax.text(i, m + s_e[i] + 0.04, f"{m:.3f}×", ha="center", va="bottom", fontsize=8.1, fontweight="bold")
+        if i == 4:
+            ax.text(i, m - 0.06, f"{m:.3f}×", ha="center", va="top", fontsize=8.3, fontweight="bold", color="white", zorder=5)
+        else:
+            ax.text(i, m + s_e[i] + 0.04, f"{m:.3f}×", ha="center", va="bottom", fontsize=8.1, fontweight="bold")
     ax.set_xticks(xs); ax.set_xticklabels(s_labs, fontsize=7.6)
     ax.set_ylim(0.85, 2.35)
     ax.set_ylabel("Odd-symmetrized ratio / linear K-only")
@@ -2356,11 +2362,19 @@ def main() -> None:
     ap.add_argument("--n-blocks", type=int, default=16)
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--verify-only", action="store_true")
+    ap.add_argument("--replot-only", action="store_true")
     ap.add_argument("--no-write-receipt", action="store_true")
     args = ap.parse_args()
 
     if args.verify_only:
         verify_receipt()
+        return
+
+    if args.replot_only:
+        verify_receipt()
+        d = json.loads(RESULTS_JSON.read_text(encoding="utf-8"))
+        make_figure(d)
+        print(f"REPLOTTED: {FIGURE_PNG}")
         return
 
     prov = git_provenance()
