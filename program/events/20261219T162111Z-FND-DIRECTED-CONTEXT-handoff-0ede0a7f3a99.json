@@ -1,0 +1,26 @@
+{
+  "actor": "lean-steward",
+  "at": "2026-12-19T16:21:11.548648Z",
+  "branch": "lean/directed-context-learning",
+  "commit": "962515182c8214d119eace432e4eaca96929ebb2",
+  "content_sha256": "0ede0a7f3a99f235bb03385bcca0f73a94c0c935d9dcd8f0e9d347e91687c14f",
+  "id": "20261219T162111Z-FND-DIRECTED-CONTEXT-handoff-0ede0a7f3a99",
+  "kind": "handoff",
+  "packet": "FND-DIRECTED-CONTEXT",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Independent mathematical review and PI decision before integration or any downstream pin change."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20261219T161931Z-lean-steward-3b10d471",
+    "status": "complete",
+    "summary": "Conditional two-cell convergence and reversal with simultaneous directed drift. Population feedback, recurring cues and driven quadrature are premises. Import manifest and limits in docs/DIRECTED_CONTEXT_HANDOFF.md. No downstream runtime or release claim.",
+    "validation": [
+      "Lake build passed. Five modules and umbrella passed warningAsError. Registry 3756, 118 direct axiom checks, 77 source custody tests and public guide checks passed. Repository-wide --wfail rejects the same 228 warning headers as the base."
+    ]
+  },
+  "schema_version": 1
+}
