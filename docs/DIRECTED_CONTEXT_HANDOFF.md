@@ -320,6 +320,13 @@ The bridge audit adds 13 strict spine laws, 2 conjunction bundles, 1
 primitive mention and 10 standalone mathematical results. The compiled
 registry preserves all 3,756 previous entries unchanged.
 
+The 37 history formation theorems include `register_collision` and
+the supported version of `live_visit`. A fresh `#print axioms` pass
+through the aggregate import covered all 181 additions across the five
+modules. Of these, 178 use the full standard set, `Formation.propagate`
+uses only `propext` and `Quot.sound`, and the other two exceptions are
+listed above.
+
 The full Lake build completed. Each new module and the umbrella were checked
 with warnings fatal. The separate repository-wide `lake --wfail` check failed
 on pre-existing warnings. Its 228 warning headers and the ordinary build's
