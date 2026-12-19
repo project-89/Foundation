@@ -32,8 +32,9 @@ Formalizes the Lean 4 mathematical spine for Pinned Living-Gravity Target 3C-1b
      and proves the exact 3D P1-FEM tetrahedral Maxwell stress tensor identity
      `d[vol · ⟨gp, gq⟩] = vol · ⟨maxwellStress3D gp gq ga, dx⟩` with symmetry `gp ↔ gq`.
    - **(1C) Rigid-Wall Box-Tension Repulsion No-Go vs. Free-Breathing `P_ext = 0` Binding Restoration:**
-     Proves that clamping total box volume (`∑ v_i = 0`) forces an irreducible global elastic
-     box-tension energy `(κ_v β² / (2 n)) (∑ u_i)² ≥ 0` whose two-body cross-term
+     Proves that clamping interior volume sum (`∑ v_i = 0`, an analytical zero-sum model of
+     rigid-wall total-hull volume conservation) forces an irreducible global elastic box-tension
+     energy `(κ_v β² / (2 n)) (∑ u_i)² ≥ 0` whose two-body cross-term
      `(κ_v β² / n) (∑ u_A) (∑ u_B)` is strictly repulsive (`> 0`) for like-sign wells and flips
      total rigid-wall joint binding positive whenever box tension exceeds field binding `⟨s_A, G s_B⟩`;
      whereas releasing the `P_ext = 0` breathing mode eliminates the global box-tension barrier
@@ -45,32 +46,40 @@ Formalizes the Lean 4 mathematical spine for Pinned Living-Gravity Target 3C-1b
    - **(2A) Exact 3D Pure-Radial Anisotropy:**
      For `u_r(r) = -(3/2) M` (`M > 0`), proves `ε_rr = u_r' = 0`, `ε_θθ(r) = -(3/2) M / r`,
      and `ε_rr + 2 ε_θθ(r) = -3 M / r` identically for all `r > 0`.
-   - **(2B) Exact Finite-Ray Antiderivative & Zero-Bending Anisotropic `HOP` No-Go:**
+   - **(2B) Exact Finite-Ray Antiderivative, `L → ∞` `Filter.Tendsto` Limit & Zero-Bending `HOP` No-Go:**
      Proves via the Fundamental Theorem of Calculus (`intervalIntegral`) that the tangential-strain
      path integral equals `∫_{-L}^L (3/2) M b² / (√(x² + b²))³ dx = 3 M L / √(L² + b²)`,
      whose impact-parameter derivative is strictly negative (`-(3 M L b)/(√(L² + b²))³ < 0`,
-     finite-box anti-bending) and whose `L → ∞` limit `3 M` has identically zero `b`-derivative
-     (`HasDerivAt (fun _ => 3 * M) 0 b`), proving why unflipped radial-displacement `HOP`
-     cannot double light bending while overshooting Shapiro delay.
-   - **(2C) Isotropic Fluid Shear-Melting Cure:**
-     Proves that once topological fluid remeshing restores isotropic strain `ε_rr = ε_θθ = -Ψ`,
-     the directional hopping speed squared reduces identically to angle-independent `K (1 - 2 Ψ)`,
-     restoring `1 + γ = 2` for both bending and Shapiro delay.
+     finite-box anti-bending), proves explicitly via `Filter.Tendsto` that
+     `anisoHopFiniteRayDelay M L b → 3 * M` as `L → ∞`, and proves `HasDerivAt (fun _ => 3 * M) 0 b`,
+     explaining why unflipped radial-displacement `HOP` fails to double light bending while
+     overshooting Shapiro delay.
+   - **(2C) Isotropic Fluid Linearized Speed Law (Simulator-Signed & Positive-Potential Conversion):**
+     Using the signed contraction potential `Ψ_sim = (1/3) log(V / V₀)` (`< 0` in a well, matching
+     `Module 112` and `EXP-LP-114`), proves that equal isotropic strains `ε_rr = ε_θθ = Ψ_sim`
+     reduce `directionalHopSpeedSq K Ψ_sim Ψ_sim θ` identically to angle-independent
+     `K (1 + 2 Ψ_sim)` (matching the first-order linearization of `K e^{2 Ψ_sim}`), alongside the
+     exact sign conversion `Ψ_pos = -Ψ_sim` (`K (1 - 2 Ψ_pos)`). Scope note: angle-independent
+     linearization alone does not prove the nonlinear exponential law or full doubled bending/delay
+     (which are governed by `Module 112`/`Module 113` and audited empirically in `EXP-LP-114`).
 
 3. **Part 3 (`shapiro_shortfall_decomposition_rarefaction_even_bias_and_eulerian_cure_law`,
    `root := .mathematics`):**
-   - **(3A) Fixed-Box Exterior Rarefaction Asymmetry:**
-     Proves that adding any positive exterior rarefaction shift `Ψ_ext > 0` leaves transverse
-     bending derivatives invariant while strictly reducing the path-integrated Shapiro delay
-     by `2 L Ψ_ext > 0`.
+   - **(3A) Relative Exterior Rarefaction Asymmetry:**
+     Proves that adding any positive exterior rarefaction shift `Ψ_ext > 0` (e.g., rigid-wall
+     exterior volume shift relative to a free-breathing boundary) leaves transverse bending
+     derivatives invariant while strictly reducing the path-integrated Shapiro delay by
+     `2 L Ψ_ext > 0`.
    - **(3B) Exact Quadratic Even-in-Source Ratio & Half-Amplitude Midpoint Identity:**
      For `ΔT(A) = c₁ A + c₂ A²` and `ΔT_K(A) = c_K A`, proves `R(A) = R_odd + (c₂ / c_K) A`,
      exact midpoint identity `R(A / 2) = (R(A) + R_odd) / 2`, strict anti-source asymmetry
      `-1 < ΔT(-A) / ΔT(A)`, and exact odd cancellation `(ΔT(A) - ΔT(-A)) / (2 ΔT_K(A)) = R_odd`.
-   - **(3C) Unweighted Site-Density Centroid Bias vs. Volume-Weighted Eulerian Unbiasedness:**
+   - **(3C) Unweighted Site-Density Initial Centroid Bias vs. Volume-Weighted Eulerian Unbiasedness:**
      Proves that linear vertex crowding `n_i = n₀ (1 + α x_i)` biases an unweighted site-count
      centroid of any symmetric positive packet by exact `+α σ²`, whereas volume-weighted Eulerian
-     inertia (`V_i = 1 / n_i`) eliminates the density bias identically (`= 0`).
+     weighting (`V_i = 1 / n_i`) eliminates this spatial centroid bias identically (`= 0`).
+     (In full wavepacket propagation, `EXP-LP-114 R2` separates Eulerian wave-operator inertia
+     dynamics from centroid-readout weighting in a complete 2×2×2 factorial.)
 
 4. **Part 4 (`canonical_living_joint_variational_adjoint_hop_and_shapiro_bridge` &
    `canonical_living_joint_variational_adjoint_hop_and_shapiro_witness`,
@@ -600,18 +609,46 @@ private lemma hasDerivAt_finite_ray_delay_b (M L b : ℝ) (hL : 0 < L) :
   field_simp [hrt_pos.ne']
   nlinarith [hsq_rt]
 
+private lemma tendsto_anisoHopFiniteRayDelay (M b : ℝ) :
+    Filter.Tendsto (fun L : ℝ => anisoHopFiniteRayDelay M L b) Filter.atTop (nhds (3 * M)) := by
+  have hinv : Filter.Tendsto (fun L : ℝ => b / L) Filter.atTop (nhds (0 : ℝ)) :=
+    tendsto_const_nhds.div_atTop Filter.tendsto_id
+  have hsq : Filter.Tendsto (fun L : ℝ => 1 + (b / L) ^ 2) Filter.atTop (nhds (1 : ℝ)) := by
+    have h1 := (hinv.pow 2).const_add (1 : ℝ)
+    simpa using h1
+  have hrt : Filter.Tendsto (fun L : ℝ => Real.sqrt (1 + (b / L) ^ 2)) Filter.atTop (nhds (1 : ℝ)) := by
+    simpa [Real.sqrt_one] using hsq.sqrt
+  have hquot : Filter.Tendsto (fun L : ℝ => (3 * M) / Real.sqrt (1 + (b / L) ^ 2))
+      Filter.atTop (nhds (3 * M)) := by
+    have h := (tendsto_const_nhds (x := (3 * M : ℝ))).div hrt one_ne_zero
+    simpa [Pi.div_def] using h
+  refine hquot.congr' ?_
+  filter_upwards [Filter.eventually_gt_atTop (0 : ℝ)] with L hL
+  unfold anisoHopFiniteRayDelay
+  have hLsq : 0 < L ^ 2 := sq_pos_of_pos hL
+  have hfac : Real.sqrt (L ^ 2 + b ^ 2) = L * Real.sqrt (1 + (b / L) ^ 2) := by
+    have heq : L ^ 2 + b ^ 2 = L ^ 2 * (1 + (b / L) ^ 2) := by
+      field_simp [hL.ne']
+    rw [heq, Real.sqrt_mul hLsq.le, Real.sqrt_sq hL.le]
+  rw [hfac]
+  have hrt_pos : 0 < Real.sqrt (1 + (b / L) ^ 2) := Real.sqrt_pos.mpr (by positivity)
+  field_simp [hL.ne', hrt_pos.ne']
+
 /-- **Part 2 Headline Theorem (`root := .mathematics`):**
 Proves:
 - **(2A) Exact 3D Pure-Radial Anisotropy:** `u_r(r) = -(3/2) M` has zero radial strain
   `HasDerivAt (radialDisplacementConst M) 0 r` and purely tangential strain
   `ε_θθ(r) = -(3/2) M / r` satisfying `0 + 2 ε_θθ(r) = -3 M / r` identically for all `r > 0`;
-- **(2B) Exact Finite-Ray Integral & Zero-Bending Anisotropic `HOP` No-Go:** for all `M, L, b > 0`,
+- **(2B) Exact Finite-Ray Integral, `L → ∞` Limit & Zero-Bending `HOP` No-Go:** for all `M, L, b > 0`,
   `∫_{-L}^L anisoHopDelayIntegrand M b x dx = 3 M L / √(L² + b²)`, its `b`-derivative is strictly
-  negative `-(3 M L b) / (√(L² + b²))³ < 0` (finite-box anti-bending), and its `L → ∞` asymptotic
-  delay `3 M` has identically zero `b`-derivative (`HasDerivAt (fun _ => 3 * M) 0 b`, ZERO bending!);
-- **(2C) Isotropic Fluid Shear-Melting Cure:** when fluid remeshing equalizes `ε_rr = ε_θθ = -Ψ`,
-  `directionalHopSpeedSq K (-Ψ) (-Ψ) θ = K (1 - 2 Ψ)` identically for every ray angle `θ`,
-  restoring isotropic metric speed `K e^{-2 Ψ}` (`1 + γ = 2` for both bending and delay). -/
+  negative `-(3 M L b) / (√(L² + b²))³ < 0` (finite-box anti-bending),
+  `Filter.Tendsto (fun L => anisoHopFiniteRayDelay M L b) Filter.atTop (nhds (3 * M))`, and
+  `HasDerivAt (fun _ => 3 * M) 0 b` (zero asymptotic bending);
+- **(2C) Isotropic Fluid Linearized Speed Law (Simulator-Signed & Positive-Potential Conversion):**
+  when equal isotropic strains match the signed contraction potential `Ψ_sim = (1/3) log(V / V₀)`
+  (`< 0` in a well, matching `Module 112` and `EXP-LP-114`), `directionalHopSpeedSq K Ψ_sim Ψ_sim θ = K (1 + 2 Ψ_sim)`
+  for every ray angle `θ` (matching the first-order expansion of `K e^{2 Ψ_sim}`), with explicit
+  sign conversion `Ψ_pos = -Ψ_sim` giving `directionalHopSpeedSq K (-Ψ_pos) (-Ψ_pos) θ = K (1 - 2 Ψ_pos)`. -/
 theorem anisotropic_radial_hop_zero_bending_nogo_and_isotropic_fluid_cure_law :
     (∀ M r : ℝ, 0 < r →
       HasDerivAt (radialDisplacementConst M) 0 r ∧
@@ -621,9 +658,11 @@ theorem anisotropic_radial_hop_zero_bending_nogo_and_isotropic_fluid_cure_law :
       HasDerivAt (fun y => anisoHopFiniteRayDelay M L y)
         (-(3 * M * L * b) / (Real.sqrt (L ^ 2 + b ^ 2)) ^ 3) b ∧
       -(3 * M * L * b) / (Real.sqrt (L ^ 2 + b ^ 2)) ^ 3 < 0 ∧
+      Filter.Tendsto (fun L' : ℝ => anisoHopFiniteRayDelay M L' b) Filter.atTop (nhds (3 * M)) ∧
       HasDerivAt (fun _ : ℝ => 3 * M) 0 b) ∧
-    (∀ K Ψ θ : ℝ,
-      directionalHopSpeedSq K (-Ψ) (-Ψ) θ = K * (1 - 2 * Ψ)) := by
+    (∀ K Ψ_sim θ : ℝ,
+      directionalHopSpeedSq K Ψ_sim Ψ_sim θ = K * (1 + 2 * Ψ_sim) ∧
+      directionalHopSpeedSq K (-Ψ_sim) (-Ψ_sim) θ = K * (1 - 2 * Ψ_sim)) := by
   refine ⟨?_, ?_, ?_⟩
   · intro M r hr
     refine ⟨hasDerivAt_const r (-(3 / 2 : ℝ) * M), ?_⟩
@@ -660,17 +699,26 @@ theorem anisotropic_radial_hop_zero_bending_nogo_and_isotropic_fluid_cure_law :
     have hneg_b : -(3 * M * L * b) / (Real.sqrt (L ^ 2 + b ^ 2)) ^ 3 < 0 := by
       have hnum : -(3 * M * L * b) < 0 := by nlinarith [mul_pos (mul_pos hM hL) hb]
       exact div_neg_of_neg_of_pos hnum (pow_pos hposLb 3)
-    exact ⟨hval, hasDerivAt_finite_ray_delay_b M L b hL, hneg_b, hasDerivAt_const b (3 * M)⟩
-  · intro K Ψ θ
+    exact ⟨hval, hasDerivAt_finite_ray_delay_b M L b hL, hneg_b,
+      tendsto_anisoHopFiniteRayDelay M b, hasDerivAt_const b (3 * M)⟩
+  · intro K Ψ_sim θ
     unfold directionalHopSpeedSq
     have hsc : Real.cos θ ^ 2 + Real.sin θ ^ 2 = 1 := Real.cos_sq_add_sin_sq θ
-    have hlin : Real.cos θ ^ 2 * (-Ψ) + Real.sin θ ^ 2 * (-Ψ) = -Ψ := by
-      calc
-        Real.cos θ ^ 2 * (-Ψ) + Real.sin θ ^ 2 * (-Ψ)
-            = (Real.cos θ ^ 2 + Real.sin θ ^ 2) * (-Ψ) := by ring
-        _ = 1 * (-Ψ) := by rw [hsc]
-        _ = -Ψ := by ring
-    rw [hlin]; ring
+    constructor
+    · have hlin : Real.cos θ ^ 2 * Ψ_sim + Real.sin θ ^ 2 * Ψ_sim = Ψ_sim := by
+        calc
+          Real.cos θ ^ 2 * Ψ_sim + Real.sin θ ^ 2 * Ψ_sim
+              = (Real.cos θ ^ 2 + Real.sin θ ^ 2) * Ψ_sim := by ring
+          _ = 1 * Ψ_sim := by rw [hsc]
+          _ = Ψ_sim := by ring
+      rw [hlin]
+    · have hlin : Real.cos θ ^ 2 * (-Ψ_sim) + Real.sin θ ^ 2 * (-Ψ_sim) = -Ψ_sim := by
+        calc
+          Real.cos θ ^ 2 * (-Ψ_sim) + Real.sin θ ^ 2 * (-Ψ_sim)
+              = (Real.cos θ ^ 2 + Real.sin θ ^ 2) * (-Ψ_sim) := by ring
+          _ = 1 * (-Ψ_sim) := by rw [hsc]
+          _ = -Ψ_sim := by ring
+      rw [hlin]; ring
 
 end Part2AnisotropicRadialHopNoGoAndIsotropicCure
 
@@ -825,11 +873,13 @@ Constructively wires ANY Rung-0 `SubstrateSpec S` (`r_4D = 5`, `K_∞ = S.K_4D`,
 2. Zero-tadpole nonnegative cohesive equilibrium free energy (`0 ≤ stabilizedCohesiveCellEnergy`,
    exact `= 0 ↔ V = V₀ e^{(3/2) u}`, simultaneous `∂_V = 0` and `∂_u = 0` at equilibrium),
    3D Maxwell stress symmetry, and rigid-wall box-tension repulsion vs. free-breathing attraction;
-3. Anisotropic radial `HOP` finite-ray integral `3 M L / √(L² + b²)` with strictly negative
-   finite-box `b`-derivative and identically zero asymptotic `b`-derivative, plus isotropic
-   fluid shear-melting cure `directionalHopSpeedSq K (-Ψ) (-Ψ) θ = K (1 - 2 Ψ)`;
-4. Shapiro shortfall midpoint law `R(A / 2) = (R(A) + c₁ / c_K) / 2` and Eulerian volume-weighted
-   centroid zero-bias law. -/
+3. Anisotropic radial `HOP` finite-ray integral `3 M L / √(L² + b²)` with exact finite-box
+   `HasDerivAt` and negative derivative sign, exact `Filter.Tendsto` limit to `3 M` as `L → ∞`,
+   zero asymptotic `b`-derivative, and angle-independent linearized isotropic hopping speed
+   `directionalHopSpeedSq K_inf Ψ_sim Ψ_sim θ = K_inf (1 + 2 Ψ_sim)` (simulator-signed convention
+   matching `Module 112` and `EXP-LP-114`, with explicit `Ψ_pos = -Ψ_sim` conversion);
+4. Shapiro shortfall midpoint law `R(A / 2) = (R(A) + c₁ / c_K) / 2`, exact odd cancellation,
+   and Eulerian volume-weighted centroid zero-bias law. -/
 theorem canonical_living_joint_variational_adjoint_hop_and_shapiro_bridge
     (S : SubstrateSpec) (hr4 : S.r_4D = 5) :
     let K_inf := S.K_4D
@@ -854,11 +904,15 @@ theorem canonical_living_joint_variational_adjoint_hop_and_shapiro_bridge
         0 < rigidWallTotalBinding G κ_v β_eos sA sB uA uB) ∧
       (E_shear < (∑ i : Fin n, sA i * ∑ j : Fin n, G i j * sB j) →
         breathingTotalBinding G sA sB E_shear < 0)) ∧
-    (∀ M L b Ψ θ : ℝ, 0 < M → 0 < L → 0 < b →
+    (∀ M L b Ψ_sim θ : ℝ, 0 < M → 0 < L → 0 < b →
       (∫ x in (-L)..L, anisoHopDelayIntegrand M b x) = anisoHopFiniteRayDelay M L b ∧
+      HasDerivAt (fun y => anisoHopFiniteRayDelay M L y)
+        (-(3 * M * L * b) / (Real.sqrt (L ^ 2 + b ^ 2)) ^ 3) b ∧
       -(3 * M * L * b) / (Real.sqrt (L ^ 2 + b ^ 2)) ^ 3 < 0 ∧
+      Filter.Tendsto (fun L' : ℝ => anisoHopFiniteRayDelay M L' b) Filter.atTop (nhds (3 * M)) ∧
       HasDerivAt (fun _ : ℝ => 3 * M) 0 b ∧
-      directionalHopSpeedSq K_inf (-Ψ) (-Ψ) θ = K_inf * (1 - 2 * Ψ)) ∧
+      directionalHopSpeedSq K_inf Ψ_sim Ψ_sim θ = K_inf * (1 + 2 * Ψ_sim) ∧
+      directionalHopSpeedSq K_inf (-Ψ_sim) (-Ψ_sim) θ = K_inf * (1 - 2 * Ψ_sim)) ∧
     (∀ c₁ c₂ c_K A : ℝ, 0 < c₁ → 0 < c₂ → 0 < c_K → 0 < A →
       quadShapiroRatio c₁ c₂ c_K (A / 2) = (quadShapiroRatio c₁ c₂ c_K A + c₁ / c_K) / 2 ∧
       (quadShapiroDelay c₁ c₂ A - quadShapiroDelay c₁ c₂ (-A)) / (2 * c_K * A) = c₁ / c_K) ∧
@@ -884,9 +938,10 @@ theorem canonical_living_joint_variational_adjoint_hop_and_shapiro_bridge
   · intro n hn G κ_v β_eos sA sB uA uB E_shear hκ hβ hGsym
     have hb := h1.2.2 hn G κ_v β_eos sA sB uA uB (fun _ => 0) hκ hβ hGsym
     exact ⟨hb.2.2.2.2.1, hb.2.2.2.2.2 E_shear⟩
-  · intro M L b Ψ θ hM hL hb
+  · intro M L b Ψ_sim θ hM hL hb
     have ha := h2.2.1 M L b hM hL hb
-    exact ⟨ha.1, ha.2.2.1, ha.2.2.2, h2.2.2 S.K_4D Ψ θ⟩
+    have hi := h2.2.2 S.K_4D Ψ_sim θ
+    exact ⟨ha.1, ha.2.1, ha.2.2.1, ha.2.2.2.1, ha.2.2.2.2, hi.1, hi.2⟩
   · intro c₁ c₂ c_K A hc₁ hc₂ hcK hA
     have hs := h3.2.1 c₁ c₂ c_K A hc₁ hc₂ hcK hA
     exact ⟨hs.2.2.1, hs.2.2.2.2⟩
@@ -894,8 +949,10 @@ theorem canonical_living_joint_variational_adjoint_hop_and_shapiro_bridge
     exact (h3.2.2 energy x W σ n₀ α hW hn₀ hE hEx hEx2 hnz).2.1
 
 /-- **Part 4B Non-Vacuous Witness (`.rooted`, `eft_interface_bridged`):**
-Constructive instantiation of `canonical_living_joint_variational_adjoint_hop_and_shapiro_bridge`
-on `canonicalSubstrate_exists` (`r_4D = 5, r_5D = 7`). -/
+Constructive non-vacuous existence witness projecting the core substrate, vacuum `CliffordCLR`,
+stabilized cohesive equilibrium at `(1, 0, 1)`, and simulator-signed isotropic linearized hopping
+speed conjuncts from `canonical_living_joint_variational_adjoint_hop_and_shapiro_bridge` on
+`canonicalSubstrate_exists` (`r_4D = 5, r_5D = 7`). -/
 theorem canonical_living_joint_variational_adjoint_hop_and_shapiro_witness :
     ∃ S : SubstrateSpec,
       S.r_4D = 5 ∧ S.r_5D = 7 ∧
@@ -905,7 +962,7 @@ theorem canonical_living_joint_variational_adjoint_hop_and_shapiro_witness :
       gammaPPNCohesive (5 / 3) 1 = 1 ∧
       stabilizedCohesiveCellEnergy 1 0 1 = 0 ∧
       stabilizedCohesiveDerivU 1 0 1 = 0 ∧
-      (∀ Ψ θ : ℝ, directionalHopSpeedSq S.K_4D (-Ψ) (-Ψ) θ = S.K_4D * (1 - 2 * Ψ)) := by
+      (∀ Ψ_sim θ : ℝ, directionalHopSpeedSq S.K_4D Ψ_sim Ψ_sim θ = S.K_4D * (1 + 2 * Ψ_sim)) := by
   obtain ⟨S, hr4, hr5, _, _⟩ := canonicalSubstrate_exists
   have hbr := canonical_living_joint_variational_adjoint_hop_and_shapiro_bridge S hr4
   dsimp only at hbr
@@ -915,8 +972,8 @@ theorem canonical_living_joint_variational_adjoint_hop_and_shapiro_witness :
   have hE0 : stabilizedCohesiveCellEnergy 1 0 1 = 0 := hs0.2.1.mpr he0.symm
   have hdU0 : stabilizedCohesiveDerivU 1 0 1 = 0 := by simpa [he0] using hs0.2.2.2
   refine ⟨S, hr4, hr5, hvac, hKpos, hFpos, hgam1, hE0, hdU0, ?_⟩
-  intro Ψ θ
-  exact (hhop 1 1 1 Ψ θ one_pos one_pos one_pos).2.2.2
+  intro Ψ_sim θ
+  exact (hhop 1 1 1 Ψ_sim θ one_pos one_pos one_pos).2.2.2.2.2.1
 
 end Part4RootedJointVariationalBridge
 
@@ -941,9 +998,9 @@ def node_anisotropic_radial_hop_zero_bending_nogo_and_isotropic_fluid_cure_law :
   { decl := ``anisotropic_radial_hop_zero_bending_nogo_and_isotropic_fluid_cure_law,
     rung := 2, kind := .proven, root := .mathematics,
     imports := [
-      "IMPORTED: Mathlib.{HasDerivAt, intervalIntegral.integral_eq_sub_of_hasDerivAt, Real.cos_sq_add_sin_sq}",
-      "MODEL: 3D pure-radial constant inward shift u_r = -(3/2) M with zero radial strain and purely tangential strain eps_tt = -(3/2) M / r, finite-ray tangential-strain HOP path integral, and axisymmetric directional HOP speed squared",
-      "SCOPE: proves directly in the registered headline (2A) exact 3D divergence closure 0 + 2 eps_tt = -3 M / r; (2B) exact finite-ray FTC integral 3 M L / sqrt(L^2 + b^2) with strictly negative finite-box b-derivative (anti-bending) and identically zero asymptotic b-derivative (explaining why unflipped radial-displacement HOP fails to double bending while overshooting delay); and (2C) exact angle-independent isotropic speed restoration K(1 - 2 Psi) when fluid remeshing equalizes eps_rr = eps_tt = -Psi. HARD BOUNDARY: continuum ray-integral and edge-covariance tensor laws; 3D Delaunay edge-flip anisotropy and isotropic-fluid HOP propagation are audited empirically in EXP-LP-114"
+      "IMPORTED: Mathlib.{HasDerivAt, intervalIntegral.integral_eq_sub_of_hasDerivAt, Filter.Tendsto, Real.cos_sq_add_sin_sq}",
+      "MODEL: 3D pure-radial constant inward shift u_r = -(3/2) M with zero radial strain and purely tangential strain eps_tt = -(3/2) M / r, finite-ray tangential-strain HOP path integral, and axisymmetric directional HOP speed squared under signed contraction potential Psi_sim = (1/3) log(V/V_0) (< 0 in well)",
+      "SCOPE: proves directly in the registered headline (2A) exact 3D divergence closure 0 + 2 eps_tt = -3 M / r; (2B) exact finite-ray FTC integral 3 M L / sqrt(L^2 + b^2) with exact HasDerivAt and negative derivative sign (finite-box anti-bending), explicit Filter.Tendsto limit to 3 M as L -> +infty, and identically zero asymptotic b-derivative; and (2C) exact angle-independent first-order isotropic speed K(1 + 2 Psi_sim) matching the linearization of K exp(2 Psi_sim) (plus explicit Psi_pos = -Psi_sim conversion). HARD BOUNDARY: continuum ray-integral and linearized edge-covariance tensor laws (does not alone prove the nonlinear exponential law or full doubled bending/delay); 3D Delaunay matched-connectivity HOP anisotropy and prescribed isotropic-covariance fluid HOP are audited empirically in EXP-LP-114 R2"
     ],
     title := "PART 2 (MOD 114) — ANISOTROPIC RADIAL `HOP` ZERO-BENDING NO-GO & ISOTROPIC FLUID CURE",
     paper := "Foundation/Rung2_Matter_3D/LivingJointVariationalAdjointAnisotropicHopAndShapiroLaw.lean (Module 114, Part 2)" }
@@ -954,7 +1011,7 @@ def node_shapiro_shortfall_decomposition_rarefaction_even_bias_and_eulerian_cure
     imports := [
       "IMPORTED: Mathlib.{HasDerivAt, intervalIntegral.integral_add, Finset.sum_add_distrib, field_simp}",
       "MODEL: constant fixed-box exterior rarefaction shift Psi_ext > 0, quadratic even-in-source Shapiro delay c_1 A + c_2 A^2, and unweighted site-count vs. volume-weighted Eulerian packet centroids under linear vertex density n_0(1 + alpha x)",
-      "SCOPE: proves directly in the registered headline (3A) exact bending-gradient invariance alongside strict 2 L Psi_ext Shapiro delay reduction under exterior rarefaction; (3B) exact linear-in-A ratio drift, exact half-amplitude midpoint law R(A/2) = (R(A) + R_odd)/2, strict anti-source asymmetry > -1, and exact odd cancellation recovering R_odd; and (3C) exact +alpha sigma^2 site-count centroid bias vs. exact 0 bias for volume-weighted Eulerian inertia. HARD BOUNDARY: continuum and discrete moment laws; full 3D finite-wavepacket Shapiro decomposition and breathing-box Eulerian restoration are audited empirically in EXP-LP-114"
+      "SCOPE: proves directly in the registered headline (3A) exact bending-gradient invariance alongside strict 2 L Psi_ext Shapiro delay reduction under any positive relative exterior rarefaction shift Psi_ext; (3B) exact linear-in-A ratio drift, exact half-amplitude midpoint law R(A/2) = (R(A) + R_odd)/2, strict anti-source asymmetry > -1, and exact odd cancellation recovering R_odd; and (3C) exact +alpha sigma^2 site-count centroid bias vs. exact 0 bias for volume-weighted Eulerian readout. HARD BOUNDARY: continuum and discrete moment laws; full 2x2x2 separation of boundary, Eulerian wave-operator inertia dynamics, and centroid-readout weighting is audited empirically in EXP-LP-114 R2"
     ],
     title := "PART 3 (MOD 114) — SHAPIRO SHORTFALL DECOMPOSITION (RAREFACTION, O(A^2) MIDPOINT, EULERIAN CENTROID)",
     paper := "Foundation/Rung2_Matter_3D/LivingJointVariationalAdjointAnisotropicHopAndShapiroLaw.lean (Module 114, Part 3)" }
@@ -976,7 +1033,7 @@ def node_canonical_living_joint_variational_adjoint_hop_and_shapiro_witness : No
     imports := [
       "IMPORTED: Mod62.{canonicalSubstrate_exists}, Part4.{canonical_living_joint_variational_adjoint_hop_and_shapiro_bridge}",
       "MODEL: non-vacuous instantiation of Part 4A on canonicalSubstrate_exists (r_4D = 5, r_5D = 7)",
-      "SCOPE: certifies non-vacuously inside the Lean 4 kernel the existence of a Rung-0 SubstrateSpec S with vacuum CliffordCLR equilibrium, F_Bessel(K_inf) > 0, cohesive gamma = 1, zero-tadpole stabilized cohesive equilibrium at (1, 0, 1), and angle-independent isotropic HOP speed K_inf (1 - 2 Psi). HARD BOUNDARY (eft_interface_bridged): conditional existence witness only; non-perturbative 4D CDT criticality and Lambda_obs remain explicitly open"
+      "SCOPE: certifies non-vacuously inside the Lean 4 kernel the existence of a Rung-0 SubstrateSpec S with vacuum CliffordCLR equilibrium, F_Bessel(K_inf) > 0, cohesive gamma = 1, zero-tadpole stabilized cohesive equilibrium at (1, 0, 1), and angle-independent simulator-signed linearized isotropic HOP speed K_inf (1 + 2 Psi_sim) (projected core witness from Part 4A). HARD BOUNDARY (eft_interface_bridged): conditional existence witness only; non-perturbative 4D CDT criticality and Lambda_obs remain explicitly open"
     ],
     title := "PART 4B (MOD 114) — NON-VACUOUS JOINT ADJOINT, `HOP` & SHAPIRO WITNESS (`.rooted`, `eft_interface_bridged`)",
     paper := "Foundation/Rung2_Matter_3D/LivingJointVariationalAdjointAnisotropicHopAndShapiroLaw.lean (Module 114, Part 4)" }
