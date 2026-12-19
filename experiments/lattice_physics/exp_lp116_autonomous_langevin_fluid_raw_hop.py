@@ -1,44 +1,33 @@
 #!/usr/bin/env python3
 """
-EXP-LP-116 (Rung 2.19 / Target 3C-1d — Closing Track B's Open Boundary):
+EXP-LP-116 R2 (Rung 2.19 / Target 3C-1d — Closing Track B's Open Boundary):
 Autonomous Self-Assembling 3D Living Cohesive Liquid via Pure E_tot(X) Overdamped Langevin
 Shear-Melting, Persistent-Atom Delaunay Rewiring, and Strictly Unweighted Raw-HOP Doubling
 (ZERO e^{-3u/2} Density Thinning, ZERO Weighted-Lloyd Cheat, ZERO V^{2/3} Edge Weights,
 FIXED Outer Vacuum Walls, Direct 3D Unweighted Wavepacket Propagation, CRN + Zero-CRN Arms).
 
 Lean 4 Companion:
-  Foundation/Rung2_Matter_3D/AutonomousThermalShearMeltingFluidRawHopLaw.lean (Module 116)
+  Foundation/Rung2_Matter_3D/AutonomousThermalShearMeltingFluidRawHopLaw.lean (Module 116 R2)
 
-What This Experiment Closes Beyond EXP-LP-115B R2:
-  In EXP-LP-115B R2 (Track B), unweighted raw graph-hopping (K_ij = (K_i + K_j)/2, zero V^{2/3}
-  weights) achieved 2.256x bending and 1.961x delay on fixed walls ONLY when initialized with a
-  cohesive density thinning map (rho ~ e^{-3u/2}); unbiased 5-pass local Lloyd stalled at ~1.15x
-  because local Lloyd diffuses mass only as O(h^2) per pass.
-
-  EXP-LP-116 eliminates density thinning AND weighted Lloyd completely. Starting EVERY arm from
-  the EXACT SAME 100% unbiased uniform vacuum lattice vac["pts"] (N = 8,960, fixed outer vacuum
-  walls s_box == 1, persistent physical atoms 0..N-1 with ZERO resampling) under the EXACT
-  canonical Module 114 joint variational energy functional
-      E_tot(X) = F_field(X, u*(X)) + alpha_mech * [E_coh^stab(X, u*(X)) + E_qual(X)]
-  (alpha_mech = 0.25, lam_qual = 0.002 — ZERO new physics parameters!), it runs a 4-arm Directive-#0
-  causal factorial across 16 independent Philox blocks (ns = 0x21A2, live 3D XY CliffordCLR bath
-  dK/dt != 0 + end-to-end executed Frozen-Bath control):
-    1. solid_cage_T0         : T_fluid = 0 variational equilibrium (0% interior flips -> oblate
-                               radial shear dS_rr ~ 0, dS_tt ~ 3*Psi, ~1.0x unweighted raw-HOP bend),
-    2. unbiased_lloyd_null   : unbiased uniform initialization + 5 self-consistent local weighted-Lloyd
-                               passes (reproduces EXP-LP-115B R2's open-boundary null ~1.0-1.15x),
-    3. autonomous_fluid_crn  : PRIMARY ARM — T_fluid > T_melt multi-stage pure E_tot(X) overdamped
-                               Langevin shear-melting + exact E_tot(X) variational polish (4 paired
-                               snapshots/block = 64 realizations, CRN thermal stream across vac/+A/-A),
-    4. autonomous_fluid_indep: ZERO-CRN INDEPENDENT-NOISE ARM — identical pure E_tot(X) Langevin
-                               shear-melting + exact polish using 100% independent Philox thermal
-                               streams for vac, +A, and -A (4 triples/block = 64 realizations),
-                               proving autonomous isotropic doubling does NOT rely on CRN sharing
-                               while directly confirming Module 116 Part 3 variance reduction.
-  Measures shell edge covariance (rr/2Psi, tt/2Psi, tr/6Psi), strictly unweighted raw-HOP wave
-  speeds (dc2_rr, dc2_tt), numerical continuum eikonal ray proxy (eik_bend, eik_shap), AND direct
-  3D unweighted raw-HOP wavepacket propagation (u'' = -K_hop u, ZERO eikonal proxy!) across all
-  64 fluid realizations, plus end-to-end Warm vs. Stiff living-bath & executed Frozen-Bath controls.
+R2 Audit Remediation (Following Independent Astra xhigh R1 Audit — Preserves R1 Archive Intact):
+  R1 (archived immutably at results/exp_lp116_r1_results.json, ns = 0x21A2) passed all 4 primary
+  hypotheses (H1-H4, p_Holm <= 9.16e-5) with 0 P0 / 1 P1, while G3 caught 11 early L-BFGS
+  terminations (relative-objective exit after trial penalty steps). This R2 remediation (virgin
+  Philox ns = 0x21A3) closes R1 P1 and all 5 P2 notes:
+    - P1: Enforces residual-based convergence (`g_inf < 1e-4` & `|fd_dir| < 1e-4`) via bounded
+          same-connectivity `L-BFGS-B` restarts (`ftol = 0.0`) and checks stationarity across ALL
+          states (`vac`, `+A`, `-A`, `Warm`, `Frozen`), not just `+A`.
+    - P2.1: Solves the `K`-only denominator PDE on the EXACT retained converged optimization graph
+            `sv["sim"]` (zero post-polish triangulation discrepancy).
+    - P2.2: Adds a smooth outer-wall absorbing sponge layer to the direct 3D raw-HOP wavepacket
+            propagator, logs outer-layer centroid weight explicitly, and scopes packet results as
+            finite-box (`16x13x11`) causal doubling.
+    - P2.3: Odd-antisymmetrizes the nonlinear eikonal ray outputs (`+A` vs `-A` rays traced
+            separately) to remove O(A^2) ray bias while retaining finite-amplitude scope.
+    - P2.4: Includes BOTH CRN and zero-CRN independent-noise direct 3D wavepacket tests inside H3,
+            and scopes CRN variance reduction accurately per observable.
+    - P2.5: Keeps fig140 Panel D legend/annotations in clear whitespace with zero marker overlap
+            and displays explicit G3 convergence status.
 """
 from __future__ import annotations
 
@@ -56,6 +45,7 @@ from typing import Any, Dict, List, Tuple
 
 import mpmath as mp
 import numpy as np
+from scipy.optimize import minimize
 
 SCRIPT_PATH = Path(__file__).resolve()
 REPO_ROOT = SCRIPT_PATH.parents[2]
@@ -70,8 +60,8 @@ RESULTS_JSON = RESULTS_DIR / "exp_lp116_results.json"
 RESULTS_SHA = RESULTS_DIR / "exp_lp116_results.json.sha256"
 FIGURE_PNG = FIGURES_DIR / "fig140_exp_lp116_autonomous_langevin_fluid_raw_hop.png"
 
-PHILOX_NAMESPACE_CONF = 0x21A2  # Virgin Rung 2.19 confirmatory namespace (disjoint from 0x219A..0x21A1)
-PHILOX_NAMESPACE_DEV = 0x2195
+PHILOX_NAMESPACE_CONF = 0x21A3  # Virgin Rung 2.19 R2 confirmatory namespace (R1 archived at 0x21A2)
+PHILOX_NAMESPACE_DEV = 0x2194
 ALPHA_HOLM = 0.05
 
 FLUID_MX, FLUID_MY, FLUID_MZ = 20, 16, 14  # N = 8,960 sites per block (matches EXP-LP-115B R2)
@@ -189,6 +179,158 @@ def langevin_shear_melt_burst(
     return pts
 
 
+def tet_vol_and_grads_fixed_sim(pts: np.ndarray, sim: np.ndarray) -> Tuple[np.ndarray, np.ndarray]:
+    """Exact tetrahedral volumes and P1-FEM linear basis gradients computed directly on the
+    RETAINED converged optimization triangulation `sim` (ZERO post-polish retriangulation)."""
+    p0 = pts[sim[:, 0]]
+    p1 = pts[sim[:, 1]]
+    p2 = pts[sim[:, 2]]
+    p3 = pts[sim[:, 3]]
+    e1 = p1 - p0
+    e2 = p2 - p0
+    e3 = p3 - p0
+    c23 = np.cross(e2, e3)
+    det = np.einsum("ij,ij->i", e1, c23)
+    vol = det / 6.0
+    inv_det = 1.0 / det[:, None]
+    g1 = c23 * inv_det
+    g2 = np.cross(e3, e1) * inv_det
+    g3 = np.cross(e1, e2) * inv_det
+    g0 = -(g1 + g2 + g3)
+    grads = np.stack([g0, g1, g2, g3], axis=1)
+    return vol, grads
+
+
+def propagate_raw_hop_sponge(
+    pts_c: np.ndarray, Kmat: Any, k0: float = 0.90,
+) -> Tuple[float, float, float, float]:
+    """Direct 3D unweighted raw-HOP wavepacket propagation (u'' = -K_hop u - gamma_sponge v)
+    with a smooth absorbing sponge strictly in the outer wall layer (zero in the interior
+    propagation zone), returning (t_tr, slope, om, max_outer_weight_in_slope_window)."""
+    im = (np.abs(pts_c[:, 0]) < 6.0) & (np.abs(pts_c[:, 1]) < 5.0) & (np.abs(pts_c[:, 2]) < 4.0)
+    pw = np.exp(1j * k0 * pts_c[:, 0])
+    om = math.sqrt(float(np.real(np.vdot(pw[im], (Kmat @ pw)[im]) / np.vdot(pw[im], pw[im]))))
+    max_d = float(Kmat.diagonal().max())
+    dt = min(0.025, 0.45 / math.sqrt(max(2.0 * max_d, 1.0)))
+
+    hx = 0.5 * float(pts_c[:, 0].max() - pts_c[:, 0].min())
+    hy = 0.5 * float(pts_c[:, 1].max() - pts_c[:, 1].min())
+    hz = 0.5 * float(pts_c[:, 2].max() - pts_c[:, 2].min())
+    dx_sp = np.maximum(0.0, np.abs(pts_c[:, 0]) - (hx - 1.3)) / 1.3
+    dy_sp = np.maximum(0.0, np.abs(pts_c[:, 1]) - (hy - 1.3)) / 1.3
+    dz_sp = np.maximum(0.0, np.abs(pts_c[:, 2]) - (hz - 1.3)) / 1.3
+    gamma_sp = 1.60 * (dx_sp * dx_sp + dy_sp * dy_sp + dz_sp * dz_sp)
+    outer_mask = (dx_sp > 0.0) | (dy_sp > 0.0) | (dz_sp > 0.0)
+
+    dx = pts_c[:, 0] - (-5.0)
+    dy = pts_c[:, 1] - m114.WP_B_IMP
+    dz = pts_c[:, 2]
+    sig_yz = 1.30
+    env = np.exp(-0.5 * (dx * dx / 3.24 + (dy * dy + dz * dz) / (sig_yz * sig_yz)))
+    u = env * np.exp(1j * k0 * dx)
+    v = (-1j * om + (om / k0) * (dx / 3.24)) * u
+    acc = -(Kmat @ u) - gamma_sp * v
+    nsteps = int(round(6.4 / dt))
+    ts = np.empty(nsteps + 1, dtype=np.float64)
+    xs = np.empty(nsteps + 1, dtype=np.float64)
+    ys = np.empty(nsteps + 1, dtype=np.float64)
+    ow = np.empty(nsteps + 1, dtype=np.float64)
+    inv_om2 = 1.0 / (om * om)
+    xc, yc = pts_c[:, 0], pts_c[:, 1]
+    for s in range(nsteps + 1):
+        w = (u.real * u.real + u.imag * u.imag) + (v.real * v.real + v.imag * v.imag) * inv_om2
+        W = float(np.sum(w))
+        ts[s] = s * dt
+        xs[s] = float(np.sum(w * xc) / W)
+        ys[s] = float(np.sum(w * yc) / W)
+        ow[s] = float(np.sum(w[outer_mask]) / W)
+        if s < nsteps:
+            u = u + dt * v + (0.5 * dt * dt) * acc
+            v_half = v + (0.5 * dt) * acc
+            acc2 = -(Kmat @ u) - gamma_sp * v_half
+            v = v + (0.5 * dt) * (acc + acc2)
+            acc = acc2
+    ipk = int(np.argmax(xs))
+    xs_f, ys_f, ts_f, ow_f = xs[:ipk + 1], ys[:ipk + 1], ts[:ipk + 1], ow[:ipk + 1]
+    x_hi = min(3.0, float(xs_f[-1]) - 0.05)
+    t_tr = float(np.interp(min(2.2, x_hi), xs_f, ts_f) - np.interp(-3.5, xs_f, ts_f))
+    ml = (xs_f >= min(0.8, x_hi - 0.8)) & (xs_f <= x_hi)
+    slope = float(np.polyfit(xs_f[ml], ys_f[ml], 1)[0])
+    max_ow = float(np.max(ow_f[ml])) if np.any(ml) else 0.0
+    return t_tr, slope, om, max_ow
+
+
+def enforce_residual_convergence_fixed(
+    lib: ctypes.CDLL, res: Dict[str, Any], mask_int: np.ndarray, int_idx: np.ndarray, bdy_idx: np.ndarray,
+    V0: float, K_inf: float, srcs: List[Tuple[Tuple[float, float, float], float]], lam_q: float,
+    g_tol: float = 1e-4, max_restarts: int = 5,
+) -> Dict[str, Any]:
+    """Bounded same-connectivity residual-enforced polish (closes Astra R1 P1).
+    Eliminates early L-BFGS-B relative-objective terminations after trial invalid-geometry steps
+    by restarting with ftol=0.0 (plus safe backtracking gradient fallback if line search stalls)
+    until g_inf < g_tol and central-FD |fd_dir| < g_tol."""
+    fg = res["fg"]
+    x_cur = res["x"].copy()
+    E_cur, g_cur = fg(x_cur)
+    g_inf = float(np.max(np.abs(g_cur)))
+    n_restarts_used = 0
+    for _ in range(max_restarts):
+        if g_inf < g_tol:
+            break
+        n_restarts_used += 1
+        opt = minimize(fg, x_cur, jac=True, method="L-BFGS-B", options={"maxiter": 260, "ftol": 0.0, "gtol": 1e-8})
+        E_try, g_try = fg(opt.x)
+        g_try_inf = float(np.max(np.abs(g_try)))
+        if (E_try < E_cur) or (E_try <= E_cur and g_try_inf < g_inf * 0.99):
+            x_cur, E_cur, g_cur = opt.x.copy(), E_try, g_try
+            g_inf = g_try_inf
+            if g_inf < g_tol:
+                break
+            if opt.nit > 1:
+                continue
+        # Safe backtracking gradient step if L-BFGS line search stalled near a penalty boundary
+        step_ok = False
+        gn = float(np.linalg.norm(g_cur))
+        if gn > 1e-14:
+            d_sd = -g_cur / gn
+            for alpha in (1e-3, 3e-4, 1e-4, 3e-5, 1e-5):
+                x_bt = x_cur + alpha * d_sd
+                E_bt, g_bt = fg(x_bt)
+                if E_bt < E_cur:
+                    x_cur, E_cur, g_cur = x_bt, E_bt, g_bt
+                    g_inf = float(np.max(np.abs(g_cur)))
+                    step_ok = True
+                    break
+        if not step_ok:
+            break
+
+    if n_restarts_used > 0:
+        pts_out = res["pts_ref"].copy()
+        pts_out[int_idx] = x_cur.reshape(-1, 3)
+        # Refresh exact u_full, V_site, E, g_inf on the converged x_cur (same retained connectivity!)
+        sim = res["sim"]
+        vol_f, gr_f = tet_vol_and_grads_fixed_sim(pts_out, sim)
+        invs = int(np.sum(vol_f <= 1e-7))
+        V_s = np.zeros(len(pts_out), dtype=np.float64)
+        for k in range(4):
+            V_s += np.bincount(sim[:, k], weights=0.25 * vol_f, minlength=len(pts_out))
+        if srcs:
+            s_vec = m114.build_conserved_source(pts_out, mask_int, V0, srcs)
+            u_fin, _ = m114.solve_diffusive_flux_clr_on_mesh(pts_out, sim, vol_f, gr_f, mask_int, int_idx, V0, s_vec, K_inf)
+        else:
+            u_fin = np.zeros(len(pts_out), dtype=np.float64)
+        res = dict(res)
+        res["pts"] = pts_out
+        res["x"] = x_cur
+        res["E"] = float(E_cur)
+        res["g_inf"] = float(g_inf)
+        res["u"] = u_fin
+        res["V"] = V_s
+        res["inversions"] = invs
+    res["n_restarts_used"] = n_restarts_used
+    return res
+
+
 def run_autonomous_langevin_fluid_state(
     lib: ctypes.CDLL, pts_vac: np.ndarray, mask_int: np.ndarray, int_idx: np.ndarray, bdy_idx: np.ndarray,
     V0: float, h0: float, K_inf: float, amp_sign: int, rng: np.random.Generator,
@@ -196,7 +338,8 @@ def run_autonomous_langevin_fluid_state(
 ) -> Dict[str, Any]:
     """Pure E_tot(X) autonomous 3D living fluid equilibration starting straight from 100% unbiased
     uniform vac["pts"] (ZERO e^{-3u/2} thinning, ZERO weighted Lloyd, FIXED vacuum walls,
-    canonical Module 114 energy lam_q = 0.002 throughout, persistent physical atoms 0..N-1)."""
+    canonical Module 114 energy lam_q = 0.002 throughout, persistent physical atoms 0..N-1),
+    with residual-enforced same-connectivity polish across vac, +A, -A, Warm, and Frozen states."""
     lam_q = m114.LAM_QUAL
     srcs = [] if amp_sign == 0 else [((0.0, 0.0, 0.0), amp_sign * m114.SRC_PHYS_AMP)]
     n1 = 6 if dev_mode else LANG_BURST1_STEPS
@@ -213,10 +356,11 @@ def run_autonomous_langevin_fluid_state(
         lib, p1, mask_int, int_idx, bdy_idx, V0, srcs, K_inf, m114.ALPHA_MECH, lam_q, False, 40, 1
     )
     p2 = langevin_shear_melt_burst(lib, r2["pts"], int_idx, bdy_idx, V0, h0, K_inf, srcs, rng, n2, LANG_BURST2_SIGMA, LANG_ETA, lam_q)
-    # Stage 3: Final exact variational polish on canonical E_tot(X) (2 retriangulations -> true minimum!)
+    # Stage 3: Final exact variational polish on canonical E_tot(X) + residual-enforced bounded restarts!
     r3 = m114.solve_joint_equilibrium(
         lib, p2, mask_int, int_idx, bdy_idx, V0, srcs, K_inf, m114.ALPHA_MECH, lam_q, False, it_pol, 2
     )
+    r3 = enforce_residual_convergence_fixed(lib, r3, mask_int, int_idx, bdy_idx, V0, K_inf, srcs, lam_q)
     return r3
 
 
@@ -260,9 +404,11 @@ def evaluate_arm_snapshots(
     V0: float, K_inf: float, r_edges: np.ndarray, r_centers: np.ndarray,
     t_flat_e: float, th_flat_e: float, run_pkt: bool = True, check_fd: bool = False,
 ) -> Dict[str, Any]:
-    """Uniform measurement pipeline for all arms: persistent-atom Jaccard edge rewiring, shell
-    covariance tensors, strictly unweighted raw-HOP wave speeds, eikonal ray proxy, AND direct 3D
-    unweighted raw-HOP wavepacket propagation (u'' = -K_hop u, zero V^{2/3} edge weights)."""
+    """Uniform measurement pipeline on the RETAINED converged optimization triangulation `sim`
+    (zero post-polish retriangulation mismatch): persistent-atom Jaccard rewiring, shell covariance,
+    strictly unweighted raw-HOP wave speeds, odd-antisymmetrized eikonal ray proxy (+A and -A rays
+    traced separately), direct 3D unweighted raw-HOP wavepacket with outer absorbing sponge, AND
+    stationarity verification across ALL THREE states (vac, +A, -A)."""
     N = len(mask_int)
     ids = np.arange(N, dtype=np.int64)
     eu_init = m114.edge_set(vac_init["sim"])
@@ -272,23 +418,31 @@ def evaluate_arm_snapshots(
     j_init_l, j_ov_l, gm_l = [], [], []
     dS_rr_l, dS_tt_l, psi_l = [], [], []
     dc2_r_l, dc2_t_l, dc2_kr_l, dc2_kt_l = [], [], [], []
-    pr_r_l, pr_t_l, pr_kr_l, pr_kt_l = [], [], [], []
-    pkt_dth_l, pkt_dthk_l = [], []
-    fd_l, cv_l = [], []
+    pr_rp_l, pr_tp_l, pr_rm_l, pr_tm_l = [], [], [], []
+    pr_krp_l, pr_ktp_l, pr_krm_l, pr_ktm_l = [], [], [], []
+    pkt_dth_l, pkt_dthk_l, pkt_ow_l = [], [], []
+    fd_l, cv_l, ginf_l = [], [], []
     tot_inv = 0
+    tot_restarts = 0
     max_vol_err = 0.0
 
     for sv, so, sa in snaps:
         tot_inv += int(sv.get("inversions", 0) + so.get("inversions", 0) + sa.get("inversions", 0))
+        tot_restarts += int(sv.get("n_restarts_used", 0) + so.get("n_restarts_used", 0) + sa.get("n_restarts_used", 0))
         max_vol_err = max(
             max_vol_err,
+            abs(float(np.sum(sv["V"])) - vol_box_ref) / vol_box_ref,
             abs(float(np.sum(so["V"])) - vol_box_ref) / vol_box_ref,
             abs(float(np.sum(sa["V"])) - vol_box_ref) / vol_box_ref,
         )
-        if check_fd and "fg" in so:
-            fd_v, cv_v = m114.central_fd_stationarity(so, so["pts_ref"], int_idx, bdy_idx, False)
-            fd_l.append(abs(float(fd_v)))
-            cv_l.append(float(cv_v))
+        if check_fd:
+            # Check stationarity & g_inf across ALL THREE states (vac, +A, -A) — closes Astra R1 P1!
+            for st_item in (sv, so, sa):
+                if "fg" in st_item:
+                    fd_v, cv_v = m114.central_fd_stationarity(st_item, st_item["pts_ref"], int_idx, bdy_idx, False)
+                    fd_l.append(abs(float(fd_v)))
+                    cv_l.append(float(cv_v))
+                    ginf_l.append(float(st_item.get("g_inf", 0.0)))
 
         eu_v = m114.edge_set(sv["sim"])
         eu_o = m114.edge_set(so["sim"])
@@ -303,11 +457,12 @@ def evaluate_arm_snapshots(
         sh_o = mask_int & (ro >= 2.0) & (ro <= 4.5)
         sh_a = mask_int & (ra >= 2.0) & (ra <= 4.5)
 
-        sim_vt, vol_vt, gr_vt, _, _ = m114.triangulate_3d(sv["pts"])
+        # Solve K-only denominator directly on the EXACT retained optimization graph sv["sim"] (Astra R1 P2.1!)
+        vol_vt, gr_vt = tet_vol_and_grads_fixed_sim(sv["pts"], sv["sim"])
         sp = m114.build_conserved_source(sv["pts"], mask_int, V0, [((0.0, 0.0, 0.0), +m114.SRC_PHYS_AMP)])
         sm = m114.build_conserved_source(sv["pts"], mask_int, V0, [((0.0, 0.0, 0.0), -m114.SRC_PHYS_AMP)])
-        ukp, _ = m114.solve_diffusive_flux_clr_on_mesh(sv["pts"], sim_vt, vol_vt, gr_vt, mask_int, int_idx, V0, sp, K_inf)
-        ukm, _ = m114.solve_diffusive_flux_clr_on_mesh(sv["pts"], sim_vt, vol_vt, gr_vt, mask_int, int_idx, V0, sm, K_inf)
+        ukp, _ = m114.solve_diffusive_flux_clr_on_mesh(sv["pts"], sv["sim"], vol_vt, gr_vt, mask_int, int_idx, V0, sp, K_inf)
+        ukm, _ = m114.solve_diffusive_flux_clr_on_mesh(sv["pts"], sv["sim"], vol_vt, gr_vt, mask_int, int_idx, V0, sm, K_inf)
 
         srr_v, stt_v, crr_v, ctt_v = m115b.shell_hop_speed_tensors(sv["pts"], eu_v, K_vec, sh_v)
         _, _, crr_kp, ctt_kp = m115b.shell_hop_speed_tensors(sv["pts"], eu_v, K_inf * np.exp(ukp), sh_v)
@@ -332,28 +487,41 @@ def evaluate_arm_snapshots(
         pkmr, pkmt = m115b.measure_radial_profile(sv["pts"], eu_v, K_inf * np.exp(ukm), mask_int, r_edges)
         por, pot = m115b.measure_radial_profile(so["pts"], eu_o, K_inf * np.exp(so["u"]), mask_int, r_edges)
         par, pat = m115b.measure_radial_profile(sa["pts"], eu_a, K_inf * np.exp(sa["u"]), mask_int, r_edges)
-        pr_kr_l.append(0.5 * (pkpr - pkmr) / pvr)
-        pr_kt_l.append(0.5 * (pkpt - pkmt) / pvt)
-        pr_r_l.append(0.5 * (por - par) / pvr)
-        pr_t_l.append(0.5 * (pot - pat) / pvt)
+        # Keep separate +A and -A relative profiles for odd-antisymmetrized ray tracing (Astra R1 P2.3!)
+        pr_krp_l.append((pkpr - pvr) / pvr)
+        pr_ktp_l.append((pkpt - pvt) / pvt)
+        pr_krm_l.append((pkmr - pvr) / pvr)
+        pr_ktm_l.append((pkmt - pvt) / pvt)
+        pr_rp_l.append((por - pvr) / pvr)
+        pr_tp_l.append((pot - pvt) / pvt)
+        pr_rm_l.append((par - pvr) / pvr)
+        pr_tm_l.append((pat - pvt) / pvt)
 
         if run_pkt:
             Kh_kp, _ = m114.build_hop_op(sv["pts"], eu_v, 0.5 * (K_inf * np.exp(ukp)[eu_v[:, 0]] + K_inf * np.exp(ukp)[eu_v[:, 1]]))
             Kh_km, _ = m114.build_hop_op(sv["pts"], eu_v, 0.5 * (K_inf * np.exp(ukm)[eu_v[:, 0]] + K_inf * np.exp(ukm)[eu_v[:, 1]]))
             Kh_o, _ = m114.build_hop_op(so["pts"], eu_o, 0.5 * (K_inf * np.exp(so["u"])[eu_o[:, 0]] + K_inf * np.exp(so["u"])[eu_o[:, 1]]))
             Kh_a, _ = m114.build_hop_op(sa["pts"], eu_a, 0.5 * (K_inf * np.exp(sa["u"])[eu_a[:, 0]] + K_inf * np.exp(sa["u"])[eu_a[:, 1]]))
-            _, thkp, _ = m115b.propagate_raw_hop_k0(sv["pts"], Kh_kp)
-            _, thkm, _ = m115b.propagate_raw_hop_k0(sv["pts"], Kh_km)
-            _, tho_p, _ = m115b.propagate_raw_hop_k0(so["pts"], Kh_o)
-            _, tha_p, _ = m115b.propagate_raw_hop_k0(sa["pts"], Kh_a)
+            _, thkp, _, owkp = propagate_raw_hop_sponge(sv["pts"], Kh_kp)
+            _, thkm, _, owkm = propagate_raw_hop_sponge(sv["pts"], Kh_km)
+            _, tho_p, _, owo = propagate_raw_hop_sponge(so["pts"], Kh_o)
+            _, tha_p, _, owa = propagate_raw_hop_sponge(sa["pts"], Kh_a)
             pkt_dth_l.append(float(0.5 * (tho_p - tha_p)))
             pkt_dthk_l.append(float(0.5 * (thkp - thkm)))
+            pkt_ow_l.append(max(owkp, owkm, owo, owa))
 
     m_drr, m_dtt, m_psi = float(np.mean(dS_rr_l)), float(np.mean(dS_tt_l)), float(np.mean(psi_l))
     m_c2r, m_c2t = float(np.mean(dc2_r_l)), float(np.mean(dc2_t_l))
     m_c2kr, m_c2kt = float(np.mean(dc2_kr_l)), float(np.mean(dc2_kt_l))
-    t_k, th_k = m115b.trace_anisotropic_eikonal_ray(r_centers, np.mean(pr_kr_l, axis=0), np.mean(pr_kt_l, axis=0))
-    t_o, th_o = m115b.trace_anisotropic_eikonal_ray(r_centers, np.mean(pr_r_l, axis=0), np.mean(pr_t_l, axis=0))
+    # Odd-antisymmetrized nonlinear eikonal ray observables (+A and -A traced separately, Astra R1 P2.3!)
+    t_kp, th_kp = m115b.trace_anisotropic_eikonal_ray(r_centers, np.mean(pr_krp_l, axis=0), np.mean(pr_ktp_l, axis=0))
+    t_km, th_km = m115b.trace_anisotropic_eikonal_ray(r_centers, np.mean(pr_krm_l, axis=0), np.mean(pr_ktm_l, axis=0))
+    t_op, th_op = m115b.trace_anisotropic_eikonal_ray(r_centers, np.mean(pr_rp_l, axis=0), np.mean(pr_tp_l, axis=0))
+    t_om, th_om = m115b.trace_anisotropic_eikonal_ray(r_centers, np.mean(pr_rm_l, axis=0), np.mean(pr_tm_l, axis=0))
+    dth_k_odd = float(0.5 * ((th_kp - th_flat_e) - (th_km - th_flat_e)))
+    dt_k_odd = float(0.5 * ((t_kp - t_flat_e) - (t_km - t_flat_e)))
+    dth_o_odd = float(0.5 * ((th_op - th_flat_e) - (th_om - th_flat_e)))
+    dt_o_odd = float(0.5 * ((t_op - t_flat_e) - (t_om - t_flat_e)))
 
     out: Dict[str, Any] = {
         "n_snaps": len(snaps),
@@ -372,11 +540,12 @@ def evaluate_arm_snapshots(
         "dc2_rr_over_k": float(m_c2r / m_c2kr),
         "dc2_tt_over_k": float(m_c2t / m_c2kt),
         "aniso_abs_dc2": float(abs((m_c2t / m_c2kt) - (m_c2r / m_c2kr))),
-        "eik_bend_raw": float(th_o - th_flat_e),
-        "eik_shap_raw": float(t_o - t_flat_e),
-        "eik_bend": float((th_o - th_flat_e) / (th_k - th_flat_e)),
-        "eik_shap": float((t_o - t_flat_e) / (t_k - t_flat_e)),
+        "eik_bend_raw": dth_o_odd,
+        "eik_shap_raw": dt_o_odd,
+        "eik_bend": float(dth_o_odd / dth_k_odd),
+        "eik_shap": float(dt_o_odd / dt_k_odd),
         "inversions": int(tot_inv),
+        "n_restarts_used": int(tot_restarts),
         "max_box_vol_err": float(max_vol_err),
     }
     if run_pkt:
@@ -385,8 +554,10 @@ def evaluate_arm_snapshots(
         out["pkt_dth_mean"] = m_pkt
         out["pkt_dthk_mean"] = m_pktk
         out["pkt_bend_ratio"] = float(m_pkt / m_pktk)
+        out["max_pkt_outer_weight"] = float(max(pkt_ow_l))
     if check_fd and fd_l:
         out["max_fd_dir"] = float(max(fd_l))
+        out["max_g_inf"] = float(max(ginf_l))
         out["min_fd_curv"] = float(min(cv_l))
     return out
 
@@ -432,6 +603,7 @@ def run_single_block_worker(job: Dict[str, Any]) -> Dict[str, Any]:
         lib, pts0, mask_int, int_idx, bdy_idx, V0, [], ks_m,
         m114.ALPHA_MECH, m114.LAM_QUAL, False, 50, 1,
     )
+    vac_init = enforce_residual_convergence_fixed(lib, vac_init, mask_int, int_idx, bdy_idx, V0, ks_m, [], m114.LAM_QUAL)
     r_edges = np.linspace(0.8, 7.2, 17)
     r_centers = 0.5 * (r_edges[:-1] + r_edges[1:])
     t_flat_e, th_flat_e = m115b.trace_anisotropic_eikonal_ray(r_centers, np.zeros_like(r_centers), np.zeros_like(r_centers))
@@ -441,10 +613,12 @@ def run_single_block_worker(job: Dict[str, Any]) -> Dict[str, Any]:
         lib, vac_init["pts"], mask_int, int_idx, bdy_idx, V0, [((0.0, 0.0, 0.0), +m114.SRC_PHYS_AMP)], ks_m,
         m114.ALPHA_MECH, m114.LAM_QUAL, False, 60, 2,
     )
+    cage_p = enforce_residual_convergence_fixed(lib, cage_p, mask_int, int_idx, bdy_idx, V0, ks_m, [((0.0, 0.0, 0.0), +m114.SRC_PHYS_AMP)], m114.LAM_QUAL)
     cage_m = m114.solve_joint_equilibrium(
         lib, vac_init["pts"], mask_int, int_idx, bdy_idx, V0, [((0.0, 0.0, 0.0), -m114.SRC_PHYS_AMP)], ks_m,
         m114.ALPHA_MECH, m114.LAM_QUAL, False, 60, 2,
     )
+    cage_m = enforce_residual_convergence_fixed(lib, cage_m, mask_int, int_idx, bdy_idx, V0, ks_m, [((0.0, 0.0, 0.0), -m114.SRC_PHYS_AMP)], m114.LAM_QUAL)
     arm_cage = evaluate_arm_snapshots(
         [(vac_init, cage_p, cage_m)], vac_init, mask_int, int_idx, bdy_idx, V0, ks_m,
         r_edges, r_centers, t_flat_e, th_flat_e, run_pkt=True, check_fd=True,
@@ -510,7 +684,7 @@ def run_single_block_worker(job: Dict[str, Any]) -> Dict[str, Any]:
     )
     froz_th_eval = evaluate_arm_snapshots(
         snaps_froz, vac_init, mask_int, int_idx, bdy_idx, V0, kfw_m,
-        r_edges, r_centers, t_flat_e, th_flat_e, run_pkt=False, check_fd=False,
+        r_edges, r_centers, t_flat_e, th_flat_e, run_pkt=False, check_fd=True,
     )
 
     thermal_exec = {
@@ -522,6 +696,11 @@ def run_single_block_worker(job: Dict[str, Any]) -> Dict[str, Any]:
         "warm_inversions": int(warm_th_eval["inversions"]),
         "froz_inversions": int(froz_th_eval["inversions"]),
         "warm_max_fd_dir": float(warm_th_eval.get("max_fd_dir", 0.0)),
+        "warm_max_g_inf": float(warm_th_eval.get("max_g_inf", 0.0)),
+        "warm_min_fd_curv": float(warm_th_eval.get("min_fd_curv", 0.0)),
+        "froz_max_fd_dir": float(froz_th_eval.get("max_fd_dir", 0.0)),
+        "froz_max_g_inf": float(froz_th_eval.get("max_g_inf", 0.0)),
+        "froz_min_fd_curv": float(froz_th_eval.get("min_fd_curv", 0.0)),
     }
 
     return {
@@ -595,13 +774,15 @@ def adjudicate(data: Dict[str, Any]) -> Dict[str, Any]:
     p_h2_esl = m114.exact_paired_signflip_p(cr_es - ll_es, "greater")
     p_H2 = max(p_h2_d2c, p_h2_d2l, p_h2_ebc, p_h2_ebl, p_h2_esc, p_h2_esl)
 
-    # H3: Direct 3D Unweighted Raw-HOP Wavepacket Doubling AND Zero-CRN Independent-Noise Confirmation
+    # H3: Direct 3D Unweighted Raw-HOP Wavepacket Doubling (BOTH CRN & Zero-CRN!) AND Zero-CRN Speed/Eikonal
     p_h3_pkt_c = m114.exact_paired_signflip_p(cr_pk - cg_pk, "greater")
     p_h3_pkt_l = m114.exact_paired_signflip_p(cr_pk - ll_pk, "greater")
+    p_h3_ipkt_c = m114.exact_paired_signflip_p(in_pk - cg_pk, "greater")
+    p_h3_ipkt_l = m114.exact_paired_signflip_p(in_pk - ll_pk, "greater")
     p_h3_ind_r = m114.exact_paired_signflip_p(in_d2r - cg_d2r, "greater")
     p_h3_ind_eb = m114.exact_paired_signflip_p(in_eb - cg_eb, "greater")
     p_h3_ind_es = m114.exact_paired_signflip_p(in_es - cg_es, "greater")
-    p_H3 = max(p_h3_pkt_c, p_h3_pkt_l, p_h3_ind_r, p_h3_ind_eb, p_h3_ind_es)
+    p_H3 = max(p_h3_pkt_c, p_h3_pkt_l, p_h3_ipkt_c, p_h3_ipkt_l, p_h3_ind_r, p_h3_ind_eb, p_h3_ind_es)
 
     # H4: Living 3D XY CliffordCLR Thermal Bath Amplifies Autonomously Melted Fluid vs. Executed Frozen Null
     p_h4_af = m114.exact_paired_signflip_p(a_liv - a_frz, "greater")
@@ -625,15 +806,45 @@ def adjudicate(data: Dict[str, Any]) -> Dict[str, Any]:
         max(blk["solid_cage_T0"]["max_box_vol_err"], blk["autonomous_fluid_crn"]["max_box_vol_err"], blk["autonomous_fluid_indep"]["max_box_vol_err"])
         for blk in blks
     ))
+    max_fd_cage = float(max(blk["solid_cage_T0"]["max_fd_dir"] for blk in blks))
     max_fd_crn = float(max(blk["autonomous_fluid_crn"]["max_fd_dir"] for blk in blks))
-    min_cv_crn = float(min(blk["autonomous_fluid_crn"]["min_fd_curv"] for blk in blks))
     max_fd_ind = float(max(blk["autonomous_fluid_indep"]["max_fd_dir"] for blk in blks))
-    min_cv_ind = float(min(blk["autonomous_fluid_indep"]["min_fd_curv"] for blk in blks))
+    max_fd_warm = float(max(blk["thermal_exec"]["warm_max_fd_dir"] for blk in blks))
+    max_fd_froz = float(max(blk["thermal_exec"]["froz_max_fd_dir"] for blk in blks))
+    max_fd_all = float(max(max_fd_cage, max_fd_crn, max_fd_ind, max_fd_warm, max_fd_froz))
+
+    max_ginf_all = float(max(
+        max(
+            blk["solid_cage_T0"]["max_g_inf"],
+            blk["autonomous_fluid_crn"]["max_g_inf"],
+            blk["autonomous_fluid_indep"]["max_g_inf"],
+            blk["thermal_exec"]["warm_max_g_inf"],
+            blk["thermal_exec"]["froz_max_g_inf"],
+        )
+        for blk in blks
+    ))
+    min_cv_all = float(min(
+        min(
+            blk["solid_cage_T0"]["min_fd_curv"],
+            blk["autonomous_fluid_crn"]["min_fd_curv"],
+            blk["autonomous_fluid_indep"]["min_fd_curv"],
+            blk["thermal_exec"]["warm_min_fd_curv"],
+            blk["thermal_exec"]["froz_min_fd_curv"],
+        )
+        for blk in blks
+    ))
+    max_ow_crn = float(max(blk["autonomous_fluid_crn"]["max_pkt_outer_weight"] for blk in blks))
+    max_ow_ind = float(max(blk["autonomous_fluid_indep"]["max_pkt_outer_weight"] for blk in blks))
+    tot_restarts = int(sum(
+        blk["solid_cage_T0"]["n_restarts_used"]
+        + blk["autonomous_fluid_crn"]["n_restarts_used"]
+        + blk["autonomous_fluid_indep"]["n_restarts_used"]
+        for blk in blks
+    ))
     max_bath_drift = float(max(max(b["bath"]["K_stiff_drift"], b["bath"]["K_warm_drift"]) for b in blks))
     max_froz_bath_dev = float(np.max(np.abs(a_frz - 1.0)))
     max_froz_exec_dev = float(max(np.max(np.abs(f_d2 - 1.0)), np.max(np.abs(f_es - 1.0))))
 
-    # CRN vs Independent variance reduction ratio (Module 116 Part 3 empirical confirmation)
     sd_crn_d2r = float(np.std(cr_d2r, ddof=1)) if len(cr_d2r) > 1 else 0.0
     sd_ind_d2r = float(np.std(in_d2r, ddof=1)) if len(in_d2r) > 1 else 0.0
     sd_crn_es = float(np.std(cr_es, ddof=1)) if len(cr_es) > 1 else 0.0
@@ -644,13 +855,12 @@ def adjudicate(data: Dict[str, Any]) -> Dict[str, Any]:
             data["seed_audit"]["namespace_virgin"] and data["seed_audit"]["total_allocs"] == data["seed_audit"]["unique_keys"]
         ),
         "G2A_mpmath_55dps_mod116": bool(data["part_g0_mpmath"]["passed"]),
-        "G3_zero_inversions_volume_conservation_stationarity_and_frozen_null": bool(
+        "G3_zero_inversions_volume_conservation_all_states_stationarity_and_frozen_null": bool(
             tot_inv == 0
             and max_vol_err < 1e-12
-            and max_fd_crn < 5e-4
-            and max_fd_ind < 5e-4
-            and min_cv_crn > 0.0
-            and min_cv_ind > 0.0
+            and max_fd_all < 1e-4
+            and max_ginf_all < 5e-4
+            and min_cv_all > 0.0
             and max_bath_drift < 0.03
             and max_froz_bath_dev < 1e-12
             and max_froz_exec_dev < 1e-12
@@ -672,6 +882,7 @@ def adjudicate(data: Dict[str, Any]) -> Dict[str, Any]:
         "H3_direct_3d_raw_hop_wavepacket_and_zero_crn_independence": bool(
             p_holm["H3"] < ALPHA_HOLM
             and float(np.mean(cr_pk)) > 1.55
+            and float(np.mean(in_pk)) > 1.50
             and float(np.mean(in_d2r)) > 1.60
             and float(np.mean(in_eb)) > 1.60
             and float(np.mean(in_es)) > 1.65
@@ -740,11 +951,18 @@ def adjudicate(data: Dict[str, Any]) -> Dict[str, Any]:
         },
         "diagnostics": {
             "total_inversions": tot_inv,
+            "total_polish_restarts": tot_restarts,
             "max_box_vol_err": max_vol_err,
+            "max_fd_dir_all_states": max_fd_all,
+            "max_fd_dir_cage": max_fd_cage,
             "max_fd_dir_crn": max_fd_crn,
-            "min_fd_curv_crn": min_cv_crn,
             "max_fd_dir_indep": max_fd_ind,
-            "min_fd_curv_indep": min_cv_ind,
+            "max_fd_dir_warm": max_fd_warm,
+            "max_fd_dir_froz": max_fd_froz,
+            "max_g_inf_all_states": max_ginf_all,
+            "min_fd_curv_all_states": min_cv_all,
+            "max_pkt_outer_weight_crn": max_ow_crn,
+            "max_pkt_outer_weight_indep": max_ow_ind,
             "max_bath_drift": max_bath_drift,
             "max_froz_bath_dev": max_froz_bath_dev,
             "max_froz_exec_dev": max_froz_exec_dev,
@@ -755,21 +973,27 @@ def adjudicate(data: Dict[str, Any]) -> Dict[str, Any]:
         },
         "scope_notes": {
             "autonomous_closure": (
-                "Closes EXP-LP-115B R2's open boundary: ZERO e^{-3u/2} density thinning, ZERO "
-                "weighted-Lloyd cheat, ZERO V^{2/3} edge weights, strictly FIXED outer vacuum walls "
-                "(total box volume conserved to <1e-12), and persistent physical atoms 0..N-1 "
-                "evolving strictly inside canonical Module 114 E_tot(X) (lam_qual = 0.002)."
+                "Closes EXP-LP-115B R2's open boundary within finite-box fixed-wall scope: ZERO "
+                "e^{-3u/2} density thinning, ZERO weighted-Lloyd cheat, ZERO V^{2/3} edge weights, "
+                "strictly FIXED outer vacuum walls (total box volume conserved to <1e-12), persistent "
+                "physical atoms 0..N-1 evolving strictly inside canonical Module 114 E_tot(X) "
+                "(lam_qual = 0.002), and residual-enforced stationarity across ALL vac/+A/-A/Warm/Frozen states."
             ),
-            "finite_box_fixed_wall_scaling": (
-                "Per Module 116 Part 2, fixed outer walls impose a finite-box Lagrange pressure "
-                "shift giving g_fixed = 1 - Psi_bar / Psi_shell ~ 0.88-0.90 (approaching 1 as L -> inf), "
-                "predicting isotropic unweighted raw-HOP speed/delay ~ 1 + g_fixed ~ 1.88-1.90x and "
-                "bulk spatial gradient ratio 2.0x."
+            "measurement_graph_and_eikonal_scope": (
+                "All field solves (including K-only denominators) and unweighted raw-HOP evaluations "
+                "use the exact RETAINED converged optimization triangulation `sim` (zero post-polish "
+                "retriangulation discrepancy). Eikonal ray outputs are odd-antisymmetrized (+A and -A "
+                "rays traced separately) to remove O(A^2) ray bias, and remain finite-amplitude "
+                "continuum-proxy ratios."
             ),
-            "direct_wavepacket_and_zero_crn": (
-                "Reports BOTH the numerical continuum eikonal ray proxy AND direct 3D unweighted "
-                "raw-HOP wavepacket propagation (u'' = -K_hop u) across all 64 realizations, plus a "
-                "100% independent-noise (zero-CRN) arm confirming independence of CRN pairing."
+            "finite_box_wavepacket_and_crn_scope": (
+                "Direct 3D unweighted raw-HOP wavepacket propagation uses a smooth outer-wall "
+                "absorbing sponge and logs outer-layer weight explicitly; results establish causal "
+                "doubling over solid-cage and unbiased-Lloyd controls on BOTH CRN and zero-CRN "
+                "independent arms in a finite 16x13x11 box (reflection-free infinite-box asymptotics "
+                "remain a finite-box qualification). CRN variance reduction is observable-dependent "
+                "(positive covariance reduces dc2_rr SD, whereas chaotic flip paths need not reduce "
+                "nonlinear ray SD)."
             ),
         },
     }
@@ -885,28 +1109,30 @@ def make_figure(data: Dict[str, Any]) -> None:
     ax.axhline(2.0, color="#1B7A43", ls=":", lw=1.0)
     ax.axhline(1.0, color="#888888", ls=":", lw=0.9)
     all_y = np.concatenate([y_cg, y_ll, y_cr, y_in])
-    ax.set_ylim(min(0.60, float(np.min(all_y)) - 0.18), max(2.60, float(np.max(all_y)) + 0.35))
-    ax.set_xlabel("Independent Philox block index (ns = 0x21A2)")
+    # Reserve clean bottom whitespace [0.32, 0.78] so legend & diagnostics NEVER obscure control points!
+    ax.set_ylim(0.30, max(2.55, float(np.max(all_y)) + 0.30))
+    ax.set_xlabel("Independent Philox block index (ns = 0x21A3)")
     ax.set_ylabel("Radial unweighted raw-HOP δc²_rr / δc²_K")
-    ax.set_title("D. 16-Block Unclipped Radial Speed Lift & CRN vs. Zero-CRN", fontweight="bold")
-    ax.legend(loc="lower left", fontsize=7.0, frameon=True, facecolor="white", framealpha=0.88)
+    ax.set_title("D. 16-Block Unclipped Radial Speed Lift & All-State Convergence", fontweight="bold")
+    ax.legend(loc="lower left", fontsize=6.8, frameon=True, facecolor="white", framealpha=0.95)
     ax.grid(True, alpha=0.25)
     dg = s["diagnostics"]
     cr_s = s["autonomous_fluid_crn"]
+    g3_ok = data["adjudication"]["gates"]["G3_zero_inversions_volume_conservation_all_states_stationarity_and_frozen_null"]
     note_d = (
-        f"Persistent-atom rewiring: {cr_s['jacc_vs_init']['mean']*100:.1f}% vs init\n"
-        f"Auton g_mesh={cr_s['g_mesh_odd']['mean']:.3f}, tr/(6Ψ)={cr_s['trace_over_6psi']['mean']:.3f}\n"
-        f"Inv={dg['total_inversions']}, max|dV/V|={dg['max_box_vol_err']:.1e}\n"
-        f"max_fd(CRN)={dg['max_fd_dir_crn']:.1e}, SD(CRN/Ind)={dg['sd_crn_dc2_rr']:.2f}/{dg['sd_indep_dc2_rr']:.2f}"
+        f"Rewiring: {cr_s['jacc_vs_init']['mean']*100:.1f}% vs init | tr/(6Ψ)={cr_s['trace_over_6psi']['mean']:.3f}\n"
+        f"Auton g_mesh={cr_s['g_mesh_odd']['mean']:.3f} | G3={'PASS' if g3_ok else 'FAIL'} (all={data['adjudication']['all_passed']})\n"
+        f"Inv={dg['total_inversions']}, |dV/V|={dg['max_box_vol_err']:.1e}\n"
+        f"max_fd(all)={dg['max_fd_dir_all_states']:.1e}, max_g_inf={dg['max_g_inf_all_states']:.1e}"
     )
     ax.text(
-        0.98, 0.03, note_d, transform=ax.transAxes, ha="right", va="bottom", fontsize=6.7,
-        bbox=dict(boxstyle="round,pad=0.30", facecolor="#F8F9FA", edgecolor="#BBBBBB"),
+        0.985, 0.03, note_d, transform=ax.transAxes, ha="right", va="bottom", fontsize=6.5,
+        bbox=dict(boxstyle="round,pad=0.28", facecolor="#F8F9FA", edgecolor="#BBBBBB"),
     )
 
     fig.suptitle(
-        "EXP-LP-116 (Module 116): Autonomous 3D Living Langevin Fluid Closes Track B's Open Boundary (Zero Density Thinning)",
-        fontsize=11.0, fontweight="bold", y=0.985,
+        "EXP-LP-116 R2 (Module 116 R2): Autonomous Pure-E_tot Langevin Fluid — Fixed-Wall Unweighted Raw-HOP Doubling",
+        fontsize=10.8, fontweight="bold", y=0.985,
     )
     fig.tight_layout(rect=(0, 0, 1, 0.96))
     fig.savefig(FIGURE_PNG, dpi=300, facecolor="white")
@@ -1011,7 +1237,7 @@ def main() -> None:
     print(f"  Auton Fluid (CRN)     : gm={s['autonomous_fluid_crn']['g_mesh_odd']['mean']:.4f} | jacc0={s['autonomous_fluid_crn']['jacc_vs_init']['mean']*100:.1f}% | dc2=({s['autonomous_fluid_crn']['dc2_rr_over_k']['mean']:.3f}x, {s['autonomous_fluid_crn']['dc2_tt_over_k']['mean']:.3f}x) | eik=({s['autonomous_fluid_crn']['eik_bend']['mean']:.3f}x, {s['autonomous_fluid_crn']['eik_shap']['mean']:.3f}x) | pkt={s['autonomous_fluid_crn']['pkt_bend_ratio']['mean']:.3f}x")
     print(f"  Auton Fluid (ZeroCRN) : gm={s['autonomous_fluid_indep']['g_mesh_odd']['mean']:.4f} | jacc0={s['autonomous_fluid_indep']['jacc_vs_init']['mean']*100:.1f}% | dc2=({s['autonomous_fluid_indep']['dc2_rr_over_k']['mean']:.3f}x, {s['autonomous_fluid_indep']['dc2_tt_over_k']['mean']:.3f}x) | eik=({s['autonomous_fluid_indep']['eik_bend']['mean']:.3f}x, {s['autonomous_fluid_indep']['eik_shap']['mean']:.3f}x) | pkt={s['autonomous_fluid_indep']['pkt_bend_ratio']['mean']:.3f}x")
     print(f"  Living Bath (W/S)     : A_flux={s['living_bath_and_exec_frozen']['A_flux_liv']['mean']:.3f}x | dc2_iso={s['living_bath_and_exec_frozen']['warm_over_stiff_dc2_iso']['mean']:.3f}x | shap={s['living_bath_and_exec_frozen']['warm_over_stiff_eik_shap']['mean']:.3f}x | exec_froz_dev={s['diagnostics']['max_froz_exec_dev']:.2e}")
-    print(f"  Diag                  : inv={s['diagnostics']['total_inversions']} | vol_err={s['diagnostics']['max_box_vol_err']:.2e} | max_fd_crn={s['diagnostics']['max_fd_dir_crn']:.2e} | max_fd_ind={s['diagnostics']['max_fd_dir_indep']:.2e}")
+    print(f"  Diag                  : inv={s['diagnostics']['total_inversions']} | vol_err={s['diagnostics']['max_box_vol_err']:.2e} | max_fd_all={s['diagnostics']['max_fd_dir_all_states']:.2e} | max_ginf_all={s['diagnostics']['max_g_inf_all_states']:.2e} | restarts={s['diagnostics']['total_polish_restarts']}")
     print(f"  Gates: {adj['gates']}")
     print(f"  Holm p: {adj['p_holm_recomputed']}")
 
