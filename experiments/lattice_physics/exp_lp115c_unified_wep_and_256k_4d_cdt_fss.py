@@ -1,37 +1,57 @@
 #!/usr/bin/env python3
 """
-EXP-LP-115C (Rung 2.18 / Parallel Track C) — Unified Single-Law Living Diffusive-Flux
-Composition WEP (Target 3C-1c, 16 Blocks, N = 12,672) & Large-Volume N_4 = 256k 4D CDT
+EXP-LP-115C R2 (Rung 2.18 / Parallel Track C) — Unified Single-Law Living Diffusive-Flux
+Composition Contrast (Target 3C-1c, 16 Blocks, N = 12,672) & Large-Volume N_4 = 256k 4D CDT
 Route-#2 C_b Criticality Extension (Target 3C-2, 32k -> 64k -> 128k -> 256k FSS).
 
 Lean 4 Companion:
-  Foundation/Rung2_Matter_3D/LivingFluidRewiringResolutionScalingWepAndCdtFssLaw.lean (Module 115, Part 3)
+  Foundation/Rung2_Matter_3D/LivingFluidRewiringResolutionScalingWepAndCdtFssLaw.lean (Module 115 R2, Part 3)
 
-What This Experiment Tests Across Two Coupled Open Gravity Frontiers:
-  Part I — Unified Single-Law Living Diffusive-Flux Composition WEP (16 Blocks, N = 12,672):
+What This Experiment Tests Across Two Coupled Open Gravity Frontiers (R2 Audit Remediation):
+  Part I — Living Diffusive-Flux Finite-Packet Composition Contrast (16 Blocks, N = 12,672):
     On the EXACT SAME converged joint-variational free-breathing 3D living Delaunay fluid
-    (dK/dt != 0 via live 3D XY CliffordCLR bath, plus executed Frozen-Bath control), propagates
-    FOUR distinct wavepacket species (+A / -A odd-symmetrized, volume-weighted Eulerian readout):
-      1. opt_ref   : k0 = 1.35, sig_yz = 1.50, m = 0 (reference optical composition),
-      2. opt_long  : k0 = 1.00, sig_yz = 1.50, m = 0 (26% longer carrier wavelength),
-      3. opt_broad : k0 = 1.35, sig_yz = 1.95, m = 0 (30% broader spatial envelope),
-      4. bare_mass : k0 = 1.35, sig_yz = 1.50, explicit Klein-Gordon bare mass m = 0.55 * om0
-                     (acc = -(invM * (K @ u) + m^2 u)) — non-universal massive control predicting
-                     deflection enhancement omega^2/(omega^2 - m^2) and Eotvos violation
-                     eta_WEP = 2 m^2 / (2 omega^2 - m^2) > 0 (Module 115 Part 3A)!
-    Proves universal optical composition WEP (|eta_WEP(opt_long, opt_ref)|, |eta_WEP(opt_broad, opt_ref)|
-    << |eta_WEP(bare_mass, opt_ref)|) AND tests WEP stability under living Warm vs. Stiff thermal
-    amplification vs. executed Frozen-Bath null!
+    (dK/dt != 0 via live 3D XY CliffordCLR bath, plus end-to-end executed Frozen-Bath optical
+    wavepacket propagation), propagates FIVE distinct wavepacket species (+A / -A odd-symmetrized,
+    volume-weighted Eulerian readout):
+      1. opt_ref     : k0 = 1.35, sig_x = 1.25, sig_yz = 1.35, m = 0 (reference optical packet),
+      2. opt_freq    : k0 = 1.45, sig_x = 1.25, sig_yz = 1.35, m = 0 (+7.4% higher carrier k),
+      3. opt_broad   : k0 = 1.35, sig_x = 1.50, sig_yz = 1.35, m = 0 (+20% longer longitudinal
+                       envelope, holding transverse sig_yz = 1.35 fixed to avoid tidal confounding),
+      4. const_mass  : k0 = 1.35, sig_x = 1.25, sig_yz = 1.35, spatially constant additive mass
+                       m = 0.65 * om0 (dispersion omega^2 = c^2(x) k^2 + m^2, Fermat control where
+                       a uniform mass term does NOT enter the Module 115 Part 3A metric-coupled
+                       formula and produces only a small Fermat shift),
+      5. metric_mass : k0 = 1.35, sig_x = 1.25, sig_yz = 1.35, metric-coupled Klein-Gordon mass
+                       m_0 = 0.65 * om0 (mass_sq_field = m_0^2 * exp(u) * (V/V_vac)^(2/3), yielding
+                       dispersion omega^2 = c^2(x)(k^2 + m_0^2), deflection enhancement
+                       omega^2 / (omega^2 - m^2), and analytic Eotvos shift
+                       eta_WEP = 2 m^2 / (2 omega^2 - m^2) = +0.3489 per Module 115 Part 3A).
+    Tests finite-packet optical composition contrast (|eta(opt_freq)|, |eta(opt_broad)| <<
+    |eta(metric_mass)|, while reporting small nonzero repeatable packet offsets honestly rather
+    than claiming exact zero-violation optical WEP), separates metric-coupled mass from constant
+    additive mass, AND tests closely matched Warm/Stiff thermal amplification of opt_ref and
+    opt_freq against end-to-end executed Frozen-Bath optical wavepackets (recording the small
+    paired Warm/Stiff difference honestly).
 
   Part II — Target 3C-2 Large-Volume N_4 = 256k 4D CDT Route-#2 C_b Criticality Extension:
     Uses the compiled -O3 Pthreads C 4D CDT engine from EXP-LP-078 directly at N_4 = 256,000
-    (T = 120 <= CDT_MAX_T_SLICES=128, 3 independent replicas per point) at the three key surviving
-    Route-#2 corridor points (P0_origin, P2_372_018, P3_385_015), plus one living dK/dt != 0
-    L_Align_57 256k droplet (exact mod-50 simplicial manifold verification throughout!).
-    Combines the new 256k tier with the locked 32k / 64k / 128k tiers from exp_lp078_results.json
-    for a 4-volume (32k -> 64k -> 128k -> 256k) head-to-head AIC/BIC test of 2nd-order UV
-    power-law contraction a/l_Pl ~ N_4^(-alpha/2) vs. constant 1st-order crossover floor (Module 115
-    Part 3B) — reporting the empirical 256k FSS verdict brutally honestly with zero cherry-picking!
+    (3 independent replicas per point at P0_origin, P2_372_018, P3_385_015, plus 1 living
+    dK/dt != 0 L_Align_57 256k droplet; exact mod-50 simplicial manifold verification throughout).
+    R2 upgrades:
+      - Doubled thermalization & extended sampling (therm_steps = 19.2M = 75 moves/simplex,
+        matching EXP-LP-078 128k normalized thermalization sweeps; steps_per_meas = 200k,
+        n_meas = 90; living_256k_smooth: 50 epochs x 550k steps).
+      - Explicit fixed-T disclosure: EXP-LP-078 scaled T = 80, 100, 120 across 32k, 64k, 128k,
+        whereas 256k holds T = 120 fixed (CDT_MAX_T_SLICES = 128), so T / N_4^(1/4) shrinks ~16%
+        from 128k to 256k.
+      - Full per-replica drift diagnostics (first-fifth vs last-fifth r32 & Omax, lag-1 autocorr,
+        per-replica cos^3 R^2), within-replica vs between-replica susceptibility decomposition, and
+        full leave-one-replica-out jackknife SE for a/l_Pl (re-running alignment, cos^3 fit, blob
+        selection, and Method A fit on each LOO subset).
+      - Strict 5-condition FSS verdict gate: SECOND_ORDER_UV_CONTRACTION_SUPPORTED_TO_256K requires
+        PHASE_C_DS (R^2 >= 0.85), alpha_FSS > 0.05, dAIC < -2, chi^2/df < 4.0, between-replica chi
+        fraction < 0.50, and max replica r32 drift < 0.025; otherwise honestly reports
+        EQUILIBRATION_OR_CROSSOVER_LIMITED_TARGET_3C2_OPEN or CROSSOVER_FLOOR_OR_WEAK_FIRST_ORDER_AT_256K.
 """
 from __future__ import annotations
 
@@ -66,11 +86,11 @@ RESULTS_SHA = RESULTS_DIR / "exp_lp115c_results.json.sha256"
 FIGURE_PNG = FIGURES_DIR / "fig139_exp_lp115c_unified_wep_and_256k_4d_cdt_fss.png"
 EXP078_JSON = RESULTS_DIR / "exp_lp078_results.json"
 
-PHILOX_NAMESPACE_CONF = 0x219E  # Virgin namespace (disjoint from 0x219A/B/C/D)
-PHILOX_NAMESPACE_DEV = 0x2196
+PHILOX_NAMESPACE_CONF = 0x21A1  # Virgin R2 namespace (disjoint from R1 0x219C/D/E and R2 0x219F/A0)
+PHILOX_NAMESPACE_DEV = 0x2197
 ALPHA_HOLM = 0.05
 
-BARE_MASS_FRAC = 0.65  # m = 0.65 * om0 -> exact analytic bending eta_WEP = 2*0.65^2 / (2*(1+0.65^2) - 0.65^2) = +0.3489
+BARE_MASS_FRAC = 0.65  # m_0 = 0.65 * om0 -> exact analytic metric-coupled bending eta_WEP = 2*0.65^2 / (2*(1+0.65^2) - 0.65^2) = +0.3489
 
 
 def run_part_g0_mpmath() -> Dict[str, Any]:
@@ -213,24 +233,26 @@ def run_wep_block_worker(job: Dict[str, Any]) -> Dict[str, Any]:
     om_massive = math.sqrt(om0_ref * om0_ref + m_bare * m_bare)
     eta_bare_analytic = float(2.0 * (m_bare ** 2) / (2.0 * (om_massive ** 2) - m_bare ** 2))
 
-    # Metric-coupled massive dispersion field m^2_eff(x) = m_bare^2 * (c^2(x)/c_0^2) = m_bare^2 * exp(u) * (V/V0)^{2/3}
+    # Metric-coupled massive dispersion field m^2_eff(x) = m_bare^2 * (c^2(x)/c_0^2) = m_bare^2 * exp(u) * (V/V_vac)^{2/3}
     # yielding exact dispersion omega^2 = c^2(x) (k^2 + m_0^2) -> deflection ratio omega^2 / (omega^2 - m^2) (Mod 115 Part 3A!)
-    msq_vac = np.full(N, m_bare * m_bare, dtype=np.float64)
+    # Contrasted explicitly against spatially constant additive mass m^2_const = m_bare^2 (Fermat control: omega^2 = c^2(x) k^2 + m^2)!
+    msq_const = np.full(N, m_bare * m_bare, dtype=np.float64)
     msq_on = (m_bare * m_bare) * np.exp(onb["u"]) * ((onb["V"] / vac["V"]) ** (2.0 / 3.0))
     msq_an = (m_bare * m_bare) * np.exp(anb["u"]) * ((anb["V"] / vac["V"]) ** (2.0 / 3.0))
 
-    # Propagate all 4 distinct physical compositions (strictly inside box & non-diffracting geometric-optics window!)
+    # Propagate all 5 distinct physical compositions (strictly inside box & geometric-optics window!)
     species_defs = [
-        ("opt_ref", m114.WP_K0, m114.WP_SIG_X, m114.WP_SIG_YZ, False, m114.WP_NSTEPS),
-        ("opt_freq", 1.45, m114.WP_SIG_X, m114.WP_SIG_YZ, False, int(round(m114.WP_NSTEPS * 1.06))),
-        ("opt_broad", m114.WP_K0, 1.50, m114.WP_SIG_YZ, False, int(round(m114.WP_NSTEPS * 1.06))),
-        ("bare_mass", m114.WP_K0, m114.WP_SIG_X, m114.WP_SIG_YZ, True, int(round(m114.WP_NSTEPS * 1.55))),
+        ("opt_ref", m114.WP_K0, m114.WP_SIG_X, m114.WP_SIG_YZ, None, None, None, m114.WP_NSTEPS),
+        ("opt_freq", 1.45, m114.WP_SIG_X, m114.WP_SIG_YZ, None, None, None, int(round(m114.WP_NSTEPS * 1.06))),
+        ("opt_broad", m114.WP_K0, 1.50, m114.WP_SIG_YZ, None, None, None, int(round(m114.WP_NSTEPS * 1.06))),
+        ("const_mass", m114.WP_K0, m114.WP_SIG_X, m114.WP_SIG_YZ, msq_const, msq_const, msq_const, int(round(m114.WP_NSTEPS * 1.55))),
+        ("metric_mass", m114.WP_K0, m114.WP_SIG_X, m114.WP_SIG_YZ, msq_const, msq_on, msq_an, int(round(m114.WP_NSTEPS * 1.55))),
     ]
     sp_res: Dict[str, Dict[str, float]] = {}
-    for sname, k_sp, sx_sp, syz_sp, is_mass, ns_sp in species_defs:
-        t0_, th0_, om_s, vg_s = propagate_species_packet(vac["pts"], K0, im0, V0w, k_sp, sx_sp, syz_sp, msq_vac if is_mass else None, dt_s, ns_sp)
-        t1_, th1_, _, _ = propagate_species_packet(onb["pts"], K1, im1, V1w, k_sp, sx_sp, syz_sp, msq_on if is_mass else None, dt_s, ns_sp)
-        ta_, tha_, _, _ = propagate_species_packet(anb["pts"], Ka, ima, Vaw, k_sp, sx_sp, syz_sp, msq_an if is_mass else None, dt_s, ns_sp)
+    for sname, k_sp, sx_sp, syz_sp, m0_f, m1_f, ma_f, ns_sp in species_defs:
+        t0_, th0_, om_s, vg_s = propagate_species_packet(vac["pts"], K0, im0, V0w, k_sp, sx_sp, syz_sp, m0_f, dt_s, ns_sp)
+        t1_, th1_, _, _ = propagate_species_packet(onb["pts"], K1, im1, V1w, k_sp, sx_sp, syz_sp, m1_f, dt_s, ns_sp)
+        ta_, tha_, _, _ = propagate_species_packet(anb["pts"], Ka, ima, Vaw, k_sp, sx_sp, syz_sp, ma_f, dt_s, ns_sp)
         dth_odd = float(0.5 * ((th1_ - th0_) - (tha_ - th0_)))
         dsh_odd = float(0.5 * ((t1_ - t0_) - (ta_ - t0_)))
         sp_res[sname] = {
@@ -239,29 +261,48 @@ def run_wep_block_worker(job: Dict[str, Any]) -> Dict[str, Any]:
             "dsh_odd": dsh_odd, "frac_dsh_odd": float(dsh_odd / t0_),
         }
 
-    # Thermal-bath WEP invariance check: opt_ref vs opt_freq on Warm living bath!
+    # Thermal-bath check: opt_ref vs opt_freq on Warm living bath AND end-to-end executed Frozen-Bath optical wavepackets!
     on_bw = m114.solve_joint_equilibrium(lib, vac["pts"], mask_int, int_idx, bdy_idx, V0, [((0.0, 0.0, 0.0), +m114.SRC_PHYS_AMP)], kw_m, m114.ALPHA_MECH, m114.LAM_QUAL, True, m114.OPT_ON_MAXITER, m114.OPT_N_RETRI)
     an_bw = m114.solve_joint_equilibrium(lib, vac["pts"], mask_int, int_idx, bdy_idx, V0, [((0.0, 0.0, 0.0), -m114.SRC_PHYS_AMP)], kw_m, m114.ALPHA_MECH, m114.LAM_QUAL, True, m114.OPT_ON_MAXITER, m114.OPT_N_RETRI)
     Kw0, imw0, Vw0 = m114.build_wave_ops(vac["pts"], np.full(N, kw_m), V0, "euler")
     Kw1, imw1, Vw1 = m114.build_wave_ops(on_bw["pts"], kw_m * np.exp(on_bw["u"]), V0, "euler")
     Kwa, imwa, Vwa = m114.build_wave_ops(an_bw["pts"], kw_m * np.exp(an_bw["u"]), V0, "euler")
 
+    # End-to-end executed Frozen-Bath arm (kfw_m from living=0 bath at beta_warm)
+    dt_fw = m114.WP_DT / math.sqrt(kfw_m)
+    on_bfw = m114.solve_joint_equilibrium(lib, vac["pts"], mask_int, int_idx, bdy_idx, V0, [((0.0, 0.0, 0.0), +m114.SRC_PHYS_AMP)], kfw_m, m114.ALPHA_MECH, m114.LAM_QUAL, True, m114.OPT_ON_MAXITER, m114.OPT_N_RETRI)
+    an_bfw = m114.solve_joint_equilibrium(lib, vac["pts"], mask_int, int_idx, bdy_idx, V0, [((0.0, 0.0, 0.0), -m114.SRC_PHYS_AMP)], kfw_m, m114.ALPHA_MECH, m114.LAM_QUAL, True, m114.OPT_ON_MAXITER, m114.OPT_N_RETRI)
+    Kfw0, imfw0, Vfw0 = m114.build_wave_ops(vac["pts"], np.full(N, kfw_m), V0, "euler")
+    Kfw1, imfw1, Vfw1 = m114.build_wave_ops(on_bfw["pts"], kfw_m * np.exp(on_bfw["u"]), V0, "euler")
+    Kfwa, imfwa, Vfwa = m114.build_wave_ops(an_bfw["pts"], kfw_m * np.exp(an_bfw["u"]), V0, "euler")
+
     warm_sp: Dict[str, float] = {}
+    froz_warm_sp: Dict[str, float] = {}
     for sname, k_sp, sx_sp, syz_sp, ns_sp in [("opt_ref", m114.WP_K0, m114.WP_SIG_X, m114.WP_SIG_YZ, m114.WP_NSTEPS), ("opt_freq", 1.45, m114.WP_SIG_X, m114.WP_SIG_YZ, int(round(m114.WP_NSTEPS * 1.06)))]:
         _, th0w, _, _ = propagate_species_packet(vac["pts"], Kw0, imw0, Vw0, k_sp, sx_sp, syz_sp, None, dt_w, ns_sp)
         _, th1w, _, _ = propagate_species_packet(on_bw["pts"], Kw1, imw1, Vw1, k_sp, sx_sp, syz_sp, None, dt_w, ns_sp)
         _, thaw, _, _ = propagate_species_packet(an_bw["pts"], Kwa, imwa, Vwa, k_sp, sx_sp, syz_sp, None, dt_w, ns_sp)
         warm_sp[sname] = abs(float(0.5 * ((th1w - th0w) - (thaw - th0w))))
 
+        _, th0f, _, _ = propagate_species_packet(vac["pts"], Kfw0, imfw0, Vfw0, k_sp, sx_sp, syz_sp, None, dt_fw, ns_sp)
+        _, th1f, _, _ = propagate_species_packet(on_bfw["pts"], Kfw1, imfw1, Vfw1, k_sp, sx_sp, syz_sp, None, dt_fw, ns_sp)
+        _, thaf, _, _ = propagate_species_packet(an_bfw["pts"], Kfwa, imfwa, Vfwa, k_sp, sx_sp, syz_sp, None, dt_fw, ns_sp)
+        froz_warm_sp[sname] = abs(float(0.5 * ((th1f - th0f) - (thaf - th0f))))
+
     eta_freq_bend = eotvos_eta(sp_res["opt_freq"]["abs_dth_odd"], sp_res["opt_ref"]["abs_dth_odd"])
     eta_broad_bend = eotvos_eta(sp_res["opt_broad"]["abs_dth_odd"], sp_res["opt_ref"]["abs_dth_odd"])
-    eta_mass_bend = eotvos_eta(sp_res["bare_mass"]["abs_dth_odd"], sp_res["opt_ref"]["abs_dth_odd"])
+    eta_const_mass_bend = eotvos_eta(sp_res["const_mass"]["abs_dth_odd"], sp_res["opt_ref"]["abs_dth_odd"])
+    eta_metric_mass_bend = eotvos_eta(sp_res["metric_mass"]["abs_dth_odd"], sp_res["opt_ref"]["abs_dth_odd"])
     eta_freq_shap = eotvos_eta(sp_res["opt_freq"]["frac_dsh_odd"], sp_res["opt_ref"]["frac_dsh_odd"])
     eta_broad_shap = eotvos_eta(sp_res["opt_broad"]["frac_dsh_odd"], sp_res["opt_ref"]["frac_dsh_odd"])
-    eta_mass_shap = eotvos_eta(sp_res["bare_mass"]["frac_dsh_odd"], sp_res["opt_ref"]["frac_dsh_odd"])
+    eta_const_mass_shap = eotvos_eta(sp_res["const_mass"]["frac_dsh_odd"], sp_res["opt_ref"]["frac_dsh_odd"])
+    eta_metric_mass_shap = eotvos_eta(sp_res["metric_mass"]["frac_dsh_odd"], sp_res["opt_ref"]["frac_dsh_odd"])
     eta_warm_freq_bend = eotvos_eta(warm_sp["opt_freq"], warm_sp["opt_ref"])
     warm_amp_ref = float(warm_sp["opt_ref"] / sp_res["opt_ref"]["abs_dth_odd"])
     warm_amp_freq = float(warm_sp["opt_freq"] / sp_res["opt_freq"]["abs_dth_odd"])
+    warm_amp_diff = float(warm_amp_freq - warm_amp_ref)
+    froz_amp_ref = float(froz_warm_sp["opt_ref"] / sp_res["opt_ref"]["abs_dth_odd"])
+    froz_amp_freq = float(froz_warm_sp["opt_freq"] / sp_res["opt_freq"]["abs_dth_odd"])
 
     return {
         "block": b,
@@ -277,22 +318,41 @@ def run_wep_block_worker(job: Dict[str, Any]) -> Dict[str, Any]:
         "wep": {
             "eta_freq_bend": eta_freq_bend,
             "eta_broad_bend": eta_broad_bend,
-            "eta_mass_bend": eta_mass_bend,
+            "eta_const_mass_bend": eta_const_mass_bend,
+            "eta_metric_mass_bend": eta_metric_mass_bend,
             "eta_bare_analytic_pred": eta_bare_analytic,
             "eta_freq_shap": eta_freq_shap,
             "eta_broad_shap": eta_broad_shap,
-            "eta_mass_shap": eta_mass_shap,
+            "eta_const_mass_shap": eta_const_mass_shap,
+            "eta_metric_mass_shap": eta_metric_mass_shap,
             "eta_warm_freq_bend": eta_warm_freq_bend,
             "warm_over_stiff_ref_bend": warm_amp_ref,
             "warm_over_stiff_freq_bend": warm_amp_freq,
+            "warm_amp_diff_freq_minus_ref": warm_amp_diff,
+            "froz_warm_over_stiff_ref_bend": froz_amp_ref,
+            "froz_warm_over_stiff_freq_bend": froz_amp_freq,
         },
-        "total_inversions": int(vac["inversions"] + onb["inversions"] + anb["inversions"] + on_bw["inversions"] + an_bw["inversions"]),
+        "total_inversions": int(
+            vac["inversions"] + onb["inversions"] + anb["inversions"]
+            + on_bw["inversions"] + an_bw["inversions"]
+            + on_bfw["inversions"] + an_bfw["inversions"]
+        ),
     }
+
+
+def _lag1_autocorr(x: np.ndarray) -> float:
+    if len(x) < 3:
+        return 0.0
+    x0 = x[:-1] - float(np.mean(x[:-1]))
+    x1 = x[1:] - float(np.mean(x[1:]))
+    den = float(math.sqrt(float(np.sum(x0 * x0)) * float(np.sum(x1 * x1))))
+    return float(np.sum(x0 * x1) / den) if den > 1e-30 else 0.0
 
 
 def run_256k_cdt_extension(n_workers: int, dev_mode: bool, seed_reg: m114.SeedRegistry) -> Dict[str, Any]:
     """Extend EXP-LP-078's locked 32k -> 64k -> 128k Route-#2 4D CDT FSS directly to N_4 = 256,000
-    (plus a living dK/dt != 0 256k droplet!) using the compiled -O3 Pthreads C engine."""
+    (plus a living dK/dt != 0 256k droplet!) using the compiled -O3 Pthreads C engine, with doubled
+    normalized sweeps, per-replica drift & variance decomposition, and full replica-omission jackknife SE."""
     d078 = json.loads(EXP078_JSON.read_text(encoding="utf-8"))
     tiers_078 = d078["part1_route2_fss"]["tiers"]
 
@@ -307,11 +367,11 @@ def run_256k_cdt_extension(n_workers: int, dev_mode: bool, seed_reg: m114.SeedRe
     with tempfile.TemporaryDirectory(prefix="exp_lp115c_cdt_") as tmpdir:
         so_path, compiler_name = m078.compile_c_engine(Path(tmpdir))
         N4_target = 64000.0 if dev_mode else 256000.0
-        T_sl = 80 if dev_mode else 120  # Safely inside CDT_MAX_T_SLICES = 128!
+        T_sl = 80 if dev_mode else 120  # Fixed T=120 (CDT_MAX_T_SLICES=128); explicitly disclosed vs T=80,100,120 in EXP-LP-078!
         n_rep = 1 if dev_mode else 3
-        n_meas = 35 if dev_mode else 85
-        steps_pm = 20000 if dev_mode else 120000
-        therm_st = 500000 if dev_mode else 9000000
+        n_meas = 35 if dev_mode else 90
+        steps_pm = 20000 if dev_mode else 200000
+        therm_st = 500000 if dev_mode else 19200000  # 75 moves/simplex at 256k (matching 128k normalized thermalization!)
 
         jobs = []
         for pi, pt in enumerate(pts_256k):
@@ -328,7 +388,7 @@ def run_256k_cdt_extension(n_workers: int, dev_mode: bool, seed_reg: m114.SeedRe
                     "seed": seed_i, "quick": dev_mode,
                 })
 
-        # Also queue ONE living dK/dt != 0 L_Align_57 256k droplet!
+        # Also queue ONE living dK/dt != 0 L_Align_57 256k droplet (50 epochs x 550k steps in confirmatory)!
         kl0, kl1 = seed_reg.alloc(20, 0, 0)
         seed_liv = int((kl0 ^ (kl1 * 2654435761)) & 0x7FFFFFFF)
         liv_n41 = float(round((64000.0 if dev_mode else 250000.0) / 1.85))
@@ -336,14 +396,14 @@ def run_256k_cdt_extension(n_workers: int, dev_mode: bool, seed_reg: m114.SeedRe
             "so_path": str(so_path), "tag": "living_256k_smooth", "T": T_sl,
             "target_N41": liv_n41, "eps_vol": 0.08 / liv_n41,
             "kappa0_init": float(m078.KAPPA0_COH_EXACT), "delta_init": float(m078.DELTA_COH_EXACT),
-            "K4_init": 0.9867, "n_epochs": 10 if dev_mode else 35,
-            "steps_per_epoch": 100000 if dev_mode else 450000,
+            "K4_init": 0.9867, "n_epochs": 10 if dev_mode else 50,
+            "steps_per_epoch": 100000 if dev_mode else 550000,
             "eta_step": 1.25,
             "use_growth_seed": True, "transient_seed_epochs": 0, "transient_seed_amp": 0.0,
             "seed": seed_liv, "quick": dev_mode, "save_snap_path": None,
         }
 
-        print(f"  [EXP-LP-115C Part II] Running {len(jobs)} 4D CDT 256k replicas + 1 living 256k droplet ({n_workers} workers)...", flush=True)
+        print(f"  [EXP-LP-115C R2 Part II] Running {len(jobs)} 4D CDT 256k replicas (therm={therm_st}, meas={n_meas}x{steps_pm}) + 1 living 256k droplet ({n_workers} workers)...", flush=True)
         by_pid: Dict[str, List[Dict[str, Any]]] = {pt["pt_id"]: [] for pt in pts_256k}
         living_256k_res: Dict[str, Any] = {}
         with ProcessPoolExecutor(max_workers=n_workers) as ex:
@@ -359,16 +419,91 @@ def run_256k_cdt_extension(n_workers: int, dev_mode: bool, seed_reg: m114.SeedRe
 
         pooled_256k = []
         for pt in pts_256k:
-            p = m078.pool_fss_point(by_pid[pt["pt_id"]])
-            # Strip huge raw profile arrays from JSON receipt (keep summary & mean profile)
+            reps = sorted(by_pid[pt["pt_id"]], key=lambda r: r["rep"])
+            p = m078.pool_fss_point(reps)
             p_clean = {k: v for k, v in p.items() if k != "profs"}
+
+            # Per-replica drift, autocorrelation, and individual cos^3 R^2 diagnostics (R1 P1 #3 & P2.3)
+            rep_diags = []
+            for r in reps:
+                r32_s = np.asarray(r["r32_s"], dtype=np.float64)
+                om_s = np.asarray(r["omax_s"], dtype=np.float64)
+                n4_s = np.asarray(r["n4_s"], dtype=np.float64)
+                q = max(1, len(r32_s) // 5)
+                v3_ind = np.mean(m078.com_align_profiles(r["profs"]), axis=0)
+                c3_ind = m078.fit_cos3_profile(v3_ind, float(np.mean(n4_s)))
+                rep_diags.append({
+                    "rep": int(r["rep"]),
+                    "N4_mean": float(np.mean(n4_s)),
+                    "K4_crit": float(r["K4_crit"]),
+                    "mu_vol": float(r["mu_vol"]),
+                    "r32_mean": float(np.mean(r32_s)),
+                    "r32_sd": float(np.std(r32_s, ddof=0)),
+                    "r32_first_fifth_mean": float(np.mean(r32_s[:q])),
+                    "r32_last_fifth_mean": float(np.mean(r32_s[-q:])),
+                    "r32_drift_last_minus_first": float(np.mean(r32_s[-q:]) - np.mean(r32_s[:q])),
+                    "r32_lag1_autocorr": _lag1_autocorr(r32_s),
+                    "omax_drift_last_minus_first": float(np.mean(om_s[-q:]) - np.mean(om_s[:q])),
+                    "indiv_cos3_R2": float(c3_ind["R2"]),
+                    "indiv_dH_geo": float(r["dH_geo"]),
+                    "elapsed_s": float(r["elapsed_s"]),
+                })
+
+            # Exact within-replica vs between-replica susceptibility decomposition of r32 = N32 / N41
+            r32_all = np.concatenate([np.asarray(r["r32_s"], dtype=np.float64) for r in reps])
+            N4_m = float(p_clean["N4_mean"])
+            var_pooled = float(np.var(r32_all, ddof=0))
+            var_within = float(np.mean([float(np.var(np.asarray(r["r32_s"], dtype=np.float64), ddof=0)) for r in reps]))
+            rep_means = np.array([float(np.mean(r["r32_s"])) for r in reps], dtype=np.float64)
+            var_between = float(np.var(rep_means, ddof=0))
+            between_frac = float(var_between / max(var_pooled, 1e-30))
+            max_abs_drift = float(max(abs(d["r32_drift_last_minus_first"]) for d in rep_diags))
+
+            # Full replica-omission jackknife SE for a_lPl_2d (re-aligning, re-fitting cos^3 & blob/core per LOO!)
+            se_m078 = float(p_clean["minisuperspace"]["method_A"]["a_lPl_2d_se"])
+            loo_a2_vals: List[float] = []
+            if len(reps) >= 3:
+                for omit_i in range(len(reps)):
+                    p_loo = m078.pool_fss_point([r for idx, r in enumerate(reps) if idx != omit_i])
+                    a_loo = float(p_loo["minisuperspace"]["method_A"]["a_lPl_2d"])
+                    if math.isfinite(a_loo):
+                        loo_a2_vals.append(a_loo)
+                se_full_jk = float(m078.jk_se_from_loo(loo_a2_vals)) if len(loo_a2_vals) >= 2 else se_m078
+            else:
+                se_full_jk = se_m078
+            se_cons = float(max(
+                se_m078 if (math.isfinite(se_m078) and se_m078 > 1e-4) else 0.08,
+                se_full_jk if (math.isfinite(se_full_jk) and se_full_jk > 1e-4) else 0.0,
+            ))
+
+            p_clean["replica_diagnostics"] = rep_diags
+            p_clean["r32_variance_decomposition"] = {
+                "chi_r32_pooled": float(N4_m * var_pooled),
+                "chi_r32_within": float(N4_m * var_within),
+                "chi_r32_between": float(N4_m * var_between),
+                "between_replica_chi_frac": between_frac,
+                "max_abs_replica_r32_drift": max_abs_drift,
+            }
+            p_clean["full_replica_jk"] = {
+                "loo_a_lPl_2d_vals": loo_a2_vals,
+                "a_lPl_2d_se_m078_fixed_blob": se_m078,
+                "a_lPl_2d_se_full_rep_jk": se_full_jk,
+                "a_lPl_2d_se_conservative": se_cons,
+            }
+            p_clean["equilibration_ok"] = bool(between_frac < 0.50 and max_abs_drift < 0.025)
             pooled_256k.append(p_clean)
             mA = p_clean["minisuperspace"]["method_A"]
-            print(f"    [CDT 256k] {pt['pt_id']:11s} N4={p_clean['N4_mean']:7.0f} {p_clean['phase']:10s} R2={p_clean['cos3_fit']['R2']:.3f} a2D={mA['a_lPl_2d']:.3f}+/-{mA['a_lPl_2d_se']:.3f} B4(r32)={p_clean['binder_N32_N41']['B4']:.4f}", flush=True)
+            print(
+                f"    [CDT 256k] {pt['pt_id']:11s} N4={p_clean['N4_mean']:7.0f} {p_clean['phase']:10s} "
+                f"R2={p_clean['cos3_fit']['R2']:.3f} a2D={mA['a_lPl_2d']:.3f}+/-{se_cons:.3f}(jk={se_full_jk:.3f}) "
+                f"btw_chi={between_frac*100:.1f}% max_drift={max_abs_drift:.4f}",
+                flush=True,
+            )
 
     # 4-volume FSS analysis combining locked 32k/64k/128k from EXP-LP-078 + new 256k tier!
     fss_4vol: Dict[str, Any] = {}
     contracting_pts: List[str] = []
+    any_equil_or_phase_limited = False
     p256_map = {p["pt_id"]: p for p in pooled_256k}
     for pt in pts_256k:
         pid = pt["pt_id"]
@@ -378,13 +513,17 @@ def run_256k_cdt_extension(n_workers: int, dev_mode: bool, seed_reg: m114.SeedRe
                 if item["pt_id"] == pid:
                     tmap[tn] = item
         tmap["256k"] = p256_map[pid]
-        N4s, a2s, a2_ses, chi_r32s, b4_r32s, phases = [], [], [], [], [], []
+        N4s, Ts, a2s, a2_ses, chi_r32s, b4_r32s, phases = [], [], [], [], [], [], []
         for tn in ("32k", "64k", "128k", "256k"):
             p = tmap[tn]
             mA = p["minisuperspace"]["method_A"]
             N4s.append(float(p["N4_mean"]))
+            Ts.append(int(p["T"]))
             a2s.append(float(mA["a_lPl_2d"]))
-            se = float(mA["a_lPl_2d_se"]) if (mA["a_lPl_2d_se"] is not None and math.isfinite(mA["a_lPl_2d_se"]) and mA["a_lPl_2d_se"] > 1e-4) else 0.08
+            if tn == "256k":
+                se = float(p["full_replica_jk"]["a_lPl_2d_se_conservative"])
+            else:
+                se = float(mA["a_lPl_2d_se"]) if (mA["a_lPl_2d_se"] is not None and math.isfinite(mA["a_lPl_2d_se"]) and mA["a_lPl_2d_se"] > 1e-4) else 0.08
             a2_ses.append(se)
             chi_r32s.append(float(p["binder_N32_N41"]["chi"]))
             b4_r32s.append(float(p["binder_N32_N41"]["B4"]))
@@ -412,22 +551,60 @@ def run_256k_cdt_extension(n_workers: int, dev_mode: bool, seed_reg: m114.SeedRe
             alpha_se = float(math.sqrt(max(pcov[1, 1], 0.0)))
         except Exception:
             chi2_pow = aic_pow = bic_pow = alpha_fss = alpha_se = float("nan")
-        gam_r32 = float(np.polyfit(np.log(N4_arr), np.log(np.maximum(chi_r32s, 1e-12)), 1)[0])
+
+        gam_r32_pooled = float(np.polyfit(np.log(N4_arr), np.log(np.maximum(chi_r32s, 1e-12)), 1)[0])
+        chi_within_vec = list(chi_r32s[:3]) + [float(tmap["256k"]["r32_variance_decomposition"]["chi_r32_within"])]
+        gam_r32_within256 = float(np.polyfit(np.log(N4_arr), np.log(np.maximum(chi_within_vec, 1e-12)), 1)[0])
         d_aic = float(aic_pow - aic_const) if math.isfinite(aic_pow) else float("nan")
-        if math.isfinite(alpha_fss) and alpha_fss > 0.05 and d_aic < -2.0:
+        chi2_pow_per_df = float(chi2_pow / 2.0) if math.isfinite(chi2_pow) else float("nan")
+
+        p256 = tmap["256k"]
+        vd = p256["r32_variance_decomposition"]
+        cond_phase = (p256["phase"] == "PHASE_C_DS" and float(p256["cos3_fit"]["R2"]) >= 0.85)
+        cond_pow = (math.isfinite(alpha_fss) and alpha_fss > 0.05 and math.isfinite(d_aic) and d_aic < -2.0)
+        cond_gof = (math.isfinite(chi2_pow_per_df) and chi2_pow_per_df < 4.0)
+        cond_btw = (vd["between_replica_chi_frac"] < 0.50)
+        cond_drift = (vd["max_abs_replica_r32_drift"] < 0.025)
+        qualifies_2nd_order = bool(cond_phase and cond_pow and cond_gof and cond_btw and cond_drift)
+        if qualifies_2nd_order:
             contracting_pts.append(pid)
+        if (not cond_phase) or (not cond_btw) or (not cond_drift) or (cond_pow and not cond_gof):
+            any_equil_or_phase_limited = True
+
         fss_4vol[pid] = {
             "kappa0": pt["kappa0"], "delta": pt["delta"],
+            "T_vec": Ts,
+            "T_over_N4_quarter_vec": [float(t / (n ** 0.25)) for t, n in zip(Ts, N4s)],
             "N4_vec": N4s, "a_lPl_2d_vec": a2s, "a_lPl_2d_se_vec": a2_ses,
             "phases": phases, "B4_N32_N41_vec": b4_r32s, "chi_N32_N41_vec": chi_r32s,
+            "chi_N32_N41_256k_within": float(vd["chi_r32_within"]),
+            "between_replica_chi_frac_256k": float(vd["between_replica_chi_frac"]),
+            "max_abs_replica_r32_drift_256k": float(vd["max_abs_replica_r32_drift"]),
             "const_floor_a_min": a_const, "chi2_const": chi2_const, "AIC_const": aic_const, "BIC_const": bic_const,
-            "pow_alpha_FSS": alpha_fss, "pow_alpha_FSS_se": alpha_se, "chi2_pow": chi2_pow, "AIC_pow": aic_pow, "BIC_pow": bic_pow,
+            "pow_alpha_FSS": alpha_fss, "pow_alpha_FSS_se": alpha_se,
+            "chi2_pow": chi2_pow, "chi2_pow_per_df": chi2_pow_per_df,
+            "AIC_pow": aic_pow, "BIC_pow": bic_pow,
             "delta_AIC_pow_minus_const": d_aic,
             "delta_BIC_pow_minus_const": float(bic_pow - bic_const) if math.isfinite(bic_pow) else float("nan"),
-            "chi_N32_exp_gamma_over_nud": gam_r32,
+            "chi_N32_exp_gamma_over_nud_pooled": gam_r32_pooled,
+            "chi_N32_exp_gamma_over_nud_within256": gam_r32_within256,
+            "strict_5cond_breakdown": {
+                "cond1_phase_cds_R2_ge_085": cond_phase,
+                "cond2_alpha_gt_005_and_dAIC_lt_m2": cond_pow,
+                "cond3_chi2_pow_per_df_lt_4": cond_gof,
+                "cond4_between_rep_chi_frac_lt_050": cond_btw,
+                "cond5_max_rep_r32_drift_lt_0025": cond_drift,
+                "qualifies_2nd_order": qualifies_2nd_order,
+            },
         }
 
-    verdict_tag = "SECOND_ORDER_UV_CONTRACTION_SUPPORTED_TO_256K" if contracting_pts else "CROSSOVER_FLOOR_OR_WEAK_FIRST_ORDER_AT_256K"
+    if contracting_pts:
+        verdict_tag = "SECOND_ORDER_UV_CONTRACTION_SUPPORTED_TO_256K"
+    elif any_equil_or_phase_limited:
+        verdict_tag = "EQUILIBRATION_OR_CROSSOVER_LIMITED_TARGET_3C2_OPEN"
+    else:
+        verdict_tag = "CROSSOVER_FLOOR_OR_WEAK_FIRST_ORDER_AT_256K"
+
     # Keep compact clean living droplet summary
     liv_clean = {
         k: v for k, v in living_256k_res.items()
@@ -435,6 +612,15 @@ def run_256k_cdt_extension(n_workers: int, dev_mode: bool, seed_reg: m114.SeedRe
     }
     return {
         "compiler": compiler_name,
+        "run_config": {
+            "N4_target": N4_target, "T_256k": T_sl, "n_rep": n_rep,
+            "therm_steps": therm_st, "steps_per_meas": steps_pm, "n_meas": n_meas,
+            "living_n_epochs": liv_cfg["n_epochs"], "living_steps_per_epoch": liv_cfg["steps_per_epoch"],
+            "fixed_T_disclosure": (
+                "EXP-LP-078 scaled T = 80, 100, 120 across 32k, 64k, 128k; 256k holds T = 120 fixed "
+                "(CDT_MAX_T_SLICES = 128), contracting T / N_4^(1/4) by ~15.9% from 128k to 256k."
+            ),
+        },
         "tier_256k": pooled_256k,
         "living_256k_droplet": liv_clean,
         "fss_4vol_32k_to_256k": fss_4vol,
@@ -454,33 +640,41 @@ def adjudicate(data: Dict[str, Any]) -> Dict[str, Any]:
 
     e_freq_b = arr("wep", "eta_freq_bend")
     e_broad_b = arr("wep", "eta_broad_bend")
-    e_mass_b = arr("wep", "eta_mass_bend")
+    e_cmass_b = arr("wep", "eta_const_mass_bend")
+    e_mmass_b = arr("wep", "eta_metric_mass_bend")
     e_pred_b = arr("wep", "eta_bare_analytic_pred")
     e_freq_s = arr("wep", "eta_freq_shap")
     e_broad_s = arr("wep", "eta_broad_shap")
-    e_mass_s = arr("wep", "eta_mass_shap")
+    e_cmass_s = arr("wep", "eta_const_mass_shap")
+    e_mmass_s = arr("wep", "eta_metric_mass_shap")
     e_warm_f = arr("wep", "eta_warm_freq_bend")
     w_amp_ref = arr("wep", "warm_over_stiff_ref_bend")
     w_amp_frq = arr("wep", "warm_over_stiff_freq_bend")
+    w_amp_diff = arr("wep", "warm_amp_diff_freq_minus_ref")
+    f_amp_ref = arr("wep", "froz_warm_over_stiff_ref_bend")
+    f_amp_frq = arr("wep", "froz_warm_over_stiff_freq_bend")
     a_liv = arr("bath", "A_flux_liv")
     a_frz = arr("bath", "A_flux_froz")
 
-    # H1: Universal Optical Composition WEP (|eta(opt_freq)| & |eta(opt_broad)| strictly << |eta(bare_mass)|)
-    p_h1_fb = m114.exact_paired_signflip_p(np.abs(e_mass_b) - np.abs(e_freq_b), "greater")
-    p_h1_bb = m114.exact_paired_signflip_p(np.abs(e_mass_b) - np.abs(e_broad_b), "greater")
-    p_h1_fs = m114.exact_paired_signflip_p(np.abs(e_mass_s) - np.abs(e_freq_s), "greater")
-    p_h1_bs = m114.exact_paired_signflip_p(np.abs(e_mass_s) - np.abs(e_broad_s), "greater")
+    # H1: Finite-Packet Optical Composition Contrast vs. Metric-Coupled Mass Control
+    # (Scoped honestly as strong relative contrast rather than exact zero-violation optical WEP!)
+    p_h1_fb = m114.exact_paired_signflip_p(np.abs(e_mmass_b) - np.abs(e_freq_b), "greater")
+    p_h1_bb = m114.exact_paired_signflip_p(np.abs(e_mmass_b) - np.abs(e_broad_b), "greater")
+    p_h1_fs = m114.exact_paired_signflip_p(np.abs(e_mmass_s) - np.abs(e_freq_s), "greater")
+    p_h1_bs = m114.exact_paired_signflip_p(np.abs(e_mmass_s) - np.abs(e_broad_s), "greater")
     p_H1 = max(p_h1_fb, p_h1_bb, p_h1_fs, p_h1_bs)
 
-    # H2: Metric-Coupled Bare-Mass Control Violates WEP (positive bending per Mod 115 Part 3A, large |eta| in Shapiro)
-    p_h2_pos = m114.exact_paired_signflip_p(e_mass_b - 0.15, "greater")
-    p_h2_shp = m114.exact_paired_signflip_p(np.abs(e_mass_s) - 0.25, "greater")
-    p_H2 = max(p_h2_pos, p_h2_shp)
+    # H2: Metric-Coupled Mass Violates WEP per Mod-115 Part 3A AND Strictly Exceeds Constant-Additive Mass Control
+    p_h2_pos = m114.exact_paired_signflip_p(e_mmass_b - 0.15, "greater")
+    p_h2_shp = m114.exact_paired_signflip_p(np.abs(e_mmass_s) - 0.25, "greater")
+    p_h2_vs_cb = m114.exact_paired_signflip_p(np.abs(e_mmass_b) - np.abs(e_cmass_b), "greater")
+    p_h2_vs_cs = m114.exact_paired_signflip_p(np.abs(e_mmass_s) - np.abs(e_cmass_s), "greater")
+    p_H2 = max(p_h2_pos, p_h2_shp, p_h2_vs_cb, p_h2_vs_cs)
 
-    # H3: Living Thermal Bath Amplifies Both Optical Species Equally (WEP preserved under dK/dt != 0!) vs Frozen Null
-    p_h3_amp_r = m114.exact_paired_signflip_p(w_amp_ref - a_frz, "greater")
-    p_h3_amp_f = m114.exact_paired_signflip_p(w_amp_frq - a_frz, "greater")
-    p_h3_wep_w = m114.exact_paired_signflip_p(np.abs(e_mass_b) - np.abs(e_warm_f), "greater")
+    # H3: Living Thermal Bath Amplifies Both Optical Species Closely vs. End-to-End Executed Frozen-Bath Wavepackets
+    p_h3_amp_r = m114.exact_paired_signflip_p(w_amp_ref - f_amp_ref, "greater")
+    p_h3_amp_f = m114.exact_paired_signflip_p(w_amp_frq - f_amp_frq, "greater")
+    p_h3_wep_w = m114.exact_paired_signflip_p(np.abs(e_mmass_b) - np.abs(e_warm_f), "greater")
     p_H3 = max(p_h3_amp_r, p_h3_amp_f, p_h3_wep_w)
 
     p_raw = {"H1": p_H1, "H2": p_H2, "H3": p_H3}
@@ -489,37 +683,57 @@ def adjudicate(data: Dict[str, Any]) -> Dict[str, Any]:
     tot_inv = int(sum(blk["total_inversions"] for blk in blks))
     max_fd = max(abs(float(blk["fd_dir_1b"])) for blk in blks)
     min_cv = min(float(blk["fd_curv_1b"]) for blk in blks)
-    max_froz_dev = float(np.max(np.abs(a_frz - 1.0)))
+    max_froz_bath_dev = float(np.max(np.abs(a_frz - 1.0)))
+    max_froz_pkt_dev = float(max(np.max(np.abs(f_amp_ref - 1.0)), np.max(np.abs(f_amp_frq - 1.0))))
 
-    cdt_all_cds = all(p["phase"] == "PHASE_C_DS" and p["cos3_fit"]["R2"] > 0.75 for p in cdt["tier_256k"])
-    liv_cds = cdt["living_256k_droplet"].get("final_phase") == "PHASE_C_DS" and float(cdt["living_256k_droplet"].get("R2_cos3_final", 0.0)) > 0.75
+    valid_tags = (
+        "SECOND_ORDER_UV_CONTRACTION_SUPPORTED_TO_256K",
+        "EQUILIBRATION_OR_CROSSOVER_LIMITED_TARGET_3C2_OPEN",
+        "CROSSOVER_FLOOR_OR_WEAK_FIRST_ORDER_AT_256K",
+    )
+    cdt_all_cds = all(p["phase"] == "PHASE_C_DS" and float(p["cos3_fit"]["R2"]) >= 0.85 for p in cdt["tier_256k"])
+    cdt_all_equil = all(bool(p.get("equilibration_ok", False)) for p in cdt["tier_256k"])
+    liv_cds = cdt["living_256k_droplet"].get("final_phase") == "PHASE_C_DS" and float(cdt["living_256k_droplet"].get("R2_cos3_final", 0.0)) >= 0.85
+    cdt_diags_ok = all(
+        math.isfinite(float(p["minisuperspace"]["method_A"]["a_lPl_2d"]))
+        and math.isfinite(float(p["full_replica_jk"]["a_lPl_2d_se_conservative"]))
+        and len(p.get("replica_diagnostics", [])) >= 1
+        for p in cdt["tier_256k"]
+    )
 
     gates = {
         "G1_virgin_philox_disjoint": bool(data["seed_audit"]["namespace_virgin"] and data["seed_audit"]["total_allocs"] == data["seed_audit"]["unique_keys"]),
         "G2A_mpmath_55dps_mod115_p3": bool(data["part_g0_mpmath"]["passed"]),
-        "G3_wep_zero_inversions_stationarity_and_frozen_null": bool(tot_inv == 0 and max_fd < 1e-4 and min_cv > 0.0 and max_froz_dev < 1e-12),
-        "H1_diffusive_flux_optical_composition_wep": bool(
+        "G3_wep_zero_inversions_stationarity_and_exec_frozen_null": bool(
+            tot_inv == 0 and max_fd < 1e-4 and min_cv > 0.0
+            and max_froz_bath_dev < 1e-12 and max_froz_pkt_dev < 1e-12
+        ),
+        "H1_finite_packet_optical_contrast_vs_metric_mass": bool(
             p_holm["H1"] < ALPHA_HOLM
             and abs(float(np.mean(e_freq_b))) < 0.08
             and abs(float(np.mean(e_broad_b))) < 0.08
-            and abs(float(np.mean(e_freq_b))) < 0.35 * abs(float(np.mean(e_mass_b)))
-            and abs(float(np.mean(e_broad_b))) < 0.35 * abs(float(np.mean(e_mass_b)))
+            and abs(float(np.mean(e_freq_b))) < 0.35 * abs(float(np.mean(e_mmass_b)))
+            and abs(float(np.mean(e_broad_b))) < 0.35 * abs(float(np.mean(e_mmass_b)))
         ),
-        "H2_bare_mass_wep_violation_matches_mod115_p3a": bool(
+        "H2_metric_mass_vs_const_mass_and_mod115_p3a": bool(
             p_holm["H2"] < ALPHA_HOLM
-            and float(np.mean(e_mass_b)) > 0.18
-            and abs(float(np.mean(e_mass_b)) - float(np.mean(e_pred_b))) < 0.15
-            and abs(float(np.mean(e_mass_s))) > 0.50
+            and float(np.mean(e_mmass_b)) > 0.18
+            and abs(float(np.mean(e_mmass_b)) - float(np.mean(e_pred_b))) < 0.15
+            and abs(float(np.mean(e_mmass_s))) > 0.50
+            and abs(float(np.mean(e_cmass_b))) < 0.35 * abs(float(np.mean(e_mmass_b)))
         ),
-        "H3_living_thermal_bath_preserves_optical_wep": bool(
+        "H3_living_thermal_bath_closely_matched_vs_exec_frozen": bool(
             p_holm["H3"] < ALPHA_HOLM
             and float(np.mean(w_amp_ref)) > 1.30
             and float(np.mean(w_amp_frq)) > 1.30
             and abs(float(np.mean(e_warm_f))) < 0.08
+            and abs(float(np.mean(w_amp_diff))) < 0.03
         ),
-        "G4_cdt_256k_manifold_integrity_and_4vol_fss_adjudicated": bool(
-            cdt["all_mod50_ok"] and cdt_all_cds and liv_cds
-            and cdt["verdict_tag_256k"] in ("SECOND_ORDER_UV_CONTRACTION_SUPPORTED_TO_256K", "CROSSOVER_FLOOR_OR_WEAK_FIRST_ORDER_AT_256K")
+        "G4A_cdt_256k_manifold_and_diagnostics_integrity": bool(
+            cdt["all_mod50_ok"] and cdt_diags_ok and cdt["verdict_tag_256k"] in valid_tags
+        ),
+        "G4B_cdt_256k_all_cds_and_equilibrated_frontier": bool(
+            cdt_all_cds and cdt_all_equil and liv_cds
         ),
     }
 
@@ -528,21 +742,52 @@ def adjudicate(data: Dict[str, Any]) -> Dict[str, Any]:
         "g_mesh_breath": m114.mean_se_ci95(np.array([blk["g_mesh_breath"] for blk in blks])),
         "eta_freq_bend": m114.mean_se_ci95(e_freq_b),
         "eta_broad_bend": m114.mean_se_ci95(e_broad_b),
-        "eta_mass_bend": m114.mean_se_ci95(e_mass_b),
+        "eta_const_mass_bend": m114.mean_se_ci95(e_cmass_b),
+        "eta_metric_mass_bend": m114.mean_se_ci95(e_mmass_b),
         "eta_bare_analytic_pred": m114.mean_se_ci95(e_pred_b),
         "eta_freq_shap": m114.mean_se_ci95(e_freq_s),
         "eta_broad_shap": m114.mean_se_ci95(e_broad_s),
-        "eta_mass_shap": m114.mean_se_ci95(e_mass_s),
+        "eta_const_mass_shap": m114.mean_se_ci95(e_cmass_s),
+        "eta_metric_mass_shap": m114.mean_se_ci95(e_mmass_s),
         "eta_warm_freq_bend": m114.mean_se_ci95(e_warm_f),
         "warm_over_stiff_ref_bend": m114.mean_se_ci95(w_amp_ref),
         "warm_over_stiff_freq_bend": m114.mean_se_ci95(w_amp_frq),
+        "warm_amp_diff_freq_minus_ref": m114.mean_se_ci95(w_amp_diff),
+        "warm_amp_diff_frac_positive": float(np.mean(w_amp_diff > 0.0)),
+        "froz_warm_over_stiff_ref_bend": m114.mean_se_ci95(f_amp_ref),
+        "froz_warm_over_stiff_freq_bend": m114.mean_se_ci95(f_amp_frq),
         "A_flux_liv": m114.mean_se_ci95(a_liv),
-        "max_froz_dev": max_froz_dev,
+        "max_froz_bath_dev": max_froz_bath_dev,
+        "max_froz_pkt_dev": max_froz_pkt_dev,
         "max_fd_dir_1b": max_fd,
         "min_fd_curv_1b": min_cv,
         "total_inversions": tot_inv,
         "cdt_256k_verdict_tag": cdt["verdict_tag_256k"],
         "cdt_256k_contracting_points": cdt["contracting_points_256k"],
+        "cdt_256k_all_cds": cdt_all_cds,
+        "cdt_256k_all_equilibrated": cdt_all_equil,
+        "cdt_living_256k_cds": liv_cds,
+        "scope_notes": {
+            "optical_wep_scope": (
+                "H1-H2 establish strong finite-packet optical composition contrast relative to the "
+                "metric-coupled massive dispersion omega^2 = c^2(x)(k^2 + m_0^2), while distinguishing "
+                "spatially constant additive mass omega^2 = c^2(x)k^2 + m^2 (small Fermat shift). "
+                "Small repeatable ~3-5% bending and ~6-12% Shapiro finite-packet offsets remain nonzero, "
+                "so exact zero-violation optical WEP is NOT claimed."
+            ),
+            "thermal_amplification_scope": (
+                "H3 compares living Warm/Stiff optical amplification against end-to-end executed "
+                "Frozen-Bath optical wavepackets (1.000x). Warm/Stiff amplification of opt_freq vs opt_ref "
+                "is closely matched (<3%, typically ~1% paired offset) rather than exactly invariant."
+            ),
+            "cdt_256k_scope": (
+                "G4A audits technical manifold integrity (mod-50), full replica-omission jackknife SE, "
+                "and strict 5-condition FSS diagnostics. G4B honestly tracks whether all 256k ensembles "
+                "remain in equilibrated C_dS (R^2 >= 0.85, between-rep chi < 50%, drift < 0.025). Fixed "
+                "T = 120 across 128k -> 256k contracts T/N_4^(1/4) by ~15.9%; Target 3C-2 remains OPEN "
+                "unless a point passes all 5 strict criteria."
+            ),
+        },
     }
     return {
         "summary": summary,
@@ -565,93 +810,100 @@ def make_figure(data: Dict[str, Any]) -> None:
     fig, axes = plt.subplots(2, 2, figsize=(12.6, 8.8), dpi=300, facecolor="white")
     plt.rcParams.update({"font.size": 9.4, "axes.edgecolor": "#333333"})
 
-    # Panel A: Composition WEP Eotvos Parameter |eta_WEP| (Bending & Shapiro)
+    # Panel A: Composition Contrast |eta_WEP| across all 5 species (Optical vs Const-Mass vs Metric-Mass)
     ax = axes[0, 0]
-    cats = ["High-k vs Ref\n(k=1.45 vs 1.35)", "Longit vs Ref\n(σ_x=1.50 vs 1.25)", "Warm Bath\nHigh-k vs Ref", "Bare-Mass Ctrl\n(m=0.65 ω₀)"]
+    cats = ["High-k\n(k=1.45)", "Longit\n(σ_x=1.50)", "Warm\nHigh-k", "Const Mass\n(Fermat)", "Metric Mass\n(Mod-115)"]
     b_m = [abs(s["eta_freq_bend"]["mean"]), abs(s["eta_broad_bend"]["mean"]),
-           abs(s["eta_warm_freq_bend"]["mean"]), abs(s["eta_mass_bend"]["mean"])]
+           abs(s["eta_warm_freq_bend"]["mean"]), abs(s["eta_const_mass_bend"]["mean"]),
+           abs(s["eta_metric_mass_bend"]["mean"])]
     s_m = [abs(s["eta_freq_shap"]["mean"]), abs(s["eta_broad_shap"]["mean"]),
-           0.0, abs(s["eta_mass_shap"]["mean"])]
-    x = np.arange(4)
+           0.0, abs(s["eta_const_mass_shap"]["mean"]), abs(s["eta_metric_mass_shap"]["mean"])]
+    x = np.arange(5)
     w = 0.36
     ax.bar(x - w / 2, b_m, width=w, color="#1B7A43", edgecolor="#222222", label="Deflection |η_WEP|")
-    ax.bar([0 + w / 2, 1 + w / 2, 3 + w / 2], [s_m[0], s_m[1], s_m[3]], width=w, color="#2E86C1", edgecolor="#222222", label="Shapiro |η_WEP|")
-    ax.axhline(s["eta_bare_analytic_pred"]["mean"], color="#C0392B", ls="--", lw=1.3,
-               label=f"Mod-115 Part 3A analytic bare-mass ({s['eta_bare_analytic_pred']['mean']:.3f})")
+    ax.bar([0 + w / 2, 1 + w / 2, 3 + w / 2, 4 + w / 2], [s_m[0], s_m[1], s_m[3], s_m[4]], width=w, color="#2E86C1", edgecolor="#222222", label="Shapiro |η_WEP|")
+    ax.axhline(s["eta_bare_analytic_pred"]["mean"], color="#C0392B", ls="--", lw=1.2,
+               label=f"Mod-115 Part 3A metric-mass ({s['eta_bare_analytic_pred']['mean']:.3f})")
     for i, v in enumerate(b_m):
-        ax.text(i - w / 2, v + 0.008, f"{v:.3f}", ha="center", va="bottom", fontsize=7.6, fontweight="bold")
-    for idx_i, v in [(0, s_m[0]), (1, s_m[1]), (3, s_m[3])]:
-        ax.text(idx_i + w / 2, v + 0.008, f"{v:.3f}", ha="center", va="bottom", fontsize=7.6, fontweight="bold", color="#1B4F72")
-    ax.set_xticks(x); ax.set_xticklabels(cats, fontsize=7.8)
+        ax.text(i - w / 2, v + 0.015, f"{v:.3f}", ha="center", va="bottom", fontsize=7.0, fontweight="bold")
+    for idx_i, v in [(0, s_m[0]), (1, s_m[1]), (3, s_m[3]), (4, s_m[4])]:
+        ax.text(idx_i + w / 2, v + 0.015, f"{v:.3f}", ha="center", va="bottom", fontsize=7.0, fontweight="bold", color="#1B4F72")
+    ax.set_xticks(x); ax.set_xticklabels(cats, fontsize=7.5)
     ax.set_ylim(0.0, max(max(b_m), max(s_m), s["eta_bare_analytic_pred"]["mean"]) * 1.25)
-    ax.set_ylabel("Eötvös composition violation |η_WEP|")
-    ax.set_title("A. Living Diffusive-Flux Optical WEP vs. Bare-Mass Violation", fontweight="bold")
-    ax.legend(loc="upper left", fontsize=7.4, frameon=True, facecolor="white")
+    ax.set_ylabel("Composition contrast |η_WEP|")
+    ax.set_title("A. Finite-Packet Optical vs. Const-Mass vs. Metric-Mass", fontweight="bold")
+    ax.legend(loc="upper left", fontsize=7.1, frameon=True, facecolor="white")
     ax.grid(axis="y", alpha=0.25)
 
-    # Panel B: Thermal-Bath WEP Invariance (Warm/Stiff across compositions vs Frozen Null)
+    # Panel B: Living Thermal Amplification vs. End-to-End Executed Frozen-Bath Optical Wavepackets
     ax = axes[0, 1]
-    t_labs = ["Mod-109\nA_flux (Live)", "Warm/Stiff\nopt_ref Bend", "Warm/Stiff\nopt_freq Bend", "Executed\nFrozen Null"]
-    t_v = [s["A_flux_liv"]["mean"], s["warm_over_stiff_ref_bend"]["mean"], s["warm_over_stiff_freq_bend"]["mean"], 1.0]
+    t_labs = ["Mod-109\nA_flux (Live)", "Warm/Stiff\nopt_ref", "Warm/Stiff\nopt_freq", "Exec Froz\nopt_ref", "Exec Froz\nopt_freq"]
+    t_v = [s["A_flux_liv"]["mean"], s["warm_over_stiff_ref_bend"]["mean"], s["warm_over_stiff_freq_bend"]["mean"],
+           s["froz_warm_over_stiff_ref_bend"]["mean"], s["froz_warm_over_stiff_freq_bend"]["mean"]]
     t_e = [s["A_flux_liv"]["ci95_hi"] - s["A_flux_liv"]["mean"],
            s["warm_over_stiff_ref_bend"]["ci95_hi"] - s["warm_over_stiff_ref_bend"]["mean"],
-           s["warm_over_stiff_freq_bend"]["ci95_hi"] - s["warm_over_stiff_freq_bend"]["mean"], 0.0]
-    xt = np.arange(4)
-    ax.bar(xt, t_v, yerr=t_e, width=0.52, color=["#C0392B", "#1B7A43", "#2E86C1", "#95A5A6"], edgecolor="#222222", capsize=4)
+           s["warm_over_stiff_freq_bend"]["ci95_hi"] - s["warm_over_stiff_freq_bend"]["mean"],
+           s["froz_warm_over_stiff_ref_bend"]["ci95_hi"] - s["froz_warm_over_stiff_ref_bend"]["mean"],
+           s["froz_warm_over_stiff_freq_bend"]["ci95_hi"] - s["froz_warm_over_stiff_freq_bend"]["mean"]]
+    xt = np.arange(5)
+    ax.bar(xt, t_v, yerr=t_e, width=0.52, color=["#C0392B", "#1B7A43", "#2E86C1", "#95A5A6", "#7F8C8D"], edgecolor="#222222", capsize=3.5)
     ax.axhline(1.0, color="#222222", ls="--", lw=1.1, label="Exact Frozen-Bath null (1.000×)")
     for i, v in enumerate(t_v):
-        ax.text(i, v + t_e[i] + 0.02, f"{v:.3f}×", ha="center", va="bottom", fontsize=8.3, fontweight="bold")
-    ax.set_xticks(xt); ax.set_xticklabels(t_labs, fontsize=8.0)
-    ax.set_ylim(0.85, 1.85)
+        ax.text(i, v + t_e[i] + 0.02, f"{v:.3f}×", ha="center", va="bottom", fontsize=7.6, fontweight="bold")
+    ax.set_xticks(xt); ax.set_xticklabels(t_labs, fontsize=7.5)
+    ax.set_ylim(0.85, max(max(t_v) + 0.22, 1.85))
     ax.set_ylabel("Warm / Stiff dimensionless ratio")
-    ax.set_title("B. Living Thermal Bath Preserves Composition Universality", fontweight="bold")
-    ax.legend(loc="upper right", fontsize=7.7, frameon=True, facecolor="white")
+    ax.set_title(f"B. Living Thermal Bath (Δ={s['warm_amp_diff_freq_minus_ref']['mean']:+.4f}) vs. Exec Frozen Null", fontweight="bold")
+    ax.legend(loc="upper right", fontsize=7.4, frameon=True, facecolor="white")
     ax.grid(axis="y", alpha=0.25)
 
-    # Panel C: 4-Volume 4D CDT Route-#2 FSS (32k -> 64k -> 128k -> 256k) a/l_Pl vs N_4
+    # Panel C: 4-Volume 4D CDT Route-#2 FSS (32k -> 64k -> 128k -> 256k, T=120 fixed at 256k)
     ax = axes[1, 0]
     colors_p = {"P0_origin": "#2C3E50", "P2_372_018": "#2E86C1", "P3_385_015": "#1B7A43"}
     for pid, f in cdt["fss_4vol_32k_to_256k"].items():
         n4v = np.array(f["N4_vec"], dtype=np.float64) / 1000.0
         a2v = np.array(f["a_lPl_2d_vec"], dtype=np.float64)
         sev = np.array(f["a_lPl_2d_se_vec"], dtype=np.float64)
-        lbl = f"{pid} (α={f['pow_alpha_FSS']:.2f}, ΔAIC={f['delta_AIC_pow_minus_const']:+.1f})"
+        lbl = f"{pid} (α={f['pow_alpha_FSS']:.2f}, χ²/2={f['chi2_pow_per_df']:.1f}, ΔAIC={f['delta_AIC_pow_minus_const']:+.1f})"
         ax.errorbar(n4v, a2v, yerr=sev, fmt="o-", color=colors_p.get(pid, "#555555"), lw=1.9, capsize=3.5, label=lbl)
     ax.axhline(1.0, color="#C0392B", ls=":", lw=1.2, label="Planck spacing a/ℓ_Pl = 1")
     ax.set_xscale("log")
-    ax.set_xticks([32, 64, 128, 256]); ax.set_xticklabels(["32k", "64k", "128k", "256k"])
-    ax.set_xlabel("4D CDT volume N_4 (log scale)")
-    ax.set_ylabel("Emergent lattice spacing a / ℓ_Pl (Method A)")
+    ax.set_xticks([32, 64, 128, 256]); ax.set_xticklabels(["32k\n(T=80)", "64k\n(T=100)", "128k\n(T=120)", "256k\n(T=120)"])
+    ax.set_xlabel("4D CDT volume N_4 (log scale; T fixed at 120 for 128k→256k)")
+    ax.set_ylabel("Emergent lattice spacing a / ℓ_Pl (conservative JK SE)")
     ax.set_title("C. Target 3C-2: 4-Volume 4D CDT Route-#2 FSS (32k → 256k)", fontweight="bold")
-    ax.legend(loc="upper right", fontsize=7.2, frameon=True, facecolor="white")
+    ax.legend(loc="upper right", fontsize=6.7, frameon=True, facecolor="white")
     ax.grid(True, which="both", alpha=0.25)
 
-    # Panel D: 4D CDT Binder Cumulant B4(N32/N41) & Susceptibility Scaling Across 32k -> 256k
+    # Panel D: 4D CDT Binder Cumulant B4(N32/N41) & Equilibration / Variance Decomposition
     ax = axes[1, 1]
     for pid, f in cdt["fss_4vol_32k_to_256k"].items():
         n4v = np.array(f["N4_vec"], dtype=np.float64) / 1000.0
         b4v = np.array(f["B4_N32_N41_vec"], dtype=np.float64)
-        ax.plot(n4v, b4v, "s-", color=colors_p.get(pid, "#555555"), lw=1.8, label=f"{pid} (γ/4ν={f['chi_N32_exp_gamma_over_nud']:.2f})")
+        ax.plot(
+            n4v, b4v, "s-", color=colors_p.get(pid, "#555555"), lw=1.8,
+            label=f"{pid} (btwχ={f['between_replica_chi_frac_256k']*100:.0f}%, dr={f['max_abs_replica_r32_drift_256k']:.3f})",
+        )
     ax.axhline(2.0 / 3.0, color="#1B7A43", ls="--", lw=1.2, label="Gaussian / 2nd-order B_4 = 2/3")
     ax.set_xscale("log")
     ax.set_xticks([32, 64, 128, 256]); ax.set_xticklabels(["32k", "64k", "128k", "256k"])
     ax.set_xlabel("4D CDT volume N_4 (log scale)")
     ax.set_ylabel("Binder cumulant B_4 (N_32 / N_41)")
     ax.set_ylim(0.58, 0.70)
-    ax.set_title("D. 4D CDT Binder B_4 & Living 256k Droplet Check", fontweight="bold")
-    ax.legend(loc="lower left", fontsize=7.4, frameon=True, facecolor="white")
+    ax.set_title("D. 4D CDT Binder B_4, Replica Equilibration & Living 256k Droplet", fontweight="bold")
+    ax.legend(loc="lower left", fontsize=6.9, frameon=True, facecolor="white")
     ax.grid(True, which="both", alpha=0.25)
     liv = cdt["living_256k_droplet"]
-    note_d = (f"256k FSS Verdict:\n{cdt['verdict_tag_256k']}\n"
+    note_d = (f"256k Strict FSS Verdict:\n{cdt['verdict_tag_256k']}\n"
               f"Living 256k dK/dt≠0 droplet:\n"
               f"N4={liv.get('N4_final')}, R²={liv.get('R2_cos3_final', 0):.3f}, {liv.get('final_phase')}\n"
               f"All mod-50 checks: {cdt['all_mod50_ok']}")
-    ax.text(0.98, 0.04, note_d, transform=ax.transAxes, ha="right", va="bottom", fontsize=7.0,
-            bbox=dict(boxstyle="round,pad=0.32", facecolor="#F8F9FA", edgecolor="#BBBBBB"))
+    ax.text(0.98, 0.04, note_d, transform=ax.transAxes, ha="right", va="bottom", fontsize=6.7,
+            bbox=dict(boxstyle="round,pad=0.30", facecolor="#F8F9FA", edgecolor="#BBBBBB"))
 
     fig.suptitle(
-        "EXP-LP-115C (Module 115 Part 3): Living Diffusive-Flux Optical WEP & Target 3C-2 256k 4D CDT FSS",
-        fontsize=11.4, fontweight="bold", y=0.985,
+        "EXP-LP-115C R2 (Module 115 R2 Part 3): Optical vs. Mass Contrast & Target 3C-2 256k 4D CDT FSS",
+        fontsize=11.0, fontweight="bold", y=0.985,
     )
     fig.tight_layout(rect=(0, 0, 1, 0.96))
     fig.savefig(FIGURE_PNG, dpi=300, facecolor="white")
@@ -749,11 +1001,11 @@ def main() -> None:
     payload["adjudication"] = adjudicate(payload)
     adj = payload["adjudication"]
     s = adj["summary"]
-    print(f"\n[EXP-LP-115C] DONE in {payload['total_elapsed_s']}s | all_passed={adj['all_passed']}", flush=True)
-    print(f"  WEP Bend eta: freq={s['eta_freq_bend']['mean']:+.4f}, broad={s['eta_broad_bend']['mean']:+.4f}, warm_freq={s['eta_warm_freq_bend']['mean']:+.4f} vs bare_mass={s['eta_mass_bend']['mean']:+.4f} (pred={s['eta_bare_analytic_pred']['mean']:+.4f})")
-    print(f"  WEP Shap eta: freq={s['eta_freq_shap']['mean']:+.4f}, broad={s['eta_broad_shap']['mean']:+.4f} vs bare_mass={s['eta_mass_shap']['mean']:+.4f}")
-    print(f"  Thermal WEP (W/S): ref={s['warm_over_stiff_ref_bend']['mean']:.3f}x, freq={s['warm_over_stiff_freq_bend']['mean']:.3f}x, A_flux={s['A_flux_liv']['mean']:.3f}x, froz_dev={s['max_froz_dev']:.2e}")
-    print(f"  4D CDT 256k FSS Verdict: {cdt_256k['verdict_tag_256k']} | contracting={cdt_256k['contracting_points_256k']} | mod50_ok={cdt_256k['all_mod50_ok']}")
+    print(f"\n[EXP-LP-115C R2] DONE in {payload['total_elapsed_s']}s | all_passed={adj['all_passed']}", flush=True)
+    print(f"  WEP Bend eta: freq={s['eta_freq_bend']['mean']:+.4f}, broad={s['eta_broad_bend']['mean']:+.4f}, warm_freq={s['eta_warm_freq_bend']['mean']:+.4f}, const_mass={s['eta_const_mass_bend']['mean']:+.4f} vs metric_mass={s['eta_metric_mass_bend']['mean']:+.4f} (pred={s['eta_bare_analytic_pred']['mean']:+.4f})")
+    print(f"  WEP Shap eta: freq={s['eta_freq_shap']['mean']:+.4f}, broad={s['eta_broad_shap']['mean']:+.4f}, const_mass={s['eta_const_mass_shap']['mean']:+.4f} vs metric_mass={s['eta_metric_mass_shap']['mean']:+.4f}")
+    print(f"  Thermal WEP (W/S): ref={s['warm_over_stiff_ref_bend']['mean']:.3f}x, freq={s['warm_over_stiff_freq_bend']['mean']:.3f}x (diff={s['warm_amp_diff_freq_minus_ref']['mean']:+.4f}), exec_froz_dev={s['max_froz_pkt_dev']:.2e}")
+    print(f"  4D CDT 256k FSS Verdict: {cdt_256k['verdict_tag_256k']} | contracting={cdt_256k['contracting_points_256k']} | mod50_ok={cdt_256k['all_mod50_ok']} | all_cds={s['cdt_256k_all_cds']} | all_equil={s['cdt_256k_all_equilibrated']}")
     print(f"  Gates: {adj['gates']}")
     print(f"  Holm p: {adj['p_holm_recomputed']}")
 

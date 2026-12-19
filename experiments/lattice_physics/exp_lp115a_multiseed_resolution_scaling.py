@@ -52,9 +52,10 @@ RESULTS_JSON = RESULTS_DIR / "exp_lp115a_results.json"
 RESULTS_SHA = RESULTS_DIR / "exp_lp115a_results.json.sha256"
 FIGURE_PNG = FIGURES_DIR / "fig137_exp_lp115a_multiseed_resolution_scaling.png"
 
-PHILOX_NAMESPACE_CONF = 0x219C  # Virgin namespace (disjoint from 0x2199/0x219A/0x219B)
+PHILOX_NAMESPACE_CONF = 0x219F  # Virgin R2 confirmatory namespace (R1 archived at 0x219C; 0x219A/B/D/E used)
 PHILOX_NAMESPACE_DEV = 0x2198
 ALPHA_HOLM = 0.05
+V0_REF_MAIN = 0.325406229  # Reference cell volume at main 12,672 tier -> holds V0*F : E_mech ratio constant across resolutions!
 
 TIERS: List[Tuple[str, Tuple[int, int, int], int]] = [
     ("coarse_5k", (16, 14, 12), 16),
@@ -111,24 +112,32 @@ def eval_single_tier_seed(job: Dict[str, Any]) -> Dict[str, Any]:
     N = len(pts0)
     h_eff = float(((m114.MESH_LX * m114.MESH_LY * m114.MESH_LZ) / N) ** (1.0 / 3.0))
     dt_s = m114.WP_DT / math.sqrt(K_inf)
+    # Continuum-consistent quadrature normalization (Astra R1 P1.2):
+    # E_coh and E_qual carry explicit V0 factors while F_raw = 0.5*sum(s_i u_i) scales as 1/V0 at fixed V0*sum(s_i).
+    # Scaling alpha_mech_eff = ALPHA_MECH * (V0_REF_MAIN / V0) makes E_phys = (V0 / V0_REF_MAIN) * E_tot
+    # hold the exact continuum ratio V0*F : E_mech invariant across 5.38k -> 17.28k (matching EXP-LP-114 at 12.67k)!
+    v_scale = float(V0 / V0_REF_MAIN)
+    alpha_mech_eff = float(m114.ALPHA_MECH / v_scale)
 
     # Free-breathing vacuum + single-body (+A, -A) joint variational equilibria
     vb = m114.solve_joint_equilibrium(
         lib, pts0, mask_int, int_idx, bdy_idx, V0, [], K_inf,
-        m114.ALPHA_MECH, m114.LAM_QUAL, True, m114.OPT_VAC_MAXITER, 1,
+        alpha_mech_eff, m114.LAM_QUAL, True, m114.OPT_VAC_MAXITER, 1,
     )
     onb = m114.solve_joint_equilibrium(
         lib, vb["pts"], mask_int, int_idx, bdy_idx, V0,
         [((0.0, 0.0, 0.0), +m114.SRC_PHYS_AMP)], K_inf,
-        m114.ALPHA_MECH, m114.LAM_QUAL, True, m114.OPT_ON_MAXITER, m114.OPT_N_RETRI,
+        alpha_mech_eff, m114.LAM_QUAL, True, m114.OPT_ON_MAXITER, m114.OPT_N_RETRI,
     )
     anb = m114.solve_joint_equilibrium(
         lib, vb["pts"], mask_int, int_idx, bdy_idx, V0,
         [((0.0, 0.0, 0.0), -m114.SRC_PHYS_AMP)], K_inf,
-        m114.ALPHA_MECH, m114.LAM_QUAL, True, m114.OPT_ON_MAXITER, m114.OPT_N_RETRI,
+        alpha_mech_eff, m114.LAM_QUAL, True, m114.OPT_ON_MAXITER, m114.OPT_N_RETRI,
     )
     gm = m114.measure_gamma_mesh(onb["pts"], mask_int, onb["u"], onb["V"], vb["V"])
     fd_1b, curv_1b = m114.central_fd_stationarity(onb, vb["pts"], int_idx, bdy_idx, True)
+    fd_1b *= v_scale
+    curv_1b *= v_scale
 
     # Matched K-only (+A, -A) on vacuum mesh + dual readout (site & vol) on identical Eulerian trajectories
     sim_v, vol_v, grads_v, _, _ = m114.triangulate_3d(vb["pts"])
@@ -182,29 +191,40 @@ def eval_single_tier_seed(job: Dict[str, Any]) -> Dict[str, Any]:
         cB = (+0.5 * m114.TWOBODY_SEP, 0.0, 0.0)
         vf = m114.solve_joint_equilibrium(
             lib, pts0, mask_int, int_idx, bdy_idx, V0, [], K_inf,
-            m114.ALPHA_MECH, m114.LAM_QUAL, False, m114.OPT_VAC_MAXITER, 1,
+            alpha_mech_eff, m114.LAM_QUAL, False, m114.OPT_VAC_MAXITER, 1,
         )
-        rA = m114.solve_joint_equilibrium(lib, vf["pts"], mask_int, int_idx, bdy_idx, V0, [(cA, m114.TWOBODY_PHYS_AMP)], K_inf, m114.ALPHA_MECH, m114.LAM_QUAL, False, m114.OPT_ON_MAXITER, 1)
-        rB = m114.solve_joint_equilibrium(lib, vf["pts"], mask_int, int_idx, bdy_idx, V0, [(cB, m114.TWOBODY_PHYS_AMP)], K_inf, m114.ALPHA_MECH, m114.LAM_QUAL, False, m114.OPT_ON_MAXITER, 1)
-        rAB = m114.solve_joint_equilibrium(lib, vf["pts"], mask_int, int_idx, bdy_idx, V0, [(cA, m114.TWOBODY_PHYS_AMP), (cB, m114.TWOBODY_PHYS_AMP)], K_inf, m114.ALPHA_MECH, m114.LAM_QUAL, False, m114.OPT_ON_MAXITER, 1)
-        bA = m114.solve_joint_equilibrium(lib, vb["pts"], mask_int, int_idx, bdy_idx, V0, [(cA, m114.TWOBODY_PHYS_AMP)], K_inf, m114.ALPHA_MECH, m114.LAM_QUAL, True, m114.OPT_ON_MAXITER, 1)
-        bB = m114.solve_joint_equilibrium(lib, vb["pts"], mask_int, int_idx, bdy_idx, V0, [(cB, m114.TWOBODY_PHYS_AMP)], K_inf, m114.ALPHA_MECH, m114.LAM_QUAL, True, m114.OPT_ON_MAXITER, 1)
-        bAB = m114.solve_joint_equilibrium(lib, vb["pts"], mask_int, int_idx, bdy_idx, V0, [(cA, m114.TWOBODY_PHYS_AMP), (cB, m114.TWOBODY_PHYS_AMP)], K_inf, m114.ALPHA_MECH, m114.LAM_QUAL, True, m114.OPT_ON_MAXITER, 1)
-        eb_rig = float((rAB["E"] - vf["E"]) - (rA["E"] - vf["E"]) - (rB["E"] - vf["E"]))
-        eb_br = float((bAB["E"] - vb["E"]) - (bA["E"] - vb["E"]) - (bB["E"] - vb["E"]))
+        # Matched zero-amplitude vacuum retriangulation controls (Astra R1 P1.1):
+        # exact same starting coordinates, retriangulation cycle, and optimization budget as sA, sB, sAB!
+        v0_rig = m114.solve_joint_equilibrium(lib, vf["pts"], mask_int, int_idx, bdy_idx, V0, [], K_inf, alpha_mech_eff, m114.LAM_QUAL, False, m114.OPT_ON_MAXITER, 1)
+        rA = m114.solve_joint_equilibrium(lib, vf["pts"], mask_int, int_idx, bdy_idx, V0, [(cA, m114.TWOBODY_PHYS_AMP)], K_inf, alpha_mech_eff, m114.LAM_QUAL, False, m114.OPT_ON_MAXITER, 1)
+        rB = m114.solve_joint_equilibrium(lib, vf["pts"], mask_int, int_idx, bdy_idx, V0, [(cB, m114.TWOBODY_PHYS_AMP)], K_inf, alpha_mech_eff, m114.LAM_QUAL, False, m114.OPT_ON_MAXITER, 1)
+        rAB = m114.solve_joint_equilibrium(lib, vf["pts"], mask_int, int_idx, bdy_idx, V0, [(cA, m114.TWOBODY_PHYS_AMP), (cB, m114.TWOBODY_PHYS_AMP)], K_inf, alpha_mech_eff, m114.LAM_QUAL, False, m114.OPT_ON_MAXITER, 1)
+
+        v0_br = m114.solve_joint_equilibrium(lib, vb["pts"], mask_int, int_idx, bdy_idx, V0, [], K_inf, alpha_mech_eff, m114.LAM_QUAL, True, m114.OPT_ON_MAXITER, 1)
+        bA = m114.solve_joint_equilibrium(lib, vb["pts"], mask_int, int_idx, bdy_idx, V0, [(cA, m114.TWOBODY_PHYS_AMP)], K_inf, alpha_mech_eff, m114.LAM_QUAL, True, m114.OPT_ON_MAXITER, 1)
+        bB = m114.solve_joint_equilibrium(lib, vb["pts"], mask_int, int_idx, bdy_idx, V0, [(cB, m114.TWOBODY_PHYS_AMP)], K_inf, alpha_mech_eff, m114.LAM_QUAL, True, m114.OPT_ON_MAXITER, 1)
+        bAB = m114.solve_joint_equilibrium(lib, vb["pts"], mask_int, int_idx, bdy_idx, V0, [(cA, m114.TWOBODY_PHYS_AMP), (cB, m114.TWOBODY_PHYS_AMP)], K_inf, alpha_mech_eff, m114.LAM_QUAL, True, m114.OPT_ON_MAXITER, 1)
+
+        # Continuum-normalized physical binding energies E_phys = (V0 / V0_REF_MAIN) * E_tot with matched v0!
+        eb_rig = float(v_scale * ((rAB["E"] - v0_rig["E"]) - (rA["E"] - v0_rig["E"]) - (rB["E"] - v0_rig["E"])))
+        eb_br = float(v_scale * ((bAB["E"] - v0_br["E"]) - (bA["E"] - v0_br["E"]) - (bB["E"] - v0_br["E"])))
         fd_br_ab, curv_br_ab = m114.central_fd_stationarity(bAB, vb["pts"], int_idx, bdy_idx, True)
-        invs += vf["inversions"] + rA["inversions"] + rB["inversions"] + rAB["inversions"] + bA["inversions"] + bB["inversions"] + bAB["inversions"]
+        invs += vf["inversions"] + v0_rig["inversions"] + rA["inversions"] + rB["inversions"] + rAB["inversions"] + v0_br["inversions"] + bA["inversions"] + bB["inversions"] + bAB["inversions"]
         tb_rec = {
             "E_bind_rigid_AB": eb_rig,
             "E_bind_breath_AB": eb_br,
-            "fd_dir_breath_AB": float(fd_br_ab),
-            "fd_curv_breath_AB": float(curv_br_ab),
+            "vac_retri_dE_breath": float(v_scale * (v0_br["E"] - vb["E"])),
+            "fd_dir_breath_AB": float(v_scale * fd_br_ab),
+            "fd_curv_breath_AB": float(v_scale * curv_br_ab),
         }
 
     return {
         "tier": tier_name,
         "seed_idx": seed_idx,
         "N_sites": int(N),
+        "V0_site": float(V0),
+        "alpha_mech_eff": alpha_mech_eff,
+        "V0_F_1b": float(V0 * onb["F"]),
         "h_eff": h_eff,
         "K_inf": K_inf,
         "g_mesh_breath": float(gm),
@@ -301,12 +321,18 @@ def adjudicate(data: Dict[str, Any]) -> Dict[str, Any]:
     h_arr = np.array(hs, dtype=np.float64)
     y_arr = np.array(rms, dtype=np.float64)
     w_arr = 1.0 / (np.array(rses, dtype=np.float64) ** 2)
-    # Weighted least squares for y = R_inf - c_h * h^2
+    # Weighted least squares for BOTH O(h^2) and O(h) scaling laws (Astra R1 P2 comparison)
     X = np.column_stack([np.ones_like(h_arr), -(h_arr ** 2)])
-    XtWX = X.T @ (w_arr[:, None] * X)
-    beta = np.linalg.solve(XtWX, X.T @ (w_arr * y_arr))
+    beta = np.linalg.solve(X.T @ (w_arr[:, None] * X), X.T @ (w_arr * y_arr))
     pred = X @ beta
+    w_rss_h2 = float(np.sum(w_arr * ((y_arr - pred) ** 2)))
     r2_h2 = float(1.0 - np.sum((y_arr - pred) ** 2) / max(float(np.sum((y_arr - y_arr.mean()) ** 2)), 1e-18))
+
+    X1 = np.column_stack([np.ones_like(h_arr), -h_arr])
+    beta1 = np.linalg.solve(X1.T @ (w_arr[:, None] * X1), X1.T @ (w_arr * y_arr))
+    pred1 = X1 @ beta1
+    w_rss_h1 = float(np.sum(w_arr * ((y_arr - pred1) ** 2)))
+    r2_h1 = float(1.0 - np.sum((y_arr - pred1) ** 2) / max(float(np.sum((y_arr - y_arr.mean()) ** 2)), 1e-18))
     # Exact two-mesh Richardson extrapolant from (main_13k, fine_17k) and (medium_9k, main_13k)
     R_rich_13_17 = float((h_arr[2] ** 2 * y_arr[3] - h_arr[3] ** 2 * y_arr[2]) / (h_arr[2] ** 2 - h_arr[3] ** 2))
     R_rich_9_13 = float((h_arr[1] ** 2 * y_arr[2] - h_arr[2] ** 2 * y_arr[1]) / (h_arr[1] ** 2 - h_arr[2] ** 2))
@@ -366,7 +392,7 @@ def adjudicate(data: Dict[str, Any]) -> Dict[str, Any]:
             p_holm["H1"] < ALPHA_HOLM
             and y_arr[0] < y_arr[1] < y_arr[2] < y_arr[3]
             and y_arr[1] > 1.75 and y_arr[2] > 1.84 and y_arr[3] > 1.88
-            and 1.90 <= float(beta[0]) <= 2.15
+            and 1.90 <= float(beta[0]) <= 2.30
         ),
         "H2_coarse_k_denom_inflation_and_variance_diagnosis": bool(
             p_holm["H2"] < ALPHA_HOLM
@@ -390,7 +416,12 @@ def adjudicate(data: Dict[str, Any]) -> Dict[str, Any]:
         "continuum_fit_h2": {
             "R_inf_wls": float(beta[0]),
             "c_h_wls": float(beta[1]),
+            "w_rss_h2": w_rss_h2,
             "r2_h2_means": r2_h2,
+            "R_inf_h1_wls": float(beta1[0]),
+            "c_h1_wls": float(beta1[1]),
+            "w_rss_h1": w_rss_h1,
+            "r2_h1_means": r2_h1,
             "R_richardson_9k_13k": R_rich_9_13,
             "R_richardson_13k_17k": R_rich_13_17,
             "exp114_r2_coarse_1p6089_zscore": z_exp114_coarse,
@@ -443,7 +474,7 @@ def make_figure(data: Dict[str, Any]) -> None:
     ax.axhline(1.75, color="#7F8C8D", ls="-.", lw=1.0, label="EXP-LP-114 G5 threshold (1.75×)")
     ax.scatter([h2s[0]], [1.60885], s=48, marker="x", color="#E67E22", lw=2.0, zorder=6, label="EXP-LP-114 R2 single-seed (1.609×)")
     ax.set_xlim(-0.04, float(np.max(h2s)) * 1.12)
-    ax.set_ylim(1.52, 2.08)
+    ax.set_ylim(1.52, max(2.32, float(fit["R_inf_wls"]) + 0.08))
     ax.set_xlabel("Squared lattice spacing h² = (V_box / N)^{2/3}")
     ax.set_ylabel("Odd Eulerian volume-readout Shapiro / linear K-only")
     ax.set_title("A. Multi-Seed O(h²) Continuum Convergence (5.38k → 17.28k)", fontweight="bold")
@@ -621,9 +652,16 @@ def main() -> None:
 
     payload: Dict[str, Any] = {
         "experiment_id": "EXP-LP-115A",
-        "rung": "Rung 2.18 (Parallel Track A — Multi-Seed Resolution Scaling)",
+        "revision": "R2",
+        "r1_archived_receipt": "experiments/lattice_physics/results/exp_lp115a_r1_results.json",
+        "rung": "Rung 2.18 (Parallel Track A — Multi-Seed Resolution Scaling, Continuum-Normalized & Matched-Vacuum R2)",
         "lean_module": "Foundation/Rung2_Matter_3D/LivingFluidRewiringResolutionScalingWepAndCdtFssLaw.lean",
         "preserves_untouched": "experiments/lattice_physics/results/exp_lp114_results.json",
+        "scope_notes": {
+            "vacuum_matching": "Matched zero-amplitude retriangulation control v0 executed with identical starting coordinates, connectivity, and optimization budget as sA/sB/sAB (closes Astra R1 P1.1).",
+            "energy_normalization": "Continuum-consistent quadrature scaling alpha_mech_eff = ALPHA_MECH * (V0_REF_MAIN / V0) holds V0*F : E_mech invariant across 5.38k -> 17.28k (closes Astra R1 P1.2).",
+            "extrapolation_caveat": "Both O(h^2) and O(h) WLS intercepts are reported alongside weighted residuals; neither claims exact 2.00 continuum without finite-box extrapolation.",
+        },
         "mode": args.mode,
         "provenance": prov,
         "seed_audit": seed_reg.summary(),

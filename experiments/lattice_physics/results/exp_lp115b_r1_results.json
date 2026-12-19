@@ -1,0 +1,1010 @@
+{
+  "experiment_id": "EXP-LP-115B",
+  "rung": "Rung 2.18 (Parallel Track B \u2014 Autonomous 3D Fluid Topological Rewiring for Raw HOP)",
+  "lean_module": "Foundation/Rung2_Matter_3D/LivingFluidRewiringResolutionScalingWepAndCdtFssLaw.lean",
+  "scope_notes": {
+    "raw_hop_weights": "Strictly unweighted K_ij = 0.5*(K_i + K_j) on actual Delaunay edges; ZERO V^{2/3} edge weighting.",
+    "fluid_rewiring": "Paired common-random-number cohesive thinning + self-consistent living diffusive-flux weighted-Lloyd passes re-solving u(X) directly on each rewired graph.",
+    "single_snap_speckle": "Direct single-snapshot unweighted raw-HOP wavepackets on amorphous graphs include O(1) Rayleigh scattering speckle at weak field |Psi| ~ 0.01; exact Hamiltonian eikonal ray-tracing on the measured raw-HOP speed tensor isolates the coherent continuum optical response."
+  },
+  "mode": "confirmatory",
+  "n_blocks": 16,
+  "provenance": {
+    "git_head": "802b5d6264636fdb389069b45aa6a38e23d1d45e",
+    "git_branch": "exp/rung24b-os-pauli-bridge-removal",
+    "git_dirty": false,
+    "python_version": "3.11.2",
+    "platform": "macOS-15.6.1-arm64-arm-64bit",
+    "script_relpath": "experiments/lattice_physics/exp_lp115b_autonomous_fluid_rewiring_raw_hop.py"
+  },
+  "seed_audit": {
+    "namespace_hex": "0x219d",
+    "namespace_virgin": true,
+    "total_allocs": 144,
+    "unique_keys": 144
+  },
+  "part_g0_mpmath": {
+    "dps": 55,
+    "errors": {
+      "trace_law_th0": 0.0,
+      "trace_law_th1": 1.2744735289059618e-57,
+      "trace_law_th2": 0.0,
+      "raw_hop_iso_doubling": 2.039157646249539e-56,
+      "eikonal_ratio_2": 0.0
+    },
+    "max_err": 2.039157646249539e-56,
+    "passed": true
+  },
+  "blocks": [
+    {
+      "block": 0,
+      "bath": {
+        "K_stiff": 1.9599175627415366,
+        "K_stiff_drift": 2.9478456824617544e-05,
+        "K_warm": 1.536636600026112,
+        "K_warm_drift": 0.007794580070355524,
+        "A_flux_liv": 1.5178895630773912,
+        "A_flux_froz": 1.0
+      },
+      "solid_cage": {
+        "interior_edge_flip_frac": 0.0,
+        "psi_shell": -0.01121269480731522,
+        "dS_rr": -0.00020158109104578413,
+        "dS_tt": -0.03346539348097057,
+        "trace_over_6psi": 0.9978625300254825,
+        "rr_over_tt": 0.006023568530888758,
+        "dc2_rr_over_k": 1.0090676375227106,
+        "dc2_tt_over_k": 2.5104307340718774,
+        "eikonal_bend": 1.0327976971702668,
+        "eikonal_shap": 1.6470126437118409,
+        "direct_pkt_bend": 1.1319602148064174,
+        "direct_pkt_shap": 2.9405026999605846
+      },
+      "autonomous_rewired_fluid": {
+        "n_snaps": 4,
+        "interior_edge_flip_frac": 0.998937005271917,
+        "psi_shell": -0.013418967226479958,
+        "dS_rr": -0.024804580963336105,
+        "dS_tt": -0.029397787197130893,
+        "trace_over_6psi": 1.0383332033758377,
+        "rr_over_2psi": 0.924235842620908,
+        "tt_over_2psi": 1.0953818837533025,
+        "rr_over_tt": 0.843756735736795,
+        "dc2_rr_over_k": 2.112511577871248,
+        "dc2_tt_over_k": 2.356974381272333,
+        "eikonal_bend": 2.406697901231264,
+        "eikonal_shap": 2.5852807284632884,
+        "single_snap_pkt_dth": -0.034659527307818794,
+        "single_snap_pkt_dthk": -0.005895133713248235
+      },
+      "prescribed_isocov_ref": {
+        "direct_pkt_bend": 1.9713129123276754,
+        "direct_pkt_shap": 2.10043487039349
+      },
+      "total_inversions": 0
+    },
+    {
+      "block": 1,
+      "bath": {
+        "K_stiff": 1.9597745764395602,
+        "K_stiff_drift": 0.0003319112909177557,
+        "K_warm": 1.531849861754033,
+        "K_warm_drift": 0.008915670881074386,
+        "A_flux_liv": 1.5267900681110815,
+        "A_flux_froz": 1.0
+      },
+      "solid_cage": {
+        "interior_edge_flip_frac": 0.0,
+        "psi_shell": -0.011213920837770983,
+        "dS_rr": -0.0002016892871297264,
+        "dS_tt": -0.03346899772143086,
+        "trace_over_6psi": 0.9978621765643589,
+        "rr_over_tt": 0.006026152584801808,
+        "dc2_rr_over_k": 1.0090715578860565,
+        "dc2_tt_over_k": 2.5104264636978724,
+        "eikonal_bend": 1.0327938717820067,
+        "eikonal_shap": 1.6470148333341952,
+        "direct_pkt_bend": 1.1344805890834215,
+        "direct_pkt_shap": 2.943622883033788
+      },
+      "autonomous_rewired_fluid": {
+        "n_snaps": 4,
+        "interior_edge_flip_frac": 0.999070063542227,
+        "psi_shell": -0.01423159325765019,
+        "dS_rr": -0.030565355851684614,
+        "dS_tt": -0.03265501727521488,
+        "trace_over_6psi": 1.1227999173666727,
+        "rr_over_2psi": 1.0738557271250784,
+        "tt_over_2psi": 1.1472720124874698,
+        "rr_over_tt": 0.9360079522874325,
+        "dc2_rr_over_k": 2.352347651985211,
+        "dc2_tt_over_k": 2.4937237123152003,
+        "eikonal_bend": 2.29074015939503,
+        "eikonal_shap": 2.77610645201775,
+        "single_snap_pkt_dth": -0.013205589009632493,
+        "single_snap_pkt_dthk": -0.006859852836552771
+      },
+      "prescribed_isocov_ref": {
+        "direct_pkt_bend": 1.960134190209572,
+        "direct_pkt_shap": 2.100033575481806
+      },
+      "total_inversions": 0
+    },
+    {
+      "block": 2,
+      "bath": {
+        "K_stiff": 1.960273769951714,
+        "K_stiff_drift": 0.00016725503999958255,
+        "K_warm": 1.5306230199505975,
+        "K_warm_drift": 0.007161126698927482,
+        "A_flux_liv": 1.529721751743683,
+        "A_flux_froz": 1.0
+      },
+      "solid_cage": {
+        "interior_edge_flip_frac": 0.0,
+        "psi_shell": -0.011209650895871968,
+        "dS_rr": -0.000201296256166154,
+        "dS_tt": -0.03345643785494707,
+        "trace_over_6psi": 0.9978629514498015,
+        "rr_over_tt": 0.006016667316433663,
+        "dc2_rr_over_k": 1.0090573927801099,
+        "dc2_tt_over_k": 2.5104349842435005,
+        "eikonal_bend": 1.032795352431736,
+        "eikonal_shap": 1.647003446286073,
+        "direct_pkt_bend": 1.1320518677423057,
+        "direct_pkt_shap": 2.945203141798631
+      },
+      "autonomous_rewired_fluid": {
+        "n_snaps": 4,
+        "interior_edge_flip_frac": 0.9989602673035604,
+        "psi_shell": -0.01285693138958401,
+        "dS_rr": -0.022860776117048644,
+        "dS_tt": -0.026537622753871077,
+        "trace_over_6psi": 0.9843720263129823,
+        "rr_over_2psi": 0.8890448048734712,
+        "tt_over_2psi": 1.032035637032738,
+        "rr_over_tt": 0.8614477765802859,
+        "dc2_rr_over_k": 2.015562168595129,
+        "dc2_tt_over_k": 2.2182472053269495,
+        "eikonal_bend": 2.645074398835687,
+        "eikonal_shap": 2.5865125626922763,
+        "single_snap_pkt_dth": -0.018963016744554168,
+        "single_snap_pkt_dthk": -0.00482881401367774
+      },
+      "prescribed_isocov_ref": {
+        "direct_pkt_bend": 1.9634034183079088,
+        "direct_pkt_shap": 2.1022335970495765
+      },
+      "total_inversions": 0
+    },
+    {
+      "block": 3,
+      "bath": {
+        "K_stiff": 1.9604355005640282,
+        "K_stiff_drift": 0.0011190097375948969,
+        "K_warm": 1.525987880228174,
+        "K_warm_drift": 0.007436044086939031,
+        "A_flux_liv": 1.5388255878436252,
+        "A_flux_froz": 1.0
+      },
+      "solid_cage": {
+        "interior_edge_flip_frac": 0.0,
+        "psi_shell": -0.011208269077331239,
+        "dS_rr": -0.00020116272958115266,
+        "dS_tt": -0.033452368330090104,
+        "trace_over_6psi": 0.9978629606225767,
+        "rr_over_tt": 0.006013407708422503,
+        "dc2_rr_over_k": 1.0090528044345446,
+        "dc2_tt_over_k": 2.510439726256277,
+        "eikonal_bend": 1.03280005093541,
+        "eikonal_shap": 1.6470013618891497,
+        "direct_pkt_bend": 1.130105881486846,
+        "direct_pkt_shap": 2.941506886576419
+      },
+      "autonomous_rewired_fluid": {
+        "n_snaps": 4,
+        "interior_edge_flip_frac": 0.9990155232759685,
+        "psi_shell": -0.012187756270207855,
+        "dS_rr": -0.019328254065487813,
+        "dS_tt": -0.02665829464974301,
+        "trace_over_6psi": 0.9934128666289631,
+        "rr_over_2psi": 0.7929373396124774,
+        "tt_over_2psi": 1.093650630137206,
+        "rr_over_tt": 0.7250371533302166,
+        "dc2_rr_over_k": 1.8440164409685613,
+        "dc2_tt_over_k": 2.219288852671218,
+        "eikonal_bend": 1.9477780398699036,
+        "eikonal_shap": 2.3094024359694063,
+        "single_snap_pkt_dth": 0.04609951605698556,
+        "single_snap_pkt_dthk": 0.00418726111673734
+      },
+      "prescribed_isocov_ref": {
+        "direct_pkt_bend": 1.971195448712582,
+        "direct_pkt_shap": 2.108148241719696
+      },
+      "total_inversions": 0
+    },
+    {
+      "block": 4,
+      "bath": {
+        "K_stiff": 1.9609483356677684,
+        "K_stiff_drift": 0.0007598300700068433,
+        "K_warm": 1.5296034190126506,
+        "K_warm_drift": 0.007715923911015731,
+        "A_flux_liv": 1.5324723483057137,
+        "A_flux_froz": 1.0
+      },
+      "solid_cage": {
+        "interior_edge_flip_frac": 0.0,
+        "psi_shell": -0.011203893988056782,
+        "dS_rr": -0.0002007324003015331,
+        "dS_tt": -0.03343950263118288,
+        "trace_over_6psi": 0.9978634472112032,
+        "rr_over_tt": 0.006002852450154174,
+        "dc2_rr_over_k": 1.0090370159358726,
+        "dc2_tt_over_k": 2.51044691885973,
+        "eikonal_bend": 1.0327990576581803,
+        "eikonal_shap": 1.6469881147419243,
+        "direct_pkt_bend": 1.128660804366785,
+        "direct_pkt_shap": 2.94093746182506
+      },
+      "autonomous_rewired_fluid": {
+        "n_snaps": 4,
+        "interior_edge_flip_frac": 0.9990277902852349,
+        "psi_shell": -0.012895550101267493,
+        "dS_rr": -0.02499237636542229,
+        "dS_tt": -0.026436617083223615,
+        "trace_over_6psi": 1.0063627882021124,
+        "rr_over_2psi": 0.9690310288882445,
+        "tt_over_2psi": 1.0250286678590463,
+        "rr_over_tt": 0.9453696850374315,
+        "dc2_rr_over_k": 2.1158928974007543,
+        "dc2_tt_over_k": 2.221619976173131,
+        "eikonal_bend": 2.0639617452297903,
+        "eikonal_shap": 2.3597325231390345,
+        "single_snap_pkt_dth": -0.0179155098215531,
+        "single_snap_pkt_dthk": 0.005833513769187865
+      },
+      "prescribed_isocov_ref": {
+        "direct_pkt_bend": 1.9645504967063274,
+        "direct_pkt_shap": 2.0970721722738364
+      },
+      "total_inversions": 0
+    },
+    {
+      "block": 5,
+      "bath": {
+        "K_stiff": 1.9602220145667308,
+        "K_stiff_drift": 0.0008882693322013343,
+        "K_warm": 1.5277118526420062,
+        "K_warm_drift": 0.01244381058593966,
+        "A_flux_liv": 1.5352455697399194,
+        "A_flux_froz": 1.0
+      },
+      "solid_cage": {
+        "interior_edge_flip_frac": 0.0,
+        "psi_shell": -0.011210090022620089,
+        "dS_rr": -0.00020132594806778235,
+        "dS_tt": -0.03345773428709462,
+        "trace_over_6psi": 0.9978628537152178,
+        "rr_over_tt": 0.006017321625554249,
+        "dc2_rr_over_k": 1.0090580527609854,
+        "dc2_tt_over_k": 2.5104349440916276,
+        "eikonal_bend": 1.0327944867960352,
+        "eikonal_shap": 1.6470038645038034,
+        "direct_pkt_bend": 1.1287835085088034,
+        "direct_pkt_shap": 2.9376160874959587
+      },
+      "autonomous_rewired_fluid": {
+        "n_snaps": 4,
+        "interior_edge_flip_frac": 0.9989627054964384,
+        "psi_shell": -0.01210163800737655,
+        "dS_rr": -0.022714039346204782,
+        "dS_tt": -0.025297898245141382,
+        "trace_over_6psi": 1.009640675526756,
+        "rr_over_2psi": 0.9384696242095262,
+        "tt_over_2psi": 1.0452262011853708,
+        "rr_over_tt": 0.897862704881705,
+        "dc2_rr_over_k": 2.0168662875530368,
+        "dc2_tt_over_k": 2.169807517573179,
+        "eikonal_bend": 1.9405555792202094,
+        "eikonal_shap": 2.3847104237673102,
+        "single_snap_pkt_dth": -0.02508403578552751,
+        "single_snap_pkt_dthk": -0.004215434684404412
+      },
+      "prescribed_isocov_ref": {
+        "direct_pkt_bend": 1.9638726039010421,
+        "direct_pkt_shap": 2.1000544861661203
+      },
+      "total_inversions": 0
+    },
+    {
+      "block": 6,
+      "bath": {
+        "K_stiff": 1.960065267306027,
+        "K_stiff_drift": 0.00019783213229322797,
+        "K_warm": 1.5274156101235525,
+        "K_warm_drift": 0.007561988315019027,
+        "A_flux_liv": 1.5356299416490888,
+        "A_flux_froz": 1.0
+      },
+      "solid_cage": {
+        "interior_edge_flip_frac": 0.0,
+        "psi_shell": -0.011211438144159766,
+        "dS_rr": -0.0002014594735679136,
+        "dS_tt": -0.03346171020148061,
+        "trace_over_6psi": 0.9978630605253148,
+        "rr_over_tt": 0.0060205970452460456,
+        "dc2_rr_over_k": 1.0090630205358233,
+        "dc2_tt_over_k": 2.5104351294706326,
+        "eikonal_bend": 1.032796478011799,
+        "eikonal_shap": 1.6470096361454665,
+        "direct_pkt_bend": 1.147704823978645,
+        "direct_pkt_shap": 2.9371982878970324
+      },
+      "autonomous_rewired_fluid": {
+        "n_snaps": 4,
+        "interior_edge_flip_frac": 0.9989795349430748,
+        "psi_shell": -0.012511624626879556,
+        "dS_rr": -0.02053241700427176,
+        "dS_tt": -0.028818078437433895,
+        "trace_over_6psi": 1.0412792930611212,
+        "rr_over_2psi": 0.8205336084076804,
+        "tt_over_2psi": 1.1516521353878415,
+        "rr_over_tt": 0.7124839030766434,
+        "dc2_rr_over_k": 1.9138285308181453,
+        "dc2_tt_over_k": 2.3244996308181105,
+        "eikonal_bend": 2.0623577847032784,
+        "eikonal_shap": 2.346225433117476,
+        "single_snap_pkt_dth": -0.007094502071920333,
+        "single_snap_pkt_dthk": -0.009645810288635731
+      },
+      "prescribed_isocov_ref": {
+        "direct_pkt_bend": 1.994188804040361,
+        "direct_pkt_shap": 2.1082924873353583
+      },
+      "total_inversions": 0
+    },
+    {
+      "block": 7,
+      "bath": {
+        "K_stiff": 1.9593552141673818,
+        "K_stiff_drift": 2.3605410575235745e-05,
+        "K_warm": 1.5307626155313496,
+        "K_warm_drift": 0.00564308190635498,
+        "A_flux_liv": 1.5283683726998767,
+        "A_flux_froz": 1.0
+      },
+      "solid_cage": {
+        "interior_edge_flip_frac": 0.0,
+        "psi_shell": -0.01121751024451502,
+        "dS_rr": -0.00020204572966584373,
+        "dS_tt": -0.033479555653471826,
+        "trace_over_6psi": 0.9978619077474435,
+        "rr_over_tt": 0.006034898782920126,
+        "dc2_rr_over_k": 1.0090843958369462,
+        "dc2_tt_over_k": 2.5104216469596694,
+        "eikonal_bend": 1.0327961522546862,
+        "eikonal_shap": 1.647025656857713,
+        "direct_pkt_bend": 1.1328023049261677,
+        "direct_pkt_shap": 2.939153403611464
+      },
+      "autonomous_rewired_fluid": {
+        "n_snaps": 4,
+        "interior_edge_flip_frac": 0.9989508831703802,
+        "psi_shell": -0.013961921665093099,
+        "dS_rr": -0.027566067021006155,
+        "dS_tt": -0.031430258699899766,
+        "trace_over_6psi": 1.0794429137321133,
+        "rr_over_2psi": 0.9871874259947132,
+        "tt_over_2psi": 1.1255706576008133,
+        "rr_over_tt": 0.8770550469918361,
+        "dc2_rr_over_k": 2.2359260245728483,
+        "dc2_tt_over_k": 2.454822415727592,
+        "eikonal_bend": 2.7883291731683584,
+        "eikonal_shap": 2.742221902493014,
+        "single_snap_pkt_dth": -0.02680782685720231,
+        "single_snap_pkt_dthk": -0.00046157491745021234
+      },
+      "prescribed_isocov_ref": {
+        "direct_pkt_bend": 1.9694243226632058,
+        "direct_pkt_shap": 2.1007810630394874
+      },
+      "total_inversions": 0
+    },
+    {
+      "block": 8,
+      "bath": {
+        "K_stiff": 1.9602306615271021,
+        "K_stiff_drift": 0.00024199616648728302,
+        "K_warm": 1.53243392345269,
+        "K_warm_drift": 0.007571954101756551,
+        "A_flux_liv": 1.526216299559922,
+        "A_flux_froz": 1.0
+      },
+      "solid_cage": {
+        "interior_edge_flip_frac": 0.0,
+        "psi_shell": -0.01121001702367086,
+        "dS_rr": -0.000201311916094443,
+        "dS_tt": -0.03345751528912596,
+        "trace_over_6psi": 0.9978626311423787,
+        "rr_over_tt": 0.0060169416155021966,
+        "dc2_rr_over_k": 1.0090575201909424,
+        "dc2_tt_over_k": 2.510433001579293,
+        "eikonal_bend": 1.0327954046979244,
+        "eikonal_shap": 1.6470030984761703,
+        "direct_pkt_bend": 1.1284544286466252,
+        "direct_pkt_shap": 2.9445059284090838
+      },
+      "autonomous_rewired_fluid": {
+        "n_snaps": 4,
+        "interior_edge_flip_frac": 0.9990406946460986,
+        "psi_shell": -0.012149629918230756,
+        "dS_rr": -0.023223433385840653,
+        "dS_tt": -0.02467586052072157,
+        "trace_over_6psi": 0.9955742810786273,
+        "rr_over_2psi": 0.9557259579978415,
+        "tt_over_2psi": 1.0154984426190201,
+        "rr_over_tt": 0.941139757470211,
+        "dc2_rr_over_k": 2.0360223760999845,
+        "dc2_tt_over_k": 2.14117298555823,
+        "eikonal_bend": 2.7580458199791997,
+        "eikonal_shap": 2.469968531452387,
+        "single_snap_pkt_dth": -0.028057243810851007,
+        "single_snap_pkt_dthk": -0.00025069355994242204
+      },
+      "prescribed_isocov_ref": {
+        "direct_pkt_bend": 1.9611869342211348,
+        "direct_pkt_shap": 2.1041333973963225
+      },
+      "total_inversions": 0
+    },
+    {
+      "block": 9,
+      "bath": {
+        "K_stiff": 1.9594503149982714,
+        "K_stiff_drift": 0.0004892114636733179,
+        "K_warm": 1.5309362984458772,
+        "K_warm_drift": 0.00786505339665605,
+        "A_flux_liv": 1.528149221221638,
+        "A_flux_froz": 1.0
+      },
+      "solid_cage": {
+        "interior_edge_flip_frac": 0.0,
+        "psi_shell": -0.011216704284468302,
+        "dS_rr": -0.00020198112027449019,
+        "dS_tt": -0.03347718275908923,
+        "trace_over_6psi": 0.997862130968421,
+        "rr_over_tt": 0.006033396589193314,
+        "dc2_rr_over_k": 1.009082256074477,
+        "dc2_tt_over_k": 2.510421449883058,
+        "eikonal_bend": 1.0327910017812623,
+        "eikonal_shap": 1.64702316614074,
+        "direct_pkt_bend": 1.1271885669773978,
+        "direct_pkt_shap": 2.942812287813437
+      },
+      "autonomous_rewired_fluid": {
+        "n_snaps": 4,
+        "interior_edge_flip_frac": 0.9989059670319258,
+        "psi_shell": -0.013610324837472963,
+        "dS_rr": -0.02636801835960297,
+        "dS_tt": -0.02557611047920308,
+        "trace_over_6psi": 0.9492822574493178,
+        "rr_over_2psi": 0.9686770402057037,
+        "tt_over_2psi": 0.939584866071125,
+        "rr_over_tt": 1.0309627955761225,
+        "dc2_rr_over_k": 2.186096880809975,
+        "dc2_tt_over_k": 2.186001677613599,
+        "eikonal_bend": 2.4440525958235924,
+        "eikonal_shap": 2.5151493438384254,
+        "single_snap_pkt_dth": -0.03961645498994906,
+        "single_snap_pkt_dthk": -0.0030527769296341267
+      },
+      "prescribed_isocov_ref": {
+        "direct_pkt_bend": 1.9655126721755596,
+        "direct_pkt_shap": 2.103229577875276
+      },
+      "total_inversions": 0
+    },
+    {
+      "block": 10,
+      "bath": {
+        "K_stiff": 1.958607381652413,
+        "K_stiff_drift": 0.00023541350439103,
+        "K_warm": 1.5321645010499845,
+        "K_warm_drift": 0.00867140093983972,
+        "A_flux_liv": 1.5248122746407535,
+        "A_flux_froz": 1.0
+      },
+      "solid_cage": {
+        "interior_edge_flip_frac": 0.0,
+        "psi_shell": -0.011223921740459828,
+        "dS_rr": -0.00020265418023187774,
+        "dS_tt": -0.033498418552509256,
+        "trace_over_6psi": 0.9978611285069023,
+        "rr_over_tt": 0.006049664103223691,
+        "dc2_rr_over_k": 1.0091058351243731,
+        "dc2_tt_over_k": 2.510411045041618,
+        "eikonal_bend": 1.0327922419709386,
+        "eikonal_shap": 1.6470430332835895,
+        "direct_pkt_bend": 1.1279175454150547,
+        "direct_pkt_shap": 2.9455437380157345
+      },
+      "autonomous_rewired_fluid": {
+        "n_snaps": 4,
+        "interior_edge_flip_frac": 0.9989859168735346,
+        "psi_shell": -0.013256181494863973,
+        "dS_rr": -0.02227958367597857,
+        "dS_tt": -0.02770754388330599,
+        "trace_over_6psi": 0.976835743544661,
+        "rr_over_2psi": 0.8403469613255771,
+        "tt_over_2psi": 1.045080134654203,
+        "rr_over_tt": 0.8040981102407346,
+        "dc2_rr_over_k": 1.990198627110354,
+        "dc2_tt_over_k": 2.270705699724354,
+        "eikonal_bend": 2.3119426028694123,
+        "eikonal_shap": 2.418014512478918,
+        "single_snap_pkt_dth": 0.011861452033693792,
+        "single_snap_pkt_dthk": -0.0006016356760580321
+      },
+      "prescribed_isocov_ref": {
+        "direct_pkt_bend": 1.9671948668136814,
+        "direct_pkt_shap": 2.0990472728107172
+      },
+      "total_inversions": 0
+    },
+    {
+      "block": 11,
+      "bath": {
+        "K_stiff": 1.9602294738673613,
+        "K_stiff_drift": 0.0003348791699586161,
+        "K_warm": 1.5288794176351455,
+        "K_warm_drift": 0.007273029784321986,
+        "A_flux_liv": 1.5330097305190944,
+        "A_flux_froz": 1.0
+      },
+      "solid_cage": {
+        "interior_edge_flip_frac": 0.0,
+        "psi_shell": -0.01121003283076578,
+        "dS_rr": -0.0002013345790071748,
+        "dS_tt": -0.033457545866800116,
+        "trace_over_6psi": 0.9978624702508647,
+        "rr_over_tt": 0.006017613479742961,
+        "dc2_rr_over_k": 1.0090591514899054,
+        "dc2_tt_over_k": 2.5104354784208684,
+        "eikonal_bend": 1.0327992040146199,
+        "eikonal_shap": 1.6470053441042818,
+        "direct_pkt_bend": 1.1328567260922653,
+        "direct_pkt_shap": 2.940261548246022
+      },
+      "autonomous_rewired_fluid": {
+        "n_snaps": 4,
+        "interior_edge_flip_frac": 0.9991216477481373,
+        "psi_shell": -0.0131864869632898,
+        "dS_rr": -0.02392357005578255,
+        "dS_tt": -0.032081678094795674,
+        "trace_over_6psi": 1.113348416079296,
+        "rr_over_2psi": 0.9071244722868188,
+        "tt_over_2psi": 1.2164603879755345,
+        "rr_over_tt": 0.7457081884897866,
+        "dc2_rr_over_k": 2.0599324821397422,
+        "dc2_tt_over_k": 2.48400230727834,
+        "eikonal_bend": 2.0906310289715258,
+        "eikonal_shap": 2.5333165212624986,
+        "single_snap_pkt_dth": -0.03354900390671289,
+        "single_snap_pkt_dthk": -0.005425069867152521
+      },
+      "prescribed_isocov_ref": {
+        "direct_pkt_bend": 1.969929381592755,
+        "direct_pkt_shap": 2.1034759173134847
+      },
+      "total_inversions": 0
+    },
+    {
+      "block": 12,
+      "bath": {
+        "K_stiff": 1.9596726514832599,
+        "K_stiff_drift": 0.0005954375599716308,
+        "K_warm": 1.536975255694717,
+        "K_warm_drift": 0.004686861673387656,
+        "A_flux_liv": 1.5169643933628427,
+        "A_flux_froz": 1.0
+      },
+      "solid_cage": {
+        "interior_edge_flip_frac": 0.0,
+        "psi_shell": -0.011214792659337818,
+        "dS_rr": -0.0002017773288536843,
+        "dS_tt": -0.03347156773252262,
+        "trace_over_6psi": 0.9978623001705964,
+        "rr_over_tt": 0.006028320228861809,
+        "dc2_rr_over_k": 1.0090743828026545,
+        "dc2_tt_over_k": 2.510427209970882,
+        "eikonal_bend": 1.0327970172160785,
+        "eikonal_shap": 1.6470185319831796,
+        "direct_pkt_bend": 1.1472886211901148,
+        "direct_pkt_shap": 2.9373725288252053
+      },
+      "autonomous_rewired_fluid": {
+        "n_snaps": 4,
+        "interior_edge_flip_frac": 0.9991105989346196,
+        "psi_shell": -0.01278059673148422,
+        "dS_rr": -0.022702580201418986,
+        "dS_tt": -0.02614461450522676,
+        "trace_over_6psi": 0.9779382865477473,
+        "rr_over_2psi": 0.8881658923441565,
+        "tt_over_2psi": 1.0228244836495426,
+        "rr_over_tt": 0.868346335605,
+        "dc2_rr_over_k": 2.0154180872689107,
+        "dc2_tt_over_k": 2.2130406913641485,
+        "eikonal_bend": 1.9762644583308038,
+        "eikonal_shap": 2.311278229183127,
+        "single_snap_pkt_dth": -0.003586460315115253,
+        "single_snap_pkt_dthk": -0.0013846355244062636
+      },
+      "prescribed_isocov_ref": {
+        "direct_pkt_bend": 2.0000692101140825,
+        "direct_pkt_shap": 2.101927826729474
+      },
+      "total_inversions": 0
+    },
+    {
+      "block": 13,
+      "bath": {
+        "K_stiff": 1.9597768913023064,
+        "K_stiff_drift": 0.0004235939563181642,
+        "K_warm": 1.5320609395536697,
+        "K_warm_drift": 0.009307289624812214,
+        "A_flux_liv": 1.52639070931657,
+        "A_flux_froz": 1.0
+      },
+      "solid_cage": {
+        "interior_edge_flip_frac": 0.0,
+        "psi_shell": -0.01121389955379886,
+        "dS_rr": -0.00020169677317813416,
+        "dS_tt": -0.033468943588496454,
+        "trace_over_6psi": 0.9978625726651082,
+        "rr_over_tt": 0.0060263860030365275,
+        "dc2_rr_over_k": 1.0090716156447144,
+        "dc2_tt_over_k": 2.5104258447615075,
+        "eikonal_bend": 1.032792747988039,
+        "eikonal_shap": 1.6470143379741509,
+        "direct_pkt_bend": 1.1327295193896252,
+        "direct_pkt_shap": 2.9408260491641602
+      },
+      "autonomous_rewired_fluid": {
+        "n_snaps": 4,
+        "interior_edge_flip_frac": 0.9991013847785019,
+        "psi_shell": -0.011976918059674537,
+        "dS_rr": -0.024902089656400783,
+        "dS_tt": -0.026109002203564203,
+        "trace_over_6psi": 1.073176667532238,
+        "rr_over_2psi": 1.039586708881495,
+        "tt_over_2psi": 1.0899716468576095,
+        "rr_over_tt": 0.9537740838292679,
+        "dc2_rr_over_k": 2.1128091897908416,
+        "dc2_tt_over_k": 2.19402005241069,
+        "eikonal_bend": 1.849450834000241,
+        "eikonal_shap": 2.3765467390157706,
+        "single_snap_pkt_dth": -0.01157808959788724,
+        "single_snap_pkt_dthk": -0.004369958149851735
+      },
+      "prescribed_isocov_ref": {
+        "direct_pkt_bend": 1.9679181864685198,
+        "direct_pkt_shap": 2.099786460600536
+      },
+      "total_inversions": 0
+    },
+    {
+      "block": 14,
+      "bath": {
+        "K_stiff": 1.9598494297991653,
+        "K_stiff_drift": 0.0002375537526396933,
+        "K_warm": 1.5325289974128706,
+        "K_warm_drift": 0.008713297540982984,
+        "A_flux_liv": 1.5255854265186304,
+        "A_flux_froz": 1.0
+      },
+      "solid_cage": {
+        "interior_edge_flip_frac": 0.0,
+        "psi_shell": -0.011213277114912188,
+        "dS_rr": -0.0002016263900681536,
+        "dS_tt": -0.03346710175914004,
+        "trace_over_6psi": 0.9978621655434161,
+        "rr_over_tt": 0.00602461460568776,
+        "dc2_rr_over_k": 1.0090699503402427,
+        "dc2_tt_over_k": 2.5104305408245824,
+        "eikonal_bend": 1.0328010304169368,
+        "eikonal_shap": 1.6470154358500606,
+        "direct_pkt_bend": 1.1647556907695287,
+        "direct_pkt_shap": 2.93484942623005
+      },
+      "autonomous_rewired_fluid": {
+        "n_snaps": 4,
+        "interior_edge_flip_frac": 0.9989724680564995,
+        "psi_shell": -0.01241110008247747,
+        "dS_rr": -0.020596353560202254,
+        "dS_tt": -0.0268647229923839,
+        "trace_over_6psi": 0.9981092066918715,
+        "rr_over_2psi": 0.8297553570324149,
+        "tt_over_2psi": 1.0822861315216,
+        "rr_over_tt": 0.7666691209152345,
+        "dc2_rr_over_k": 1.928117663608805,
+        "dc2_tt_over_k": 2.2416497278474674,
+        "eikonal_bend": 2.25712689382594,
+        "eikonal_shap": 2.3679433752813,
+        "single_snap_pkt_dth": -0.03367822232115294,
+        "single_snap_pkt_dthk": -0.0034502866859859073
+      },
+      "prescribed_isocov_ref": {
+        "direct_pkt_bend": 2.0225005592541887,
+        "direct_pkt_shap": 2.098662075305329
+      },
+      "total_inversions": 0
+    },
+    {
+      "block": 15,
+      "bath": {
+        "K_stiff": 1.959711567344342,
+        "K_stiff_drift": 0.0007892434921490169,
+        "K_warm": 1.5307679965380556,
+        "K_warm_drift": 0.004668276750309416,
+        "A_flux_liv": 1.5287796521157064,
+        "A_flux_froz": 1.0
+      },
+      "solid_cage": {
+        "interior_edge_flip_frac": 0.0,
+        "psi_shell": -0.011214458784465905,
+        "dS_rr": -0.00020174535044614037,
+        "dS_tt": -0.03347058454872772,
+        "trace_over_6psi": 0.9978623093980974,
+        "rr_over_tt": 0.0060275418898774235,
+        "dc2_rr_over_k": 1.0090733619189347,
+        "dc2_tt_over_k": 2.510426121875814,
+        "eikonal_bend": 1.0327915986377827,
+        "eikonal_shap": 1.647016176145767,
+        "direct_pkt_bend": 1.1295112329885866,
+        "direct_pkt_shap": 2.9428803672792583
+      },
+      "autonomous_rewired_fluid": {
+        "n_snaps": 4,
+        "interior_edge_flip_frac": 0.9989316245458059,
+        "psi_shell": -0.012633808812585875,
+        "dS_rr": -0.024628346819934484,
+        "dS_tt": -0.03023088947477178,
+        "trace_over_6psi": 1.1225187778778527,
+        "rr_over_2psi": 0.9746999968607875,
+        "tt_over_2psi": 1.196428168386385,
+        "rr_over_tt": 0.8146748986822661,
+        "dc2_rr_over_k": 2.089251631586155,
+        "dc2_tt_over_k": 2.3835668748394436,
+        "eikonal_bend": 2.045116254174764,
+        "eikonal_shap": 2.3742751554150385,
+        "single_snap_pkt_dth": -0.0273150057345089,
+        "single_snap_pkt_dthk": -0.006001960614335222
+      },
+      "prescribed_isocov_ref": {
+        "direct_pkt_bend": 1.9607738201969558,
+        "direct_pkt_shap": 2.1047237069187714
+      },
+      "total_inversions": 0
+    }
+  ],
+  "total_elapsed_s": 543.318,
+  "adjudication": {
+    "summary": {
+      "n_blocks": 16,
+      "cage_int_flips": {
+        "n": 16,
+        "mean": 0.0,
+        "sd": 0.0,
+        "se": 0.0,
+        "ci95_lo": 0.0,
+        "ci95_hi": 0.0
+      },
+      "fluid_int_flips": {
+        "n": 16,
+        "mean": 0.9990046297439953,
+        "sd": 6.771871954268141e-05,
+        "se": 1.6929679885670353e-05,
+        "ci95_lo": 0.998968545824287,
+        "ci95_hi": 0.9990407136637036
+      },
+      "cage_dS_rr": {
+        "n": 16,
+        "mean": -0.00020158878460499924,
+        "sd": 4.3271717084878364e-07,
+        "se": 1.0817929271219591e-07,
+        "ci95_lo": -0.00020181935794948602,
+        "ci95_hi": -0.00020135821126051245
+      },
+      "cage_dS_tt": {
+        "n": 16,
+        "mean": -0.033465660016067496,
+        "sd": 1.3263303123671139e-05,
+        "se": 3.3158257809177848e-06,
+        "ci95_lo": -0.03347272736713695,
+        "ci95_hi": -0.033458592664998045
+      },
+      "cage_trace_over_6psi": {
+        "n": 16,
+        "mean": 0.9978624747816991,
+        "sd": 5.432774194802786e-07,
+        "se": 1.3581935487006964e-07,
+        "ci95_lo": 0.9978621852963261,
+        "ci95_hi": 0.9978627642670721
+      },
+      "cage_rr_over_tt": {
+        "n": 16,
+        "mean": 0.0060237465349716884,
+        "sd": 1.054125391364101e-05,
+        "se": 2.6353134784102523e-06,
+        "ci95_lo": 0.006018129627823805,
+        "ci95_hi": 0.006029363442119572
+      },
+      "fluid_dS_rr": {
+        "n": 16,
+        "mean": -0.023874240153101463,
+        "sd": 0.002800638560447357,
+        "se": 0.0007001596401118393,
+        "ci95_lo": -0.02536656041003584,
+        "ci95_hi": -0.02238191989616709
+      },
+      "fluid_dS_tt": {
+        "n": 16,
+        "mean": -0.02791387478097697,
+        "sd": 0.002537443617368481,
+        "se": 0.0006343609043421202,
+        "ci95_lo": -0.029265951612491764,
+        "ci95_hi": -0.026561797949462174
+      },
+      "fluid_trace_over_6psi": {
+        "n": 16,
+        "mean": 1.0301517075630107,
+        "sd": 0.05613777537005591,
+        "se": 0.014034443842513978,
+        "ci95_lo": 1.0002386939570764,
+        "ci95_hi": 1.060064721168945
+      },
+      "fluid_rr_over_2psi": {
+        "n": 16,
+        "mean": 0.924961111791681,
+        "sd": 0.07922899788729439,
+        "se": 0.019807249471823597,
+        "ci95_lo": 0.8827439402674361,
+        "ci95_hi": 0.9671782833159258
+      },
+      "fluid_tt_over_2psi": {
+        "n": 16,
+        "mean": 1.0827470054486756,
+        "sd": 0.07267140676280945,
+        "se": 0.018167851690702362,
+        "ci95_lo": 1.0440240463551127,
+        "ci95_hi": 1.1214699645422386
+      },
+      "fluid_rr_over_tt": {
+        "n": 16,
+        "mean": 0.8577746405456855,
+        "sd": 0.09186227335830498,
+        "se": 0.022965568339576244,
+        "ci95_lo": 0.8088258281867127,
+        "ci95_hi": 0.9067234529046584
+      },
+      "cage_dc2_rr_over_k": {
+        "n": 16,
+        "mean": 1.0090678719549557,
+        "sd": 1.553007007286631e-05,
+        "se": 3.882517518216578e-06,
+        "ci95_lo": 1.0090595967571174,
+        "ci95_hi": 1.009076147152794
+      },
+      "cage_dc2_tt_over_k": {
+        "n": 16,
+        "mean": 2.5104300775005504,
+        "sd": 8.370454682790272e-06,
+        "se": 2.092613670697568e-06,
+        "ci95_lo": 2.5104256173037727,
+        "ci95_hi": 2.510434537697328
+      },
+      "fluid_dc2_rr_over_k": {
+        "n": 16,
+        "mean": 2.0640499073862317,
+        "sd": 0.12603146586091626,
+        "se": 0.031507866465229066,
+        "ci95_lo": 1.9968940408022424,
+        "ci95_hi": 2.131205773970221
+      },
+      "fluid_dc2_tt_over_k": {
+        "n": 16,
+        "mean": 2.285821481782124,
+        "sd": 0.11562539890131458,
+        "se": 0.028906349725328646,
+        "ci95_lo": 2.224210487977558,
+        "ci95_hi": 2.3474324755866895
+      },
+      "cage_eikonal_bend": {
+        "n": 16,
+        "mean": 1.0327958371102315,
+        "sd": 3.0737359452510065e-06,
+        "se": 7.684339863127516e-07,
+        "ci95_lo": 1.0327941992700331,
+        "ci95_hi": 1.0327974749504298
+      },
+      "cage_eikonal_shap": {
+        "n": 16,
+        "mean": 1.6470124175892566,
+        "sd": 1.2408170835198319e-05,
+        "se": 3.1020427087995797e-06,
+        "ci95_lo": 1.647005805895427,
+        "ci95_hi": 1.6470190292830862
+      },
+      "fluid_eikonal_bend": {
+        "n": 16,
+        "mean": 2.242382829351812,
+        "sd": 0.2978235238806757,
+        "se": 0.07445588097016892,
+        "ci95_lo": 2.0836875646519943,
+        "ci95_hi": 2.40107809405163
+      },
+      "fluid_eikonal_shap": {
+        "n": 16,
+        "mean": 2.466042804349189,
+        "sd": 0.14542351866841174,
+        "se": 0.036355879667102936,
+        "ci95_lo": 2.388553882426726,
+        "ci95_hi": 2.543531726271652
+      },
+      "cage_direct_pkt_bend": {
+        "n": 16,
+        "mean": 1.134828270398037,
+        "sd": 0.01005672396621588,
+        "se": 0.00251418099155397,
+        "ci95_lo": 1.1294695450326389,
+        "ci95_hi": 1.1401869957634352
+      },
+      "iso_ref_direct_pkt_bend": {
+        "n": 16,
+        "mean": 1.973322989231597,
+        "sd": 0.01727348639489188,
+        "se": 0.00431837159872297,
+        "ci95_lo": 1.9641188120060789,
+        "ci95_hi": 1.9825271664571154
+      },
+      "fluid_single_snap_pkt_ratio_of_means": 5.668532821651009,
+      "fluid_single_snap_pkt_dth_mean": -0.016446845011481664,
+      "fluid_single_snap_pkt_dth_sd": 0.02145035742774217,
+      "fluid_single_snap_pkt_dthk_mean": -0.0029014289109631332,
+      "A_flux_liv": {
+        "n": 16,
+        "mean": 1.5284281819015961,
+        "sd": 0.005893705136264443,
+        "se": 0.0014734262840661108,
+        "ci95_lo": 1.5252877211197375,
+        "ci95_hi": 1.5315686426834547
+      },
+      "max_froz_dev": 0.0,
+      "total_inversions": 0
+    },
+    "p_raw_recomputed": {
+      "H1": 1.52587890625e-05,
+      "H2": 1.52587890625e-05,
+      "H3": 1.52587890625e-05,
+      "H4": 1.52587890625e-05
+    },
+    "p_holm_recomputed": {
+      "H1": 6.103515625e-05,
+      "H2": 6.103515625e-05,
+      "H3": 6.103515625e-05,
+      "H4": 6.103515625e-05
+    },
+    "gates": {
+      "G1_virgin_philox_disjoint": true,
+      "G2A_mpmath_55dps_mod115_p2": true,
+      "G3_zero_inversions_bath_and_trace_conservation": true,
+      "H1_autonomous_cage_melting_and_edge_isotropy": true,
+      "H2_unweighted_raw_hop_speed_doubling_isotropy": true,
+      "H3_hamiltonian_eikonal_bending_restored_without_v_weights": false,
+      "H4_living_bath_vs_frozen_null": true
+    },
+    "all_passed": false
+  }
+}
