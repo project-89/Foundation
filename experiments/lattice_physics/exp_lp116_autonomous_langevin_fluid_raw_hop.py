@@ -13,10 +13,11 @@ R2 Audit Remediation (Following Independent Astra xhigh R1 Audit — Preserves R
   R1 (archived immutably at results/exp_lp116_r1_results.json, ns = 0x21A2) passed all 4 primary
   hypotheses (H1-H4, p_Holm <= 9.16e-5) with 0 P0 / 1 P1, while G3 caught 11 early L-BFGS
   terminations (relative-objective exit after trial penalty steps). This R2 remediation (virgin
-  Philox ns = 0x21A3) closes R1 P1 and all 5 P2 notes:
-    - P1: Enforces residual-based convergence (`g_inf < 1e-4` & `|fd_dir| < 1e-4`) via bounded
-          same-connectivity `L-BFGS-B` restarts (`ftol = 0.0`) and checks stationarity across ALL
-          states (`vac`, `+A`, `-A`, `Warm`, `Frozen`), not just `+A`.
+  Philox ns = 0x21A4) closes R1 P1 and all 5 P2 notes:
+    - P1: Enforces residual-based convergence (`g_inf < 1e-4` & `|fd_dir| < 1e-4`), strict physical
+          interior-cavity wall containment (zero wall-tunneling slivers), and non-degenerate tet
+          validity (`E < 1e6`, `V_int > 0`) via bounded same-connectivity `L-BFGS-B` restarts
+          (`ftol = 0.0`), verified across ALL states (`vac`, `+A`, `-A`, `Warm`, `Frozen`).
     - P2.1: Solves the `K`-only denominator PDE on the EXACT retained converged optimization graph
             `sv["sim"]` (zero post-polish triangulation discrepancy).
     - P2.2: Adds a smooth outer-wall absorbing sponge layer to the direct 3D raw-HOP wavepacket
@@ -60,8 +61,8 @@ RESULTS_JSON = RESULTS_DIR / "exp_lp116_results.json"
 RESULTS_SHA = RESULTS_DIR / "exp_lp116_results.json.sha256"
 FIGURE_PNG = FIGURES_DIR / "fig140_exp_lp116_autonomous_langevin_fluid_raw_hop.png"
 
-PHILOX_NAMESPACE_CONF = 0x21A3  # Virgin Rung 2.19 R2 confirmatory namespace (R1 archived at 0x21A2)
-PHILOX_NAMESPACE_DEV = 0x2194
+PHILOX_NAMESPACE_CONF = 0x21A4  # Virgin Rung 2.19 R2 confirmatory namespace (R1 archived at 0x21A2)
+PHILOX_NAMESPACE_DEV = 0x2195
 ALPHA_HOLM = 0.05
 
 FLUID_MX, FLUID_MY, FLUID_MZ = 20, 16, 14  # N = 8,960 sites per block (matches EXP-LP-115B R2)
@@ -155,17 +156,44 @@ def c99_single_grad_fixed(
     return int(st), float(e_out[0]), g_out.reshape(-1, 3)
 
 
+def ensure_nondegenerate_tets(
+    pts_in: np.ndarray, int_idx: np.ndarray, lo: np.ndarray, hi: np.ndarray,
+    vol_thresh: float = 2e-5, max_passes: int = 6,
+) -> np.ndarray:
+    """Purely local sliver-removal guard (zero density bias): if any tetrahedron has
+    vol <= vol_thresh (guarding the 1e-7..1e-6 cutoff gap between triangulate_3d and C99
+    eval_joint_fg_c), relaxes ONLY interior vertices touching those sliver tetrahedra 15%
+    toward their local 1-ring neighbor centroid inside the fixed liquid cavity [lo, hi]."""
+    pts = pts_in.copy()
+    int_mask = np.zeros(len(pts), dtype=bool)
+    int_mask[int_idx] = True
+    for _ in range(max_passes):
+        sim, vol, _, _, _ = m114.triangulate_3d(pts)
+        bad = vol <= vol_thresh
+        if not np.any(bad):
+            break
+        bad_verts = np.unique(sim[bad].ravel())
+        bad_int = bad_verts[int_mask[bad_verts]]
+        if len(bad_int) == 0:
+            break
+        eu = m114.edge_set(sim)
+        for v in bad_int:
+            nbrs = np.concatenate([eu[eu[:, 0] == v, 1], eu[eu[:, 1] == v, 0]])
+            if len(nbrs) > 0:
+                pts[v] = np.clip(0.85 * pts[v] + 0.15 * np.mean(pts[nbrs], axis=0), lo, hi)
+    return pts
+
+
 def langevin_shear_melt_burst(
     lib: ctypes.CDLL, pts_in: np.ndarray, int_idx: np.ndarray, bdy_idx: np.ndarray,
+    lo: np.ndarray, hi: np.ndarray,
     V0: float, h0: float, K_inf: float,
     srcs: List[Tuple[Tuple[float, float, float], float]],
     rng: np.random.Generator, n_steps: int, sig: float, eta: float, lam_q: float,
 ) -> np.ndarray:
     """Overdamped Langevin thermal diffusion directly in canonical E_tot(X) with Delaunay
-    retriangulation on every step and strictly fixed outer vacuum walls."""
+    retriangulation on every step and strictly fixed physical interior-cavity walls [lo, hi]."""
     pts = pts_in.copy()
-    bmin, bmax = pts[bdy_idx].min(axis=0), pts[bdy_idx].max(axis=0)
-    lo, hi = bmin + 0.42 * h0, bmax - 0.42 * h0
     max_step = LANG_CLIP_H * h0 / max(eta, 1e-9)
     for _ in range(n_steps):
         sim, _, _, _, _ = m114.triangulate_3d(pts)
@@ -176,7 +204,7 @@ def langevin_shear_melt_burst(
         g_clip = gx * np.minimum(1.0, max_step / np.maximum(gnorm, 1e-12))
         noise = rng.normal(0.0, sig * h0, size=gx.shape)
         pts[int_idx] = np.clip(pts[int_idx] - eta * g_clip + noise, lo, hi)
-    return pts
+    return ensure_nondegenerate_tets(pts, int_idx, lo, hi)
 
 
 def tet_vol_and_grads_fixed_sim(pts: np.ndarray, sim: np.ndarray) -> Tuple[np.ndarray, np.ndarray]:
@@ -272,6 +300,11 @@ def enforce_residual_convergence_fixed(
     fg = res["fg"]
     x_cur = res["x"].copy()
     E_cur, g_cur = fg(x_cur)
+    if E_cur >= 1e6 or np.any(res["V"][mask_int] <= 0.0):
+        raise RuntimeError(
+            f"Invalid degenerate mesh state entering polish: E={E_cur:.3e}, "
+            f"min_V_int={float(np.min(res['V'][mask_int])):.3e}"
+        )
     g_inf = float(np.max(np.abs(g_cur)))
     n_restarts_used = 0
     for _ in range(max_restarts):
@@ -346,20 +379,31 @@ def run_autonomous_langevin_fluid_state(
     n2 = 3 if dev_mode else LANG_BURST2_STEPS
     it_pol = 140 if dev_mode else POLISH_MAXITER
 
+    # Physical interior liquid cavity strictly inside the 3-layer rigid vacuum wall (zero wall tunneling)
+    bmin, bmax = pts_vac[bdy_idx].min(axis=0), pts_vac[bdy_idx].max(axis=0)
+    int_min, int_max = pts_vac[int_idx].min(axis=0), pts_vac[int_idx].max(axis=0)
+    lo = np.maximum(bmin + 1.25 * h0, int_min - 0.22 * h0)
+    hi = np.minimum(bmax - 1.25 * h0, int_max + 0.22 * h0)
+
     # Stage 1: Global cohesive pressure equilibration from uniform -> hot liquid shear-melting burst
     r1 = m114.solve_joint_equilibrium(
         lib, pts_vac, mask_int, int_idx, bdy_idx, V0, srcs, K_inf, m114.ALPHA_MECH, lam_q, False, 35, 1
     )
-    p1 = langevin_shear_melt_burst(lib, r1["pts"], int_idx, bdy_idx, V0, h0, K_inf, srcs, rng, n1, LANG_BURST1_SIGMA, LANG_ETA, lam_q)
+    p1 = langevin_shear_melt_burst(lib, r1["pts"], int_idx, bdy_idx, lo, hi, V0, h0, K_inf, srcs, rng, n1, LANG_BURST1_SIGMA, LANG_ETA, lam_q)
     # Stage 2: Re-equilibrate global cohesion -> warm liquid shear-relaxation burst
     r2 = m114.solve_joint_equilibrium(
         lib, p1, mask_int, int_idx, bdy_idx, V0, srcs, K_inf, m114.ALPHA_MECH, lam_q, False, 40, 1
     )
-    p2 = langevin_shear_melt_burst(lib, r2["pts"], int_idx, bdy_idx, V0, h0, K_inf, srcs, rng, n2, LANG_BURST2_SIGMA, LANG_ETA, lam_q)
+    p2 = langevin_shear_melt_burst(lib, r2["pts"], int_idx, bdy_idx, lo, hi, V0, h0, K_inf, srcs, rng, n2, LANG_BURST2_SIGMA, LANG_ETA, lam_q)
     # Stage 3: Final exact variational polish on canonical E_tot(X) + residual-enforced bounded restarts!
     r3 = m114.solve_joint_equilibrium(
         lib, p2, mask_int, int_idx, bdy_idx, V0, srcs, K_inf, m114.ALPHA_MECH, lam_q, False, it_pol, 2
     )
+    if r3["E"] >= 1e6 or np.any(r3["V"][mask_int] <= 0.0):
+        p2_fix = ensure_nondegenerate_tets(r3["pts"], int_idx, lo, hi, vol_thresh=1e-4, max_passes=10)
+        r3 = m114.solve_joint_equilibrium(
+            lib, p2_fix, mask_int, int_idx, bdy_idx, V0, srcs, K_inf, m114.ALPHA_MECH, lam_q, False, it_pol, 2
+        )
     r3 = enforce_residual_convergence_fixed(lib, r3, mask_int, int_idx, bdy_idx, V0, K_inf, srcs, lam_q)
     return r3
 
@@ -425,16 +469,17 @@ def evaluate_arm_snapshots(
     tot_inv = 0
     tot_restarts = 0
     max_vol_err = 0.0
+    max_E_state = 0.0
+    min_V_int = float("inf")
 
     for sv, so, sa in snaps:
         tot_inv += int(sv.get("inversions", 0) + so.get("inversions", 0) + sa.get("inversions", 0))
         tot_restarts += int(sv.get("n_restarts_used", 0) + so.get("n_restarts_used", 0) + sa.get("n_restarts_used", 0))
-        max_vol_err = max(
-            max_vol_err,
-            abs(float(np.sum(sv["V"])) - vol_box_ref) / vol_box_ref,
-            abs(float(np.sum(so["V"])) - vol_box_ref) / vol_box_ref,
-            abs(float(np.sum(sa["V"])) - vol_box_ref) / vol_box_ref,
-        )
+        for st_item in (sv, so, sa):
+            max_vol_err = max(max_vol_err, abs(float(np.sum(st_item["V"])) - vol_box_ref) / vol_box_ref)
+            if "E" in st_item:
+                max_E_state = max(max_E_state, float(st_item["E"]))
+            min_V_int = min(min_V_int, float(np.min(st_item["V"][mask_int])))
         if check_fd:
             # Check stationarity & g_inf across ALL THREE states (vac, +A, -A) — closes Astra R1 P1!
             for st_item in (sv, so, sa):
@@ -547,6 +592,8 @@ def evaluate_arm_snapshots(
         "inversions": int(tot_inv),
         "n_restarts_used": int(tot_restarts),
         "max_box_vol_err": float(max_vol_err),
+        "max_E_state": float(max_E_state),
+        "min_V_int": float(min_V_int),
     }
     if run_pkt:
         m_pkt = float(np.mean(pkt_dth_l))
@@ -695,6 +742,14 @@ def run_single_block_worker(job: Dict[str, Any]) -> Dict[str, Any]:
         "froz_over_stiff_eik_shap": float(abs(froz_th_eval["eik_shap_raw"]) / abs(stiff_th_eval["eik_shap_raw"])),
         "warm_inversions": int(warm_th_eval["inversions"]),
         "froz_inversions": int(froz_th_eval["inversions"]),
+        "warm_n_restarts": int(warm_th_eval["n_restarts_used"]),
+        "froz_n_restarts": int(froz_th_eval["n_restarts_used"]),
+        "warm_max_box_vol_err": float(warm_th_eval["max_box_vol_err"]),
+        "froz_max_box_vol_err": float(froz_th_eval["max_box_vol_err"]),
+        "warm_max_E_state": float(warm_th_eval["max_E_state"]),
+        "froz_max_E_state": float(froz_th_eval["max_E_state"]),
+        "warm_min_V_int": float(warm_th_eval["min_V_int"]),
+        "froz_min_V_int": float(froz_th_eval["min_V_int"]),
         "warm_max_fd_dir": float(warm_th_eval.get("max_fd_dir", 0.0)),
         "warm_max_g_inf": float(warm_th_eval.get("max_g_inf", 0.0)),
         "warm_min_fd_curv": float(warm_th_eval.get("min_fd_curv", 0.0)),
@@ -803,7 +858,34 @@ def adjudicate(data: Dict[str, Any]) -> Dict[str, Any]:
         for blk in blks
     ))
     max_vol_err = float(max(
-        max(blk["solid_cage_T0"]["max_box_vol_err"], blk["autonomous_fluid_crn"]["max_box_vol_err"], blk["autonomous_fluid_indep"]["max_box_vol_err"])
+        max(
+            blk["solid_cage_T0"]["max_box_vol_err"],
+            blk["autonomous_fluid_crn"]["max_box_vol_err"],
+            blk["autonomous_fluid_indep"]["max_box_vol_err"],
+            blk["thermal_exec"]["warm_max_box_vol_err"],
+            blk["thermal_exec"]["froz_max_box_vol_err"],
+        )
+        for blk in blks
+    ))
+    max_E_all = float(max(
+        max(
+            blk["solid_cage_T0"]["max_E_state"],
+            blk["autonomous_fluid_crn"]["max_E_state"],
+            blk["autonomous_fluid_indep"]["max_E_state"],
+            blk["thermal_exec"]["warm_max_E_state"],
+            blk["thermal_exec"]["froz_max_E_state"],
+        )
+        for blk in blks
+    ))
+    min_V_int_all = float(min(
+        min(
+            blk["solid_cage_T0"]["min_V_int"],
+            blk["unbiased_lloyd_null"]["min_V_int"],
+            blk["autonomous_fluid_crn"]["min_V_int"],
+            blk["autonomous_fluid_indep"]["min_V_int"],
+            blk["thermal_exec"]["warm_min_V_int"],
+            blk["thermal_exec"]["froz_min_V_int"],
+        )
         for blk in blks
     ))
     max_fd_cage = float(max(blk["solid_cage_T0"]["max_fd_dir"] for blk in blks))
@@ -839,6 +921,8 @@ def adjudicate(data: Dict[str, Any]) -> Dict[str, Any]:
         blk["solid_cage_T0"]["n_restarts_used"]
         + blk["autonomous_fluid_crn"]["n_restarts_used"]
         + blk["autonomous_fluid_indep"]["n_restarts_used"]
+        + blk["thermal_exec"]["warm_n_restarts"]
+        + blk["thermal_exec"]["froz_n_restarts"]
         for blk in blks
     ))
     max_bath_drift = float(max(max(b["bath"]["K_stiff_drift"], b["bath"]["K_warm_drift"]) for b in blks))
@@ -858,6 +942,8 @@ def adjudicate(data: Dict[str, Any]) -> Dict[str, Any]:
         "G3_zero_inversions_volume_conservation_all_states_stationarity_and_frozen_null": bool(
             tot_inv == 0
             and max_vol_err < 1e-12
+            and max_E_all < 1e6
+            and min_V_int_all > 0.0
             and max_fd_all < 1e-4
             and max_ginf_all < 5e-4
             and min_cv_all > 0.0
@@ -953,6 +1039,8 @@ def adjudicate(data: Dict[str, Any]) -> Dict[str, Any]:
             "total_inversions": tot_inv,
             "total_polish_restarts": tot_restarts,
             "max_box_vol_err": max_vol_err,
+            "max_E_all_states": max_E_all,
+            "min_V_int_all_states": min_V_int_all,
             "max_fd_dir_all_states": max_fd_all,
             "max_fd_dir_cage": max_fd_cage,
             "max_fd_dir_crn": max_fd_crn,
@@ -1111,7 +1199,7 @@ def make_figure(data: Dict[str, Any]) -> None:
     all_y = np.concatenate([y_cg, y_ll, y_cr, y_in])
     # Reserve clean bottom whitespace [0.32, 0.78] so legend & diagnostics NEVER obscure control points!
     ax.set_ylim(0.30, max(2.55, float(np.max(all_y)) + 0.30))
-    ax.set_xlabel("Independent Philox block index (ns = 0x21A3)")
+    ax.set_xlabel("Independent Philox block index (ns = 0x21A4)")
     ax.set_ylabel("Radial unweighted raw-HOP δc²_rr / δc²_K")
     ax.set_title("D. 16-Block Unclipped Radial Speed Lift & All-State Convergence", fontweight="bold")
     ax.legend(loc="lower left", fontsize=6.8, frameon=True, facecolor="white", framealpha=0.95)
