@@ -30,12 +30,13 @@ equations:
    - **(1B) Self-Bound Cohesive Living Fluid Exact Autonomous `γ = +1` Law (`P_ext = 0`):**
      For a self-bound living cohesive fluid `e_coh(V) = A₀ V₀ ((1/α_r)(K/K_∞)(V₀/V)^{α_r} - (1/α_a)(V₀/V)^{α_a})`
      (`α_r > α_a > 0`), proves amplitude-free zero-pressure mechanical equilibrium
-     `∂_V e_coh = 0 ↔ V = V₀ (K/K_∞)^{1/(α_r - α_a)}`, strictly positive bulk modulus everywhere
-     (`∂²_V e_coh > 0`), exact nonlinear emergent PPN ratio `γ_coh(α_r, α_a) = 2 / (3 (α_r - α_a))`,
-     exact characterization `γ_coh = 1 ↔ α_r - α_a = 2/3` (canonically `α_r = 5/3` living `r^{-5}`
-     repulsion + `α_a = 1` standard `-n` van der Waals attraction), and the exact all-orders
-     nonlinear optical wave speed `c_coord²(K, V_*(K)) = K² / K_∞` (`= K_∞ e^{4 Φ}` for
-     `K = K_∞ e^{2 Φ}`).
+     `∂_V e_coh = 0 ↔ V = V₀ (K/K_∞)^{1/(α_r - α_a)}`, strictly positive bulk modulus at every
+     equilibrium `V = V_*(K)` (`∂²_V e_coh|_{V_*} > 0` for all `K > 0`; NOT globally convex for
+     large rarefaction `V ≫ V_*(K)`), exact nonlinear emergent PPN ratio
+     `γ_coh(α_r, α_a) = 2 / (3 (α_r - α_a))`, exact characterization `γ_coh = 1 ↔ α_r - α_a = 2/3`
+     (canonically `α_r = 5/3` living `r^{-5}` repulsion + `α_a = 1` standard `-n` van der Waals
+     attraction), and the exact all-orders nonlinear optical wave speed
+     `c_coord²(K, V_*(K)) = K² / K_∞` (`= K_∞ e^{4 Φ}` for `K = K_∞ e^{2 Φ}`).
    - **(1C) General Mechanical Elasticity Ratio Law:**
      For any living fluid with positive stiffness-pressure elasticity `χ_P > 0` and positive
      isothermal bulk modulus `κ_B > 0`, `γ_eff = (2/3) (χ_P / κ_B)` satisfies
@@ -49,13 +50,16 @@ equations:
      `U = (1/2) ∑ K_e (φ_i - φ_j)²`, ZERO FEM volume exponents and ZERO ADM metric formulas)
      has continuum coordinate wave speed squared `c_hop² = K s² = K (V / V₀)^{2/3}`, matching
      `Module 112`'s `intrinsic3DMeshSpeedSq K V₀ V` identically.
-   - **(2B) Exact Coupled Schur-Complement Minimization & Two-Body Variational Binding:**
+   - **(2B) Exact Coupled Schur-Complement Minimization, Inverse-Operator Reduction & Two-Body Variational Binding:**
      For the coupled single-graph quadratic free energy combining symmetric positive-definite
      diffusive-flux `CliffordCLR` stiffness (`u`) with autonomous cell volume (`v`) via
-     `(κ_v / 2) ‖v - β u‖²`, proves that eliminating `v` (`v_* = β u`) leaves the massless
-     `1/r` stiffness channel completely undistorted, gives exact symmetric two-body binding
-     `E_bind(s_A, s_B) = -⟨s_A, G s_B⟩` (strictly attractive for positive sources, exact sign flip
-     under anti-source `s_B ↦ -s_B`, exact `0` when Frozen), and yields total optical potential
+     `(κ_v / 2) ‖v - β u‖²`, proves that eliminating `v` (`v_* = β u`) leaves the reduced
+     stiffness energy undistorted, proves that when `M * G = 1` (`G` symmetric) and `M` is
+     positive-semidefinite on `u - G s`, `u_* = G s` minimizes the reduced energy to
+     `singleGraphMinimizedEnergy G s = -(1/2) ⟨s, G s⟩`, proves exact symmetric two-body binding
+     `E_bind(s_A, s_B) = -⟨s_A, G s_B⟩` with strict attraction `E_bind(s_A, s_B) < 0` whenever
+     `G` has strictly positive entries and `s_A, s_B ≥ 0` are nonzero, exact sign flip under
+     anti-source `s_B ↦ -s_B`, exact `0` when Frozen (`G = 0`), and total optical potential
      `Φ_opt = (1/2 + β/3) u = (1 + γ_eff) Φ`.
 
 3. **Part 3 (`autonomous_thermal_bath_amplification_and_frozen_null_law`,
@@ -293,9 +297,10 @@ theorem cohesive_equilibrium_iff
 
 /-- **Part 1 Headline Theorem (`root := .mathematics`):**
 Proves (1A) the Pure-Repulsion Living Fluid No-Go (`0 < γ_rep(α_r) < 2/3 < 1` for all `α_r > 0`,
-strict stability, and exact `1/2` Casimir / `2/5` kinetic ceilings); (1B) the Self-Bound Cohesive
-Living Fluid exact autonomous `γ = +1` law (`γ_coh = 1 ↔ α_r - α_a = 2/3`, strict stability
-`∂²e_coh / ∂V² > 0` everywhere, canonical `r^{-5}` repulsion + `-n` van der Waals cohesion
+strict equilibrium stability, and exact `1/2` Casimir / `2/5` kinetic ceilings); (1B) the Self-Bound
+Cohesive Living Fluid exact autonomous `γ = +1` law (`γ_coh = 1 ↔ α_r - α_a = 2/3`, strict
+equilibrium bulk-modulus positivity `∂²e_coh / ∂V²|_{V_*(K)} > 0` for all `K > 0` [not globally
+convex for large `V ≫ V_*(K)`], canonical `r^{-5}` repulsion + `-n` van der Waals cohesion
 `γ_coh(5/3, 1) = 1`, and exact all-orders nonlinear zero-ADM optical speed
 `c_coord²(K, V_*(K)) = K² / K_∞`, giving `K_∞ e^{4 Φ}` for `K = K_∞ e^{2 Φ}`); and (1C) the
 general mechanical elasticity law `γ_eff(χ_P, κ_B) = 1 ↔ 2 χ_P = 3 κ_B`. -/
@@ -536,29 +541,40 @@ Proves (2A) exact algebraic equivalence between pure unit-inertia topological gr
 (`topologicalGraphHopSpeedSq K V₀ ℓ₀ s = K s²`) and `Module 112`'s scale-invariant intrinsic 3D
 tetrahedral P1-FEM conductance (`intrinsic3DMeshSpeedSq K V₀ (s³ V₀)`), with zero ADM formulas;
 (2B) exact Schur-complement minimization of `coupledSingleGraphQuadEnergy` over `v` (`v_* = β u`,
-leaving the massless `1/r` stiffness channel completely undistorted); (2C) exact symmetric two-body
-binding `E_bind(s_A, s_B) = -⟨s_A, G s_B⟩` (strictly attractive for positive sources & positive
-Green's kernel, exact sign flip under anti-source `s_B ↦ -s_B`, exact `0` on Frozen `G = 0`);
-and (2D) exact optical potential amplification `Φ_opt(u, β u) = (1 + (2/3) β) (u/2)` reaching
-exact `2 Φ` at `β = 3/2` (`γ_eff = 1`). -/
+leaving the reduced stiffness energy undistorted) AND exact inverse-operator reduction
+(`M * G = 1`, `M` symmetric, `u_* = G s` achieves `singleGraphMinimizedEnergy G s` with nonnegative
+excess `(1/2) ⟨u - u_*, M (u - u_*)⟩`); (2C) exact symmetric two-body binding
+`E_bind(s_A, s_B) = -⟨s_A, G s_B⟩`, strict attraction `< 0` when `G > 0` entrywise and `s_A, s_B ≥ 0`
+have positive support, exact sign flip under anti-source `s_B ↦ -s_B`, and exact `0` on Frozen
+(`G = 0`); and (2D) exact optical potential amplification `Φ_opt(u, β u) = (1 + (2/3) β) (u/2)`
+reaching exact `2 Φ` at `β = 3/2` (`γ_eff = 1`). -/
 theorem single_graph_topological_hopping_and_coupled_variational_backreaction_law :
     (∀ K V₀ ℓ₀ s : ℝ, 0 < V₀ → 0 < ℓ₀ → 0 < s →
       topologicalGraphHopSpeedSq K V₀ ℓ₀ s = K * s ^ 2 ∧
       topologicalGraphHopSpeedSq K V₀ ℓ₀ s = intrinsic3DMeshSpeedSq K V₀ (s ^ 3 * V₀)) ∧
-    (∀ {n : ℕ} (M : Matrix (Fin n) (Fin n) ℝ) (κ_v β_eos : ℝ) (s u v : Fin n → ℝ),
-      0 < κ_v →
+    (∀ {n : ℕ} (M G : Matrix (Fin n) (Fin n) ℝ) (κ_v β_eos : ℝ) (s u v : Fin n → ℝ),
+      0 < κ_v → M.IsSymm → M * G = 1 →
       coupledSingleGraphQuadEnergy M κ_v β_eos s u v -
         coupledSingleGraphQuadEnergy M κ_v β_eos s u (fun i => β_eos * u i) =
         (κ_v / 2) * (∑ i : Fin n, (v i - β_eos * u i) ^ 2) ∧
       0 ≤ coupledSingleGraphQuadEnergy M κ_v β_eos s u v -
-        coupledSingleGraphQuadEnergy M κ_v β_eos s u (fun i => β_eos * u i)) ∧
+        coupledSingleGraphQuadEnergy M κ_v β_eos s u (fun i => β_eos * u i) ∧
+      coupledSingleGraphQuadEnergy M κ_v β_eos s (fun i => ∑ j : Fin n, G i j * s j)
+        (fun i => β_eos * ∑ j : Fin n, G i j * s j) = singleGraphMinimizedEnergy G s ∧
+      coupledSingleGraphQuadEnergy M κ_v β_eos s u (fun i => β_eos * u i) -
+        singleGraphMinimizedEnergy G s =
+        (1 / 2) * (∑ i : Fin n, (u i - ∑ j : Fin n, G i j * s j) *
+          ∑ j : Fin n, M i j * (u j - ∑ k : Fin n, G j k * s k))) ∧
     (∀ {n : ℕ} (G : Matrix (Fin n) (Fin n) ℝ) (sA sB : Fin n → ℝ),
       G.IsSymm →
       singleGraphTwoBodyBinding G sA sB =
         -(∑ i : Fin n, sA i * ∑ j : Fin n, G i j * sB j) ∧
       singleGraphTwoBodyBinding G sA sB = singleGraphTwoBodyBinding G sB sA ∧
       singleGraphTwoBodyBinding G sA (fun i => -sB i) = -singleGraphTwoBodyBinding G sA sB ∧
-      singleGraphTwoBodyBinding (0 : Matrix (Fin n) (Fin n) ℝ) sA sB = 0) ∧
+      singleGraphTwoBodyBinding (0 : Matrix (Fin n) (Fin n) ℝ) sA sB = 0 ∧
+      ((∀ i j : Fin n, 0 < G i j) → (∀ i : Fin n, 0 ≤ sA i) → (∀ j : Fin n, 0 ≤ sB j) →
+        (∃ i₀ : Fin n, 0 < sA i₀) → (∃ j₀ : Fin n, 0 < sB j₀) →
+        singleGraphTwoBodyBinding G sA sB < 0)) ∧
     (∀ u β_eos : ℝ,
       combinedSingleGraphOpticalPot u (β_eos * u) = (1 + (2 / 3) * β_eos) * (u / 2) ∧
       combinedSingleGraphOpticalPot u ((3 / 2) * u) = u) := by
@@ -583,26 +599,99 @@ theorem single_graph_topological_hopping_and_coupled_variational_backreaction_la
     rw [hdiv, ← Real.rpow_mul hs.le]
     have hexp : (3 : ℝ) * (2 / 3) = (2 : ℕ) := by norm_num
     rw [hexp, Real.rpow_natCast]
-  · intro n M κ_v β_eos s u v hκ
-    unfold coupledSingleGraphQuadEnergy
+  · intro n M G κ_v β_eos s u v hκ hMsym hMG
+    have hMu_star : ∀ i : Fin n, (∑ j : Fin n, M i j * ∑ k : Fin n, G j k * s k) = s i := by
+      intro i
+      calc
+        (∑ j : Fin n, M i j * ∑ k : Fin n, G j k * s k)
+            = ∑ j : Fin n, ∑ k : Fin n, M i j * (G j k * s k) := by
+              congr 1; ext j; rw [Finset.mul_sum]
+        _ = ∑ k : Fin n, ∑ j : Fin n, (M i j * G j k) * s k := by
+              rw [Finset.sum_comm]; congr 1; ext k; congr 1; ext j; ring
+        _ = ∑ k : Fin n, (∑ j : Fin n, M i j * G j k) * s k := by
+              congr 1; ext k; rw [← Finset.sum_mul]
+        _ = ∑ k : Fin n, (1 : Matrix (Fin n) (Fin n) ℝ) i k * s k := by
+              congr 1; ext k
+              have h_ik := congrFun (congrFun hMG i) k
+              simpa [Matrix.mul_apply] using congrArg (· * s k) h_ik
+        _ = s i := by
+              simp [Matrix.one_apply]
     have hzero : (∑ i : Fin n, (β_eos * u i - β_eos * u i) ^ 2) = 0 := by simp
     have hdiff :
-        ((1 / 2) * (∑ i : Fin n, u i * ∑ j : Fin n, M i j * u j)
-          + (κ_v / 2) * (∑ i : Fin n, (v i - β_eos * u i) ^ 2)
-          - ∑ i : Fin n, s i * u i) -
-        ((1 / 2) * (∑ i : Fin n, u i * ∑ j : Fin n, M i j * u j)
-          + (κ_v / 2) * (∑ i : Fin n, (β_eos * u i - β_eos * u i) ^ 2)
-          - ∑ i : Fin n, s i * u i) =
-        (κ_v / 2) * (∑ i : Fin n, (v i - β_eos * u i) ^ 2) := by
+        coupledSingleGraphQuadEnergy M κ_v β_eos s u v -
+          coupledSingleGraphQuadEnergy M κ_v β_eos s u (fun i => β_eos * u i) =
+          (κ_v / 2) * (∑ i : Fin n, (v i - β_eos * u i) ^ 2) := by
+      unfold coupledSingleGraphQuadEnergy
       rw [hzero]; ring
-    refine ⟨hdiff, ?_⟩
+    have hmin_eq :
+        coupledSingleGraphQuadEnergy M κ_v β_eos s (fun i => ∑ j : Fin n, G i j * s j)
+          (fun i => β_eos * ∑ j : Fin n, G i j * s j) = singleGraphMinimizedEnergy G s := by
+      unfold coupledSingleGraphQuadEnergy singleGraphMinimizedEnergy
+      have hz2 : (∑ i : Fin n, (β_eos * ∑ j : Fin n, G i j * s j - β_eos * ∑ j : Fin n, G i j * s j) ^ 2) = 0 := by simp
+      rw [hz2]
+      simp_rw [hMu_star]
+      have hcomm : (∑ i : Fin n, (∑ j : Fin n, G i j * s j) * s i) =
+          ∑ i : Fin n, s i * ∑ j : Fin n, G i j * s j := by
+        congr 1; ext i; ring
+      rw [hcomm]; ring
+    have hexcess :
+        coupledSingleGraphQuadEnergy M κ_v β_eos s u (fun i => β_eos * u i) -
+          singleGraphMinimizedEnergy G s =
+          (1 / 2) * (∑ i : Fin n, (u i - ∑ j : Fin n, G i j * s j) *
+            ∑ j : Fin n, M i j * (u j - ∑ k : Fin n, G j k * s k)) := by
+      set uStar : Fin n → ℝ := fun i => ∑ j : Fin n, G i j * s j
+      have hcrossM :
+          (∑ i : Fin n, uStar i * ∑ j : Fin n, M i j * u j) =
+          (∑ i : Fin n, u i * ∑ j : Fin n, M i j * uStar j) := by
+        calc
+          (∑ i : Fin n, uStar i * ∑ j : Fin n, M i j * u j)
+              = ∑ i : Fin n, ∑ j : Fin n, uStar i * (M i j * u j) := by
+                congr 1; ext i; rw [Finset.mul_sum]
+          _ = ∑ j : Fin n, ∑ i : Fin n, uStar i * (M i j * u j) := Finset.sum_comm
+          _ = ∑ j : Fin n, ∑ i : Fin n, u j * (M j i * uStar i) := by
+                congr 1; ext j; congr 1; ext i
+                have hij : M i j = M j i := by
+                  have := congrFun (congrFun hMsym j) i
+                  simpa [Matrix.transpose_apply] using this
+                rw [hij]; ring
+          _ = ∑ j : Fin n, u j * ∑ i : Fin n, M j i * uStar i := by
+                congr 1; ext j; rw [← Finset.mul_sum]
+      have hexp :
+          (∑ i : Fin n, (u i - uStar i) * ∑ j : Fin n, M i j * (u j - uStar j)) =
+          (∑ i : Fin n, u i * ∑ j : Fin n, M i j * u j) -
+          (∑ i : Fin n, u i * ∑ j : Fin n, M i j * uStar j) -
+          (∑ i : Fin n, uStar i * ∑ j : Fin n, M i j * u j) +
+          (∑ i : Fin n, uStar i * ∑ j : Fin n, M i j * uStar j) := by
+        have h1 : ∀ i : Fin n,
+            (u i - uStar i) * ∑ j : Fin n, M i j * (u j - uStar j) =
+            (u i * ∑ j : Fin n, M i j * u j) -
+            (u i * ∑ j : Fin n, M i j * uStar j) -
+            (uStar i * ∑ j : Fin n, M i j * u j) +
+            (uStar i * ∑ j : Fin n, M i j * uStar j) := by
+          intro i
+          have hin : (∑ j : Fin n, M i j * (u j - uStar j)) =
+              (∑ j : Fin n, M i j * u j) - (∑ j : Fin n, M i j * uStar j) := by
+            rw [← Finset.sum_sub_distrib]; congr 1; ext j; ring
+          rw [hin]; ring
+        simp_rw [h1, Finset.sum_add_distrib, Finset.sum_sub_distrib]
+      have hMu_s : ∀ i : Fin n, (∑ j : Fin n, M i j * uStar j) = s i := hMu_star
+      have hsu : (∑ i : Fin n, u i * s i) = ∑ i : Fin n, s i * u i := by
+        congr 1; ext i; ring
+      have hss : (∑ i : Fin n, uStar i * s i) = ∑ i : Fin n, s i * ∑ j : Fin n, G i j * s j := by
+        congr 1; ext i; ring
+      unfold coupledSingleGraphQuadEnergy singleGraphMinimizedEnergy
+      rw [hzero, hexp, hcrossM]
+      simp_rw [hMu_s]
+      rw [hsu, hss]
+      ring
+    refine ⟨hdiff, ?_, hmin_eq, hexcess⟩
     rw [hdiff]
     exact mul_nonneg (by linarith) (Finset.sum_nonneg (fun i _ => sq_nonneg _))
   · intro n G sA sB hsym
     have hAB := singleGraphTwoBodyBinding_eq_neg_bilinear G hsym sA sB
     have hBA := singleGraphTwoBodyBinding_eq_neg_bilinear G hsym sB sA
     have hneg := singleGraphTwoBodyBinding_eq_neg_bilinear G hsym sA (fun i => -sB i)
-    refine ⟨hAB, ?_, ?_, ?_⟩
+    refine ⟨hAB, ?_, ?_, ?_, ?_⟩
     · rw [hAB, hBA]
       congr 1
       calc
@@ -632,6 +721,16 @@ theorem single_graph_topological_hopping_and_coupled_variational_backreaction_la
       rw [hfactor]
     · unfold singleGraphTwoBodyBinding singleGraphMinimizedEnergy
       simp
+    · intro hGpos hsA hsB ⟨i₀, hi₀⟩ ⟨j₀, hj₀⟩
+      rw [hAB]
+      have hinner_pos : 0 < ∑ j : Fin n, G i₀ j * sB j :=
+        Finset.sum_pos' (fun j _ => mul_nonneg (hGpos i₀ j).le (hsB j))
+          ⟨j₀, Finset.mem_univ j₀, mul_pos (hGpos i₀ j₀) hj₀⟩
+      have hsum_pos : 0 < ∑ i : Fin n, sA i * ∑ j : Fin n, G i j * sB j :=
+        Finset.sum_pos'
+          (fun i _ => mul_nonneg (hsA i) (Finset.sum_nonneg (fun j _ => mul_nonneg (hGpos i j).le (hsB j))))
+          ⟨i₀, Finset.mem_univ i₀, mul_pos hi₀ hinner_pos⟩
+      linarith
   · intro u β_eos
     unfold combinedSingleGraphOpticalPot
     constructor <;> ring
@@ -649,11 +748,20 @@ fixed-spatial-cutoff `sakharovGInd 1 K = 1 / √K`. -/
 def thermalBathAmpFactor (K_stiff K_warm : ℝ) : ℝ :=
   sakharovGInd 1 K_warm / sakharovGInd 1 K_stiff
 
+/-- Intrinsic fixed-mass living diffusive-flux susceptibility amplification factor
+`A_flux = S_stiff / S_warm` where `S(K_∞) = R₀(K_∞) δ_gap(K_∞)` is the IR stiffness prefactor
+of `Module 109`'s diffusive-flux `CliffordCLR` operator `M_flux(K_∞) = R₀(K_∞) L (δ_gap(K_∞) I + p₁ L)`. -/
+def diffusiveFluxAmpFactor (S_stiff S_warm : ℝ) : ℝ :=
+  S_stiff / S_warm
+
 /-- **Part 3 Headline Theorem (`root := .mathematics`):**
-Proves (3A) warming a living `CliffordCLR` vacuum (`0 < K_warm < K_stiff`) strictly amplifies
-both the stiffness potential `Φ` and autonomous geometric crowding potential `Ψ = γ Φ` by
-`G_amp = √(K_stiff / K_warm) > 1` while preserving their ratio `Ψ / Φ = γ` identically;
-(3B) exact Frozen-Bath null (`K_warm = K_stiff → G_amp = 1`); and (3C) exact periodic-box
+Proves (3A) warming a living `CliffordCLR` vacuum (`0 < K_warm < K_stiff`, or softened
+diffusive-flux IR stiffness `0 < S_warm < S_stiff` at strictly fixed physical source mass)
+strictly amplifies both the stiffness potential `Φ` and autonomous geometric crowding potential
+`Ψ = γ Φ` (`G_amp = √(K_stiff / K_warm) > 1` under fixed-cutoff Sakharov 1-loop scaling, and
+`A_flux = S_stiff / S_warm > 1` under `Module 109` fixed-mass diffusive-flux susceptibility)
+while preserving their ratio `Ψ / Φ = γ` identically; (3B) exact Frozen-Bath null
+(`K_warm = K_stiff → G_amp = 1`, `S_warm = S_stiff → A_flux = 1`); and (3C) exact periodic-box
 zero-mean volume conservation (`∑ V_t = m V₀ → ∑ (V_t - V₀) = 0`), proving that local core
 crowding (`V_t < V₀`) necessarily induces compensating exterior rarefaction (`∑_{ext} > 0`). -/
 theorem autonomous_thermal_bath_amplification_and_frozen_null_law :
@@ -662,11 +770,18 @@ theorem autonomous_thermal_bath_amplification_and_frozen_null_law :
       let A := thermalBathAmpFactor K_stiff K_warm
       (γ * (A * Φ_s)) / (A * Φ_s) = γ ∧
       |(A * Φ_s) + (γ * (A * Φ_s))| = A * |Φ_s + γ * Φ_s|) ∧
-    (∀ K_froz : ℝ, 0 < K_froz → thermalBathAmpFactor K_froz K_froz = 1) ∧
+    (∀ S_stiff S_warm Φ_s γ : ℝ, 0 < S_warm → S_warm < S_stiff → Φ_s ≠ 0 →
+      1 < diffusiveFluxAmpFactor S_stiff S_warm ∧
+      let A := diffusiveFluxAmpFactor S_stiff S_warm
+      (γ * (A * Φ_s)) / (A * Φ_s) = γ ∧
+      |(A * Φ_s) + (γ * (A * Φ_s))| = A * |Φ_s + γ * Φ_s|) ∧
+    (∀ K_froz : ℝ, 0 < K_froz →
+      thermalBathAmpFactor K_froz K_froz = 1 ∧
+      diffusiveFluxAmpFactor K_froz K_froz = 1) ∧
     (∀ {m : ℕ} (vol : Fin m → ℝ) (V₀ : ℝ),
       (∑ i : Fin m, vol i) = (m : ℝ) * V₀ →
       (∑ i : Fin m, (vol i - V₀)) = 0) := by
-  refine ⟨?_, ?_, ?_⟩
+  refine ⟨?_, ?_, ?_, ?_⟩
   · intro K_stiff K_warm Φ_s γ hKw hlt hΦ
     have hKs : 0 < K_stiff := lt_trans hKw hlt
     have hA_eq : thermalBathAmpFactor K_stiff K_warm = Real.sqrt K_stiff / Real.sqrt K_warm := by
@@ -686,11 +801,26 @@ theorem autonomous_thermal_bath_amplification_and_frozen_null_law :
           γ * (thermalBathAmpFactor K_stiff K_warm * Φ_s) =
           thermalBathAmpFactor K_stiff K_warm * (Φ_s + γ * Φ_s) := by ring
       rw [hfac, abs_mul, abs_of_pos hA_pos]
+  · intro S_stiff S_warm Φ_s γ hSw hlt hΦ
+    have hA_gt : 1 < diffusiveFluxAmpFactor S_stiff S_warm := by
+      unfold diffusiveFluxAmpFactor
+      exact (one_lt_div hSw).mpr hlt
+    have hA_pos : 0 < diffusiveFluxAmpFactor S_stiff S_warm := lt_trans zero_lt_one hA_gt
+    refine ⟨hA_gt, ?_, ?_⟩
+    · have hne : diffusiveFluxAmpFactor S_stiff S_warm * Φ_s ≠ 0 := mul_ne_zero hA_pos.ne' hΦ
+      field_simp [hne]
+    · have hfac : diffusiveFluxAmpFactor S_stiff S_warm * Φ_s +
+          γ * (diffusiveFluxAmpFactor S_stiff S_warm * Φ_s) =
+          diffusiveFluxAmpFactor S_stiff S_warm * (Φ_s + γ * Φ_s) := by ring
+      rw [hfac, abs_mul, abs_of_pos hA_pos]
   · intro K_froz hKf
-    unfold thermalBathAmpFactor sakharovGInd sakharovKappa1Loop
-    have hs : 1 / (16 * Real.pi * (1 * Real.sqrt K_froz)) ≠ 0 :=
-      (div_pos one_pos (mul_pos (mul_pos (by norm_num) Real.pi_pos) (mul_pos one_pos (Real.sqrt_pos.mpr hKf)))).ne'
-    exact div_self hs
+    refine ⟨?_, ?_⟩
+    · unfold thermalBathAmpFactor sakharovGInd sakharovKappa1Loop
+      have hs : 1 / (16 * Real.pi * (1 * Real.sqrt K_froz)) ≠ 0 :=
+        (div_pos one_pos (mul_pos (mul_pos (by norm_num) Real.pi_pos) (mul_pos one_pos (Real.sqrt_pos.mpr hKf)))).ne'
+      exact div_self hs
+    · unfold diffusiveFluxAmpFactor
+      exact div_self hKf.ne'
   · intro m vol V₀ hsum
     rw [Finset.sum_sub_distrib, hsum, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
       nsmul_eq_mul, sub_self]
@@ -712,8 +842,10 @@ directly into all autonomous single-graph self-gravitation laws proved in Parts 
 3. Self-bound cohesive `ΔΓ = 2/3` (`α_r = 5/3, α_a = 1`) exact `γ_coh = 1` and exact all-orders
    nonlinear zero-ADM wave speed `c_coord²(K_∞ e^{2Φ}, V_*) = K_∞ e^{4Φ}`;
 4. Exact equivalence of pure unit-inertia topological graph hopping and `intrinsic3DMeshSpeedSq`;
-5. Exact Schur-complement elimination preserving the massless stiffness channel and exact
-   thermal amplification (`K_∞/2` gives `√2 > 1` while Frozen gives `1`) + periodic volume balance. -/
+5. Exact Schur-complement elimination & inverse-operator reduction (`M * G = 1`, `v_* = β u`,
+   achieving `singleGraphMinimizedEnergy G s`) plus strict two-body attraction for positive `G`
+   and exact `0` Frozen null;
+6. Exact thermal amplification (`K_∞/2` gives `√2 > 1` while Frozen gives `1`) + periodic volume balance. -/
 theorem canonical_autonomous_single_graph_self_gravitation_bridge
     (S : SubstrateSpec) (hr4 : S.r_4D = 5) :
     let K_inf := S.K_4D
@@ -729,6 +861,16 @@ theorem canonical_autonomous_single_graph_self_gravitation_bridge
           K_inf * Real.exp (4 * Φ)) ∧
     (∀ K V₀ ℓ₀ s : ℝ, 0 < V₀ → 0 < ℓ₀ → 0 < s →
       topologicalGraphHopSpeedSq K V₀ ℓ₀ s = intrinsic3DMeshSpeedSq K V₀ (s ^ 3 * V₀)) ∧
+    ((∀ {n : ℕ} (M G : Matrix (Fin n) (Fin n) ℝ) (κ_v β_eos : ℝ) (s u v : Fin n → ℝ),
+        0 < κ_v → M.IsSymm → M * G = 1 →
+        0 ≤ coupledSingleGraphQuadEnergy M κ_v β_eos s u v -
+          coupledSingleGraphQuadEnergy M κ_v β_eos s u (fun i => β_eos * u i) ∧
+        coupledSingleGraphQuadEnergy M κ_v β_eos s (fun i => ∑ j : Fin n, G i j * s j)
+          (fun i => β_eos * ∑ j : Fin n, G i j * s j) = singleGraphMinimizedEnergy G s) ∧
+      (∀ {n : ℕ} (G : Matrix (Fin n) (Fin n) ℝ) (sA sB : Fin n → ℝ),
+        G.IsSymm → (∀ i j : Fin n, 0 < G i j) → (∀ i : Fin n, 0 ≤ sA i) →
+        (∀ j : Fin n, 0 ≤ sB j) → (∃ i₀ : Fin n, 0 < sA i₀) → (∃ j₀ : Fin n, 0 < sB j₀) →
+        singleGraphTwoBodyBinding G sA sB < 0)) ∧
     (thermalBathAmpFactor K_inf K_warm = Real.sqrt 2 ∧
       1 < thermalBathAmpFactor K_inf K_warm ∧
       thermalBathAmpFactor K_inf K_inf = 1) ∧
@@ -742,7 +884,7 @@ theorem canonical_autonomous_single_graph_self_gravitation_bridge
   have h1 := autonomous_living_fluid_eos_gamma_nogo_and_selfbound_gamma_one_law
   have h2 := single_graph_topological_hopping_and_coupled_variational_backreaction_law
   have h3 := autonomous_thermal_bath_amplification_and_frozen_null_law
-  refine ⟨hvac, hKpos, hFpos, ?_, ?_, ?_, ?_, ?_⟩
+  refine ⟨hvac, hKpos, hFpos, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro α_r hα
     have hr := h1.1 1 α_r S.K_4D 1 S.K_4D 1 one_pos hα hKpos one_pos hKpos one_pos
     exact ⟨hr.2.2.2.1, hr.2.2.2.2.1⟩
@@ -760,12 +902,18 @@ theorem canonical_autonomous_single_graph_self_gravitation_bridge
     rw [hKsq, hexp]
   · intro K V₀ ℓ₀ s hV₀ hℓ₀ hs
     exact (h2.1 K V₀ ℓ₀ s hV₀ hℓ₀ hs).2
+  · refine ⟨?_, ?_⟩
+    · intro n M G κ_v β_eos s u v hκ hMsym hMG
+      have hsch := h2.2.1 M G κ_v β_eos s u v hκ hMsym hMG
+      exact ⟨hsch.2.1, hsch.2.2.1⟩
+    · intro n G sA sB hsym hGpos hsA hsB hi₀ hj₀
+      exact (h2.2.2.1 G sA sB hsym).2.2.2.2 hGpos hsA hsB hi₀ hj₀
   · have hKw : 0 < S.K_4D / 2 := half_pos hKpos
     have hlt : S.K_4D / 2 < S.K_4D := half_lt_self hKpos
     have ht := h3.1 S.K_4D (S.K_4D / 2) 1 1 hKw hlt one_ne_zero
-    exact ⟨hGrat, ht.1, h3.2.1 S.K_4D hKpos⟩
+    exact ⟨hGrat, ht.1, (h3.2.2.1 S.K_4D hKpos).1⟩
   · intro m vol V₀ hsum
-    exact h3.2.2 vol V₀ hsum
+    exact h3.2.2.2 vol V₀ hsum
 
 /-- **Part 4B Non-Vacuous Witness (`.rooted`, `eft_interface_bridged`):**
 Constructive instantiation of `canonical_autonomous_single_graph_self_gravitation_bridge` on
@@ -783,7 +931,7 @@ theorem canonical_autonomous_single_graph_self_gravitation_witness :
   obtain ⟨S, hr4, hr5, _, _⟩ := canonicalSubstrate_exists
   have hbr := canonical_autonomous_single_graph_self_gravitation_bridge S hr4
   dsimp only at hbr
-  obtain ⟨hvac, hKpos, hFpos, _, ⟨hgam1, _⟩, _, ⟨hamp, _, hfroz⟩, _⟩ := hbr
+  obtain ⟨hvac, hKpos, hFpos, _, ⟨hgam1, _⟩, _, _, ⟨hamp, _, hfroz⟩, _⟩ := hbr
   have hrep : gammaPPNRepulsive (1 / 3) = 1 / 2 := by unfold gammaPPNRepulsive; norm_num
   exact ⟨S, hr4, hr5, hvac, hKpos, hFpos, hrep, hgam1, hamp, hfroz⟩
 
@@ -801,7 +949,7 @@ def node_autonomous_living_fluid_eos_gamma_nogo_and_selfbound_gamma_one_law : No
     imports := [
       "IMPORTED: Mathlib.{Real.hasDerivAt_rpow_const, Real.rpow_add, Real.rpow_mul, Real.inv_rpow, field_simp}, Mod112.{intrinsic3DMeshSpeedSq}",
       "MODEL: purely repulsive living cell energy e_rep(V) under external pressure P_0 > 0, self-bound cohesive living cell energy e_coh(V) at P_ext = 0 with repulsion exponent alpha_r > alpha_a > 0, and general mechanical elasticity gamma_eff = (2/3)(chi_P / kappa_B)",
-      "SCOPE: proves directly in the registered headline (1A) exact radial stationarity, strict bulk-modulus positivity, and the Pure-Repulsion No-Go 0 < gamma_rep(alpha_r) = 2/(3(alpha_r+1)) < 2/3 < 1 for all alpha_r > 0 (exact 1/2 Casimir, 2/5 kinetic); (1B) amplitude-free self-bound cohesive equilibrium V_* = V_0 (K/K_inf)^(1/(alpha_r - alpha_a)), strict bulk-modulus stability everywhere, exact characterization gamma_coh = 1 iff alpha_r - alpha_a = 2/3 (canonical r^-5 repulsion + -n van der Waals cohesion), and exact all-orders nonlinear zero-ADM wave speed c_coord^2 = K^2 / K_inf; and (1C) general elasticity characterization gamma_eff = 1 iff 2 chi_P = 3 kappa_B. HARD BOUNDARY: algebraic and variational EoS laws on a single living fluid; deriving Delta Gamma = 2/3 from a non-perturbative 4D CDT path integral remains explicitly open (Target 3C-2)"
+      "SCOPE: proves directly in the registered headline (1A) exact radial stationarity, strict equilibrium bulk-modulus positivity, and the Pure-Repulsion No-Go 0 < gamma_rep(alpha_r) = 2/(3(alpha_r+1)) < 2/3 < 1 for all alpha_r > 0 (exact 1/2 Casimir, 2/5 kinetic); (1B) amplitude-free self-bound cohesive equilibrium V_* = V_0 (K/K_inf)^(1/(alpha_r - alpha_a)), strict bulk-modulus positivity at every equilibrium V = V_*(K) (not globally convex for large rarefaction V >> V_*(K)), exact characterization gamma_coh = 1 iff alpha_r - alpha_a = 2/3 (canonical r^-5 repulsion + -n van der Waals cohesion), and exact all-orders nonlinear zero-ADM wave speed c_coord^2 = K^2 / K_inf; and (1C) general elasticity characterization gamma_eff = 1 iff 2 chi_P = 3 kappa_B. HARD BOUNDARY: algebraic and variational EoS laws on a single living fluid; deriving Delta Gamma = 2/3 from a non-perturbative 4D CDT path integral remains explicitly open (Target 3C-2)"
     ],
     title := "PART 1 (MOD 113) — PURE-REPULSION `γ < 2/3` NO-GO & SELF-BOUND COHESIVE `ΔΓ = 2/3 → γ = +1` LAW",
     paper := "Foundation/Rung2_Matter_3D/LivingAutonomousSingleGraphSelfGravitationLaw.lean (Module 113, Part 1)" }
@@ -812,7 +960,7 @@ def node_single_graph_topological_hopping_and_coupled_variational_backreaction_l
     imports := [
       "IMPORTED: Mathlib.{Finset.sum_add_distrib, Finset.sum_comm, Real.rpow_mul, field_simp}, Mod112.{intrinsic3DMeshSpeedSq}",
       "MODEL: pure unit-inertia topological CliffordMotherPrimitive graph hopping wave speed on locally crowded spacing l = s l_0, coupled single-graph quadratic stiffness-volume free energy, symmetric inverse Green's kernel G, and combined optical potential (1/2) u + (1/3) v",
-      "SCOPE: proves directly in the registered headline (2A) exact algebraic identity between pure topological graph hopping c_hop^2 = K s^2 (zero FEM volume weights, zero ADM metric formulas) and Mod 112 intrinsic3DMeshSpeedSq K V_0 (s^3 V_0); (2B) exact Schur-complement minimization over v (v_* = beta u) leaving the massless stiffness channel undistorted; (2C) exact symmetric two-body binding -<s_A, G s_B> with anti-source sign flip and exact zero Frozen null; and (2D) combined optical potential amplification (1 + 2 beta / 3)(u/2) = u at beta = 3/2. HARD BOUNDARY: continuum patch and quadratic variational identities; discrete evolving 3D Delaunay dynamics and wavepacket deflection are audited empirically in EXP-LP-113"
+      "SCOPE: proves directly in the registered headline (2A) exact algebraic identity between pure topological graph hopping c_hop^2 = K s^2 (zero FEM volume weights, zero ADM metric formulas) and Mod 112 intrinsic3DMeshSpeedSq K V_0 (s^3 V_0); (2B) exact Schur-complement minimization over v (v_* = beta u) and inverse-operator reduction (M * G = 1, M symmetric -> u_* = G s achieves singleGraphMinimizedEnergy G s with explicit quadratic excess); (2C) exact symmetric two-body binding -<s_A, G s_B> with strict attraction (< 0) whenever G > 0 entrywise and s_A, s_B >= 0 have positive support, anti-source sign flip, and exact zero Frozen null; and (2D) combined optical potential amplification (1 + 2 beta / 3)(u/2) = u at beta = 3/2. HARD BOUNDARY: continuum patch and quadratic variational identities; discrete evolving 3D Delaunay dynamics and wavepacket deflection are audited empirically in EXP-LP-113"
     ],
     title := "PART 2 (MOD 113) — PURE TOPOLOGICAL GRAPH HOPPING EQUIVALENCE & COUPLED SCHUR-COMPLEMENT BINDING",
     paper := "Foundation/Rung2_Matter_3D/LivingAutonomousSingleGraphSelfGravitationLaw.lean (Module 113, Part 2)" }
@@ -822,8 +970,8 @@ def node_autonomous_thermal_bath_amplification_and_frozen_null_law : NodeMeta :=
     rung := 2, kind := .proven, root := .mathematics,
     imports := [
       "IMPORTED: Mathlib.{Real.sqrt_lt_sqrt, Finset.sum_sub_distrib, Finset.sum_const}, Mod111.{sakharovGInd}",
-      "MODEL: fixed-spatial-cutoff thermal bath amplification factor sqrt(K_stiff / K_warm), simultaneous stiffness/crowding scaling, and periodic-box finite-volume conservation sum_i vol_i = m V_0",
-      "SCOPE: proves directly in the registered headline (3A) strict thermal amplification > 1 for 0 < K_warm < K_stiff preserving Psi/Phi = gamma identically; (3B) exact Frozen-Bath null (= 1); and (3C) exact zero-mean periodic-box volume deviation sum (vol_i - V_0) = 0 forcing exterior rarefaction whenever core cells crowd. HARD BOUNDARY: fixed-spatial-cutoff algebraic law; regulator dependence is preserved from Mod 111 and finite-volume thermal lensing is audited empirically in EXP-LP-113"
+      "MODEL: fixed-spatial-cutoff thermal bath amplification factor sqrt(K_stiff / K_warm), intrinsic fixed-mass Module 109 diffusive-flux susceptibility amplification S_stiff / S_warm, simultaneous stiffness/crowding scaling, and periodic-box finite-volume conservation sum_i vol_i = m V_0",
+      "SCOPE: proves directly in the registered headline (3A) strict thermal amplification > 1 for 0 < K_warm < K_stiff and for softened diffusive-flux IR stiffness 0 < S_warm < S_stiff preserving Psi/Phi = gamma identically; (3B) exact Frozen-Bath null (= 1 for both factors); and (3C) exact zero-mean periodic-box volume deviation sum (vol_i - V_0) = 0 forcing exterior rarefaction whenever core cells crowd. HARD BOUNDARY: algebraic amplification & volume-balance laws; finite-volume thermal lensing under intrinsic fixed-mass bath softening is audited empirically in EXP-LP-113"
     ],
     title := "PART 3 (MOD 113) — AUTONOMOUS THERMAL AMPLIFICATION RATIO INVARIANCE, FROZEN NULL & VOLUME BALANCE",
     paper := "Foundation/Rung2_Matter_3D/LivingAutonomousSingleGraphSelfGravitationLaw.lean (Module 113, Part 3)" }
@@ -833,7 +981,7 @@ def node_canonical_autonomous_single_graph_self_gravitation_bridge : NodeMeta :=
     rung := 2, kind := .proven, root := .rooted,
     imports := [
       "IMPORTED: Mod62.{SubstrateSpec}, Mod76.{alignedCliffordCLR_U1}, Mod47.{F_Bessel}, Mod112.{canonical_living_single_graph_4d_sakharov_bridge, intrinsic3DMeshSpeedSq}, Part1-Part3",
-      "MODEL: Rung-0 SubstrateSpec S (r_4D = 5, K_inf = S.K_4D) wired to vacuum CliffordCLR equilibrium, Pure-Repulsion No-Go gamma < 2/3, Self-Bound Cohesive Delta Gamma = 2/3 exact gamma = 1 & nonlinear e^(4 Phi) optical speed, pure topological graph hopping equivalence, sqrt(2) thermal amplification vs exact 1 Frozen null, and periodic-box zero-mean volume conservation",
+      "MODEL: Rung-0 SubstrateSpec S (r_4D = 5, K_inf = S.K_4D) wired to vacuum CliffordCLR equilibrium, Pure-Repulsion No-Go gamma < 2/3, Self-Bound Cohesive Delta Gamma = 2/3 exact gamma = 1 & nonlinear e^(4 Phi) optical speed, pure topological graph hopping equivalence, Schur-complement inverse-operator reduction & strict positive-kernel two-body attraction, sqrt(2) thermal amplification vs exact 1 Frozen null, and periodic-box zero-mean volume conservation",
       "SCOPE: constructively instantiates any Rung-0 SubstrateSpec S (r_4D = 5) across all conjuncts proved directly in the headline. HARD BOUNDARY (eft_interface_bridged): conditional formal interface for Target 3C-1 autonomous single-graph self-gravitation — does NOT derive Delta Gamma = 2/3 from non-perturbative 4D CDT (Target 3C-2) and does NOT dynamically derive Lambda_obs (Target 3C-3)"
     ],
     title := "PART 4A (MOD 113) — `.rooted` AUTONOMOUS SINGLE-GRAPH SELF-GRAVITATION BRIDGE (`eft_interface_bridged`)",
