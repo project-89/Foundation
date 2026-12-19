@@ -1,0 +1,24 @@
+{
+  "actor": "lean-steward",
+  "at": "2026-12-19T16:19:16.579906Z",
+  "branch": "lean/directed-context-learning",
+  "commit": "a043757c5c2d07b2deb087b88e3f81de5ccfcb39",
+  "content_sha256": "330b7edac68bf51db5ccf62da14176cbac34665a56d4eefb4e67a413aaf41b7c",
+  "id": "20261219T161916Z-FND-DIRECTED-CONTEXT-handoff-330b7edac68b",
+  "kind": "handoff",
+  "packet": "FND-DIRECTED-CONTEXT",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Update exact source fingerprints and current public counts, then refresh the declaration map and handoff."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20261219T160502Z-lean-steward-f974b037",
+    "status": "paused",
+    "summary": "All five modules built. The 118 axiom queries and GenViews passed with no prior registry row changes. Rebind the umbrella-only source fingerprints before final validation.",
+    "validation": []
+  },
+  "schema_version": 1
+}
