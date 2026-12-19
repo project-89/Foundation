@@ -1,11 +1,11 @@
 {"totals_by_semantic_tier":
  {"unrooted": 310,
-  "standalone_mathematics": 2212,
+  "standalone_mathematics": 2215,
   "spine_law_strict": 436,
   "spine_conjunction_bundle": 140,
   "scaffold": 39,
   "primitive_mention_only": 49,
-  "eft_interface_bridged": 61,
+  "eft_interface_bridged": 63,
   "controller": 130},
  "summary_by_rung":
  [{"total": 2938,
@@ -30,16 +30,16 @@
     "primitive_mention_only": 0,
     "eft_interface_bridged": 0,
     "controller": 0}},
-  {"total": 437,
+  {"total": 442,
    "rung": 2,
    "by_semantic_tier":
    {"unrooted": 7,
-    "standalone_mathematics": 343,
+    "standalone_mathematics": 346,
     "spine_law_strict": 4,
     "spine_conjunction_bundle": 22,
     "scaffold": 0,
     "primitive_mention_only": 0,
-    "eft_interface_bridged": 61,
+    "eft_interface_bridged": 63,
     "controller": 0}}],
  "spine_conjunction_bundle_nodes":
  [{"total_conjuncts": 4,
@@ -1278,7 +1278,7 @@
    "Foundation.Rung2.ZeroParameterDiophantineSpectrumSu5QuantizationAndRadiativeResonance.clr_zero_parameter_reduction_master_bridge"}],
  "schema_version": 1,
  "rung2_breakdown":
- {"total": 437,
+ {"total": 442,
   "nodes":
   [{"uses_typed_bridge": true,
     "total_conjuncts": 21,
@@ -3728,6 +3728,66 @@
     "kind": "proven",
     "decl":
     "Foundation.Rung2.LivingPatiSalamParityObstructionAndCliffAmplificationLaw.patisalam_linear_elimination_and_robust_parity_obstruction_law"},
+   {"uses_typed_bridge": true,
+    "total_conjuncts": 1,
+    "title":
+    "PART 4A (MOD 112) — `.rooted` SINGLE-GRAPH 3D FLUID, 4D SAKHAROV `Ψ = Φ`, & UNIMODULAR `Λ` BRIDGE (`eft_interface_bridged`)",
+    "spine_conjuncts": 1,
+    "semantic_tier": "eft_interface_bridged",
+    "root": "rooted",
+    "reaches_spine_law": true,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingSingleGraph3DFluid4DSakharovPsiEqualsPhiAndUnimodularLambdaLaw.canonical_living_single_graph_4d_sakharov_bridge"},
+   {"uses_typed_bridge": true,
+    "total_conjuncts": 1,
+    "title":
+    "PART 4B (MOD 112) — NON-VACUOUS SINGLE-GRAPH 4D SAKHAROV & UNIMODULAR WITNESS (`.rooted`, `eft_interface_bridged`)",
+    "spine_conjuncts": 1,
+    "semantic_tier": "eft_interface_bridged",
+    "root": "rooted",
+    "reaches_spine_law": true,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingSingleGraph3DFluid4DSakharovPsiEqualsPhiAndUnimodularLambdaLaw.canonical_living_single_graph_4d_sakharov_witness"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 4,
+    "title":
+    "PART 3 (MOD 112) — BOSONIC `Λ_ind` NO-GO & UNIMODULAR CONSERVED-SIMPLEX-COUNT DECOUPLING LAW",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingSingleGraph3DFluid4DSakharovPsiEqualsPhiAndUnimodularLambdaLaw.cosmological_constant_bosonic_nogo_and_unimodular_conserved_count_decoupling_law"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 4,
+    "title":
+    "PART 2 (MOD 112) — EMERGENT 3+1D `c_GW = 1` DISPERSION & SCALE-INVARIANT INTRINSIC 3D MESH EIKONAL LAW",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingSingleGraph3DFluid4DSakharovPsiEqualsPhiAndUnimodularLambdaLaw.emergent_3p1d_gw_dispersion_and_intrinsic_3d_mesh_eikonal_law"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 12,
+    "title":
+    "PART 1 (MOD 112) — DIRECT 4D NEWTONIAN SAKHAROV `Ψ = Φ`, SOLID-SHEAR DEGRADATION, & `SL(3, ℤ)` REMESHING",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingSingleGraph3DFluid4DSakharovPsiEqualsPhiAndUnimodularLambdaLaw.four_dim_static_newtonian_sakharov_psi_equals_phi_and_shear_degradation_law"},
    {"uses_typed_bridge": false,
     "total_conjuncts": 7,
     "title":
@@ -6419,12 +6479,12 @@
     "decl": "Foundation.Rung2.weighted_pairwise_sqDist3_reflection_invariant"}],
   "by_semantic_tier":
   {"unrooted": 7,
-   "standalone_mathematics": 343,
+   "standalone_mathematics": 346,
    "spine_law_strict": 4,
    "spine_conjunction_bundle": 22,
    "scaffold": 0,
    "primitive_mention_only": 0,
-   "eft_interface_bridged": 61,
+   "eft_interface_bridged": 63,
    "controller": 0}},
  "primitive_mention_only_nodes":
  [{"title":
@@ -6762,7 +6822,7 @@
    "root": "rooted",
    "kind": "proven",
    "decl": "Foundation.Rung0.bareCoupling_does_not_determine_topology"}],
- "node_count": 3377,
+ "node_count": 3382,
  "eft_interface_bridged_nodes":
  [{"total_conjuncts": 21,
    "title":
@@ -7115,6 +7175,24 @@
    "kind": "proven",
    "decl":
    "Foundation.Rung2.LivingPatiSalamParityObstructionAndCliffAmplificationLaw.canonical_physical_alignment_multiregime_cliff_witness"},
+  {"total_conjuncts": 1,
+   "title":
+   "PART 4A (MOD 112) — `.rooted` SINGLE-GRAPH 3D FLUID, 4D SAKHAROV `Ψ = Φ`, & UNIMODULAR `Λ` BRIDGE (`eft_interface_bridged`)",
+   "spine_conjuncts": 1,
+   "rung": 2,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung2.LivingSingleGraph3DFluid4DSakharovPsiEqualsPhiAndUnimodularLambdaLaw.canonical_living_single_graph_4d_sakharov_bridge"},
+  {"total_conjuncts": 1,
+   "title":
+   "PART 4B (MOD 112) — NON-VACUOUS SINGLE-GRAPH 4D SAKHAROV & UNIMODULAR WITNESS (`.rooted`, `eft_interface_bridged`)",
+   "spine_conjuncts": 1,
+   "rung": 2,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung2.LivingSingleGraph3DFluid4DSakharovPsiEqualsPhiAndUnimodularLambdaLaw.canonical_living_single_graph_4d_sakharov_witness"},
   {"total_conjuncts": 9,
    "title":
    "PART 5 (MOD 95) — STRICTLY IRREDUCIBLE `LivingAtomicStiefelPackage` SUBSTRATE BRIDGE & NUCLEAR-TO-ATOMIC ERROR TRANSFER (`.rooted`, `eft_interface_bridged`)",
