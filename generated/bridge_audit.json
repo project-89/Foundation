@@ -1,11 +1,11 @@
 {"totals_by_semantic_tier":
  {"unrooted": 310,
-  "standalone_mathematics": 2224,
+  "standalone_mathematics": 2227,
   "spine_law_strict": 436,
   "spine_conjunction_bundle": 140,
   "scaffold": 39,
   "primitive_mention_only": 49,
-  "eft_interface_bridged": 69,
+  "eft_interface_bridged": 71,
   "controller": 130},
  "summary_by_rung":
  [{"total": 2938,
@@ -30,16 +30,16 @@
     "primitive_mention_only": 0,
     "eft_interface_bridged": 0,
     "controller": 0}},
-  {"total": 457,
+  {"total": 462,
    "rung": 2,
    "by_semantic_tier":
    {"unrooted": 7,
-    "standalone_mathematics": 355,
+    "standalone_mathematics": 358,
     "spine_law_strict": 4,
     "spine_conjunction_bundle": 22,
     "scaffold": 0,
     "primitive_mention_only": 0,
-    "eft_interface_bridged": 69,
+    "eft_interface_bridged": 71,
     "controller": 0}}],
  "spine_conjunction_bundle_nodes":
  [{"total_conjuncts": 4,
@@ -1278,7 +1278,7 @@
    "Foundation.Rung2.ZeroParameterDiophantineSpectrumSu5QuantizationAndRadiativeResonance.clr_zero_parameter_reduction_master_bridge"}],
  "schema_version": 1,
  "rung2_breakdown":
- {"total": 457,
+ {"total": 462,
   "nodes":
   [{"uses_typed_bridge": true,
     "total_conjuncts": 21,
@@ -1448,6 +1448,66 @@
     "kind": "proven",
     "decl":
     "Foundation.Rung2.AnomalyLedgerHoppingHexagonAndValleyObstructions.x_valley_d2d_anisotropy_and_circulant_C3_ckm_nogo"},
+   {"uses_typed_bridge": true,
+    "total_conjuncts": 1,
+    "title":
+    "PART 4A (MOD 116) — `.rooted` AUTONOMOUS SHEAR-MELTING FLUID RAW-`HOP` BRIDGE (`eft_interface_bridged`)",
+    "spine_conjuncts": 1,
+    "semantic_tier": "eft_interface_bridged",
+    "root": "rooted",
+    "reaches_spine_law": true,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.AutonomousThermalShearMeltingFluidRawHopLaw.canonical_autonomous_shear_melting_fluid_raw_hop_bridge"},
+   {"uses_typed_bridge": true,
+    "total_conjuncts": 1,
+    "title":
+    "PART 4B (MOD 116) — NON-VACUOUS AUTONOMOUS SHEAR-MELTING FLUID WITNESS (`.rooted`, `eft_interface_bridged`)",
+    "spine_conjuncts": 1,
+    "semantic_tier": "eft_interface_bridged",
+    "root": "rooted",
+    "reaches_spine_law": true,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.AutonomousThermalShearMeltingFluidRawHopLaw.canonical_autonomous_shear_melting_fluid_raw_hop_witness"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 4,
+    "title":
+    "PART 3 (MOD 116) — CRN VS. INDEPENDENT-NOISE UNBIASEDNESS & VARIANCE-REDUCTION LAW",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.AutonomousThermalShearMeltingFluidRawHopLaw.crn_vs_independent_noise_unbiasedness_and_variance_reduction_law"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 6,
+    "title":
+    "PART 2 (MOD 116) — FIXED-WALL VOLUME CONSERVATION & EXACT UNWEIGHTED RAW-`HOP` `2×` GRADIENT LAW",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.AutonomousThermalShearMeltingFluidRawHopLaw.fixed_wall_volume_conservation_gradient_doubling_and_delay_limit_law"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 4,
+    "title":
+    "PART 1 (MOD 116) — THERMAL SHEAR-MELTING, KRAMERS CAGE ARREST & ISOTROPY RELAXATION",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.AutonomousThermalShearMeltingFluidRawHopLaw.thermal_shear_melting_barrier_and_anisotropy_relaxation_law"},
    {"uses_typed_bridge": false,
     "total_conjuncts": 10,
     "title":
@@ -6659,12 +6719,12 @@
     "decl": "Foundation.Rung2.weighted_pairwise_sqDist3_reflection_invariant"}],
   "by_semantic_tier":
   {"unrooted": 7,
-   "standalone_mathematics": 355,
+   "standalone_mathematics": 358,
    "spine_law_strict": 4,
    "spine_conjunction_bundle": 22,
    "scaffold": 0,
    "primitive_mention_only": 0,
-   "eft_interface_bridged": 69,
+   "eft_interface_bridged": 71,
    "controller": 0}},
  "primitive_mention_only_nodes":
  [{"title":
@@ -7002,7 +7062,7 @@
    "root": "rooted",
    "kind": "proven",
    "decl": "Foundation.Rung0.bareCoupling_does_not_determine_topology"}],
- "node_count": 3397,
+ "node_count": 3402,
  "eft_interface_bridged_nodes":
  [{"total_conjuncts": 21,
    "title":
@@ -7013,6 +7073,24 @@
    "kind": "proven",
    "decl":
    "Foundation.Rung2.AdaptiveMetaOscillatorCoarseGrainingAndScaleHandoff.adaptive_meta_oscillator_scaling_substrate_bridge"},
+  {"total_conjuncts": 1,
+   "title":
+   "PART 4A (MOD 116) — `.rooted` AUTONOMOUS SHEAR-MELTING FLUID RAW-`HOP` BRIDGE (`eft_interface_bridged`)",
+   "spine_conjuncts": 1,
+   "rung": 2,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung2.AutonomousThermalShearMeltingFluidRawHopLaw.canonical_autonomous_shear_melting_fluid_raw_hop_bridge"},
+  {"total_conjuncts": 1,
+   "title":
+   "PART 4B (MOD 116) — NON-VACUOUS AUTONOMOUS SHEAR-MELTING FLUID WITNESS (`.rooted`, `eft_interface_bridged`)",
+   "spine_conjuncts": 1,
+   "rung": 2,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung2.AutonomousThermalShearMeltingFluidRawHopLaw.canonical_autonomous_shear_melting_fluid_raw_hop_witness"},
   {"total_conjuncts": 49,
    "title":
    "PART 4 (MOD 78) — STRICT ZERO-PIGGYBACKING, ZERO-DEAD-FIELD `CliffordSU5LivingYukawaPackage` MASTER BRIDGE (`R_SU2 < R_0` NON-ABELIAN SOFTENING, 4-TIER LIVING DWF TRANSFER ORDERING, DOUBLE UNNORMALIZED HIERARCHY & LIVING-VS-FROZEN GEORGI–JARLSKOG `R_GJ` SHARPENING & MOD-77 SLAB EMBEDDING, `.rooted`, `eft_interface_bridged`)",
