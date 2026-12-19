@@ -95,9 +95,11 @@ so you know the exact baselines and controls.
    **PROVEN (Lean 4) for deterministic binary streams.** Without a cue
    list or state count, the minimum consistent history length converges
    whenever a finite deterministic order exists. On an exactly repeating
-   stream, after two periods it distinguishes all future continuations
-   using the minimum number of predictive states. The period is unknown
-   to the learner. On a return, replay agrees with one living update.
+   stream, after two periods the catalogue keys distinguish all future
+   continuations with the minimum state count for an exact autonomous
+   deterministic generator. The rotating register alone can lose that
+   distinction even when the next bit is correct. The learner receives
+   no period. On a return, replay agrees with one local living update.
    The [construction and limits](docs/DIRECTED_CONTEXT_HANDOFF.md#forming-predictive-states-from-a-single-stream)
    include a sharp split price for opposite answers and an obstruction to
    deciding from a quiet prefix when the catalogue is complete.

@@ -46,7 +46,11 @@ The direct two-site phase field uses strengths 1+w and 1−w. At a gap of π/2
 its torques are 1+w and −1+w. The supplied detunings −1 and +1 maintain
 that gap while both lifted phases advance by w, including in unselected
 cells. This is a driven invariant family. There is no claim of capture
-from other phase gaps. The updated signed component has an exact decayed
+from other phase gaps. The same rate rotates the error and advances the
+phases. Changing the common angle alone leaves the prediction and bond
+update unchanged. For each instantaneous coupling matrix, `no_potential`
+tests mixed derivatives at equal phases. At the actual quadrature gap
+the cross derivatives both vanish. The updated signed component has an exact decayed
 area representation in `plastic_transport`. Its innovation is supplied by
 the population update. No sensing mechanism or universal CLR equivalence
 is inferred. The error descent is separate from physical work or free energy.
@@ -82,6 +86,8 @@ sequence from the cold start. `driven` identifies the signed plastic update
 and both driven phase velocities on each visit. Directed motion continues
 even at zero prediction error. These results use each cue's visit clock.
 No timing hypothesis between visits is needed for the forecast limit.
+The discovery theorem assumes diverging counts. A causal implementation
+must supply only counts of visits already completed at the time of a forecast.
 
 For true risk R and current clipped estimate a, `tracking` proves
 R′ ≤ (4/5)R + 10(a−t)². Convergence of sample means suffices for
@@ -144,6 +150,9 @@ identical windows ever had different next bits, reject d. Use the shortest
 remaining length and look up the last d bits in that catalogue. Only
 positions with an observed successor can vote. The reply set is empty or
 a singleton. The learner has no directional prediction on a cold read.
+The Boolean lookup defaults to false in this case, but the replay length
+is zero. `live_visit` requires an outcome in the reply set before it can
+be used to justify a step.
 `causal` and `cell_causal` prove that replacing the entire unseen future
 cannot change the catalogue size, choice of length, matches, reply or
 learned state at n.
@@ -168,6 +177,12 @@ of this particular stream.
 | `01` | `1` | `1001` |
 | `11` | `0` | `0011` |
 | `10` | `0` | `0110` |
+
+**What the register loses.** After 10 bits the history is `00`. After
+11 bits it is `01`. Both have two completed matches followed by `1`.
+`register_collision` proves that the entire rotating register agrees,
+including the angle, even though the second future bit differs. The
+catalogue key carries information that the register alone cannot recover.
 
 **Why the count is exact.** For any stream with finite deterministic
 order, every wrong shorter length has a finite counterexample. Hence the
@@ -201,7 +216,9 @@ clipping prevents calibration to a deterministic probability of zero or one.
 
 Once the partition is recovered, the same history returns one period
 later with exactly one additional example. `return_step` proves exact
-equality between replay and advancing the previous state once. The
+equality between replay and advancing the previous state once. This
+uses a local visit clock. The intervening ticks of an inactive oscillator
+in the population model are absent here. The
 phase advances by at least 1/16 on that visit. `return_balance` bounds
 the clamped quadratic capital gain below by 3/16 of the prior risk and
 retains the signed difference in bulk maintenance. This uses the same
@@ -217,7 +234,7 @@ best shared prediction. `split_balance` charges residual errors and an
 explicit extra price. `affordable` bounds the benefit after finite replay.
 `break_even` proves strict advantage at the centers exactly below that
 price. `bulk_price` adds the Bessel maintenance correction. This comparison
-does not price memory search or demonstrate an immediate gain from splitting
+does not price search, storage, replay or detuning. It gives no immediate gain from splitting
 two histories with identical next answers. The rule enforces consistency,
 even when the economic test would reject a split.
 
@@ -277,6 +294,16 @@ currents. FoldCoreVirtualMemoryLaws and TraceManifoldTransferAndAnchorGeometry
 give their own rebasing and radius results. These do not imply the visit-clock
 learning estimate. The new directional proof uses no EP identity, cooling
 schedule or assumed convergence of a non-equilibrium sampler.
+
+### Scientific review
+
+A fresh GPT-6.3 Astra reviewer examined all five modules and their claims at
+`7d9fe99f2` against `473996dcf`. This was a read-only scientific review.
+It found no blocking defect and raised three scope issues. The follow-up
+adds the register collision above, requires evidence in `live_visit` and
+clarifies the phase, clock and cost assumptions. The witness uses prefix
+lengths 10 and 11, correcting the proposed example's indexing. The reviewer
+did not run the kernel checks or certify integration.
 
 ### Kernel checks
 

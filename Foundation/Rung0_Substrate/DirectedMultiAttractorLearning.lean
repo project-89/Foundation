@@ -153,8 +153,9 @@ theorem plastic_transport (s : State) (t : ℝ) :
     simp [chiralStep,skew,sample,ChiralStep.drive,Real.exp_log p,step,update] <;>
     unfold rate <;> ring
 
-/-- The direct field at every admissible instant violates mixed-partial symmetry.
-The joint error estimate does not turn it into a gradient. -/
+/-- Each instantaneous coupling matrix rules out a global smooth potential
+for its phase field. The mixed-partial obstruction is at equal phases,
+whereas the driven orbit has a quadrature gap. -/
 theorem no_potential {s : State} {t : ℝ} (h : basin t s) :
     ¬ ∃ (Φ : EuclideanSpace ℝ (Fin 2) → ℝ)
         (D : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2) →L[ℝ] ℝ)
@@ -1677,6 +1678,8 @@ estimate for such a source. -/
 
 def sign (b : Bool) : ℝ := if b then 1 else -1
 def targetBit (b : Bool) := sign b / 4
+/-- Boolean lookup with a false default. An empty reply set is abstention.
+It gives a replay length of zero, so the default is never trained on. -/
 def reply (x : Stream) (n : ℕ) : Bool := decide (true ∈ replies x n)
 def trace (x : Stream) (n : ℕ) : ℕ → ℝ := fun _ => sign (reply x n)
 def cell (x : Stream) (n : ℕ) := learn (trace x n) (hits x n).card
@@ -1686,6 +1689,26 @@ theorem cell_causal {y : Stream} (n : ℕ) (h : ∀ k < n, x k = y k) :
   obtain ⟨_,_,a,b⟩ := causal n h
   unfold cell trace reply
   rw [a,b]
+
+/-- A history key can carry predictive information absent even from the
+entire rotating register. After 10 and 11 bits the last two bits are
+00 and 01. Both have two completed matches followed by true. -/
+theorem register_collision :
+    word pulse 2 8 ≠ word pulse 2 9 ∧
+    replies pulse 10 = {true} ∧ replies pulse 11 = {true} ∧
+    cell pulse 10 = cell pulse 11 ∧ pulse (10+1) ≠ pulse (11+1) := by
+  obtain ⟨d,_,a,_⟩ := pulse_witness (n := 10) (by decide)
+  obtain ⟨e,_,b,_⟩ := pulse_witness (n := 11) (by decide)
+  have size : (hits pulse 10).card = (hits pulse 11).card := by
+    unfold hits past
+    rw [d,e]
+    decide
+  refine ⟨?_,a,b,?_,by decide⟩
+  · intro eq
+    exact (show pulse 9 ≠ pulse 10 by decide) (congrFun eq (1 : Fin 2))
+  · unfold cell trace reply
+    rw [size,a,b]
+    rfl
 
 /-- Each consumed record in this replay is an actual observation. -/
 theorem faithful {n i : ℕ} (hit : i ∈ hits x n) :
@@ -1754,19 +1777,20 @@ theorem vanishing_risk (h : Cycle x p) :
   rw [Real.dist_eq,sub_zero,abs_of_nonneg (by unfold risk; positivity)]
   exact lt_of_le_of_lt (evidence_bound h (le_of_max_le_left hn) (le_of_max_le_right hn)) small
 
-/-- A next observation in a recovered cell advances the direct oscillator
-and its clamped spine capital simultaneously. This is a local visit, not
-the transition between two different selected cells. -/
-theorem live_visit (x : Stream) (n : ℕ) :
+/-- Replaying a supported outcome advances the oscillator and clamped
+capital on the selected cell's own clock. A cold lookup cannot qualify. -/
+theorem live_visit (x : Stream) (n : ℕ) {b : Bool} (seen : b ∈ replies x n) :
     let s := cell x n
-    let a := targetBit (reply x n)
+    let a := targetBit b
+    reply x n = b ∧
     (step a s).angle ≥ s.angle + 1/16 ∧
     Observation.capital a (step a s) - Observation.capital a s ≥ 3/16 * risk a s ∧
     ChiralSurvival.chiralStep (skew s) (sample a s) = skew (step a s) := by
   dsimp only
   have ok : safe (cell x n) := (stream_bounds _ _).1
-  have gain := ascent ok (target_bound (reply x n))
-  refine ⟨?_,gain.2.trans gain.1.symm.le,plastic_transport _ _⟩
+  obtain ⟨i,hi,e⟩ := Finset.mem_image.mp seen
+  have gain := ascent ok (target_bound b)
+  refine ⟨(faithful hi).trans e,?_,gain.2.trans gain.1.symm.le,plastic_transport _ _⟩
   simp only [step,update,rate]
   linarith [(abs_le.mp ok.1).1]
 
@@ -1829,10 +1853,9 @@ theorem return_balance (h : Cycle x p) {n : ℕ} (hn : 2*p ≤ n) (r : ℝ) :
     bulk r a (cell x (n+p)) - bulk r a (cell x n) =
       internalGain a (cell x n) - (premium r (cell x (n+p))-premium r (cell x n)) := by
   have ok : safe (cell x n) := (stream_bounds _ _).1
-  have curr : reply x n = x n := by rw [reply,forecast h hn]; cases x n <;> simp
-  have live := live_visit x n
+  have seen : x n ∈ replies x n := by rw [forecast h hn]; simp
+  have live := (live_visit x n seen).2
   dsimp only at live ⊢
-  rw [curr] at live
   rw [return_step h hn]
   refine ⟨live.1,live.2.1,?_⟩
   simpa using work_balance r ok (target_bound (x n)) (target_bound (x n))
@@ -1961,6 +1984,11 @@ def node_cell_causal : NodeMeta :=
     title := "The living state selected at prediction time depends only on earlier events",
     paper := "DirectedMultiAttractorLearning.lean" }
 
+def node_register_collision : NodeMeta :=
+  { decl := ``register_collision, rung := 0, kind := .proven, root := .mathematics,
+    title := "Identical rotating registers can conceal predictive histories with different futures",
+    paper := "DirectedMultiAttractorLearning.lean" }
+
 def node_faithful : NodeMeta :=
   { decl := ``faithful, rung := 0, kind := .proven, root := .mathematics,
     title := "Replaying the chosen sign reproduces each matching completed response",
@@ -1988,7 +2016,7 @@ def node_vanishing_risk : NodeMeta :=
 
 def node_live_visit : NodeMeta :=
   { decl := ``live_visit, rung := 0, kind := .proven, root := .rooted,
-    title := "Each replay visit advances the phase, the clamped capital and the signed link",
+    title := "A supported local visit advances phase, bounds clamped gain and realizes the signed update",
     paper := "DirectedMultiAttractorLearning.lean" }
 
 def node_split_balance : NodeMeta :=
