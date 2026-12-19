@@ -7,88 +7,71 @@ import Foundation.Rung2_Matter_3D.SimplexProjectorAndLiquidCrystalGravity
 import Foundation.Rung2_Matter_3D.LivingFluidSpin2TensorGravityAndPPNGammaOneLaw
 
 /-!
-# Module 111 — Microscopic Fluid Remeshing Zero Modes, Fixed-Graph `CliffordCLR` Shear No-Go,
-# & Sakharov One-Loop Induced Einstein–Hilbert Spin-2 Gravity (`PPN γ = +1`)
+# Module 111 — Fixed-Graph `CliffordCLR` Shear No-Go, `SL(2, ℤ)` Area Preservation,
+# & Conditional 4-Channel Sakharov Linearized Einstein–Hilbert Inversion (`PPN γ = +1`)
 
-Formalizes the Lean 4 backbone for Pinned Living-Gravity Open Target 3B (`Rung 2.15B`, `EXP-LP-111`),
-directly closing the microscopic causal-emergence gap identified after Target 3A (`Module 110` +
-`EXP-LP-110 R2b`):
+Formalizes the conditional Lean 4 mathematical interface for Rung 2.15B-1 (`EXP-LP-111`),
+narrowing every claim strictly to what is proved in the kernel (Target 3B-2 — genuine
+microscopic emergence of 3+1D massless spin-2 wave dynamics directly from an evolving discrete
+living graph without prescribed spectral geometry — remains explicitly open):
 
 1. **Part 1 (`fixed_graph_clr_shear_nogo_and_unimodular_remeshing_zero_mode_law`,
    `root := .mathematics`):**
    - **(1A) Exact Fixed-Graph Living `CliffordCLR` Schur-Complement Shear Softening & No-Go:**
-     For the coupled shear–bond quadratic free energy
-     `F(ε, dK) = (1/2) μ₀ ε² + g ε dK + (1/2) h_K dK²` (`h_K > 0` stable living bath),
-     proves exact variational elimination `dK*(ε) = -(g / h_K) ε` yielding effective shear modulus
-     `μ_eff = μ₀ - g² / h_K ≤ μ₀` (strict Le Chatelier softening whenever `g ≠ 0`) AND the exact
-     no-go trichotomy:
-     - stable fixed crystal (`μ₀ h_K > g²`) **strictly retains** `μ_eff > 0` (solid shear cannot
-       vanish on a stable fixed graph!);
-     - `μ₀ h_K = g²` is a singular spinodal point (`μ_eff = 0`);
-     - `μ₀ h_K < g²` drives `μ_eff < 0` (nematic shear buckling / anisotropic collapse, NOT an
-       isotropic shear-free fluid).
-   - **(1B) Exact `SL(2, ℤ)` Unimodular Remeshing Zero Mode vs. Positive Bulk Modulus:**
-     Every unimodular integer lattice transformation `M : Matrix (Fin 2) (Fin 2) ℤ` with `M.det = 1`
-     admits an exact integer inverse `M_inv` (`M * M_inv = 1 ∧ M_inv * M = 1`) and preserves box
-     area `det(M B) = det B` (graph isomorphism / fluid remeshing zero mode `ΔE_shear = 0`), whereas
-     isotropic bulk scaling `B ↦ (1 + δ) B` scales area by `(1 + δ)²` with strictly positive bulk
-     curvature `d²/dδ² [(1/2) c ((1 + δ)² - 1)²]|_{δ=0} = 4 c > 0`.
-   - **(1C) Exact Rigid-Crystal UV Bessel Heat-Kernel Shear-Mass Obstruction:**
-     On a fixed crystal lattice, the UV heat-kernel second shear variation coefficient
-     `2 u (u (1 - R₀(u)²) - 1)` is **strictly negative (`≠ 0`)** for every `u ∈ (0, 1]` (using
-     `0 < R₀(u) < 1` from `Module 47`), certifying a non-vanishing UV graviton shear mass on a
-     rigid crystal.
+     For the stipulated quadratic shear–bond free energy
+     `F(ε, dK) = (1/2) μ₀ ε² + g ε dK + (1/2) h_K dK²` (`h_K > 0`), proves exact variational
+     elimination `dK*(ε) = -(g / h_K) ε` yielding `μ_eff = μ₀ - g² / h_K ≤ μ₀` (strict when
+     `g ≠ 0`) and the exact determinant trichotomy: `μ₀ h_K > g² ↔ μ_eff > 0` (positive-definite
+     coupled Hessian retains positive shear modulus), `μ₀ h_K = g² ↔ μ_eff = 0`, and
+     `μ₀ h_K < g² ↔ μ_eff < 0` (nematic buckling);
+   - **(1B) Exact `SL(2, ℤ)` Integer Invertibility & Area Preservation vs. Bulk Curvature:**
+     Every `M : Matrix (Fin 2) (Fin 2) ℤ` with `M.det = 1` admits an exact integer inverse
+     `M_inv` (`M * M_inv = 1 ∧ M_inv * M = 1`) and preserves box area `det(M B) = det B`
+     (note: integer unimodular area preservation alone establishes neither arbitrary continuous
+     shear invariance nor dynamical graph-energy invariance, which are audited empirically in
+     `EXP-LP-111`), whereas isotropic scaling `B ↦ (1 + δ) B` scales area by `(1 + δ)²` with
+     strictly positive bulk curvature `4 c > 0`;
+   - **(1C) Rigid-Crystal UV Bessel Heat-Kernel Shear-Mass Inequality (`u ∈ (0, 1]`):**
+     Proves `2 u (u (1 - R₀(u)²) - 1) < 0` for every `u ∈ (0, 1]` using `0 < R₀(u) < 1` from
+     `Module 47` (valid strictly on the declared UV domain `u ∈ (0, 1]`).
 
 2. **Part 2 (`sakharov_four_channel_einstein_hilbert_uniqueness_and_ppn_gamma_one_law`,
    `root := .mathematics`):**
-   - **(2A)** Exact unimodularity of the spin-2 metric deformations `e^a · e^{-a} = 1` (`h_+`) and
-     `cosh² a - sinh² a = 1` (`h_×`), annihilating the leading cosmological volume term
-     `Λ_ind ∫ √g` identically on spin-2 modes;
-   - **(2B) Exact 4-Channel Sakharov Algebraic Inversion & Chaining to `Module 110`:**
-     On the general 4-parameter spatial quadratic curvature functional `(c₁, c₂, c₃, c₄)` probed by
-     four bare oscillator heat-kernel channels (`E_TT = 2 c₁`, `E_difT = 2 c₁ + c₂`,
-     `E_difL = c₁ + c₂ + c₃ + c₄`, `E_conf = 12 c₁ + 4 c₂ + 12 c₃ + 36 c₄`), proves the exact
-     biconditional:
-     `E_difT = 0 ∧ E_difL = 0 ∧ E_conf = -4 * E_TT ↔ c₂ = -2 c₁ ∧ c₃ = 2 c₁ ∧ c₄ = -c₁`
-     and chains directly into `Module 110` (`shear_free_diffeomorphism_uniqueness_and_vdvz_ppn_trichotomy`):
-     combined with zero `k = 0` shear mass (`m₁² = m₂² = 0`), these four measured microscopic
-     oscillator channels **uniquely lock** linearized Einstein–Hilbert gravity and `γ_PPN = +1`
-     (`2×` relativistic light bending);
+   - **(2A)** Exact unimodularity `e^a · e^{-a} = 1` (`h_+`) and `cosh² a - sinh² a = 1` (`h_×`);
+   - **(2B) Conditional 4-Channel Algebraic Inversion & Import of `Module 110`:**
+     *Assuming* a 3+1D Lorentz-covariant quadratic action with both mass coefficients vanishing
+     (`m₁² = m₂² = 0`), proves the exact algebraic biconditional
+     `E_difT = 0 ∧ E_difL = 0 ∧ E_conf = -4 * E_TT ↔ c₂ = -2 c₁ ∧ c₃ = 2 c₁ ∧ c₄ = -c₁`, and
+     chains into `Module 110` (`shear_free_diffeomorphism_uniqueness_and_vdvz_ppn_trichotomy`)
+     to yield `genQuadTensorLagrangian ... = c₁ * linEinsteinAction` and the imported static
+     Euler–Lagrange equivalence forcing `Ψ = Φ` (`γ_PPN = +1`);
    - **(2C) Exact Finite-Proper-Time `O(t k²)` 3D Seeley–DeWitt Ratio Formula:**
      Proves `(a₁[Ψ] + t a₂[Ψ]) / (a₁[h_+] + t a₂[h_+]) = -4 * (1 + (7/10) t k²) / (1 - (1/10) t k²)`
-     with exact deviation `|ratio - (-4)| = (16/5) t k² / (1 - (1/10) t k²)` vanishing linearly as
-     `t → 0⁺`.
+     with exact deviation `(16/5) t k² / (1 - (1/10) t k²)` for `0 ≤ t k² < 10`.
 
 3. **Part 3 (`peierls_mother_primitive_gauge_invariance_and_living_sakharov_newton_law`,
    `root := .mathematics`):**
-   - **(3A) Exact `MotherPrimitive` Peierls Gauge-Link Unitary Invariance (`difT ≡ 0`):**
-     For any finite-dimensional discrete Hamiltonian `H₀` and diagonal phase-link matrix
-     `V = diag(e^{i θ_j})`, proves `Vᴴ * V = 1`, `V * Vᴴ = 1`, exact eigenvalue/eigenvector
-     invariance `(Vᴴ H₀ V)(Vᴴ v) = λ (Vᴴ v)`, and exact trace invariance
-     `Tr(Vᴴ H₀ V) = Tr(H₀)` — certifying why gauge-covariant `MotherPrimitive` links annihilate
-     transverse coordinate-shift artifacts identically;
-   - **(3B) Living `CliffordCLR` Modulation of Sakharov One-Loop Induced Newton Constant:**
-     For the microscopic oscillator zero-point vacuum energy scaling `κ_1loop(K) = κ₀ √K`
-     (and combined tree + 1-loop stiffness `κ_tot(K) = κ_tree F_Bessel(K) + κ_1loop √K`), proves
-     strict positivity, strict monotonicity in `K > 0`, exact parameter-free thermal amplification
-     `G_ind(K₁) / G_ind(K₂) = √(K₂ / K₁) > 1` for `0 < K₁ < K₂`, and exact invariance of the
-     `-4` Einstein–Hilbert ratio and `γ_PPN ≡ +1` across all living stiffnesses `K > 0`.
+   - **(3A)** Exact diagonal unitary conjugation invariance (`Vᴴ V = V Vᴴ = 1`, eigenpair & trace
+     invariance for `V = diag(e^{i θ_j})`);
+   - **(3B)** Under the fixed spatial lattice-cutoff zero-point scaling `κ_1loop(K) = κ₀ √K`
+     (regulator convention explicitly assumed; fixed proper-time regulation reverses the `K`-trend),
+     proves `G_ind(K₁) / G_ind(K₂) = √(K₂ / K₁) > 1` for `0 < K₁ < K₂` and `K`-invariance of `-4`.
 
 4. **Part 4 (`canonical_living_microscopic_fluid_sakharov_bridge` &
    `canonical_living_microscopic_fluid_sakharov_witness`, `root := .rooted`, `eft_interface_bridged`):**
-   Constructively wires ANY Rung-0 `SubstrateSpec S` (`r_4D = 5, K_∞ = S.K_4D`), `Module 47`,
-   `Module 110`, and Parts 1–3 into a unified bridge and non-vacuous witness on
-   `canonicalSubstrate_exists`.
+   Constructive conditional interface instantiating `canonicalSubstrate_exists` (`r_4D = 5, r_5D = 7`)
+   with vacuum `CliffordCLR` equilibrium, `F_Bessel(K_∞) > 0`, the Part 1–3 algebraic consequences,
+   and `√2` scaling at `K_∞ / 2` (does NOT construct a discrete microscopic graph spectrum
+   satisfying the 4-channel conditions inside Lean).
 
 HARD BOUNDARY (honest scope):
-- Certifies the fixed-graph `CliffordCLR` shear no-go vs. unimodular remeshing zero mode, the
-  rigid-crystal UV Bessel shear obstruction, the exact 4-channel Sakharov inverse-problem theorem
-  uniquely locking Lovelock–Fierz–Pauli `(1, -2, 2, -1)` and `γ_PPN = +1` from bare oscillator
-  spectra, exact `MotherPrimitive` Peierls unitary invariance, and living `CliffordCLR` modulation
-  of `G_ind(K) ∝ 1 / √K`;
-- Does **NOT** dynamically cancel the induced cosmological-constant volume term `Λ_ind ∫ √g` (which
-  is explicitly separated/unimodular-projected in `EXP-LP-111`), and does **NOT** formalize full
-  non-perturbative real-time 4D quantum-geometry fluctuations (`4D CDT N_4 → ∞` continuum limit).
+- Certifies conditional algebraic uniqueness (given Lorentz covariance & `m₁² = m₂² = 0`), fixed-graph
+  Schur-complement softening, `SL(2, ℤ)` area preservation, UV Bessel negativity on `(0, 1]`,
+  diagonal unitary conjugation invariance, and fixed-spatial-cutoff `1 / √K` scaling;
+- Does **NOT** prove continuous shear-energy invariance from `SL(2, ℤ)` alone, does **NOT** derive
+  temporal kinetic terms or massless spin-2 propagation from an evolving discrete graph (Target 3B-2
+  remains open), does **NOT** cancel the cosmological volume term `Λ_ind ∫ √g`, and does **NOT**
+  prove regulator independence of `G_ind(K)`.
 -/
 
 set_option linter.unusedVariables.analyzeTactics true
@@ -687,7 +670,7 @@ def node_fixed_graph_clr_shear_nogo_and_unimodular_remeshing_zero_mode_law : Nod
     imports := [
       "IMPORTED: Mod47.{F_Bessel, F_Bessel_eq, clr_supercritical_ordered_equilibrium_exists, guardrail3_conformal_coherence_breathing_and_radion_obstruction}, Foundation.Bessel.{R0}, Mathlib.{Matrix.det_fin_two, Matrix.det_mul, Matrix.det_smul, HasDerivAt, nlinarith}",
       "MODEL: coupled quadratic fixed-graph living-CLR shear free energy F(eps, dK), unimodular SL(2, Z) integer lattice remeshing matrices, convex bulk compression energy U_bulk(delta), and rigid-crystal UV Bessel heat-kernel shear curvature 2 u (u (1 - R_0(u)^2) - 1)",
-      "SCOPE: proves directly in the registered headline (1A) exact Schur-complement softening mu_eff = mu_0 - g^2 / h_K <= mu_0 and the fixed-graph no-go trichotomy (stable fixed crystal mu_0 h_K > g^2 forces strictly positive mu_eff > 0; mu_0 h_K < g^2 drives nematic instability mu_eff < 0); (1B) exact SL(2, Z) integer invertibility and area preservation det(M B) = det B vs strictly positive isotropic bulk curvature 4 c > 0; and (1C) strict negativity (< 0, hence nonzero solid-shear graviton mass) of the rigid-crystal UV Bessel heat-kernel shear coefficient for all u in (0, 1]. HARD BOUNDARY: finite-dimensional thermodynamic & lattice-group structure; dynamical 2D/3D Delaunay rewiring with live U(1) spins is audited in EXP-LP-111"
+      "SCOPE: proves directly in the registered headline (1A) exact Schur-complement softening mu_eff = mu_0 - g^2 / h_K <= mu_0 and determinant trichotomy on the stipulated quadratic free energy; (1B) exact SL(2, Z) integer invertibility and area preservation det(M B) = det B vs positive bulk curvature 4 c > 0 (area preservation alone does not prove continuous shear-energy invariance); and (1C) strict negativity of the UV Bessel shear coefficient on u in (0, 1]. HARD BOUNDARY: finite-dimensional algebraic and lattice-group identities; dynamical fluid shear relaxation is audited in EXP-LP-111"
     ],
     title := "PART 1 (MOD 111) — FIXED-GRAPH `CliffordCLR` SHEAR NO-GO & `SL(2, ℤ)` REMESHING ZERO MODE",
     paper := "Foundation/Rung2_Matter_3D/LivingMicroscopicFluidRemeshingAndSakharovInducedSpin2Law.lean (Module 111, Part 1)" }
@@ -698,7 +681,7 @@ def node_sakharov_four_channel_einstein_hilbert_uniqueness_and_ppn_gamma_one_law
     imports := [
       "IMPORTED: Mod37.{linEinsteinAction}, Mod110.{genQuadTensorLagrangian, shear_free_diffeomorphism_uniqueness_and_vdvz_ppn_trichotomy}, Mathlib.{Real.exp_add, Real.cosh_sq_sub_sinh_sq, field_simp, linarith}",
       "MODEL: unimodular spin-2 metric deformations (h_+, h_x), general 4-parameter spatial quadratic curvature functional probed by four Sakharov heat-kernel channels (E_TT, E_difT, E_difL, E_conf), and 3D Seeley-DeWitt expansion a_1 + t a_2",
-      "SCOPE: proves directly in the registered headline (2A) exact unit determinant on h_+ and h_x annihilating cosmological volume shifts; (2B) exact algebraic inversion (E_difT = 0 and E_difL = 0 and E_conf = -4 E_TT) iff (c_2 = -2 c_1 and c_3 = 2 c_1 and c_4 = -c_1), chaining directly to Module 110 to lock linearized Einstein-Hilbert gravity and PPN gamma = +1 (2x lensing) once k = 0 shear mass vanishes; and (2C) exact finite-t 3D Seeley-DeWitt ratio -4 (1 + (7/10) t k^2) / (1 - (1/10) t k^2) converging linearly to -4 as t -> 0+. HARD BOUNDARY: linearized 4-channel inverse problem and heat-kernel expansion; induced cosmological constant volume term is separated rather than dynamically cancelled"
+      "SCOPE: proves directly in the registered headline (2A) exact unit determinant on h_+ and h_x; (2B) conditional algebraic inversion (E_difT = 0 and E_difL = 0 and E_conf = -4 E_TT) iff (c_2 = -2 c_1 and c_3 = 2 c_1 and c_4 = -c_1), chaining into Module 110 assuming Lorentz covariance and both mass terms m_1^2 = m_2^2 = 0 to import static stationarity Psi = Phi (gamma_PPN = +1); and (2C) exact finite-t 3D Seeley-DeWitt ratio converging linearly to -4 as t -> 0+. HARD BOUNDARY: conditional linearized 4-channel inverse algebra (does not derive temporal kinetic terms from a spatial spectrum alone or cancel the cosmological volume term)"
     ],
     title := "PART 2 (MOD 111) — SAKHAROV 4-CHANNEL EINSTEIN–HILBERT UNIQUENESS & `PPN γ = +1` LAW",
     paper := "Foundation/Rung2_Matter_3D/LivingMicroscopicFluidRemeshingAndSakharovInducedSpin2Law.lean (Module 111, Part 2)" }
@@ -709,7 +692,7 @@ def node_peierls_mother_primitive_gauge_invariance_and_living_sakharov_newton_la
     imports := [
       "IMPORTED: Mod47.{F_Bessel, guardrail3_conformal_coherence_breathing_and_radion_obstruction}, Mathlib.{Matrix.diagonal_mul_diagonal, Matrix.trace_mul_cycle, Complex.exp_conj, Real.sqrt_div, Real.sqrt_lt_sqrt, nlinarith}",
       "MODEL: discrete MotherPrimitive Peierls diagonal unitary gauge matrix V = diag(e^{i theta_j}), Sakharov one-loop Planck stiffness kappa_1loop(K) = kappa_0 sqrt(K), induced Newton constant G_ind(K) = 1 / (16 pi kappa_1loop(K)), and combined tree + 1-loop stiffness",
-      "SCOPE: proves directly in the registered headline (3A) exact unitarity V^H V = V V^H = 1, eigenpair invariance, and trace invariance Tr(V^H H_0 V) = Tr(H_0) eliminating discrete transverse-shift artifacts identically; and (3B) strict positivity, monotonicity in K > 0, exact thermal gravitational amplification G_ind(K_1) / G_ind(K_2) = sqrt(K_2 / K_1) > 1 under living softening 0 < K_1 < K_2, and exact K-invariance of the -4 Einstein-Hilbert conformal-to-TT ratio. HARD BOUNDARY: one-loop zero-point scaling and finite-dimensional spectral invariance; full 3D living-bath heat-kernel extraction is audited in EXP-LP-111"
+      "SCOPE: proves directly in the registered headline (3A) exact unitarity V^H V = V V^H = 1, eigenpair invariance, and trace invariance Tr(V^H H_0 V) = Tr(H_0) for diagonal phase conjugation; and (3B) under the assumed fixed spatial lattice-cutoff scaling kappa_1loop(K) = kappa_0 sqrt(K), exact ratio G_ind(K_1) / G_ind(K_2) = sqrt(K_2 / K_1) > 1 for 0 < K_1 < K_2 and K-invariance of the -4 ratio. HARD BOUNDARY: algebraic scaling under the fixed-spatial-cutoff convention (fixed proper-time cutoffs reverse the K-trend; microscopic generation of Peierls links is outside Lean)"
     ],
     title := "PART 3 (MOD 111) — `MotherPrimitive` PEIERLS GAUGE INVARIANCE & LIVING SAKHAROV `G_ind(K)` LAW",
     paper := "Foundation/Rung2_Matter_3D/LivingMicroscopicFluidRemeshingAndSakharovInducedSpin2Law.lean (Module 111, Part 3)" }
@@ -720,7 +703,7 @@ def node_canonical_living_microscopic_fluid_sakharov_bridge : NodeMeta :=
     imports := [
       "IMPORTED: Mod62.{SubstrateSpec}, Mod76.{alignedCliffordCLR_U1}, Mod47.{F_Bessel}, Mod110.{canonical_living_fluid_spin2_and_ppn_gamma_one_bridge, genQuadTensorLagrangian, linEinsteinAction}, Part1-Part3",
       "MODEL: Rung-0 SubstrateSpec S (r_4D = 5, K_inf = S.K_4D) wired to fixed-graph shear no-go, SL(2, Z) Dehn-twist remeshing zero mode, rigid-crystal UV Bessel obstruction, 4-channel Sakharov Einstein-Hilbert uniqueness, and sqrt(2) living thermal G_ind amplification at K_soft = K_inf / 2",
-      "SCOPE: constructively chains any Rung-0 SubstrateSpec S (r_4D = 5) across vacuum CliffordCLR equilibrium, fixed-graph shear no-go vs Dehn-twist area preservation, rigid-crystal UV shear obstruction, Sakharov 4-channel Einstein-Hilbert uniqueness, and exact sqrt(2) thermal amplification of G_ind(K) with invariant -4 ratio. HARD BOUNDARY (eft_interface_bridged): microscopic remeshing-to-Sakharov formal interface; dynamical 2D/3D Delaunay rewiring, 3D Peierls heat-kernel extraction, and live 3D XY bath coupling are executed in EXP-LP-111, while dynamical cosmological-constant cancellation and non-perturbative 4D CDT continuum limits remain open"
+      "SCOPE: constructively instantiates any Rung-0 SubstrateSpec S (r_4D = 5) with vacuum CliffordCLR equilibrium, F_Bessel(K_inf) > 0, fixed-graph Schur-complement positivity, SL(2, Z) Dehn-twist area preservation, UV Bessel negativity at u = 1, conditional 4-channel Einstein-Hilbert inversion (assuming m_1^2 = m_2^2 = 0), and fixed-spatial-cutoff sqrt(2) G_ind scaling at K_inf / 2. HARD BOUNDARY (eft_interface_bridged): conditional formal interface only — does NOT construct a discrete living-graph spectrum satisfying the 4-channel conditions; Target 3B-2 microscopic 3+1D emergence remains open"
     ],
     title := "PART 4A (MOD 111) — `.rooted` MICROSCOPIC FLUID REMESHING & SAKHAROV SPIN-2 BRIDGE (`eft_interface_bridged`)",
     paper := "Foundation/Rung2_Matter_3D/LivingMicroscopicFluidRemeshingAndSakharovInducedSpin2Law.lean (Module 111, Part 4)" }
@@ -731,7 +714,7 @@ def node_canonical_living_microscopic_fluid_sakharov_witness : NodeMeta :=
     imports := [
       "IMPORTED: Mod62.{canonicalSubstrate_exists}, Part4.{canonical_living_microscopic_fluid_sakharov_bridge}",
       "MODEL: non-vacuous instantiation of Part 4A on canonicalSubstrate_exists (r_4D = 5, r_5D = 7)",
-      "SCOPE: certifies non-vacuously inside the Lean 4 kernel the existence of a Rung-0 SubstrateSpec S with exact vacuum CliffordCLR equilibrium, F_Bessel(K_inf) > 0, rigid-crystal UV shear obstruction < 0, and exact sqrt(2) thermal amplification of Sakharov-induced G_ind at K_inf / 2. HARD BOUNDARY (eft_interface_bridged): constructive witness; full microscopic rewiring and 3D Sakharov heat-kernel verification are audited in EXP-LP-111"
+      "SCOPE: certifies non-vacuously inside the Lean 4 kernel the existence of a Rung-0 SubstrateSpec S with vacuum CliffordCLR equilibrium, F_Bessel(K_inf) > 0, UV Bessel negativity at u = 1, and fixed-spatial-cutoff sqrt(2) scaling of sakharovGInd at K_inf / 2. HARD BOUNDARY (eft_interface_bridged): conditional existence witness only; does not establish microscopic 3+1D spin-2 emergence from an evolving discrete graph"
     ],
     title := "PART 4B (MOD 111) — NON-VACUOUS MICROSCOPIC FLUID & SAKHAROV WITNESS (`.rooted`, `eft_interface_bridged`)",
     paper := "Foundation/Rung2_Matter_3D/LivingMicroscopicFluidRemeshingAndSakharovInducedSpin2Law.lean (Module 111, Part 4)" }
