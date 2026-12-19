@@ -74,6 +74,20 @@ so you know the exact baselines and controls.
    bounded, non-settling internal circulation (`NonreciprocalFlow.lean`,
    `BoundedNonsettling.lean`) coupled to real learning remain open.
 
+   **PROVEN (Lean 4) under explicit assumptions.** A
+   [directed two-context model](Foundation/Rung0_Substrate/DirectedMultiAttractorLearning.lean)
+   learns distinct binary transition probabilities while a detuned oscillator
+   pair in each context keeps turning. A triadic sign selects the active
+   memory. With exact conditional means, recurrent visits and an initial
+   state in the specified disk, squared error falls by a factor of at most
+   5/8 per visit. From the smaller disk, switching laws after any finite
+   prefix permits renewed convergence without resetting the state.
+
+   **Open.** Can the system discover the contexts, acquire the phase lock
+   and learn from individual events? The [proof and limits](docs/DIRECTED_CONTEXT_HANDOFF.md)
+   leave arbitrary unpartitioned directed dynamics, autonomous multi-hop
+   control and continuous-time barrier-crossing rates unresolved.
+
 7. **Matched External Baselines.**
    Compare the small Resonant Organism head-to-head on its own reward-only
    continual-memory, revision, and 32/64-back worlds against matched classical
