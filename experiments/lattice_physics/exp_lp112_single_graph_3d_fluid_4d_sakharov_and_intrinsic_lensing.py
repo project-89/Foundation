@@ -94,9 +94,9 @@ DEFAULT_OUT_JSON = RESULTS_DIR / "exp_lp112_results.json"
 DEFAULT_OUT_FIG = FIGURES_DIR / "fig134_exp_lp112_single_graph_3d_fluid_4d_sakharov_and_intrinsic_lensing.png"
 EXP078_RECEIPT = RESULTS_DIR / "exp_lp078_results.json"
 
-PRIOR_NAMESPACES = set(range(0x212B, 0x2160)) | {0x2169, 0x216A, 0x2179, 0x217A}
-CONFIRMATORY_NS = 0x217B
-PILOT_NS = 0x217C
+PRIOR_NAMESPACES = set(range(0x212B, 0x2160)) | {0x2169, 0x216A, 0x2179, 0x217A, 0x217B, 0x217C}
+CONFIRMATORY_NS = 0x217D
+PILOT_NS = 0x217E
 
 # Statistical protocol
 N_BLOCKS_CONFIRMATORY = 16
@@ -125,7 +125,7 @@ F1_N_SUB = 10
 # Part F2A: Unstructured 4D T^4 periodic Delaunay 4-simplices (ZERO Fourier plane)
 F2A_N_PTS = 240
 F2A_L = 2.0 * math.pi
-F2A_HALO_MARGIN = 0.42  # in fractional box units (all 81 periodic shifts filtered to margin)
+F2A_HALO_MARGIN = 0.70  # wide 4D fractional periodic halo ensuring exact empty-circumsphere & V_4 = L^4 across all sheared clouds
 F2A_EPS_K0 = 0.25
 F2A_EPS_KIN = 0.015     # matched weak amplitude for exact k=0-subtracted cos+sin kinetic extraction
 F2A_OMEGA_CONF = 0.05
@@ -1241,18 +1241,22 @@ def run_part_f2a_and_f4(lib: ctypes.CDLL, seed_reg: SeedRegistry, n_blocks: int)
         T_flat_reps = [T_flat]
         T_rem_reps = []
         n_sim_r = 0
+        V_exact = L ** 4
+        max_vol_err_blk = abs(V_flat - V_exact) / V_exact
         for rep in range(F2A_K0_REPS):
             if rep > 0:
                 k0_fl, k1_fl = seed_reg.alloc(2, b, 10 + rep)
                 pts_fl = generate_4d_isotropic_fluid_pts(philox_numpy_rng(k0_fl, k1_fl), B_flat, F2A_N_PTS)
                 pa_fl, sm_fl, bd_fl = build_4d_periodic_delaunay_mesh(pts_fl, B_flat)
-                t_fl_r, _ = eval_4d_p1_fem_heat_traces(F2A_N_PTS, pa_fl, sm_fl, bd_fl, [F2A_T_HK], "flat", 0.0)
+                t_fl_r, v_fl_r = eval_4d_p1_fem_heat_traces(F2A_N_PTS, pa_fl, sm_fl, bd_fl, [F2A_T_HK], "flat", 0.0)
                 T_flat_reps.append(t_fl_r[0])
+                max_vol_err_blk = max(max_vol_err_blk, abs(v_fl_r - V_exact) / V_exact)
             k0_rm, k1_rm = seed_reg.alloc(2, b, 20 + rep)
             pts_rm = generate_4d_isotropic_fluid_pts(philox_numpy_rng(k0_rm, k1_rm), B_rem, F2A_N_PTS)
             pa_rm, sm_rm, bd_rm = build_4d_periodic_delaunay_mesh(pts_rm, B_rem)
-            t_rm_r, _ = eval_4d_p1_fem_heat_traces(F2A_N_PTS, pa_rm, sm_rm, bd_rm, [F2A_T_HK], "flat", 0.0)
+            t_rm_r, v_rm_r = eval_4d_p1_fem_heat_traces(F2A_N_PTS, pa_rm, sm_rm, bd_rm, [F2A_T_HK], "flat", 0.0)
             T_rem_reps.append(t_rm_r[0])
+            max_vol_err_blk = max(max_vol_err_blk, abs(v_rm_r - V_exact) / V_exact)
             if rep == 0:
                 n_sim_r = int(len(sm_rm))
         s0_rem = (float(np.mean(T_rem_reps)) - float(np.mean(T_flat_reps))) / (F2A_EPS_K0 ** 2)
@@ -1307,6 +1311,7 @@ def run_part_f2a_and_f4(lib: ctypes.CDLL, seed_reg: SeedRegistry, n_blocks: int)
             "n_4simplices_rem": n_sim_r,
             "T_flat": T_flat,
             "V_flat": V_flat,
+            "max_4d_periodic_vol_rel_err": float(max_vol_err_blk),
             "s0_fix": float(s0_fix),
             "s0_rem": float(s0_rem),
             "s0_hp_match_eps_kin": float(s0_hp_match),
@@ -1381,6 +1386,7 @@ def run_part_f2a_and_f4(lib: ctypes.CDLL, seed_reg: SeedRegistry, n_blocks: int)
             "s0_rem_over_fix_abs_ratio": float(abs(np.mean(s0_rem_a)) / max(abs(np.mean(s0_fix_a)), 1e-12)),
             "s0_rem_mean_abs": float(np.mean(np.abs(s0_rem_a))),
             "s0_rem_two_sided_p": exact_paired_signflip_p(s0_rem_a, "two-sided"),
+            "max_4d_periodic_vol_rel_err_all_clouds": float(np.max([r["max_4d_periodic_vol_rel_err"] for r in blocks])),
             "dk_hp_kz1": mean_se_ci95(dk_kz1_a),
             "dk_hp_kt1": mean_se_ci95(dk_kt1_a),
             "dk_hx_kz1": mean_se_ci95(dk_hx1_a),
@@ -1613,16 +1619,25 @@ def run_part_f2b_discrete_4d_symanzik() -> Dict[str, Any]:
     u0, u1 = F2B_US[0], F2B_US[1]
     final = {k: float((u1 * at_a0[0][k] - u0 * at_a0[1][k]) / (u1 - u0)) for k in keys}
 
-    # Exact omitted flat-tail diagnostic at N=96, u_min=0.16 (P2 #6 transparency)
+    # Direct positive summation of omitted discrete transverse modes at N=96, u_min=0.16
+    # (zero floating-point cancellation; resolves R1 P2 #6 accurately!)
+    u_min = min(F2B_US)
+    cut = 42.0 / u_min
     lam96 = _symanzik_1d_eigs(96, 2.0 * math.pi)
-    t_exact_flat_96 = float(np.sum(np.exp(-min(F2B_US) * lam96)) ** 4)
-    omitted_flat_tail_96 = abs(t_exact_flat_96 - float(raw[96]["flat"][0]))
+    z_sum_96 = float(np.sum(np.exp(-u_min * lam96)))
+    half_lam = lam96[: 96 // 2 + 1]
+    mult_96 = np.array([1.0 if (m == 0 or 2 * m == 96) else 2.0 for m in range(96 // 2 + 1)], dtype=np.float64)
+    l_sum = half_lam[:, None, None] + half_lam[None, :, None] + half_lam[None, None, :]
+    w_prod = mult_96[:, None, None] * mult_96[None, :, None] * mult_96[None, None, :]
+    omitted_mask = l_sum > cut
+    omitted_flat_tail_96 = float(np.sum(w_prod[omitted_mask] * np.exp(-u_min * l_sum[omitted_mask])) * z_sum_96)
 
     passed = bool(
         abs(final["Hpp_over_Hss"]) < 0.02
         and 0.97 <= final["gamma_PPN_4D"] <= 1.03
         and -4.08 <= final["Hss_over_Hhp"] <= -3.92
         and 0.99 <= final["Hhx_over_Hhp"] <= 1.01
+        and omitted_flat_tail_96 < 1e-14
     )
     return {
         "Ns": F2B_NS,
@@ -2233,6 +2248,7 @@ def evaluate_gates(receipt: Dict[str, Any]) -> Dict[str, Any]:
         f1s["total_inversions_all_arms"] == 0
         and f1s["min_dmin_all_arms"] > 0.40
         and f1s["dK_bulk_froz_max_abs"] < 1e-12
+        and f2as["max_4d_periodic_vol_rel_err_all_clouds"] < 1e-12
         and f3b["G_amp_froz_max_dev_from_1"] < 1e-12
         and f3l["ratio_th_warm_over_stiff_froz_max_dev"] < 1e-12
         and f3l["ratio_shap_warm_over_stiff_froz_max_dev"] < 1e-12
