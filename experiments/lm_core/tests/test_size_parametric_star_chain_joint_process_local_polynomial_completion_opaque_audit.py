@@ -315,10 +315,10 @@ class Phase46LocalPolynomialOpaqueAuditTests(unittest.TestCase):
             phase45_test,
             {
                 "bytes": 17025,
-                "git_blob_oid": "4aafb740e2901e1a4704dced67d9f6812c50d009",
+                "git_blob_oid": "2d0b08bd3ff58530855b0ba2b53e3047277b62ff",
                 "path": PHASE45_TEST_PATH,
                 "sha256":
-                    "8c4629d1ce969f40c2f66319d6878902a02f82c9fc83dab761461381b808c55d",
+                    "3d613666ab6fde075f58eb1614c948d805d6d8838258a50646aa6f9c2509e339",
             },
         )
 
