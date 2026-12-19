@@ -23,16 +23,17 @@ weights, FIXED outer vacuum walls, and persistent physical atoms `0..N-1`):
    as `T → 0⁺`) vs. finite-temperature overdamped Langevin shear-melting (`θ(t) = θ₀ e^{-t/τ} → 0`),
    proving exact collapse of the radial-tangential edge-covariance anisotropy `3 θ(t) Ψ_sim → 0`
    while preserving the 3D volume trace `6 Ψ_sim` at every time `t`.
-2. **Part 2 (`.mathematics`):** Exact fixed-wall finite-box Lagrange pressure shift
-   `Ψ_fixed(r) = Ψ(r) - Ψ_bar`: proves `g_fixed = 1 - Ψ_bar / Ψ_shell ∈ (0, 1)` with
-   `Filter.Tendsto ... (nhds 0) (nhds 1)`, exact spatial-gradient invariance
-   (`HasDerivAt` of unweighted isotropic raw-`HOP` speed equals `4 K₀ Φ'` vs. `2 K₀ Φ'` for
-   stiffness-only — **exact `2×` gradient ratio even on fixed walls!**), and chord-delay ratio
-   `1 + g_fixed → 2` as `Ψ_bar → 0`.
-3. **Part 3 (`.mathematics`):** Exact common-random-numbers (`CRN`) vs. independent-noise
-   unbiasedness and variance-reduction law, establishing that paired CRN thermal streams and
-   completely independent thermal streams share the exact same expectation while positive
-   covariance strictly reduces estimator variance.
+2. **Part 2 (`.mathematics`):** Under an assumed spatially constant fixed-wall finite-box pressure
+   shift `Ψ_fixed(r) = Ψ(r) - Ψ_bar`: proves `g_fixed = 1 - Ψ_bar / Ψ_shell ∈ (0, 1)` with
+   `Filter.Tendsto ... (nhds 0) (nhds 1)`, exact squared-speed spatial derivative
+   (`HasDerivAt` of unweighted isotropic raw-`HOP` speed squared equals `4 K₀ Φ'` vs. `2 K₀ Φ'` for
+   stiffness-only — **exact `2×` squared-speed gradient ratio for every constant `Ψ_bar`**), and
+   fixed-wall speed-shift ratio `1 + g_fixed → 2` as `Ψ_bar → 0`. *(Does not derive the Lagrange
+   constraint from a variational problem or integrate a nonlinear chord delay — those are audited
+   empirically in `EXP-LP-116`.)*
+3. **Part 3 (`.mathematics`):** Assuming matching marginal expectations (`μ₁' = μ₁, μ₂' = μ₂`) and
+   positive pairing covariance (`cov > 0`), proves that paired `CRN` and independent-noise difference
+   estimators share identical expectation while `cov > 0` strictly reduces variance (`v₁ + v₂ - 2 cov < v₁ + v₂`).
 4. **Part 4 (`.rooted`, `eft_interface_bridged`):** Bridge & non-vacuous witness instantiating
    any Rung-0 `SubstrateSpec S` (`r_4D = 5`) via Module 115 onto the explicitly projected
    conjuncts of Parts 1–3. *(Hard boundary: proves conditional continuum/statistical-mechanics
@@ -349,13 +350,14 @@ section Part4RootedBridgeAndWitness
 Constructively instantiates any Rung-0 `SubstrateSpec S` (`r_4D = 5`, `K_inf = S.K_4D`) via
 `Module 115` Part 4A and conjoins the following explicitly projected conditional laws:
 1. Vacuum `CliffordCLR` equilibrium (`alignedCliffordCLR_U1 = 0`), `K_inf > 0`, `F_Bessel K_inf > 0`,
-   cohesive `γ_PPN = 1`, and zero-tadpole stabilized cohesive equilibrium at `(1, 0, 1)`;
-2. Part 1 thermal shear-melting anisotropy collapse `3 θ(t) Ψ_sim → 0` at constant 3D trace `6 Ψ_sim`
-   and Kramers zero-temperature cage arrest (`kramersFlipRate → 0` as `T → 0⁺`);
-3. Part 2 fixed-wall finite-box volume conservation: exact `2×` unweighted isotropic raw-`HOP`
-   spatial-gradient derivative `4 K_inf Φ'` vs. `2 K_inf Φ'` for every constant wall pressure shift
-   `Ψ_bar`, plus infinite-box speed-ratio limit `1 + g_fixed → 2`;
-4. Part 3 paired CRN vs. independent-noise strict variance reduction under positive covariance.
+   cohesive `γ_PPN = 1`, and zero-tadpole stabilized cohesive equilibrium at `(1, 0, 1)`
+   (`stabilizedCohesiveCellEnergy = 0` and `stabilizedCohesiveDerivU = 0`);
+2. Part 1 projected Kramers zero-temperature cage arrest (`kramersFlipRate → 0` as `T → 0⁺`) and
+   thermal shear-melting anisotropy collapse `fluidShellTangentialShift - fluidShellRadialShift → 0`
+   (note: the constant-trace identity lives directly in Part 1);
+3. Part 2 projected squared-speed spatial-gradient derivative `4 K_inf Φ'` vs. `2 K_inf Φ'` (ratio `2`)
+   for any assumed constant fixed-wall shift `Ψ_bar`, plus speed-ratio limit `1 + g_fixed → 2`;
+4. Part 3 projected CRN vs. independent-noise strict variance reduction under assumed `cov > 0`.
 *(Note: Parts 1–3 are conditional continuum/statistical-mechanics laws conjoined with the substrate
 equilibrium; empirical 3D Langevin autonomous fluid convergence is audited in `EXP-LP-116`.)* -/
 theorem canonical_autonomous_shear_melting_fluid_raw_hop_bridge
@@ -405,9 +407,11 @@ theorem canonical_autonomous_shear_melting_fluid_raw_hop_bridge
     exact h3.2.1 v₁ v₂ cov hv₁ hv₂ hcov
 
 /-- **Part 4B Non-Vacuous Witness (`root := .rooted`, `eft_interface_bridged`):**
-Constructive non-vacuous existence witness projecting the core substrate, vacuum `CliffordCLR`,
-stabilized cohesive equilibrium, and fixed-wall unweighted raw-`HOP` `2×` gradient derivative
-from Part 4A on `canonicalSubstrate_exists` (`r_4D = 5, r_5D = 7`). -/
+Constructive non-vacuous existence witness projecting the core substrate (`r_4D = 5, r_5D = 7`),
+vacuum `CliffordCLR` equilibrium, `K_4D > 0`, `F_Bessel K_4D > 0`, `γ_PPN = 1`, zero cohesive
+energy `stabilizedCohesiveCellEnergy 1 0 1 = 0` (omitting `stabilizedCohesiveDerivU`), and exact
+fixed-wall unweighted raw-`HOP` `2×` squared-speed derivative from Part 4A on
+`canonicalSubstrate_exists`. -/
 theorem canonical_autonomous_shear_melting_fluid_raw_hop_witness :
     ∃ S : SubstrateSpec,
       S.r_4D = 5 ∧ S.r_5D = 7 ∧
