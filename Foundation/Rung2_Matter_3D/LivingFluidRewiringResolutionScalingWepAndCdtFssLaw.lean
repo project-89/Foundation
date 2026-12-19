@@ -229,8 +229,12 @@ in the geometric-optics limit. -/
 def opticalMetricResponse (g_grad _k _σ : ℝ) : ℝ :=
   g_grad
 
-/-- Refractive slowness enhancement factor `ω² / (ω² - m²)` for a bare-mass dispersion
-`ω² = c² k² + m²` (`0 < m < ω`), violating optical universality relative to `m = 0`. -/
+/-- Refractive slowness enhancement factor `ω² / (ω² - m²)` for the **metric-coupled**
+massive dispersion `ω² = c²(x) (k² + m_0²)` (`0 < m < ω`, where `m = c₀ m_0`), which violates
+optical universality relative to `m = 0`. *(Explicit distinction: a spatially constant additive
+mass `ω² = c²(x) k² + m²` factors as `k(x) = √(ω² - m²) / c(x) ∝ 1 / c(x)` and yields zero
+bending difference by Fermat's principle; the non-universal enhancement tested here arises
+specifically from the metric-coupled mass dispersion.)* -/
 def massiveDispersionFactor (ω m : ℝ) : ℝ :=
   ω ^ 2 / (ω ^ 2 - m ^ 2)
 
@@ -332,13 +336,17 @@ section Part4RootedBridgeAndWitness
 
 /-- **Part 4A Headline Bridge (`root := .rooted`, `eft_interface_bridged`):**
 Constructively instantiates any Rung-0 `SubstrateSpec S` (`r_4D = 5`, `K_inf = S.K_4D`) via
-`Module 114` Part 4A and wires it directly to:
+`Module 114` Part 4A and conjoins the following explicitly projected conditional laws:
 1. Vacuum `CliffordCLR` equilibrium (`alignedCliffordCLR_U1 = 0`), `K_inf > 0`, `F_Bessel K_inf > 0`,
    cohesive `γ_PPN = 1`, and zero-tadpole stabilized cohesive equilibrium at `(1, 0, 1)`;
-2. Part 1 multi-seed `O(h²)` resolution convergence, Richardson recovery & denominator-inflation laws;
-3. Part 2 volume-preserving edge-covariance trace law & unweighted raw-`HOP` isotropic doubling `K_inf (1 + 4 Φ)`;
-4. Part 3 diffusive-flux composition WEP (`η_WEP = 0`) vs. bare-mass violation (`> 0`) and 4D CDT
-   `C_b` continuum-vs-crossover FSS dichotomy. -/
+2. Part 1 projected monotonicity and exact two-mesh Richardson recovery (note: coarse-denominator
+   inflation and multi-seed variance reduction live directly in Part 1);
+3. Part 2 volume-preserving edge-covariance trace law & unweighted isotropic raw-`HOP` doubled
+   speed shift `K_inf (1 + 4 Φ)`;
+4. Part 3 conditional optical-metric WEP (`η_WEP = 0`) vs. metric-coupled massive violation (`> 0`)
+   and 4D CDT volume-doubling contraction vs. constant floor `a₀`. *(Note: the Part 1/3 conjuncts
+   are conditional continuum laws conjoined with the substrate equilibrium rather than derived from
+   substrate parameters.)* -/
 theorem canonical_living_fluid_rewiring_resolution_wep_and_cdt_fss_bridge
     (S : SubstrateSpec) (hr4 : S.r_4D = 5) :
     let K_inf := S.K_4D
@@ -437,7 +445,7 @@ def node_unified_diffusive_flux_wep_and_4d_cdt_fss_dichotomy_law : NodeMeta :=
     rung := 2, kind := .proven, root := .mathematics,
     imports := [
       "IMPORTED: Mathlib.{Real.mul_rpow, Real.rpow_lt_rpow_of_neg, tendsto_rpow_neg_atTop, Filter.Tendsto, field_simp}",
-      "MODEL: geometric optical metric response across distinct massless compositions (k, sigma) vs. bare-mass dispersion omega^2 = c^2 k^2 + m^2, and 4D CDT continuum lattice-spacing scaling a(N_4) = a_0 (N_4 / N_ref)^{-alpha/2}",
+      "MODEL: geometric optical metric response across distinct massless compositions (k, sigma) vs. metric-coupled massive dispersion omega^2 = c^2(x)(k^2 + m_0^2) (distinct from constant additive mass omega^2 = c^2(x) k^2 + m^2), and 4D CDT continuum lattice-spacing scaling a(N_4) = a_0 (N_4 / N_ref)^{-alpha/2}",
       "SCOPE: proves directly in the registered headline (3A) exact zero Eotvos parameter eta_WEP = 0 across massless optical compositions vs. strictly positive violation 2 m^2 / (2 omega^2 - m^2) > 0 for bare-mass control 0 < m < omega; and (3B) strict volume-doubling spacing contraction (ratio 2^{-alpha/2} < 1) and Filter.Tendsto limit to 0 as N_4 -> +infty for alpha > 0 vs. constant floor a_0 at alpha = 0. HARD BOUNDARY: continuum optical-WEP and FSS scaling laws; 3D living diffusive-flux wavepacket WEP and N_4 = 256k 4D CDT FSS data are audited empirically in EXP-LP-115C"
     ],
     title := "PART 3 (MOD 115) — DIFFUSIVE-FLUX COMPOSITION WEP & 4D CDT `C_b` CONTINUUM-VS-CROSSOVER FSS DICHOTOMY",
@@ -460,7 +468,7 @@ def node_canonical_living_fluid_rewiring_resolution_wep_and_cdt_fss_witness : No
     imports := [
       "IMPORTED: Mod62.{canonicalSubstrate_exists}, Part4.{canonical_living_fluid_rewiring_resolution_wep_and_cdt_fss_bridge}",
       "MODEL: non-vacuous existence instantiation of Part 4A on canonicalSubstrate_exists (r_4D = 5, r_5D = 7)",
-      "SCOPE: certifies non-vacuously inside the Lean 4 kernel a Rung-0 SubstrateSpec S with vacuum CliffordCLR equilibrium, F_Bessel(K_inf) > 0, cohesive gamma = 1, stabilized cohesive equilibrium at (1, 0, 1), and angle-independent unweighted isotropic raw-HOP doubled speed K_inf (1 + 4 Phi) (projected core witness from Part 4A). HARD BOUNDARY (eft_interface_bridged): conditional existence witness only"
+      "SCOPE: certifies non-vacuously inside the Lean 4 kernel a Rung-0 SubstrateSpec S with vacuum CliffordCLR equilibrium, F_Bessel(K_inf) > 0, cohesive gamma = 1, stabilized cohesive equilibrium at (1, 0, 1), and angle-independent unweighted isotropic raw-HOP doubled speed K_inf (1 + 4 Phi) (projected core witness from Part 4A; omits resolution, WEP, and CDT conjuncts). HARD BOUNDARY (eft_interface_bridged): conditional existence witness only"
     ],
     title := "PART 4B (MOD 115) — NON-VACUOUS RESOLUTION, REWIRING, WEP & CDT FSS WITNESS (`.rooted`, `eft_interface_bridged`)",
     paper := "Foundation/Rung2_Matter_3D/LivingFluidRewiringResolutionScalingWepAndCdtFssLaw.lean (Module 115, Part 4)" }
