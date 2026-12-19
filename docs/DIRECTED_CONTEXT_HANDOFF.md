@@ -1,20 +1,21 @@
-# Directed learning with a supplied context
+# Directed learning from observations and predictive grouping
 
 Can a system change its prediction while it keeps moving? In this model it can.
 Each cue activates a separate memory. A disagreement reduces the influence of
 the old answer. Motion rotates the remaining error while feedback shrinks it.
 The memories can trade answers after a rule change without starting over.
 
-The learner receives the correct long-run balance of the two outcomes each
-time it visits a context. Finding that balance from individual events and
-discovering which memories to use are open questions.
+We first gave the learner the correct odds. We then removed that help.
+With repeated observations it can discover which visible cues predict the
+same outcome when the cues fall into two groups with different odds.
+The next question is what happens when those odds coincide.
 
 ## Technical details and receipts
 
 **PROVEN (Lean 4)** under the hypotheses below. This is a local mathematical
 handoff. No execution, release or capability credit follows.
 
-### Exact model
+### Population model
 
 [DirectedMultiAttractorLearning](../Foundation/Rung0_Substrate/DirectedMultiAttractorLearning.lean)
 uses a single negative `SpineTriad.triEnergy` as the positive product cell.
@@ -54,6 +55,81 @@ opposite limits after any finite prefix. `immediate_reversal` compares the
 first correction to an unattenuated familiarity weight. It does not prove a
 long-term advantage over every fixed gain. `absent_context` exhibits starvation.
 
+### Learning from events and discovering predictive groups
+
+**PROVEN (Lean 4)** in `DirectedMultiAttractorLearning.Observation`. Imagine
+four bells that ring before a left or right turn. The learner can tell the
+bells apart. It has no list telling it which bells predict the same turn.
+It keeps a record for each bell and compares their predictions. In
+`parity_witness`, a stream of individual left and right turns eventually
+reveals which pairs of bells behave alike.
+
+**What the learner receives.** Each visible cue has a stream of signed
+observations. At visit n it uses the first n outcomes, so its new forecast
+is for a future observation. `online` shows how to update the mean with a
+running count. The target a is this mean clipped to [−1/4, 1/4]. For binary
+outcomes encoded as ±1, a limiting contrast t corresponds to a forward
+probability (1+t)/2. Probabilities outside [3/8, 5/8] incur clipping bias.
+The construction allocates a register per visible cue. Sharing changes the
+forecast readout. It does not pool the histories or train unused registers.
+
+**Why it converges.** The update uses the existing `step` with the empirical
+target. `stream_bounds` keeps |x| ≤ 3/4 and |y| ≤ 11/16 for every observation
+sequence from the cold start. `driven` identifies the signed plastic update
+and both driven phase velocities on each visit. Directed motion continues
+even at zero prediction error. These results use each cue's visit clock.
+No timing hypothesis between visits is needed for the forecast limit.
+
+For true risk R and current clipped estimate a, `tracking` proves
+R′ ≤ (4/5)R + 10(a−t)². Convergence of sample means suffices for
+`consistent`. If the tail mean converges to a new admissible t, `after_switch`
+gives the new limiting prediction without resetting the accumulated observations
+or the dynamic state. A long history can delay that change. This gives no
+uniform adaptation time or guarantee under endless drift.
+
+**What gets discovered.** On a finite cue set the readout computes the midpoint
+of the largest and smallest current predictions. The sign of the
+[spine triad](../Foundation/Rung0_Substrate/SpineTriad.lean) compares two
+deviations from this midpoint. If exactly two true levels occur, every score
+within strictly one quarter of the gap is enough for exact grouping.
+`boundary` shows a tie at equality. Neither level, the gap nor the hidden
+assignment is a learner input. `discover` proves eventual recovery for every
+pair and consistent within-group substitution when every visit count diverges.
+`almost_sure_discovery` uses the strong law for integrable, identically
+distributed, pairwise independent observations within each cue. Dependence
+between cues is allowed. These are assumptions on the streams after sampling.
+Arbitrary adaptive sampling need not preserve them.
+
+**Where the energy enters.** In `field_on_spine`, the
+[Clifford Mother Primitive](../Foundation/Rung0_Substrate/CliffordMotherPrimitive.lean)
+on the readout equals the unit-amplitude spine energy. The proof uses the
+phase specialization and the bond graph from
+[SpineCoherenceAscent](../Foundation/Rung0_Substrate/SpineCoherenceAscent.lean).
+The two positive strengths are 1+x and 1+y. The prescribed phase gaps are
+arccos(a) and π/2. Their common angle follows the driven pair. This is a
+realization of the readout, with the observation setting the first gap.
+
+With unit-centered quadratic maintenance, capital is a+a²/2−R(a)/2.
+`gradient_split` derives its gradient in the live bond coordinates and
+identifies the update as that gradient times the gain plus a perpendicular
+component. `ascent` proves a gain of at least 3R(a)/16 at fixed a.
+`capital_limit` gives the ceiling at the true fixed field.
+When the reference changes from a to b the signed observation work is
+(1+x)(b−a). The actual
+[bulk CLR capital](../Foundation/Rung0_Substrate/JointCoherenceAscent.lean)
+also subtracts the change in Bessel maintenance relative to quadratic
+maintenance. `work_balance` and `stream_ascent_iff` give the exact balance
+and sign criterion. `observation_dip` shows a decrease of the moving quadratic
+score after opposite outcomes. No unconditional bulk ascent, physical sensing
+cost, spontaneous acquisition of the phase gaps or derivation of this update
+from bulk CLR is claimed.
+
+**Remaining frontier.** Can a learner find the visible cues and the number
+of groups for itself, or use past events to distinguish histories with the
+same one-step prediction? Identical observations cannot force incompatible
+answers from a deterministic decoder (`aliased`). A useful next test is
+whether a longer history separates such cases.
+
 ### Stage 2 import manifest
 
 Import the module paths below. Prepend `Foundation.Rung0.` and the final
@@ -72,6 +148,12 @@ replacing any implementation-specific statement.
 | `Foundation.Rung0_Substrate.ContextReversal` | `familiarity_lock`, `conflict_bounds`, `conflict_isometry`, `conflict_agreement`, `attenuated_reversal`, `reversal_witness`, `pooling_window`, `pooling_witness` | Real conflict fraction and score thresholds. The reversal condition is exact in the attenuation variable. The Gibbs example assumes a relative exponential weight. |
 | `Foundation.Rung0_Substrate.ContextReversal` | `conjunctive_middle`, `middle_frame_budget`, `transitive_gain`, `soft_frame`, `soft_lipschitz`, `factored_frames`, `uncancelled_key`, `coprime_stride` | Alternating paired transfers, single orthogonal path, regularized radial response, independent frames, factored sums and general stride. No claim about an archive, grid or machine representation. |
 | `Foundation.Rung0_Substrate.DirectedMultiAttractorLearning` | `obstructions`, `no_potential`, `partition`, `simultaneous_flow`, `plastic_transport`, `tick_flow`, `risk_balance`, `sharp_boundary`, `rotating_attractor`, `clock_bound`, `directed_convergence`, `relearn`, `alternating_witness` | New conditional model. No automatic replacement of an experimental update. |
+
+For observation-based learning use the same module import with namespace
+`Foundation.Rung0.DirectedMultiAttractorLearning.Observation`. The entry
+points are `online`, `consistent`, `after_switch`, `discover`,
+`almost_sure_discovery` and `parity_witness`. Use `driven`, `field_on_spine`,
+`gradient_split`, `ascent` and `stream_ascent_iff` for the physical bridges.
 
 ### Deduplication and limits
 
@@ -94,17 +176,20 @@ give their own rebasing and radius results. These do not imply the visit-clock
 learning estimate. The new directional proof uses no EP identity, cooling
 schedule or assumed convergence of a non-equilibrium sampler.
 
-The next test is to replace population feedback with observed transitions
-and bound the tracking error under finite windows and changing context labels.
-
 ### Kernel checks
 
-All 118 new theorem names were queried individually with `#print axioms`.
+The initial 118 theorem names were queried individually with `#print axioms`.
 The 116 using the full standard set depend only on `propext`, `Classical.choice`
 and `Quot.sound`. `ContextReversal.symmetric_schedule` uses only `propext`.
 `DirectedResponseGeometry.channel_union_iff` uses none. To repeat the audit,
 import `Foundation` and query every declaration in the five namespaces above
 in the [compiled registry](../generated/registry.yaml).
+
+All 26 additional observation theorems were queried from the library
+import. Each used only `propext`, `Classical.choice` and `Quot.sound`.
+The bridge audit adds 13 strict spine laws, 2 conjunction bundles, 1
+primitive mention and 10 standalone mathematical results. The compiled
+registry preserves all 3,756 previous entries unchanged.
 
 The full Lake build completed. Each new module and the umbrella were checked
 with warnings fatal. The separate repository-wide `lake --wfail` check failed

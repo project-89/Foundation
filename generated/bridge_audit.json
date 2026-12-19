@@ -1,22 +1,22 @@
 {"totals_by_semantic_tier":
  {"unrooted": 310,
-  "standalone_mathematics": 2510,
-  "spine_law_strict": 525,
-  "spine_conjunction_bundle": 153,
+  "standalone_mathematics": 2520,
+  "spine_law_strict": 538,
+  "spine_conjunction_bundle": 155,
   "scaffold": 39,
-  "primitive_mention_only": 49,
+  "primitive_mention_only": 50,
   "eft_interface_bridged": 40,
   "controller": 130},
  "summary_by_rung":
- [{"total": 3382,
+ [{"total": 3408,
    "rung": 0,
    "by_semantic_tier":
    {"unrooted": 303,
-    "standalone_mathematics": 2209,
-    "spine_law_strict": 521,
-    "spine_conjunction_bundle": 131,
+    "standalone_mathematics": 2219,
+    "spine_law_strict": 534,
+    "spine_conjunction_bundle": 133,
     "scaffold": 39,
-    "primitive_mention_only": 49,
+    "primitive_mention_only": 50,
     "eft_interface_bridged": 0,
     "controller": 130}},
   {"total": 2,
@@ -219,6 +219,24 @@
    "kind": "proven",
    "decl":
    "Foundation.Rung0.CorrelatedByzantineFrontierAndHeadroomStability.headroom_lag_bounds_and_continuous_hbar_oscillator_stability"},
+  {"total_conjuncts": 2,
+   "title":
+   "Each clamped visit recovers a fixed fraction of the capital deficit",
+   "spine_conjuncts": 1,
+   "rung": 0,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung0.DirectedMultiAttractorLearning.Observation.ascent"},
+  {"total_conjuncts": 3,
+   "title":
+   "The clamped capital gradient and its rotation generate the learning step",
+   "spine_conjuncts": 1,
+   "rung": 0,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung0.DirectedMultiAttractorLearning.Observation.gradient_split"},
   {"total_conjuncts": 2,
    "title":
    "Simultaneous bulk Euler steps preserve a strong rectangle without clipping",
@@ -5812,6 +5830,12 @@
    "kind": "proven",
    "decl":
    "Foundation.Rung0.ContinuousCurveFiberSymbolicTransport.multistep_depth_attenuation_and_subspace_factored_stability"},
+  {"title": "Two positive reference links realize the empirical alignment term",
+   "rung": 0,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung0.DirectedMultiAttractorLearning.Observation.field_value"},
   {"title":
    "SLAM DRIFT DOORWAY APERTURE THRESHOLD & UNIVERSAL PINCHING IMPOSSIBILITY (SPATIAL CONDUCTANCE ROOTING): bounded SLAM pose drift |delta| <= eps and scar radius r_cut smear wall scars across [a - r_cut - eps, a + r_cut + eps] and [b - r_cut - eps, b + r_cut + eps], contracting the un-cut doorway to (a + r_cut + eps, b - r_cut - eps) of width w_eff = (b - a) - 2*eps - 2*r_cut; for h > 0, phase-universal un-cut cell existence holds iff h <= w_eff/2, yielding positive psi*(inl 1) and doorway flux across all bounded drifts for any window shift k_off covering a contracted fitting cell (with phase-universal existence of such k_off when h <= w_eff/2 and 1 <= N), while h > w_eff/2 causes g = 0 blackout (psi*(inl 1) = 0, zero flux) at explicit opposite-sign drift (eps, -eps) and adversarial midpoint phase (a + b - h)/2; above two-pass threshold eps >= ((b - a) - 2*r_cut)/2, scars cover [a, b] and (eps, -eps) forces g = 0 and psi*(inl 1) = 0 at every h > 0 and phase x0; for a single rigid offset d, driftedRight - driftedLeft = (b - a) - r_cut - max(|d|, r_cut) (sign-invariant in d), pinching iff (b - a) - r_cut <= max(|d|, r_cut)",
    "rung": 0,
@@ -6035,7 +6059,7 @@
    "root": "rooted",
    "kind": "proven",
    "decl": "Foundation.Rung0.bareCoupling_does_not_determine_topology"}],
- "node_count": 3756,
+ "node_count": 3782,
  "eft_interface_bridged_nodes":
  [{"total_conjuncts": 21,
    "title":

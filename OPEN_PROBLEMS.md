@@ -83,10 +83,19 @@ so you know the exact baselines and controls.
    5/8 per visit. From the smaller disk, switching laws after any finite
    prefix permits renewed convergence without resetting the state.
 
-   **Open.** Can the system discover the contexts, acquire the phase lock
-   and learn from individual events? The [proof and limits](docs/DIRECTED_CONTEXT_HANDOFF.md)
-   leave arbitrary unpartitioned directed dynamics, autonomous multi-hop
-   control and continuous-time barrier-crossing rates unresolved.
+   **PROVEN (Lean 4) for individual observations.** With recurrent visible
+   cues, the learner estimates signed outcomes and eventually recovers the
+   predictive grouping when exactly two distinct mean levels occur in the
+   admissible interval. Sample means must converge. Pairwise independent,
+   identically distributed observations per cue suffice almost surely.
+   The update ascends a clamped quadratic capital rooted in the Clifford
+   Mother energy. Changes in the observation and the extra bulk maintenance
+   enter the [exact work balance](docs/DIRECTED_CONTEXT_HANDOFF.md).
+
+   **Open.** Can the system discover the cue identities and the number of
+   groups, separate histories with equal one-step odds, and acquire its own
+   phase lock? Arbitrary unpartitioned directed dynamics, autonomous multi-hop
+   control and continuous-time barrier-crossing rates remain open.
 
 7. **Matched External Baselines.**
    Compare the small Resonant Organism head-to-head on its own reward-only
