@@ -329,13 +329,15 @@ def couplingFlowStep (κ_star ρ κ₀ : ℝ) (n : ℕ) : ℝ :=
   κ_star + ρ ^ n * (κ₀ - κ_star)
 
 /-- **Part 3 Headline Theorem (`root := .mathematics`):**
-Proves directly:
+Assuming the additive variance decomposition `var_total = var_within + var_between` and the
+linearized discrete-epoch contraction model `couplingFlowStep κ_star ρ κ₀ n = κ_star + ρ^n (κ₀ - κ_star)`,
+proves directly:
 - **(3A) Exact ANOVA Within-vs-Between Susceptibility Decomposition:** for `N₄ > 0`,
   `var_within ≥ 0`, `var_between ≥ 0`:
   - `cdtSusceptibility N₄ (var_within + var_between) = cdtSusceptibility N₄ var_within + cdtSusceptibility N₄ var_between`,
   - when `var_within + var_between > 0`, the between-replica fraction lies in `[0, 1]`,
   - and whenever `var_between > 0`, `cdtSusceptibility N₄ var_within < cdtSusceptibility N₄ (var_within + var_between)`;
-- **(3B) Living `CliffordCLR` Two-Start Attractor Convergence vs. Permanent Frozen Separation:**
+- **(3B) Linearized Two-Start Contraction vs. Frozen Separation:**
   - For any `κ_star, κ_A, κ_B` and contraction factor `ρ ∈ (0, 1)`,
     `|couplingFlowStep κ_star ρ κ_A n - couplingFlowStep κ_star ρ κ_B n| = ρ ^ n * |κ_A - κ_B|`,
     which tends to `0` as `n → ∞`;
@@ -409,16 +411,16 @@ section Part4RootedBridgeAndWitness
 
 /-- **Part 4A Headline Bridge (`root := .rooted`, `eft_interface_bridged`):**
 Constructively instantiates any Rung-0 `SubstrateSpec S` (`r_4D = 5`, `K_inf = S.K_4D`) via
-`Module 116` Part 4A and conjoins the explicitly projected conditional laws of Parts 1–3:
+`Module 116` Part 4A and conjoins the following explicitly projected conditional laws:
 1. Vacuum `CliffordCLR` equilibrium (`alignedCliffordCLR_U1 = 0`), `K_inf > 0`, `F_Bessel K_inf > 0`,
    cohesive `γ_PPN = 1`, and zero-tadpole stabilized cohesive equilibrium at `(1, 0, 1)`;
-2. Part 1 exact total-`N_4` marginal asymmetry invariance (`∂_{N₄₁} S - ∂_{N₃₂} S = Δ`) and
-   exact `K₄`-shift square completion;
-3. Part 2 constant-aspect-ratio 4D `16×` volume doubling (`T(16 N₄) = 2 T(N₄)`,
-   `A(N₄) w(N₄) = (A₀ s₀) N₄`), minimal-stalk evaporation (`v_s / A(N₄) → 0`), and UV
-   2nd-order continuum limit (`α > 0 ⟹ a(N₄) → 0`) vs. crossover floor (`α = 0 ⟹ a(N₄) = a₀`);
-4. Part 3 ANOVA susceptibility inflation (`χ_within < χ_total` under `var_between > 0`) and
-   Living `CliffordCLR` two-start contraction (`ρ ∈ (0, 1)`) vs. Frozen separation (`ρ = 1`).
+2. Part 1 projected exact total-`N_4` `K₄`-shift square completion (marginal derivative invariance
+   and `N_{41}`-only contamination live directly in Part 1);
+3. Part 2 projected constant-aspect-ratio 4D `16×` temporal doubling (`T(16 N₄) = 2 T(N₄)`),
+   exact 4D volume product (`A(N₄) w(N₄) = (A₀ s₀) N₄`), UV continuum limit (`α > 0 ⟹ a(N₄) → 0`),
+   and constant crossover floor (`α = 0 ⟹ a(N₄) = a₀`) (minimal-stalk evaporation lives directly in Part 2);
+4. Part 3 projected linearized two-start contraction limit (`|κ_A(n) - κ_B(n)| → 0` for `ρ ∈ (0, 1)`)
+   (ANOVA susceptibility inflation and Frozen `ρ = 1` separation live directly in Part 3).
 *(Hard boundary: conditional action, scaling, and statistical interface; empirical 4D CDT
 `32k → 512k` scaling and Living `L_Align_57` convergence are audited in `EXP-LP-117`.)* -/
 theorem canonical_4d_cdt_continuum_fss_and_living_attractor_bridge

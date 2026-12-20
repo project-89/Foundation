@@ -13,10 +13,11 @@ Core Paradigm:
 Structural Upgrades Closing EXP-LP-115C R2's Open 4D CDT Barriers:
   1. Lifts CDT_MAX_T_SLICES from 128 -> 256 and upgrades ALL simplicial hash tables (HT1/HT2/HT3/HT4)
      from 16-bit to 21-bit vertex IDs (zero uint16_t overflow up to >2M vertices, CDT_MAX_N4 = 660,000),
-     enabling a full 16x 4D spacetime volume ladder at strictly constant aspect ratio T / N_4^(1/4) ~ 6.00:
+     enabling a full 16x 4D spacetime volume ladder at approximately constant aspect ratio
+     T / N_4^(1/4) in [5.83, 6.00] (nominal target ~6.00; exact 2.00x temporal extent doubling 80 -> 160):
        32k (T=80) -> 64k (T=96) -> 128k (T=114) -> 256k (T=136) -> 512k (T=160)
-     (exact 2.00x temporal extent doubling across 16x volume; verified by ST1 exact detailed balance
-     < 1e-13 and ST2 4D PL-manifold link Euler checks on BOTH cache-optimal small and T=160 big binaries).
+     (verified by ST1 exact detailed balance < 1e-13 and ST2 4D PL-manifold link Euler checks on BOTH
+     cache-optimal small and T=160 big binaries).
   2. Switches quadratic volume fixing from N_41-only to EXACT TOTAL-N_4 fixing eps*(N_4 - N_4_bar)^2
      (Module 117 Part 1): eliminates the replica-to-replica Delta_eff = Delta - delta_K4 asymmetry
      contamination that inflated between-replica r32 variance (53%-88%) in EXP-LP-115C R2.
@@ -68,6 +69,8 @@ RESULTS_DIR = SCRIPT_PATH.parent / "results"
 FIGURES_DIR = SCRIPT_PATH.parent / "figures"
 RESULTS_JSON = RESULTS_DIR / "exp_lp117_results.json"
 RESULTS_SHA = RESULTS_DIR / "exp_lp117_results.json.sha256"
+RESULTS_R1_JSON = RESULTS_DIR / "exp_lp117_r1_results.json"
+RESULTS_R1_SHA = RESULTS_DIR / "exp_lp117_r1_results.json.sha256"
 FIGURE_PNG = FIGURES_DIR / "fig141_exp_lp117_512k_4d_cdt_continuum_fss_and_living_attractor.png"
 
 PHILOX_NAMESPACE_CONF = 0x21A5  # Virgin Rung 2.20 confirmatory namespace (disjoint from 0x219A..0x21A4)
@@ -80,7 +83,7 @@ STATIC_POINTS: List[Dict[str, Any]] = [
     {"pt_id": "S2_P2_372_18", "kappa0": 3.72, "delta": 0.18, "K4_init": 1.050, "label": "Route-2 (3.72, 0.18)"},
 ]
 
-# Constant-aspect-ratio 16x 4D volume ladder: T / N_4^(1/4) in [5.98, 6.05] (exact 2x T doubling!)
+# Approximately constant-aspect-ratio 16x 4D volume ladder: nominal T / N_4^(1/4) ~ 6.00 (realized [5.83, 6.00]; exact 2x T doubling 80 -> 160)
 TIERS_CONF: List[Dict[str, Any]] = [
     {"tier": "32k",  "N4": 32000,  "T": 80,  "big": False, "n_rep": 4, "therm": 20000000, "n_meas": 100, "spm": 200000, "liv_reps": 2, "liv_ep": 75, "liv_spe": 500000},
     {"tier": "64k",  "N4": 64000,  "T": 96,  "big": False, "n_rep": 4, "therm": 32000000, "n_meas": 100, "spm": 250000, "liv_reps": 2, "liv_ep": 75, "liv_spe": 750000},
@@ -674,13 +677,18 @@ def pool_and_diagnose_point(reps: List[Dict[str, Any]]) -> Dict[str, Any]:
     max_abs_drift = float(max(abs(d["r32_drift_last_minus_first"]) for d in rep_diags))
 
     # Full leave-one-replica-out jackknife SEs (Method A raw, Hartlap-debiased, and Method B)
+    # R2 P1.1 fix: require ALL n_rep finite leave-one-out omissions when n_rep >= 3; never silently
+    # drop failing omissions and treat an incomplete subset as a valid full-replica jackknife SE.
     mA = p_clean["minisuperspace"]["method_A"]
     mB = p_clean["minisuperspace"]["method_B"]
+    a2_pooled = float(mA["a_lPl_2d"])
+    a2_deb_pooled = float(mA["a_lPl_2d_debiased"])
     se_m078 = float(mA["a_lPl_2d_se"]) if (mA["a_lPl_2d_se"] is not None and math.isfinite(mA["a_lPl_2d_se"])) else float("nan")
     se_deb_m078 = float(mA["a_lPl_2d_debiased_se"]) if (mA["a_lPl_2d_debiased_se"] is not None and math.isfinite(mA["a_lPl_2d_debiased_se"])) else float("nan")
     loo_a2, loo_a2_deb, loo_b2 = [], [], []
-    if len(reps) >= 3:
-        for omit_i in range(len(reps)):
+    n_rep = len(reps)
+    if n_rep >= 3:
+        for omit_i in range(n_rep):
             p_loo = m078.pool_fss_point([r for idx, r in enumerate(reps) if idx != omit_i])
             vA = float(p_loo["minisuperspace"]["method_A"]["a_lPl_2d"])
             vAd = float(p_loo["minisuperspace"]["method_A"]["a_lPl_2d_debiased"])
@@ -688,18 +696,26 @@ def pool_and_diagnose_point(reps: List[Dict[str, Any]]) -> Dict[str, Any]:
             if math.isfinite(vA): loo_a2.append(vA)
             if math.isfinite(vAd): loo_a2_deb.append(vAd)
             if math.isfinite(vB): loo_b2.append(vB)
-    se_full_jk = float(m078.jk_se_from_loo(loo_a2)) if len(loo_a2) >= 2 else se_m078
-    se_deb_jk = float(m078.jk_se_from_loo(loo_a2_deb)) if len(loo_a2_deb) >= 2 else se_deb_m078
-    se_b_jk = float(m078.jk_se_from_loo(loo_b2)) if len(loo_b2) >= 2 else float(mB.get("a_lPl_2d_se", float("nan")))
+    jk_complete = bool((len(loo_a2) == n_rep if n_rep >= 3 else True) and math.isfinite(a2_pooled))
+    jk_deb_complete = bool((len(loo_a2_deb) == n_rep if n_rep >= 3 else True) and math.isfinite(a2_deb_pooled))
+    se_full_jk = float(m078.jk_se_from_loo(loo_a2)) if (n_rep >= 3 and jk_complete) else (se_m078 if n_rep < 3 else float("nan"))
+    se_deb_jk = float(m078.jk_se_from_loo(loo_a2_deb)) if (n_rep >= 3 and jk_deb_complete) else (se_deb_m078 if n_rep < 3 else float("nan"))
+    se_b_jk = float(m078.jk_se_from_loo(loo_b2)) if (n_rep >= 3 and len(loo_b2) == n_rep) else (float(mB.get("a_lPl_2d_se", float("nan"))) if n_rep < 3 else float("nan"))
 
-    se_cons = float(max(
-        se_m078 if (math.isfinite(se_m078) and se_m078 > 1e-4) else 0.08,
-        se_full_jk if (math.isfinite(se_full_jk) and se_full_jk > 1e-4) else 0.0,
-    ))
-    se_deb_cons = float(max(
-        se_deb_m078 if (math.isfinite(se_deb_m078) and se_deb_m078 > 1e-4) else 0.08,
-        se_deb_jk if (math.isfinite(se_deb_jk) and se_deb_jk > 1e-4) else 0.0,
-    ))
+    if jk_complete:
+        se_cons = float(max(
+            se_m078 if (math.isfinite(se_m078) and se_m078 > 1e-4) else 0.08,
+            se_full_jk if (math.isfinite(se_full_jk) and se_full_jk > 1e-4) else 0.0,
+        ))
+    else:
+        se_cons = float("nan")
+    if jk_deb_complete:
+        se_deb_cons = float(max(
+            se_deb_m078 if (math.isfinite(se_deb_m078) and se_deb_m078 > 1e-4) else 0.08,
+            se_deb_jk if (math.isfinite(se_deb_jk) and se_deb_jk > 1e-4) else 0.0,
+        ))
+    else:
+        se_deb_cons = float("nan")
 
     p_clean["T_over_N4_quarter"] = float(p_clean["T"] / (N4_m ** 0.25))
     p_clean["stalk_over_A"] = float(p_clean["cos3_fit"]["v_stalk"] / max(p_clean["cos3_fit"]["A"], 1.0))
@@ -713,6 +729,9 @@ def pool_and_diagnose_point(reps: List[Dict[str, Any]]) -> Dict[str, Any]:
     }
     p_clean["full_replica_jk"] = {
         "loo_a_lPl_2d_vals": loo_a2,
+        "loo_a_lPl_2d_debiased_vals": loo_a2_deb,
+        "jk_complete": jk_complete,
+        "jk_debiased_complete": jk_deb_complete,
         "a_lPl_2d_se_full_rep_jk": se_full_jk,
         "a_lPl_2d_se_conservative": se_cons,
         "a_lPl_2d_debiased_se_conservative": se_deb_cons,
@@ -912,6 +931,50 @@ def fit_fss_curve(N4s: List[float], a2s: List[float], ses: List[float], N_ref: f
     }
 
 
+def run_static_c1_ode_control(n_epochs: int = 75, eta_step: float = 1.85) -> Dict[str, Any]:
+    """Deterministic static-alignment (c_sl = c_tl = 1) ODE baseline control using the exact same
+    m078.clr_ode_substep integrator and Living two-start endpoints (InitA vs. InitB)."""
+    tail_start = max(1, (2 * n_epochs) // 3)
+    out: Dict[str, Any] = {}
+    for icfg in LIVING_INITS:
+        K_SL, K_TL = m078.cdt_to_couplings(float(icfg["kappa0"]), float(icfg["delta"]))
+        k0_cur, d_cur = float(icfg["kappa0"]), float(icfg["delta"])
+        tail_k0, tail_d = [], []
+        for ep in range(n_epochs):
+            if ep >= tail_start:
+                tail_k0.append(k0_cur)
+                tail_d.append(d_cur)
+            K_SL = m078.clr_ode_substep(K_SL, 5.0, 1.0, eta_step=eta_step, n_sub=16, K_min=0.02)
+            K_TL = m078.clr_ode_substep(K_TL, 7.0, 1.0, eta_step=eta_step, n_sub=16, K_min=0.02)
+            k0_cur, d_cur = m078.couplings_to_cdt(K_SL, K_TL)
+        out[icfg["init_id"]] = {
+            "k0_tail_mean": float(np.mean(tail_k0)),
+            "delta_tail_mean": float(np.mean(tail_d)),
+            "k0_end_epoch": float(k0_cur),
+            "delta_end_epoch": float(d_cur),
+        }
+    a, b = out["InitA_K22_D60"], out["InitB_K372_D18"]
+    d_tail = float(math.hypot(b["k0_tail_mean"] - a["k0_tail_mean"], b["delta_tail_mean"] - a["delta_tail_mean"]))
+    d_end = float(math.hypot(b["k0_end_epoch"] - a["k0_end_epoch"], b["delta_end_epoch"] - a["delta_end_epoch"]))
+    return {
+        "n_epochs": int(n_epochs),
+        "eta_step": float(eta_step),
+        "c_sl_fixed": 1.0,
+        "c_tl_fixed": 1.0,
+        "k0_star_c1": float(0.5 * (a["k0_end_epoch"] + b["k0_end_epoch"])),
+        "delta_star_c1": float(0.5 * (a["delta_end_epoch"] + b["delta_end_epoch"])),
+        "d_tail_mean_c1_ode_AB": d_tail,
+        "d_end_epoch_c1_ode_AB": d_end,
+        "interpretation_note": (
+            f"Static-alignment (c_sl=c_tl=1) ODE alone contracts InitA<->InitB tail-mean separation to "
+            f"{d_tail:.2e} (end-epoch {d_end:.2e}) at (k0*={0.5*(a['k0_end_epoch']+b['k0_end_epoch']):.4f}, "
+            f"delta*={0.5*(a['delta_end_epoch']+b['delta_end_epoch']):.4f}); H2 therefore certifies finite-time "
+            f"coupling contraction under the coupled L_Align_57 ODE (geometry feedback shifts the coupling locus "
+            f"by ~0.14 in k0 and delta rather than being solely responsible for contraction)."
+        ),
+    }
+
+
 def adjudicate(data: Dict[str, Any]) -> Dict[str, Any]:
     tiers_cfg = data["tiers_config"]
     tier_names = [t["tier"] for t in tiers_cfg]
@@ -933,6 +996,7 @@ def adjudicate(data: Dict[str, Any]) -> Dict[str, Any]:
     for pt in STATIC_POINTS:
         pid = pt["pt_id"]
         N4s, Ts, trs, a2s, a2_ses, a2d_s, a2d_ses, a2b_s = [], [], [], [], [], [], [], []
+        jk_ok_vec, jk_deb_ok_vec = [], []
         R2s, ws, As, vss, dHs, phases, chi_p, chi_w, b4s = [], [], [], [], [], [], [], [], []
         for tn in tier_names:
             rec = p1["by_tier"][tn][pid]
@@ -948,10 +1012,20 @@ def adjudicate(data: Dict[str, Any]) -> Dict[str, Any]:
             mA = rec["minisuperspace"]["method_A"]
             mB = rec["minisuperspace"]["method_B"]
             jk = rec["full_replica_jk"]
-            a2s.append(float(mA["a_lPl_2d"]))
-            a2_ses.append(float(jk["a_lPl_2d_se_conservative"]))
-            a2d_s.append(float(mA["a_lPl_2d_debiased"]))
-            a2d_ses.append(float(jk["a_lPl_2d_debiased_se_conservative"]))
+            n_rep = int(rec["n_replicas"])
+            a2_val = float(mA["a_lPl_2d"])
+            a2d_val = float(mA["a_lPl_2d_debiased"])
+            loo_raw = jk.get("loo_a_lPl_2d_vals", [])
+            jk_ok = bool((len(loo_raw) == n_rep if n_rep >= 3 else True) and math.isfinite(a2_val))
+            loo_deb = jk.get("loo_a_lPl_2d_debiased_vals")
+            jk_deb_ok = bool((len(loo_deb) == n_rep if (n_rep >= 3 and loo_deb is not None) else jk_ok) and math.isfinite(a2d_val))
+            jk_ok_vec.append(jk_ok)
+            jk_deb_ok_vec.append(jk_deb_ok)
+
+            a2s.append(a2_val)
+            a2_ses.append(float(jk["a_lPl_2d_se_conservative"]) if jk_ok else float("nan"))
+            a2d_s.append(a2d_val)
+            a2d_ses.append(float(jk["a_lPl_2d_debiased_se_conservative"]) if jk_deb_ok else float("nan"))
             a2b_s.append(float(mB["a_lPl_2d"]))
             R2s.append(float(rec["cos3_fit"]["R2"]))
             ws.append(float(rec["cos3_fit"]["w"]))
@@ -977,6 +1051,7 @@ def adjudicate(data: Dict[str, Any]) -> Dict[str, Any]:
 
         top = p1["by_tier"][top_tier][pid]
         vd_top = top["r32_variance_decomposition"]
+        max_lag1_top = float(max(d["r32_lag1_autocorr"] for d in top["replica_diagnostics"]))
         cond1 = (top["phase"] == "PHASE_C_DS" and float(top["cos3_fit"]["R2"]) >= 0.85)
         cond2 = (
             fit_raw.get("ok", False)
@@ -1001,12 +1076,15 @@ def adjudicate(data: Dict[str, Any]) -> Dict[str, Any]:
             "stalk_over_A_vec": [float(v / max(a, 1.0)) for v, a in zip(vss, As)],
             "dH_geo_vec": dHs, "dH_from_width_fit": dH_w, "gamma_A_peak_fit": gam_A,
             "a_lPl_2d_vec": a2s, "a_lPl_2d_se_vec": a2_ses,
+            "jk_complete_vec": jk_ok_vec, "jk_debiased_complete_vec": jk_deb_ok_vec,
             "a_lPl_2d_debiased_vec": a2d_s, "a_lPl_2d_debiased_se_vec": a2d_ses,
             "a_lPl_2d_B_vec": a2b_s,
             "B4_r32_vec": b4s, "chi_r32_pooled_vec": chi_p, "chi_r32_within_vec": chi_w,
             "chi_exp_pooled": gam_chi_p, "chi_exp_within": gam_chi_w,
             "between_replica_chi_frac_top": float(vd_top["between_replica_chi_frac"]),
             "max_abs_drift_top": float(vd_top["max_abs_replica_r32_drift"]),
+            "max_lag1_autocorr_top": max_lag1_top,
+            "top_tier_drift_limited": bool(max_lag1_top > 0.98 or float(vd_top["max_abs_replica_r32_drift"]) >= 0.025),
             "fss_fit_raw": fit_raw, "fss_fit_debiased": fit_deb,
             "strict_5cond_top": {
                 "cond1_phase_cds_R2_ge_085": cond1,
@@ -1034,9 +1112,15 @@ def adjudicate(data: Dict[str, Any]) -> Dict[str, Any]:
     max_froz_coupling_dev = 0.0
     liv_contract_all = True
     liv_N4s, liv_a2s, liv_a2_ses, liv_k0s, liv_ds = [], [], [], [], []
+    n_liv_total = 0
+    n_liv_phase_cds = 0
+    n_liv_crossover = 0
     for tn in tier_names:
         l_runs = p2["living_by_tier"][tn]
         f_runs = p2["frozen_by_tier"][tn]
+        n_liv_total += len(l_runs)
+        n_liv_phase_cds += sum(1 for r in l_runs if r["phase"] == "PHASE_C_DS")
+        n_liv_crossover += sum(1 for r in l_runs if r["phase"] == "CROSSOVER")
         for r in l_runs + f_runs:
             all_liv_mod50 = all_liv_mod50 and bool(r["mod50_ok"])
             all_liv_noclamp = all_liv_noclamp and (not bool(r["hit_clamp"]))
@@ -1050,11 +1134,17 @@ def adjudicate(data: Dict[str, Any]) -> Dict[str, Any]:
         lB = [r for r in l_runs if r["init_id"] == "InitB_K372_D18"]
         k0_A, d_A = float(np.mean([r["kappa0_tail_mean"] for r in lA])), float(np.mean([r["delta_tail_mean"] for r in lA]))
         k0_B, d_B = float(np.mean([r["kappa0_tail_mean"] for r in lB])), float(np.mean([r["delta_tail_mean"] for r in lB]))
-        d_fin_liv = math.hypot(k0_B - k0_A, d_B - d_A)
+        k0_end_A, d_end_A = float(np.mean([r["kappa0_final"] for r in lA])), float(np.mean([r["delta_final"] for r in lA]))
+        k0_end_B, d_end_B = float(np.mean([r["kappa0_final"] for r in lB])), float(np.mean([r["delta_final"] for r in lB]))
+        r32_A, r32_B = float(np.mean([r["r32_mean"] for r in lA])), float(np.mean([r["r32_mean"] for r in lB]))
+        a2_A = float(np.mean([r["a_lPl_2d"] for r in lA]))
+        a2_B = float(np.mean([r["a_lPl_2d"] for r in lB]))
+        d_tail_liv = math.hypot(k0_B - k0_A, d_B - d_A)
+        d_end_liv = math.hypot(k0_end_B - k0_end_A, d_end_B - d_end_A)
         fA = [r for r in f_runs if r["init_id"] == "InitA_K22_D60"]
         fB = [r for r in f_runs if r["init_id"] == "InitB_K372_D18"]
         d_fin_froz = math.hypot(fB[0]["kappa0_final"] - fA[0]["kappa0_final"], fB[0]["delta_final"] - fA[0]["delta_final"])
-        contraction_ratio = float(d_fin_liv / d_init_AB)
+        contraction_ratio = float(d_tail_liv / d_init_AB)
         if contraction_ratio >= 0.15:
             liv_contract_all = False
 
@@ -1071,17 +1161,36 @@ def adjudicate(data: Dict[str, Any]) -> Dict[str, Any]:
 
         liv_summary_tiers[tn] = {
             "N4_mean": n4_all, "k0_InitA": k0_A, "delta_InitA": d_A, "k0_InitB": k0_B, "delta_InitB": d_B,
+            "k0_end_InitA": k0_end_A, "delta_end_InitA": d_end_A, "k0_end_InitB": k0_end_B, "delta_end_InitB": d_end_B,
+            "r32_InitA": r32_A, "r32_InitB": r32_B, "a_lPl_2d_InitA": a2_A, "a_lPl_2d_InitB": a2_B,
             "k0_attractor_mean": k0_all, "delta_attractor_mean": d_all,
-            "d_init_AB": d_init_AB, "d_final_living_AB": d_fin_liv, "d_final_frozen_AB": d_fin_froz,
+            "d_init_AB": d_init_AB,
+            "d_final_living_AB": d_tail_liv,
+            "d_tail_mean_living_AB": d_tail_liv,
+            "d_end_epoch_living_AB": d_end_liv,
+            "d_final_frozen_AB": d_fin_froz,
             "living_contraction_ratio": contraction_ratio,
             "R2_cos3_mean": r2_all, "dH_geo_mean": dh_all, "a_lPl_2d_mean": a2_m,
+            "phase_counts": {
+                "PHASE_C_DS": sum(1 for r in l_runs if r["phase"] == "PHASE_C_DS"),
+                "CROSSOVER": sum(1 for r in l_runs if r["phase"] == "CROSSOVER"),
+            },
         }
 
+    static_c1_ode = run_static_c1_ode_control(n_epochs=int(tiers_cfg[-1]["liv_ep"]), eta_step=1.85)
     liv_fss_fit = fit_fss_curve(liv_N4s, liv_a2s, liv_a2_ses, base_N4)
-    if liv_fss_fit.get("ok", False) and liv_fss_fit.get("pow_alpha_FSS", 0.0) > 0.05 and liv_fss_fit.get("delta_AIC_pow_minus_const", 9.0) < -2.0:
+    all_liv_r2_ok = all(liv_summary_tiers[tn]["R2_cos3_mean"] >= 0.85 for tn in tier_names)
+    top_liv_r32_gap = abs(liv_summary_tiers[top_tier]["r32_InitA"] - liv_summary_tiers[top_tier]["r32_InitB"])
+    living_geom_equilibrated = bool(all_liv_r2_ok and n_liv_phase_cds == n_liv_total and top_liv_r32_gap < 0.05)
+
+    # R2 P1.2 fix: do NOT claim Planck-scale interior lock when living runs are mostly CROSSOVER
+    # or retain unresolved geometric start discrepancy at top volume.
+    if living_geom_equilibrated and liv_fss_fit.get("ok", False) and liv_fss_fit.get("pow_alpha_FSS", 0.0) > 0.05 and liv_fss_fit.get("delta_AIC_pow_minus_const", 9.0) < -2.0:
         liv_scaling_tag = "LIVING_ATTRACTION_UV_CONTRACTION"
-    else:
+    elif living_geom_equilibrated:
         liv_scaling_tag = "LIVING_PLANCK_SCALE_INTERIOR_LOCK"
+    else:
+        liv_scaling_tag = "LIVING_SCALING_UNRESOLVED_OR_CROSSOVER"
 
     # 3. Hysteresis summary
     hyst_all_mod50 = all(r["all_mod50_ok"] for r in p3["comparisons"].values() for r in (r["cold"], r["warm"]))
@@ -1119,6 +1228,21 @@ def adjudicate(data: Dict[str, Any]) -> Dict[str, Any]:
         "living_summary_by_tier": liv_summary_tiers,
         "living_fss_fit": liv_fss_fit,
         "living_scaling_tag": liv_scaling_tag,
+        "living_phase_audit": {
+            "n_living_runs": n_liv_total,
+            "n_phase_cds": n_liv_phase_cds,
+            "n_crossover": n_liv_crossover,
+            "all_tiers_R2_ge_085": all_liv_r2_ok,
+            "top_tier_r32_gap_InitA_vs_InitB": float(top_liv_r32_gap),
+            "living_geom_equilibrated": living_geom_equilibrated,
+            "h2_scope_note": (
+                f"H2 certifies finite-time coupling contraction under the coupled L_Align_57 ODE vs. Frozen-CLR "
+                f"(dK/dt = 0); static c=1 ODE already contracts to {static_c1_ode['d_tail_mean_c1_ode_AB']:.2e}, "
+                f"while {n_liv_crossover}/{n_liv_total} living runs classify as CROSSOVER with top-tier "
+                f"|r32_A - r32_B| = {top_liv_r32_gap:.3f}."
+            ),
+        },
+        "static_c1_ode_control": static_c1_ode,
         "diagnostics": {
             "all_static_mod50": all_static_mod50,
             "all_living_mod50": all_liv_mod50,
@@ -1129,6 +1253,9 @@ def adjudicate(data: Dict[str, Any]) -> Dict[str, Any]:
             "max_abs_mu_static": max_abs_mu_static,
             "max_frozen_coupling_dev": max_froz_coupling_dev,
             "d_init_AB": d_init_AB,
+            "g3_centering_scope": "static_ensemble_only_max_abs_mu_lt_0.015",
+            "frozen_control_design": "independent_seeds_half_epochs_37_vs_75_in_conf",
+            "c_prng_seeding": "philox_disjoint_keys_seeding_c99_xoroshiro128plus",
         },
         "gates": gates,
         "all_passed": all(gates.values()),
@@ -1158,54 +1285,70 @@ def make_figure(data: Dict[str, Any]) -> None:
     }
     for pid, (col, fmt, lbl) in styles.items():
         fp = fss[pid]
-        N4s = np.array(fp["N4_vec"]) / 1000.0
-        a2s = np.array(fp["a_lPl_2d_vec"])
-        ses = np.array(fp["a_lPl_2d_se_vec"])
-        al_str = f"α={fp['fss_fit_raw'].get('pow_alpha_FSS', float('nan')):.2f}" if fp["fss_fit_raw"].get("ok") else "n/a"
-        ax.errorbar(N4s, a2s, yerr=ses, fmt=fmt, color=col, lw=1.8, ms=5.5, capsize=3.5, label=f"{lbl} ({al_str})")
+        N4s = np.array(fp["N4_vec"], dtype=np.float64) / 1000.0
+        a2s = np.array(fp["a_lPl_2d_vec"], dtype=np.float64)
+        ses = np.array(fp["a_lPl_2d_se_vec"], dtype=np.float64)
+        jk_ok = np.array(fp.get("jk_complete_vec", [True] * len(N4s)), dtype=bool)
+        ok_mask = jk_ok & np.isfinite(a2s) & np.isfinite(ses)
+        inc_mask = (~jk_ok) & np.isfinite(a2s)
+        fr = fp["fss_fit_raw"]
+        al_str = f"α={fr.get('pow_alpha_FSS', float('nan')):.2f}, ΔAIC={fr.get('delta_AIC_pow_minus_const', float('nan')):.1f}, n={fr.get('n_valid', 0)}" if fr.get("ok") else "n/a"
+        ax.errorbar(N4s[ok_mask], a2s[ok_mask], yerr=ses[ok_mask], fmt=fmt, color=col, lw=1.8, ms=5.5, capsize=3.5, label=f"{lbl} ({al_str})")
+        if np.any(inc_mask):
+            ax.plot(N4s[inc_mask], a2s[inc_mask], fmt[0], color=col, markerfacecolor="white", markeredgewidth=1.6, ms=6.2, label=f"{lbl} incomplete JK (excl. from fit)")
     # Also overlay Living CliffordCLR attractor a/l_Pl(N_4)
     l_n4 = np.array([liv_t[tn]["N4_mean"] / 1000.0 for tn in tier_names])
     l_a2 = np.array([liv_t[tn]["a_lPl_2d_mean"] for tn in tier_names])
-    ax.plot(l_n4, l_a2, "D--", color="#8E44AD", lw=1.6, ms=5.2, label="Living CliffordCLR (dK/dt ≠ 0)")
+    ax.plot(l_n4, l_a2, "D--", color="#8E44AD", lw=1.5, ms=5.0, label="Living CliffordCLR (13/16 CROSSOVER)")
+    dg = adj["diagnostics"]
     ax.set_xscale("log", base=2)
-    ax.set_xlabel("Total 4-volume N_4 (thousands, exact T ∝ N_4^{1/4})")
-    ax.set_ylabel("Effective lattice spacing a / ℓ_Pl (Method A, full LOO-JK SE)")
+    ax.set_xlabel(f"Total 4-volume N_4 (thousands, T/N_4^{{1/4}} ∈ [{dg['T_over_N4_quarter_min']:.2f}, {dg['T_over_N4_quarter_max']:.2f}])")
+    ax.set_ylabel("Effective lattice spacing a / ℓ_Pl (Method A, complete LOO-JK SE)")
     ax.set_title("A. 16× Volume Continuum-Limit FSS (32k → 512k, T = 80 → 160)", fontweight="bold")
-    ax.legend(loc="best", fontsize=7.2, frameon=True, facecolor="white")
+    ax.legend(loc="best", fontsize=6.6, frameon=True, facecolor="white")
     ax.grid(True, alpha=0.25)
 
-    # Panel B: 4D Hausdorff Scaling Collapse (w ~ N_4^{1/4}, A ~ N_4^{3/4}) & Stalk Evaporation
+    # Panel B: 4D Hausdorff Scaling Collapse (w ~ N_4^{1/4}, A ~ N_4^{3/4}) & Stalk Growth
     ax = axes[0, 1]
     s0 = fss["S0_K22_D60"]
     n4_k = np.array(s0["N4_vec"]) / 1000.0
     ax.loglog(n4_k, s0["A_vec"], "o-", color="#2E86C1", lw=1.8, label=f"Peak A(N_4) ~ N_4^{{{s0['gamma_A_peak_fit']:.2f}}} (4D: 0.75)")
     ax.loglog(n4_k, s0["w_vec"], "s-", color="#1B7A43", lw=1.8, label=f"Width w(N_4) ~ N_4^{{1/{s0['dH_from_width_fit']:.2f}}} (4D: 1/4)")
-    ax.loglog(n4_k, s0["v_stalk_vec"], "^--", color="#C0392B", lw=1.5, label="Stalk v_stalk(N_4)")
+    ax.loglog(n4_k, s0["v_stalk_vec"], "^--", color="#C0392B", lw=1.5, label=f"Stalk v_stalk (stalk/A: {s0['stalk_over_A_vec'][0]:.2f}→{s0['stalk_over_A_vec'][-1]:.2f})")
     ax.set_xlabel("Total 4-volume N_4 (thousands)")
     ax.set_ylabel("De Sitter droplet observables (log scale)")
-    ax.set_title("B. 4D Hausdorff Scaling & Stalk Evaporation (Deep C_dS 2.20, 0.60)", fontweight="bold")
-    ax.legend(loc="best", fontsize=7.3, frameon=True, facecolor="white")
+    ax.set_title("B. 4D Hausdorff Scaling & Stalk Growth (Deep C_dS 2.20, 0.60)", fontweight="bold")
+    ax.legend(loc="best", fontsize=7.1, frameon=True, facecolor="white")
     ax.grid(True, which="both", alpha=0.22)
 
-    # Panel C: Living CliffordCLR Two-Start Attractor Contraction vs. Frozen-CLR (dK/dt = 0)
+    # Panel C: Living CliffordCLR Two-Start Tail-Mean Coupling Contraction vs. Frozen-CLR (dK/dt = 0)
     ax = axes[1, 0]
     x = np.arange(len(tier_names))
     w_bar = 0.36
-    d_liv = [liv_t[tn]["d_final_living_AB"] for tn in tier_names]
+    d_liv = [liv_t[tn]["d_tail_mean_living_AB"] for tn in tier_names]
     d_frz = [liv_t[tn]["d_final_frozen_AB"] for tn in tier_names]
-    ax.bar(x - w_bar / 2, d_frz, width=w_bar, color="#95A5A6", edgecolor="#222222", label="Frozen-CLR (dK/dt = 0) InitA↔InitB dist")
-    ax.bar(x + w_bar / 2, d_liv, width=w_bar, color="#8E44AD", edgecolor="#222222", label="Living CliffordCLR (dK/dt ≠ 0) InitA↔InitB dist")
+    ax.bar(x - w_bar / 2, d_frz, width=w_bar, color="#95A5A6", edgecolor="#222222", label="Frozen-CLR (dK/dt = 0; indep. seeds, 37 ep)")
+    ax.bar(x + w_bar / 2, d_liv, width=w_bar, color="#8E44AD", edgecolor="#222222", label="Living L_Align_57 (tail-mean sep., 75 ep)")
     for i in range(len(tier_names)):
         ax.text(i - w_bar / 2, d_frz[i] + 0.03, f"{d_frz[i]:.2f}", ha="center", va="bottom", fontsize=7.2, fontweight="bold")
         ax.text(i + w_bar / 2, d_liv[i] + 0.03, f"{d_liv[i]:.3f}", ha="center", va="bottom", fontsize=7.2, fontweight="bold", color="#6C3483")
     ax.set_xticks(x); ax.set_xticklabels([f"{tn}\n(T={t['T']})" for tn, t in zip(tier_names, data["tiers_config"])], fontsize=7.8)
-    ax.set_ylim(0.0, max(d_frz) + 0.35)
-    ax.set_ylabel("Final coupling separation ||(κ₀,Δ)_B − (κ₀,Δ)_A||")
-    ax.set_title("C. Living CliffordCLR Autonomous Two-Start Contraction vs. Frozen Null", fontweight="bold")
-    ax.legend(loc="upper right", fontsize=7.2, frameon=True, facecolor="white")
+    ax.set_ylim(0.0, max(d_frz) + 0.48)
+    ax.set_ylabel("Tail-mean coupling separation ||(κ₀,Δ)_B − (κ₀,Δ)_A||")
+    ax.set_title("C. Living L_Align_57 Finite-Time Coupling Contraction vs. Frozen Null", fontweight="bold")
+    ax.legend(loc="upper right", fontsize=6.9, frameon=True, facecolor="white")
+    c1 = adj["static_c1_ode_control"]
+    lpa = adj["living_phase_audit"]
+    ax.text(
+        0.02, 0.97,
+        f"Static c=1 ODE control: {c1['d_tail_mean_c1_ode_AB']:.2e}\n"
+        f"Living phase: {lpa['n_crossover']}/{lpa['n_living_runs']} CROSSOVER | 512k Δr₃₂={lpa['top_tier_r32_gap_InitA_vs_InitB']:.3f}",
+        transform=ax.transAxes, ha="left", va="top", fontsize=6.5,
+        bbox=dict(boxstyle="round,pad=0.25", facecolor="#F8F9FA", edgecolor="#BBBBBB"),
+    )
     ax.grid(axis="y", alpha=0.25)
 
-    # Panel D: ANOVA Within-Replica Susceptibility Scaling & Verdict Ledger
+    # Panel D: ANOVA Within-Replica Susceptibility Scaling (Drift-Limited at 512k) & Verdict Ledger
     ax = axes[1, 1]
     for pid, (col, fmt, lbl) in styles.items():
         fp = fss[pid]
@@ -1215,26 +1358,25 @@ def make_figure(data: Dict[str, Any]) -> None:
     ax.set_yscale("log")
     ax.set_xlabel("Total 4-volume N_4 (thousands)")
     ax.set_ylabel("Within-replica susceptibility χ_within(N_32 / N_41)")
-    ax.set_title("D. Equilibrated Within-Replica Susceptibility & 3C-2 Verdict", fontweight="bold")
-    ax.legend(loc="upper left", fontsize=7.1, frameon=True, facecolor="white")
+    ax.set_title("D. Within-Replica Susceptibility (Drift-Limited at 512k) & 3C-2 Verdict", fontweight="bold")
+    ax.legend(loc="upper left", fontsize=6.9, frameon=True, facecolor="white")
     ax.grid(True, which="both", alpha=0.22)
-    dg = adj["diagnostics"]
     note_d = (
         f"Verdict: {adj['verdict_3c2']}\n"
         f"Living: {adj['living_scaling_tag']}\n"
-        f"T/N_4^(1/4) ∈ [{dg['T_over_N4_quarter_min']:.2f}, {dg['T_over_N4_quarter_max']:.2f}] | max|μ|={dg['max_abs_mu_static']:.4f}\n"
+        f"Static T/N_4^(1/4) ∈ [{dg['T_over_N4_quarter_min']:.2f}, {dg['T_over_N4_quarter_max']:.2f}] | max|μ_stat|={dg['max_abs_mu_static']:.4f}\n"
         f"Gates: G1={adj['gates']['G1_virgin_philox_disjoint']} G2B={adj['gates']['G2B_c99_engine_self_tests_small_and_big_T160']} "
         f"G3={adj['gates']['G3_all_manifolds_mod50_constant_aspect_and_centered']} H1={adj['gates']['H1_4d_hausdorff_scaling_and_stalk_condensation']} "
         f"H2={adj['gates']['H2_living_clr_two_start_attractor_vs_frozen']} G4={adj['gates']['G4_target_3c2_second_order_uv_contraction_to_top_tier']}"
     )
     ax.text(
-        0.985, 0.03, note_d, transform=ax.transAxes, ha="right", va="bottom", fontsize=6.4,
-        bbox=dict(boxstyle="round,pad=0.30", facecolor="#F8F9FA", edgecolor="#BBBBBB"),
+        0.985, 0.03, note_d, transform=ax.transAxes, ha="right", va="bottom", fontsize=6.2,
+        bbox=dict(boxstyle="round,pad=0.28", facecolor="#F8F9FA", edgecolor="#BBBBBB"),
     )
 
     fig.suptitle(
-        "EXP-LP-117 (Module 117 / Target 3C-2): 32k → 512k Constant-Aspect-Ratio 4D CDT & Living CliffordCLR Attractor",
-        fontsize=10.8, fontweight="bold", y=0.985,
+        "EXP-LP-117 R2 (Module 117 / Target 3C-2): 32k → 512k 4D CDT Continuum FSS & Living CliffordCLR Audit",
+        fontsize=10.6, fontweight="bold", y=0.985,
     )
     fig.tight_layout(rect=(0, 0, 1, 0.96))
     fig.savefig(FIGURE_PNG, dpi=300, facecolor="white")
@@ -1251,11 +1393,75 @@ def verify_receipt() -> None:
         raise SystemExit(f"SHA-256 MISMATCH: {actual_sha} != {expected_sha}")
     d = json.loads(raw.decode("utf-8"))
     adj = adjudicate(d)
-    if adj["gates"] != d["adjudication"]["gates"] or adj["verdict_3c2"] != d["adjudication"]["verdict_3c2"]:
+    if (
+        adj["gates"] != d["adjudication"]["gates"]
+        or adj["verdict_3c2"] != d["adjudication"]["verdict_3c2"]
+        or adj["living_scaling_tag"] != d["adjudication"]["living_scaling_tag"]
+    ):
         raise SystemExit("ADJUDICATION RECOMPUTATION MISMATCH")
+    for pid in [pt["pt_id"] for pt in STATIC_POINTS]:
+        f_new = adj["fss_by_point"][pid]["fss_fit_raw"]
+        f_old = d["adjudication"]["fss_by_point"][pid]["fss_fit_raw"]
+        if f_new.get("n_valid") != f_old.get("n_valid"):
+            raise SystemExit(f"FSS n_valid MISMATCH for {pid}")
+        if f_new.get("ok") and abs(f_new["delta_AIC_pow_minus_const"] - f_old["delta_AIC_pow_minus_const"]) > 1e-9:
+            raise SystemExit(f"FSS delta_AIC MISMATCH for {pid}")
     if d["mode"] == "confirmatory" and d["provenance"]["git_dirty"]:
         raise SystemExit("ERROR: confirmatory receipt has git_dirty=True")
-    print(f"VERIFY OK: {RESULTS_JSON.name} | sha256={actual_sha[:16]}... | verdict={adj['verdict_3c2']} | gates={adj['gates']}")
+    r2p = d.get("r2_readjudication_provenance")
+    if r2p is not None:
+        if d["mode"] == "confirmatory" and r2p.get("git_dirty"):
+            raise SystemExit("ERROR: R2 re-adjudication receipt has git_dirty=True")
+        if RESULTS_R1_JSON.exists():
+            r1_actual = hashlib.sha256(RESULTS_R1_JSON.read_bytes()).hexdigest()
+            if r1_actual != r2p.get("source_r1_sha256"):
+                raise SystemExit(f"ERROR: source R1 archive SHA mismatch: {r1_actual} != {r2p.get('source_r1_sha256')}")
+    print(
+        f"VERIFY OK: {RESULTS_JSON.name} | sha256={actual_sha[:16]}... | "
+        f"verdict={adj['verdict_3c2']} | living={adj['living_scaling_tag']} | gates={adj['gates']}"
+    )
+
+
+def run_re_adjudicate() -> None:
+    """Deterministically re-adjudicate from the immutable R1 raw receipt without re-running
+    unchanged 4D CDT simulations (zero simulation code changes between R1 and R2)."""
+    if not RESULTS_R1_JSON.exists() or not RESULTS_R1_SHA.exists():
+        raise SystemExit("ERROR: immutable R1 archive or .sha256 missing")
+    prov_r2 = m114.git_provenance()
+    prov_r2["script_relpath"] = str(SCRIPT_PATH.relative_to(REPO_ROOT))
+    if prov_r2["git_dirty"]:
+        raise SystemExit("REFUSING confirmatory R2 re-adjudication on dirty git worktree! Commit cleanly first.")
+    r1_raw = RESULTS_R1_JSON.read_bytes()
+    r1_sha = hashlib.sha256(r1_raw).hexdigest()
+    r1_expected = RESULTS_R1_SHA.read_text(encoding="utf-8").strip().split()[0]
+    if r1_sha != r1_expected:
+        raise SystemExit(f"ERROR: R1 archive SHA-256 mismatch: {r1_sha} != {r1_expected}")
+
+    payload = json.loads(r1_raw.decode("utf-8"))
+    payload["analysis_revision"] = "R2_re_adjudicated_from_immutable_r1"
+    payload["r2_readjudication_provenance"] = {
+        **prov_r2,
+        "source_r1_relpath": str(RESULTS_R1_JSON.relative_to(REPO_ROOT)),
+        "source_r1_sha256": r1_sha,
+    }
+    payload["adjudication"] = adjudicate(payload)
+    raw_txt = json.dumps(payload, indent=2) + "\n"
+    RESULTS_JSON.write_text(raw_txt, encoding="utf-8")
+    sha = hashlib.sha256(raw_txt.encode("utf-8")).hexdigest()
+    RESULTS_SHA.write_text(f"{sha}  {RESULTS_JSON.name}\n", encoding="utf-8")
+    make_figure(payload)
+    adj = payload["adjudication"]
+    print(f"[EXP-LP-117 R2 RE-ADJUDICATED] source_r1={r1_sha[:16]}... -> r2={sha[:16]}...")
+    for pid, fp in adj["fss_by_point"].items():
+        fr = fp["fss_fit_raw"]
+        print(
+            f"  Static {pid:12s}: n_valid={fr.get('n_valid')} jk_ok={fp['jk_complete_vec']} | "
+            f"alpha={fr.get('pow_alpha_FSS', float('nan')):.3f} dAIC={fr.get('delta_AIC_pow_minus_const', float('nan')):.2f} "
+            f"max_lag1={fp['max_lag1_autocorr_top']:.4f}",
+            flush=True,
+        )
+    print(f"  Living: {adj['living_scaling_tag']} | {adj['living_phase_audit']['h2_scope_note']}", flush=True)
+    verify_receipt()
 
 
 def main() -> None:
@@ -1264,6 +1470,7 @@ def main() -> None:
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--verify-only", action="store_true")
     ap.add_argument("--replot-only", action="store_true")
+    ap.add_argument("--re-adjudicate", action="store_true")
     ap.add_argument("--no-write-receipt", action="store_true")
     args = ap.parse_args()
 
@@ -1274,6 +1481,9 @@ def main() -> None:
         verify_receipt()
         make_figure(json.loads(RESULTS_JSON.read_text(encoding="utf-8")))
         print(f"REPLOTTED: {FIGURE_PNG}")
+        return
+    if args.re_adjudicate:
+        run_re_adjudicate()
         return
 
     prov = m114.git_provenance()
@@ -1292,6 +1502,7 @@ def main() -> None:
     print(f"  G2A mpmath 55dps max_err = {g0['max_err']:.3e} (passed={g0['passed']})", flush=True)
 
     def make_seed(stage: int, a: int, b: int) -> int:
+        # Philox-derived disjoint seed keys seeding the C99 engine's xoroshiro128+ PRNG
         k0_s, k1_s = seed_reg.alloc(stage, a, b)
         return int((k0_s ^ (k1_s * 2654435761)) & 0x7FFFFFFF)
 
@@ -1334,7 +1545,7 @@ def main() -> None:
                         "big": tcfg["big"], "dev_mode": dev_mode,
                         "seed": make_seed(30 + ti, ii, ri),
                     })
-                # Matched-seed executed Frozen-CLR (dK/dt = 0) control (identical epoch loop, half epochs in conf for speed)
+                # Independent-seed executed Frozen-CLR (dK/dt = 0) control (identical epoch loop structure; 37 vs 75 epochs in conf)
                 p2_jobs.append({
                     "kind": "p2_frz", "so_path": so_p, "tier": tcfg["tier"], "init_id": icfg["init_id"], "rep": 0,
                     "living": False, "T": tcfg["T"], "target_N4": float(tcfg["N4"]),
