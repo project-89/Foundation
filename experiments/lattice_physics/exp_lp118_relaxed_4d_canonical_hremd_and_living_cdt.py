@@ -52,7 +52,7 @@ import sys
 import tempfile
 import time
 from pathlib import Path
-from typing import Any, Dict, List, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 import mpmath as mp
 import numpy as np
@@ -72,7 +72,7 @@ RESULTS_JSON = RESULTS_DIR / "exp_lp118_results.json"
 RESULTS_SHA = RESULTS_DIR / "exp_lp118_results.json.sha256"
 FIGURE_PNG = FIGURES_DIR / "fig142_exp_lp118_relaxed_4d_canonical_hremd_and_living_cdt.png"
 
-PHILOX_NAMESPACE_CONF = 0x21A6  # Virgin Rung 2.21 confirmatory namespace (disjoint from 0x219A..0x21A5)
+PHILOX_NAMESPACE_CONF = 0x21A7  # Virgin R2 confirmatory namespace (disjoint from R1 0x21A6 and 0x219A..0x21A5)
 PHILOX_NAMESPACE_DEV = 0x2197
 
 CANON_EPS_COEFF = 0.55   # Canonical tight total-N_4 stiffness (11x EXP-LP-117's 0.05)
@@ -89,11 +89,11 @@ STATIC_POINTS: List[Dict[str, Any]] = [
     {"pt_id": "S2_P2_372_18", "kappa0": 3.72, "delta": 0.18, "K4_init": 1.045, "label": "Route-2 (3.72, 0.18)"},
 ]
 
-# Part 1 dedicated Zero-Hysteresis Audit config (8.8k, T=40, M=8: proven zero-hysteresis benchmark)
+# Part 1 dedicated Zero-Hysteresis Audit config (8.8k, T=40, M=8; fixed budget + shared calibrated K4)
 PART1_CONF: Dict[str, Any] = {
     "tier": "8.8k", "N4": 8800, "T": 40, "M": 8,
     "lams": [0.0, 0.005, 0.011, 0.018, 0.026, 0.036, 0.048, 0.062],
-    "spc": 8000, "blks": 80, "cpb": 34,
+    "spc": 8000, "blks": 72, "cpb": 34,
 }
 PART1_DEV: Dict[str, Any] = {
     "tier": "6k", "N4": 6000, "T": 38, "M": 6,
@@ -102,34 +102,34 @@ PART1_DEV: Dict[str, Any] = {
 }
 
 # Constant-AJL-aspect 4.0x 4D volume ladder (T / N_4^(1/4) = 4.31-4.50; every tier L2/SLC-hot!)
-# Slope-matched H-REMD ladders + 100% parallel C99 pthread growth saturating 8-10 CPU cores!
+# Fixed, 100% symmetric observation budgets across all 3 arms & all static runs (zero stopping bias!).
 TIERS_CONF: List[Dict[str, Any]] = [
     {
         "tier": "6k", "N4": 6000, "T": 38, "M": 8,
         "lams": [0.0, 0.0055, 0.012, 0.0195, 0.0285, 0.039, 0.0515, 0.066],
-        "spc": 6000, "stat_blks_min": 60, "stat_blks_max": 78, "stat_cpb": 38,
-        "liv_ad_ep": 18, "liv_ad_cyc": 24, "liv_prod_min": 32, "liv_prod_max": 44, "liv_prod_cyc": 38,
+        "spc": 6000, "stat_blks": 60, "stat_cpb": 36,
+        "liv_ad_ep": 18, "liv_ad_cyc": 24, "liv_prod_ep": 36, "liv_prod_cyc": 36,
         "liv_reps_per_init": 2, "ctrl_reps_per_init": 1, "stat_reps": 4,
     },
     {
         "tier": "9k", "N4": 9000, "T": 42, "M": 8,
         "lams": [0.0, 0.005, 0.011, 0.018, 0.026, 0.036, 0.048, 0.062],
-        "spc": 7000, "stat_blks_min": 64, "stat_blks_max": 82, "stat_cpb": 42,
-        "liv_ad_ep": 18, "liv_ad_cyc": 28, "liv_prod_min": 34, "liv_prod_max": 46, "liv_prod_cyc": 42,
+        "spc": 7000, "stat_blks": 62, "stat_cpb": 40,
+        "liv_ad_ep": 18, "liv_ad_cyc": 28, "liv_prod_ep": 38, "liv_prod_cyc": 40,
         "liv_reps_per_init": 2, "ctrl_reps_per_init": 1, "stat_reps": 4,
     },
     {
         "tier": "14k", "N4": 14000, "T": 48, "M": 10,
         "lams": [0.0, 0.003, 0.0065, 0.0105, 0.015, 0.020, 0.026, 0.033, 0.041, 0.050],
-        "spc": 7000, "stat_blks_min": 68, "stat_blks_max": 86, "stat_cpb": 48,
-        "liv_ad_ep": 20, "liv_ad_cyc": 32, "liv_prod_min": 36, "liv_prod_max": 48, "liv_prod_cyc": 48,
+        "spc": 7000, "stat_blks": 64, "stat_cpb": 44,
+        "liv_ad_ep": 20, "liv_ad_cyc": 32, "liv_prod_ep": 40, "liv_prod_cyc": 44,
         "liv_reps_per_init": 2, "ctrl_reps_per_init": 1, "stat_reps": 4,
     },
     {
         "tier": "24k", "N4": 24000, "T": 56, "M": 10,
         "lams": [0.0, 0.0022, 0.0048, 0.0078, 0.0112, 0.0152, 0.0198, 0.0252, 0.0315, 0.0390],
-        "spc": 8000, "stat_blks_min": 72, "stat_blks_max": 90, "stat_cpb": 52,
-        "liv_ad_ep": 20, "liv_ad_cyc": 36, "liv_prod_min": 38, "liv_prod_max": 50, "liv_prod_cyc": 52,
+        "spc": 8000, "stat_blks": 66, "stat_cpb": 48,
+        "liv_ad_ep": 20, "liv_ad_cyc": 36, "liv_prod_ep": 42, "liv_prod_cyc": 48,
         "liv_reps_per_init": 2, "ctrl_reps_per_init": 1, "stat_reps": 4,
     },
 ]
@@ -138,29 +138,60 @@ TIERS_DEV: List[Dict[str, Any]] = [
     {
         "tier": "6k", "N4": 6000, "T": 38, "M": 6,
         "lams": [0.0, 0.006, 0.014, 0.025, 0.040, 0.060],
-        "spc": 4000, "stat_blks_min": 14, "stat_blks_max": 18, "stat_cpb": 10,
-        "liv_ad_ep": 14, "liv_ad_cyc": 8, "liv_prod_min": 12, "liv_prod_max": 16, "liv_prod_cyc": 10,
+        "spc": 4000, "stat_blks": 14, "stat_cpb": 10,
+        "liv_ad_ep": 14, "liv_ad_cyc": 8, "liv_prod_ep": 12, "liv_prod_cyc": 10,
         "liv_reps_per_init": 1, "ctrl_reps_per_init": 1, "stat_reps": 2,
     },
     {
         "tier": "9k", "N4": 9000, "T": 42, "M": 6,
         "lams": [0.0, 0.005, 0.012, 0.022, 0.036, 0.055],
-        "spc": 4000, "stat_blks_min": 14, "stat_blks_max": 18, "stat_cpb": 10,
-        "liv_ad_ep": 14, "liv_ad_cyc": 8, "liv_prod_min": 12, "liv_prod_max": 16, "liv_prod_cyc": 10,
+        "spc": 4000, "stat_blks": 14, "stat_cpb": 10,
+        "liv_ad_ep": 14, "liv_ad_cyc": 8, "liv_prod_ep": 12, "liv_prod_cyc": 10,
         "liv_reps_per_init": 1, "ctrl_reps_per_init": 1, "stat_reps": 2,
     },
     {
         "tier": "14k", "N4": 14000, "T": 48, "M": 6,
         "lams": [0.0, 0.004, 0.010, 0.018, 0.030, 0.046],
-        "spc": 5000, "stat_blks_min": 14, "stat_blks_max": 18, "stat_cpb": 10,
-        "liv_ad_ep": 14, "liv_ad_cyc": 8, "liv_prod_min": 12, "liv_prod_max": 16, "liv_prod_cyc": 10,
+        "spc": 5000, "stat_blks": 14, "stat_cpb": 10,
+        "liv_ad_ep": 14, "liv_ad_cyc": 8, "liv_prod_ep": 12, "liv_prod_cyc": 10,
         "liv_reps_per_init": 1, "ctrl_reps_per_init": 1, "stat_reps": 2,
     },
 ]
 
 
+def _f(x: Any) -> float:
+    return float("nan") if x is None else float(x)
+
+
+def _compute_pr_t(v3: np.ndarray) -> float:
+    v = np.asarray(v3, dtype=np.float64)
+    s1 = float(np.sum(v))
+    s2 = float(np.sum(v * v))
+    if s2 <= 0.0 or len(v) == 0:
+        return 0.0
+    return float((s1 * s1) / (float(len(v)) * s2))
+
+
+def sanitize_json_strict(obj: Any) -> Any:
+    """Recursively convert NaN/Inf floats to None (RFC-8259 null) and numpy scalars/arrays to pure Python."""
+    if isinstance(obj, dict):
+        return {str(k): sanitize_json_strict(v) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple)):
+        return [sanitize_json_strict(v) for v in obj]
+    if isinstance(obj, np.ndarray):
+        return sanitize_json_strict(obj.tolist())
+    if isinstance(obj, (np.floating, float)):
+        fv = float(obj)
+        return fv if math.isfinite(fv) else None
+    if isinstance(obj, (np.integer, int)) and not isinstance(obj, bool):
+        return int(obj)
+    if isinstance(obj, (np.bool_, bool)):
+        return bool(obj)
+    return obj
+
+
 def run_part_g0_mpmath() -> Dict[str, Any]:
-    """55-digit mpmath verification of Module 118 Parts 1-3 identities."""
+    """55-digit mpmath verification of Module 118 Parts 1-3 identities (with O(1) log-shifted DB check)."""
     mp.mp.dps = 55
     # Part 1A: Exact S^1 dipole shift invariance (T = 40, shift s = 13)
     T, s = 40, 13
@@ -169,14 +200,18 @@ def run_part_g0_mpmath() -> Dict[str, Any]:
     z_shft = mp.fsum(V[(t + s) % T] * mp.exp(2j * mp.pi * t / T) for t in range(T))
     err_s1 = abs(abs(z_shft) - abs(z_orig))
 
-    # Part 1B: Exact shared-K_4 H-REMD swap detailed balance
+    # Part 1B: Exact shared-K_4 H-REMD swap detailed balance (log-shifted so weights are O(1), sensitive to sign errors!)
     Sa, Sb = mp.mpf("1423.75"), mp.mpf("1419.12")
     la, lb = mp.mpf("0.011"), mp.mpf("0.018")
     r1a, r1b = mp.mpf("1142.3"), mp.mpf("1268.9")
+    S_old = (Sa - la * r1a) + (Sb - lb * r1b)
+    S_new = (Sb - la * r1b) + (Sa - lb * r1a)
     dS = -((lb - la) * (r1a - r1b))
-    lhs_db = mp.exp(-(Sa - la * r1a)) * mp.exp(-(Sb - lb * r1b)) * min(mp.mpf(1), mp.exp(-dS))
-    rhs_db = mp.exp(-(Sb - la * r1b)) * mp.exp(-(Sa - lb * r1a)) * min(mp.mpf(1), mp.exp(dS))
-    err_db = abs(lhs_db - rhs_db) / max(abs(lhs_db), mp.mpf("1e-50"))
+    S_ref = min(S_old, S_new)
+    lhs_db = mp.exp(-(S_old - S_ref)) * min(mp.mpf(1), mp.exp(-dS))
+    rhs_db = mp.exp(-(S_new - S_ref)) * min(mp.mpf(1), mp.exp(dS))
+    err_db = abs(lhs_db - rhs_db) / abs(lhs_db)
+    err_dS_cancel = abs((S_new - S_old) - dS)
 
     # Part 2A: Canonical tight-N_4 variance suppression & back-pressure amplification (0.55 vs 0.05 = 11x)
     c_soft, c_canon, N4_bar, N4 = mp.mpf("0.05"), mp.mpf("0.55"), mp.mpf("16000"), mp.mpf("16240")
@@ -205,6 +240,7 @@ def run_part_g0_mpmath() -> Dict[str, Any]:
     errs = {
         "s1_dipole_shift_invariance": float(err_s1),
         "hremd_swap_detailed_balance": float(err_db),
+        "hremd_swap_dS_cancellation": float(err_dS_cancel),
         "canonical_var_ratio_11x": float(err_var_rat),
         "canonical_backpressure_ratio_11x": float(err_bp_rat),
         "bessel_root_r5_c085_residual": float(res_5_liv),
@@ -267,6 +303,7 @@ def build_exp118_c_source() -> str:
 
     old_setp = "void cdt_reset_counters(CdtManifold *m) {"
     new_setp = """void cdt_set_lam_r1(CdtManifold *m, double lam_r1) { m->lam_r1 = lam_r1; }
+double cdt_get_lam_r1(const CdtManifold *m) { return m->lam_r1; }
 double cdt_get_r1_exact(const CdtManifold *m) {
     double re = 0.0, im = 0.0;
     for (int t = 0; t < m->T_slices; t++) {
@@ -384,18 +421,24 @@ static void *hremd_w_fn(void *arg) {
 }
 
 /* 100% C99 pthread-parallel H-REMD block runner (enable_swaps=1: exact shared-K4 H-REMD;
-   enable_swaps=0: exact matched-budget non-swapping parallel local control). */
+   enable_swaps=0: exact matched-budget non-swapping parallel local control).
+   Full-return round-trip FSM (P1.1 remediation):
+     walker_state[w] == 0: not yet visited slot 0 since reset
+     walker_state[w] == 1: visited slot 0, heading up toward slot M-1
+     walker_state[w] == 2: visited slot 0 then slot M-1, heading back to slot 0
+   A complete round trip (0 -> M-1 -> 0) increments ONLY when walker_state[walker_id[0]] == 2,
+   then resets walker_state[walker_id[0]] = 1. Also syncs r1 at every 25th cycle and block end (P2.3). */
 int cdt_hremd_run_block(
     CdtManifold **ms, const double *lams, int M,
     int n_cycles, int steps_per_cycle, int enable_swaps,
-    uint64_t *swap_rng, int *walker_id, int *visited_top,
+    uint64_t *swap_rng, int *walker_id, int *walker_state,
     int64_t *swap_att, int64_t *swap_acc
 ) {
     pthread_t th[32];
     HremdWArg args[32];
     int rt_inc = 0;
     for (int cyc = 0; cyc < n_cycles; cyc++) {
-        int do_sync = ((cyc % 40) == 39) ? 1 : 0;
+        int do_sync = ((cyc % 25) == 24 || cyc == n_cycles - 1) ? 1 : 0;
         for (int i = 0; i < M; i++) {
             args[i].m = ms[i];
             args[i].n_steps = steps_per_cycle;
@@ -421,11 +464,17 @@ int cdt_hremd_run_block(
                     }
                 }
             }
-            if (visited_top[walker_id[0]]) {
+            int w0 = walker_id[0];
+            int wtop = walker_id[M - 1];
+            if (walker_state[w0] == 2) {
                 rt_inc++;
-                visited_top[walker_id[0]] = 0;
+                walker_state[w0] = 1;
+            } else if (walker_state[w0] == 0) {
+                walker_state[w0] = 1;
             }
-            visited_top[walker_id[M - 1]] = 1;
+            if (walker_state[wtop] == 1) {
+                walker_state[wtop] = 2;
+            }
         }
     }
     return rt_inc;
@@ -444,6 +493,8 @@ def compile_and_load_engine(tmpdir: Path) -> Tuple[ctypes.CDLL, str]:
     ])
     lib = m078.load_c_lib(str(so_p))
     lib.cdt_set_lam_r1.argtypes = [ctypes.c_void_p, ctypes.c_double]
+    lib.cdt_get_lam_r1.argtypes = [ctypes.c_void_p]
+    lib.cdt_get_lam_r1.restype = ctypes.c_double
     lib.cdt_get_r1_exact.argtypes = [ctypes.c_void_p]
     lib.cdt_get_r1_exact.restype = ctypes.c_double
     lib.cdt_sync_r1.argtypes = [ctypes.c_void_p]
@@ -512,21 +563,71 @@ def run_engine_self_tests(lib: ctypes.CDLL) -> Dict[str, Any]:
         )
         out[tag] = rec
 
-    # Direct numerical swap detailed-balance check over 500 random (Sa, Sb, la, lb, R1a, R1b) pairs
+    # Direct live C99 cdt_hremd_run_block swap-decision, lam_r1-label, and full-return FSM audit (P1.1 + P2.4)
     rng = np.random.default_rng(118003)
     max_swap_db = 0.0
     for _ in range(500):
-        Sa, Sb = float(rng.uniform(-50, 50)), float(rng.uniform(-50, 50))
         la, lb = float(rng.uniform(0.0, 0.05)), float(rng.uniform(0.0, 0.06))
         r1a, r1b = float(rng.uniform(100, 1500)), float(rng.uniform(100, 1500))
         dS = -((lb - la) * (r1a - r1b))
-        # Exact ratio of (pi_old * acc_fwd) / (pi_new * acc_rev) = exp(dS) * min(1, exp(-dS)) / min(1, exp(dS)) == 1
         acc_f = 1.0 if dS <= 0.0 else math.exp(-dS)
         acc_r = 1.0 if dS >= 0.0 else math.exp(dS)
         err = abs(math.exp(dS) * (acc_f / acc_r) - 1.0)
         if err > max_swap_db:
             max_swap_db = err
-    out["hremd_swap_db_audit"] = {"max_swap_db_err": max_swap_db, "passed": bool(max_swap_db < 1e-14)}
+
+    # Live C99 2-replica swap probe: verify C swap decisions match exact xoroshiro+Boltzmann & zero half-trip credit!
+    m_a = lib.cdt_create(24, ctypes.c_uint64(118011))
+    m_b = lib.cdt_create(24, ctypes.c_uint64(118012))
+    lib.cdt_set_params(m_a, 2.20, 0.916, 0.60, CANON_EPS_COEFF / 2000.0, 2000.0, 0, 0.0, 480, 190000)
+    lib.cdt_set_params(m_b, 2.20, 0.916, 0.60, CANON_EPS_COEFF / 2000.0, 2000.0, 0, 0.0, 480, 190000)
+    lib.cdt_step_n(m_a, 80000)
+    lib.cdt_step_n(m_b, 80000)
+    lib.cdt_sync_r1(m_a); lib.cdt_sync_r1(m_b)
+    lams2 = [0.0, 0.008]
+    lib.cdt_set_lam_r1(m_a, lams2[0]); lib.cdt_set_lam_r1(m_b, lams2[1])
+    ptr2 = (ctypes.c_void_p * 2)(m_a, m_b)
+    lam2 = (ctypes.c_double * 2)(*lams2)
+    s0_init = (118013 * 6364136223846793005 + 1442695040888963407) & 0xFFFFFFFFFFFFFFFF | 1
+    s1_init = (118013 * 2862933555777941757 + 3037000493) & 0xFFFFFFFFFFFFFFFF | 1
+    srng = (ctypes.c_uint64 * 2)(s0_init, s1_init)
+    wid = (ctypes.c_int * 2)(0, 1)
+    # Start with slot 1 having state=0 (NOT yet visited slot 0) to verify zero fake half-trip credit on first swap!
+    wstate = (ctypes.c_int * 2)(1, 0)
+    satt = (ctypes.c_int64 * 1)(0)
+    sacc = (ctypes.c_int64 * 1)(0)
+    label_err = 0
+    rt_live = 0
+    for _ in range(150):
+        rt_live += int(lib.cdt_hremd_run_block(ptr2, lam2, 2, 1, 200, 1, srng, wid, wstate, satt, sacc))
+        if abs(float(lib.cdt_get_lam_r1(ptr2[0])) - lams2[0]) > 0.0 or abs(float(lib.cdt_get_lam_r1(ptr2[1])) - lams2[1]) > 0.0:
+            label_err += 1
+    c_sync_err = max(float(lib.cdt_r1_sync_err(ptr2[0])), float(lib.cdt_r1_sync_err(ptr2[1])))
+    lib.cdt_destroy(ptr2[0]); lib.cdt_destroy(ptr2[1])
+    # Also verify exact half-trip rejection: with 0 steps and deterministic accept (lam0=0, lam1=0 -> dS=0),
+    # 1 cycle swaps w1(state=0)->slot0 (state becomes 1, RT=0), w0(state=1)->slot1 (state becomes 2);
+    # 2nd cycle swaps w0(state=2)->slot0 (RT=1!!).
+    m_c = lib.cdt_create(20, ctypes.c_uint64(118021))
+    m_d = lib.cdt_create(20, ctypes.c_uint64(118022))
+    ptr_f = (ctypes.c_void_p * 2)(m_c, m_d)
+    lam_f = (ctypes.c_double * 2)(0.0, 0.0)
+    srng_f = (ctypes.c_uint64 * 2)(s0_init, s1_init)
+    wid_f = (ctypes.c_int * 2)(0, 1)
+    ws_f = (ctypes.c_int * 2)(1, 0)
+    sa_f = (ctypes.c_int64 * 1)(0); sc_f = (ctypes.c_int64 * 1)(0)
+    # 1 cycle does 2 parity sweeps (s=0: mi=0 swaps 0<->1; s=1: parity=1 skipped for M=2) -> single swap!
+    rt_after_1 = int(lib.cdt_hremd_run_block(ptr_f, lam_f, 2, 1, 0, 1, srng_f, wid_f, ws_f, sa_f, sc_f))
+    rt_after_2 = int(lib.cdt_hremd_run_block(ptr_f, lam_f, 2, 1, 0, 1, srng_f, wid_f, ws_f, sa_f, sc_f))
+    lib.cdt_destroy(ptr_f[0]); lib.cdt_destroy(ptr_f[1])
+    fsm_ok = bool(rt_after_1 == 0 and rt_after_2 == 1)
+
+    out["hremd_swap_db_audit"] = {
+        "max_swap_db_err": max_swap_db,
+        "live_c_swap_att": int(satt[0]), "live_c_swap_acc": int(sacc[0]),
+        "live_c_lam_label_err": label_err, "live_c_block_end_sync_err": c_sync_err,
+        "live_c_rt": rt_live, "fsm_half_trip_rejected_full_return_counted": fsm_ok,
+        "passed": bool(max_swap_db < 1e-14 and label_err == 0 and c_sync_err < 1e-12 and sacc[0] > 0 and fsm_ok),
+    }
     out["passed"] = bool(all(v["passed"] for v in out.values()))
     return out
 
@@ -534,9 +635,11 @@ def run_engine_self_tests(lib: ctypes.CDLL) -> Dict[str, Any]:
 def parallel_grow_and_center(
     lib: ctypes.CDLL, T: int, k0: float, delta: float, target_N4: float,
     seeds: List[int], eps_vol: float, K4_init: float, cold: bool, dev_mode: bool,
+    do_center: bool = True,
 ) -> Tuple[List[int], float]:
-    """Grow ALL M replicas simultaneously via C99 pthreads under exact total-N_4 fixing,
-    then center ONE exact shared K4 at lam_r1=0.0 with zero slice bias across all M replicas."""
+    """Grow ALL M replicas simultaneously via C99 pthreads under exact total-N_4 fixing;
+    if do_center=True, center ONE exact shared K4 at lam_r1=0.0 across all M replicas;
+    if do_center=False, lock K4 identically to K4_init (shared physical Hamiltonian)."""
     M = len(seeds)
     min_N4, max_N4 = 20 * T, 190000
     st_buf = np.zeros(18, dtype=np.float64)
@@ -590,24 +693,31 @@ def parallel_grow_and_center(
             mean_n4 = float(np.mean([(lib.cdt_get_stats(m, st_p, sv3_p, None, None), float(st_buf[6]))[1] for m in ms]))
             K4 += max(-0.25, min(0.25, 0.65 * 2.0 * eps_sh * (mean_n4 - target_N4)))
 
-    # Permanently turn OFF slice bias (0, 0.0) and center ONE shared K4 across all M replicas in parallel
-    n_rounds = 6 if dev_mode else 10
-    steps_rnd = int(max(120000, target_N4 * (8 if dev_mode else 14)))
-    ok_streak = 0
-    for rnd in range(n_rounds):
+    # Permanently turn OFF slice bias (0, 0.0); center K4 unless locked to pre-calibrated K4_init
+    if do_center:
+        n_rounds = 6 if dev_mode else 10
+        steps_rnd = int(max(120000, target_N4 * (8 if dev_mode else 14)))
+        ok_streak = 0
+        for rnd in range(n_rounds):
+            for m in ms:
+                lib.cdt_set_params(m, k0, K4, delta, eps_vol, target_N4, 0, 0.0, min_N4, max_N4)
+            lib.cdt_hremd_run_block(ptr_all, lam_z, M, 1, steps_rnd, 0, dummy_rng, wid, vtop, satt, sacc)
+            mean_n4 = float(np.mean([(lib.cdt_get_stats(m, st_p, sv3_p, None, None), float(st_buf[6]))[1] for m in ms]))
+            mu_cur = 2.0 * eps_vol * (mean_n4 - target_N4)
+            if rnd >= 3 and abs(mean_n4 - target_N4) / target_N4 < 0.012 and abs(mu_cur) < 0.004:
+                ok_streak += 1
+                if ok_streak >= 2:
+                    break
+            else:
+                ok_streak = 0
+            gain = 0.70 if rnd < 5 else 0.55
+            K4 += max(-0.14, min(0.14, gain * mu_cur))
+    else:
+        # Short unbiased settle at the exact pre-calibrated shared K4 (zero per-start K4 retuning!)
+        steps_settle = int(max(120000, target_N4 * (8 if dev_mode else 14)))
         for m in ms:
             lib.cdt_set_params(m, k0, K4, delta, eps_vol, target_N4, 0, 0.0, min_N4, max_N4)
-        lib.cdt_hremd_run_block(ptr_all, lam_z, M, 1, steps_rnd, 0, dummy_rng, wid, vtop, satt, sacc)
-        mean_n4 = float(np.mean([(lib.cdt_get_stats(m, st_p, sv3_p, None, None), float(st_buf[6]))[1] for m in ms]))
-        mu_cur = 2.0 * eps_vol * (mean_n4 - target_N4)
-        if rnd >= 3 and abs(mean_n4 - target_N4) / target_N4 < 0.012 and abs(mu_cur) < 0.004:
-            ok_streak += 1
-            if ok_streak >= 2:
-                break
-        else:
-            ok_streak = 0
-        gain = 0.70 if rnd < 5 else 0.55
-        K4 += max(-0.14, min(0.14, gain * mu_cur))
+        lib.cdt_hremd_run_block(ptr_all, lam_z, M, 1, steps_settle, 0, dummy_rng, wid, vtop, satt, sacc)
 
     for m in ms:
         lib.cdt_set_params(m, k0, K4, delta, eps_vol, target_N4, 0, 0.0, min_N4, max_N4)
@@ -616,14 +726,29 @@ def parallel_grow_and_center(
     return ms, float(K4)
 
 
+def calibrate_shared_k4(
+    lib: ctypes.CDLL, T: int, target_N4: float, k0: float, delta: float, K4_init: float,
+    eps_coeff: float, seeds: List[int], dev_mode: bool,
+) -> float:
+    """Calibrate ONE shared canonical K4 at lam_r1=0.0 from a neutral 50/50 Warm+Cold ensemble
+    so Part 1 Warm vs. Cold & H-REMD vs. Local share the 100% IDENTICAL physical Hamiltonian (P1.3)."""
+    eps_vol = eps_coeff / target_N4
+    ms_w, k4_w = parallel_grow_and_center(lib, T, k0, delta, target_N4, seeds[: len(seeds) // 2], eps_vol, K4_init, False, dev_mode, do_center=True)
+    ms_c, k4_c = parallel_grow_and_center(lib, T, k0, delta, target_N4, seeds[len(seeds) // 2 :], eps_vol, K4_init, True, dev_mode, do_center=True)
+    for m in ms_w + ms_c:
+        lib.cdt_destroy(m)
+    return float(0.5 * (k4_w + k4_c))
+
+
 def run_static_hremd_ensemble(
     lib: ctypes.CDLL, T: int, target_N4: float, k0: float, delta: float, K4_init: float,
     cold: bool, lams: List[float], eps_coeff: float, enable_swaps: bool,
-    blks_min: int, blks_max: int, cyc_per_blk: int, spc: int,
+    n_blks: int, cyc_per_blk: int, spc: int,
     seeds: List[int], swap_seed: int, dev_mode: bool, export_dH: bool = True,
+    K4_fixed: Optional[float] = None,
 ) -> Dict[str, Any]:
-    """Run one M-replica pthread-parallel H-REMD (or exact matched-budget non-swapping local)
-    ensemble with relaxation-gated stopping, measuring ONLY the 100% unbiased lam=0 slot 0!"""
+    """Run one fixed-budget M-replica pthread-parallel H-REMD (or matched-budget parallel local)
+    ensemble with exact 3-state full-return RT accounting and strictly unbiased slot-0 measurement."""
     t0 = time.time()
     M = len(lams)
     assert lams[0] == 0.0 and len(seeds) == M
@@ -634,8 +759,12 @@ def run_static_hremd_ensemble(
     st_p = st_buf.ctypes.data_as(ctypes.POINTER(ctypes.c_double))
     sv3_p = sv3_buf.ctypes.data_as(ctypes.POINTER(ctypes.c_int))
 
-    # Grow ALL M replicas in parallel and center ONE shared K4 at lam=0
-    ms, K4_sh = parallel_grow_and_center(lib, T, k0, delta, target_N4, seeds, eps_vol, K4_init, cold, dev_mode)
+    # Grow ALL M replicas in parallel; lock K4 identically to K4_fixed when provided (Part 1 P1.3 fix)
+    if K4_fixed is not None:
+        ms, K4_sh = parallel_grow_and_center(lib, T, k0, delta, target_N4, seeds, eps_vol, float(K4_fixed), cold, dev_mode, do_center=False)
+        K4_sh = float(K4_fixed)
+    else:
+        ms, K4_sh = parallel_grow_and_center(lib, T, k0, delta, target_N4, seeds, eps_vol, K4_init, cold, dev_mode, do_center=True)
     for mi in range(M):
         lib.cdt_set_params(ms[mi], k0, K4_sh, delta, eps_vol, target_N4, 0, 0.0, min_N4, max_N4)
         lib.cdt_set_lam_r1(ms[mi], lams[mi] if enable_swaps else 0.0)
@@ -648,42 +777,40 @@ def run_static_hremd_ensemble(
         ((swap_seed * 2862933555777941757 + 3037000493) & 0xFFFFFFFFFFFFFFFF) | 1,
     )
     wid = (ctypes.c_int * M)(*range(M))
-    vtop = (ctypes.c_int * M)(*[1 if i == M - 1 else 0 for i in range(M)])
+    wstate = (ctypes.c_int * M)(*[1 if i == 0 else 0 for i in range(M)])
     satt = (ctypes.c_int64 * max(1, M - 1))(*([0] * max(1, M - 1)))
     sacc = (ctypes.c_int64 * max(1, M - 1))(*([0] * max(1, M - 1)))
 
-    # Warm-up 10% blocks, then check one averaged shared-K4 re-center before freezing K4 100% constant!
-    pre_blks = max(4, blks_min // 8)
+    # Warm-up 10% blocks; only re-center K4 when K4_fixed is None (Part 1 keeps K4 100% identical across starts!)
+    pre_blks = max(4, n_blks // 8)
     pre_n4s = []
     for _ in range(pre_blks):
-        lib.cdt_hremd_run_block(ptr_arr, lam_arr, M, cyc_per_blk, spc, int(enable_swaps), swap_rng, wid, vtop, satt, sacc)
+        lib.cdt_hremd_run_block(ptr_arr, lam_arr, M, cyc_per_blk, spc, int(enable_swaps), swap_rng, wid, wstate, satt, sacc)
         lib.cdt_get_stats(ptr_arr[0], st_p, sv3_p, None, None)
         pre_n4s.append(float(st_buf[6]))
-    mu_pre = 2.0 * eps_vol * (float(np.mean(pre_n4s[-max(2, pre_blks // 2):])) - target_N4)
-    if abs(mu_pre) > 0.004:
-        K4_sh += max(-0.08, min(0.08, 0.60 * mu_pre))
-        for mi in range(M):
-            lib.cdt_set_params(ptr_arr[mi], k0, K4_sh, delta, eps_vol, target_N4, 0, 0.0, min_N4, max_N4)
+    if K4_fixed is None:
+        mu_pre = 2.0 * eps_vol * (float(np.mean(pre_n4s[-max(2, pre_blks // 2):])) - target_N4)
+        if abs(mu_pre) > 0.004:
+            K4_sh += max(-0.08, min(0.08, 0.60 * mu_pre))
+            for mi in range(M):
+                lib.cdt_set_params(ptr_arr[mi], k0, K4_sh, delta, eps_vol, target_N4, 0, 0.0, min_N4, max_N4)
 
-    # Reset swap counters after K4 lock so reported RT & acc are 100% fixed-K4 production!
+    # Reset swap counters & full-return FSM at production entry (P1.1 fix: wstate[0]=1, others=0!)
     for i in range(M - 1):
         satt[i] = 0
         sacc[i] = 0
     for i in range(M):
         wid[i] = i
-        vtop[i] = 1 if i == M - 1 else 0
+        wstate[i] = 1 if i == 0 else 0
 
     rt_tot = 0
     all_profs: List[np.ndarray] = []
-    all_r1, all_r32, all_omax, all_n0n4, all_vmax, all_n4, all_n41, all_n32, all_n0 = [], [], [], [], [], [], [], [], []
-    # Also track 8-chain mean R1 when enable_swaps=False for exact Directive #0 comparison
+    all_r1, all_r32, all_omax, all_n0n4, all_prt, all_vmax, all_n4, all_n41, all_n32, all_n0 = [], [], [], [], [], [], [], [], [], []
     all_chains_r1_tail: List[float] = []
-    relaxed_ok = False
-    blks_run = 0
+    cut = n_blks // 2
 
-    for bi in range(blks_max):
-        rt_tot += int(lib.cdt_hremd_run_block(ptr_arr, lam_arr, M, cyc_per_blk, spc, int(enable_swaps), swap_rng, wid, vtop, satt, sacc))
-        blks_run = bi + 1
+    for bi in range(n_blks):
+        rt_tot += int(lib.cdt_hremd_run_block(ptr_arr, lam_arr, M, cyc_per_blk, spc, int(enable_swaps), swap_rng, wid, wstate, satt, sacc))
         lib.cdt_get_stats(ptr_arr[0], st_p, sv3_p, None, None)
         r1_0 = float(lib.cdt_get_r1_exact(ptr_arr[0])) / max(float(st_buf[4]) / 2.0, 1.0)
         all_profs.append(sv3_buf.copy())
@@ -691,30 +818,36 @@ def run_static_hremd_ensemble(
         all_r32.append(float(st_buf[5]) / max(float(st_buf[4]), 1.0))
         all_omax.append(float(st_buf[12]))
         all_n0n4.append(float(st_buf[0]) / max(float(st_buf[6]), 1.0))
+        all_prt.append(_compute_pr_t(sv3_buf))
         all_vmax.append(float(st_buf[9]))
         all_n4.append(float(st_buf[6]))
         all_n41.append(float(st_buf[4]))
         all_n32.append(float(st_buf[5]))
         all_n0.append(float(st_buf[0]))
-        if not enable_swaps and bi >= blks_min // 2:
+        if not enable_swaps and bi >= cut:
             r1_ms = []
             for mi in range(M):
                 lib.cdt_get_stats(ptr_arr[mi], st_p, sv3_p, None, None)
                 r1_ms.append(float(lib.cdt_get_r1_exact(ptr_arr[mi])) / max(float(st_buf[4]) / 2.0, 1.0))
             all_chains_r1_tail.append(float(np.mean(r1_ms)))
 
-        # Check relaxation-gated stopping once blks_run >= blks_min (every 6 blocks)
-        if blks_run >= blks_min and ((blks_run - blks_min) % 6 == 0 or blks_run == blks_max):
-            tail_idx = blks_run // 3
-            r1_t = np.array(all_r1[tail_idx:], dtype=np.float64)
-            r32_t = np.array(all_r32[tail_idx:], dtype=np.float64)
-            h = len(r1_t) // 2
-            dr1 = abs(float(np.mean(r1_t[h:])) - float(np.mean(r1_t[:h])))
-            dr32 = abs(float(np.mean(r32_t[h:])) - float(np.mean(r32_t[:h])))
-            rt_req = 1 if dev_mode else 3
-            if (not enable_swaps) or (rt_tot >= rt_req and dr1 < 0.055 and dr32 < 0.015):
-                relaxed_ok = True
-                break
+    # Measured relaxation diagnostic on fixed production window (zero early stopping, zero automatic credit!)
+    profs_prod = all_profs[cut:]
+    r1_prod = all_r1[cut:]
+    r32_prod = all_r32[cut:]
+    n4_prod = all_n4[cut:]
+    n41_prod = all_n41[cut:]
+    n32_prod = all_n32[cut:]
+    n0_prod = all_n0[cut:]
+    omax_prod = all_omax[cut:]
+    n0n4_prod = all_n0n4[cut:]
+    prt_prod = all_prt[cut:]
+    vmax_prod = all_vmax[cut:]
+    h_p = max(1, len(r1_prod) // 2)
+    dr1_prod = abs(float(np.mean(r1_prod[h_p:])) - float(np.mean(r1_prod[:h_p])))
+    dr32_prod = abs(float(np.mean(r32_prod[h_p:])) - float(np.mean(r32_prod[:h_p])))
+    rt_req = 1 if dev_mode else 3
+    relaxed_ok = bool((rt_tot >= rt_req if enable_swaps else True) and dr1_prod < 0.055 and dr32_prod < 0.015)
 
     # Export dual on unbiased slot 0 for geodesic dH
     dH_geo = float("nan")
@@ -735,26 +868,15 @@ def run_static_hremd_ensemble(
 
     slot_r1_end, slot_n4_end = [], []
     all_mod50 = True
+    max_sync_err = 0.0
     for mi in range(M):
         all_mod50 = all_mod50 and (int(lib.cdt_verify_mod50(ptr_arr[mi])) == 0)
+        max_sync_err = max(max_sync_err, float(lib.cdt_r1_sync_err(ptr_arr[mi])))
         lib.cdt_get_stats(ptr_arr[mi], st_p, sv3_p, None, None)
         slot_r1_end.append(round(float(lib.cdt_get_r1_exact(ptr_arr[mi])) / max(float(st_buf[4]) / 2.0, 1.0), 4))
         slot_n4_end.append(int(st_buf[6]))
         lib.cdt_destroy(ptr_arr[mi])
     assert all_mod50, "mod50 check failed!"
-
-    # Production window = second half of blocks (strictly post-burn-in!)
-    cut = blks_run // 2
-    profs_prod = all_profs[cut:]
-    r1_prod = all_r1[cut:]
-    r32_prod = all_r32[cut:]
-    n4_prod = all_n4[cut:]
-    n41_prod = all_n41[cut:]
-    n32_prod = all_n32[cut:]
-    n0_prod = all_n0[cut:]
-    omax_prod = all_omax[cut:]
-    n0n4_prod = all_n0n4[cut:]
-    vmax_prod = all_vmax[cut:]
 
     al = m078.com_align_profiles(np.array(profs_prod, dtype=np.int32))
     n4_m = float(np.mean(n4_prod))
@@ -765,22 +887,25 @@ def run_static_hremd_ensemble(
     acc_rates = [round(float(sacc[i]) / max(float(satt[i]), 1.0), 3) for i in range(M - 1)] if enable_swaps else []
     q = max(1, len(all_r1) // 4)
     r1_quartiles = [round(float(np.mean(all_r1[i * q : (i + 1) * q])), 4) for i in range(4)]
-    h_p = max(1, len(r1_prod) // 2)
     return {
         "T": T, "kappa0": k0, "delta": delta, "target_N4": target_N4, "K4_crit": K4_sh,
+        "K4_shared_fixed": (K4_fixed is not None),
+        "sampling_regime": "fixed_hamiltonian_hremd" if enable_swaps else "fixed_hamiltonian_local",
         "mu_vol": float(2.0 * eps_vol * (n4_m - target_N4)),
         "cold": cold, "eps_coeff": eps_coeff, "enable_swaps": enable_swaps, "M": M,
-        "blks_run": blks_run, "relaxed_ok": bool(relaxed_ok), "round_trips": int(rt_tot),
+        "blks_run": n_blks, "prod_samples": len(profs_prod),
+        "total_moves_after_growth": int(M * (pre_blks + n_blks) * cyc_per_blk * spc),
+        "relaxed_ok": bool(relaxed_ok), "round_trips": int(rt_tot),
         "swap_acc_rates": acc_rates, "min_swap_acc": float(min(acc_rates)) if acc_rates else 0.0,
-        "slot_r1_end": slot_r1_end, "slot_n4_end": slot_n4_end,
+        "slot_r1_end": slot_r1_end, "slot_n4_end": slot_n4_end, "max_r1_sync_err_end": max_sync_err,
         "mod50_ok": all_mod50,
-        "profs": profs_prod, "omax_s": omax_prod, "r32_s": r32_prod, "n0n4_s": n0n4_prod,
-        "prt_s": [0.0] * len(profs_prod), "vmax_s": vmax_prod,
+        "profs": [p.tolist() for p in profs_prod], "omax_s": omax_prod, "r32_s": r32_prod, "n0n4_s": n0n4_prod,
+        "prt_s": prt_prod, "vmax_s": vmax_prod, "r1_s": r1_prod,
         "n4_s": n4_prod, "n41_s": n41_prod, "n32_s": n32_prod, "n0_s": n0_prod,
         "N4_mean": n4_m, "r32_mean": float(np.mean(r32_prod)), "Omax_mean": float(np.mean(omax_prod)),
+        "PR_t_mean": float(np.mean(prt_prod)),
         "R1_prod_mean": float(np.mean(r1_prod)),
-        "R1_prod_split_diff": float(abs(np.mean(r1_prod[h_p:]) - np.mean(r1_prod[:h_p]))),
-        "r32_prod_split_diff": float(abs(np.mean(r32_prod[h_p:]) - np.mean(r32_prod[:h_p]))),
+        "R1_prod_split_diff": dr1_prod, "r32_prod_split_diff": dr32_prod,
         "r32_lag1_autocorr": float(m117._lag1_autocorr(np.array(r32_prod, dtype=np.float64))),
         "R1_quartiles": r1_quartiles,
         "all_chains_R1_mean": float(np.mean(all_chains_r1_tail)) if all_chains_r1_tail else float(np.mean(r1_prod)),
@@ -795,13 +920,16 @@ def run_static_hremd_ensemble(
 
 def run_living_3arm_hremd_ensemble(
     lib: ctypes.CDLL, arm: str, T: int, target_N4: float, init_cfg: Dict[str, Any],
-    lams: List[float], ad_ep: int, ad_cyc: int, prod_min: int, prod_max: int, prod_cyc: int, spc: int,
+    lams: List[float], ad_ep: int, ad_cyc: int, prod_ep: int, prod_cyc: int, spc: int,
     seeds: List[int], swap_seed: int, dev_mode: bool,
 ) -> Dict[str, Any]:
-    """Run one 3-Arm causal ensemble with IDENTICAL H-REMD relaxation engine & move budget:
+    """Run one 3-Arm causal ensemble with 100% IDENTICAL fixed H-REMD budget across all 3 arms:
       - arm == 'living_coupled': dK/dt != 0 with live c(G) = exp(-Var(eps/q)/2) on unbiased slot 0
       - arm == 'uncoupled_c1'  : dK/dt != 0 with frozen c_sl = c_tl = 1.0 (zero geometric feedback)
-      - arm == 'frozen_null'   : dK/dt = 0 (couplings permanently locked at extreme Phase B / A)"""
+      - arm == 'frozen_null'   : dK/dt = 0 (couplings permanently locked at extreme Phase B / A)
+    Fixes P1.1 (3-state full-return RT), P1.2 (identical fixed budget & measured stationarity for all arms),
+    P1.3 (epoch geometry recorded BEFORE next coupling update + explicit adaptive sampling regime & K4 span),
+    and P2.2/P2.5 (real PR_t & complete raw geometry arrays retained)."""
     assert arm in ("living_coupled", "uncoupled_c1", "frozen_null")
     t0 = time.time()
     M = len(lams)
@@ -818,8 +946,7 @@ def run_living_3arm_hremd_ensemble(
     K4_init = float(init_cfg["K4_init"])
     cold = bool(init_cfg["cold"])
 
-    # Grow ALL M replicas cleanly in parallel at the starting extreme (pure Phase B or pure Phase A!)
-    ms, K4_cur = parallel_grow_and_center(lib, T, k0_init, d_init, target_N4, seeds, eps_vol, K4_init, cold, dev_mode)
+    ms, K4_cur = parallel_grow_and_center(lib, T, k0_init, d_init, target_N4, seeds, eps_vol, K4_init, cold, dev_mode, do_center=True)
     for mi in range(M):
         lib.cdt_set_params(ms[mi], k0_init, K4_cur, d_init, eps_vol, target_N4, 0, 0.0, min_N4, max_N4)
         lib.cdt_set_lam_r1(ms[mi], lams[mi])
@@ -831,7 +958,7 @@ def run_living_3arm_hremd_ensemble(
         ((swap_seed * 2862933555777941757 + 3037000493) & 0xFFFFFFFFFFFFFFFF) | 1,
     )
     wid = (ctypes.c_int * M)(*range(M))
-    vtop = (ctypes.c_int * M)(*[1 if i == M - 1 else 0 for i in range(M)])
+    wstate = (ctypes.c_int * M)(*[1 if i == 0 else 0 for i in range(M)])
     satt = (ctypes.c_int64 * (M - 1))(*([0] * (M - 1)))
     sacc = (ctypes.c_int64 * (M - 1))(*([0] * (M - 1)))
 
@@ -839,7 +966,6 @@ def run_living_3arm_hremd_ensemble(
     k0_cur, d_cur = k0_init, d_init
     hit_clamp = False
 
-    # Record initial extreme phase diagnostics before evolution
     lib.cdt_get_stats(ptr_arr[0], st_p, sv3_p, None, None)
     lib.cdt_get_living_census(ptr_arr[0], cen_p)
     init_diag = {
@@ -883,32 +1009,28 @@ def run_living_3arm_hremd_ensemble(
         for mi in range(M):
             lib.cdt_set_params(ptr_arr[mi], k0_cur, K4_cur, d_cur, eps_vol, target_N4, 0, 0.0, min_N4, max_N4)
 
-    # Phase 1: Adiabatic coupled Living + H-REMD relaxation from pure Phase B / Phase A extreme!
+    # Phase 1: Adiabatic coupled Living + H-REMD adaptation (identical length across all 3 arms!)
     for _ in range(ad_ep):
-        lib.cdt_hremd_run_block(ptr_arr, lam_arr, M, ad_cyc, spc, 1, swap_rng, wid, vtop, satt, sacc)
+        lib.cdt_hremd_run_block(ptr_arr, lam_arr, M, ad_cyc, spc, 1, swap_rng, wid, wstate, satt, sacc)
         _apply_living_epoch_step(eta_val=1.75, k4_gain=0.55)
 
-    # Reset swap/RT counters for Phase 2 production audit
+    # Reset swap counters & 3-state full-return FSM at Phase 2 entry (P1.1 fix!)
     for i in range(M - 1):
         satt[i] = 0
         sacc[i] = 0
     for i in range(M):
         wid[i] = i
-        vtop[i] = 1 if i == M - 1 else 0
+        wstate[i] = 1 if i == 0 else 0
 
-    # Phase 2: Relaxation-Gated Production (couplings remain alive under Living/c=1; stops only when
-    # unbiased slot-0 geometry + RT settle cleanly, or hits generous prod_max ceiling!)
+    # Phase 2: Fixed-Budget Observation Window (100% identical across Living, c=1, and Frozen!)
+    # Record each epoch's geometry paired with the EXACT (k0, D, K4) that generated it BEFORE updating (P1.3 fix!).
     rt_prod = 0
     prod_profs: List[np.ndarray] = []
-    prod_k0, prod_d, prod_KSL, prod_KTL, prod_csl, prod_ctl = [], [], [], [], [], []
-    prod_r1, prod_r32, prod_omax, prod_n0n4, prod_vmax, prod_n4, prod_n41, prod_n32, prod_n0 = [], [], [], [], [], [], [], [], []
-    relaxed_ok = False
-    prod_run = 0
+    prod_k0, prod_d, prod_KSL, prod_KTL, prod_K4, prod_csl, prod_ctl = [], [], [], [], [], [], []
+    prod_r1, prod_r32, prod_omax, prod_n0n4, prod_prt, prod_vmax, prod_n4, prod_n41, prod_n32, prod_n0 = [], [], [], [], [], [], [], [], [], []
 
-    for pe in range(prod_max):
-        rt_prod += int(lib.cdt_hremd_run_block(ptr_arr, lam_arr, M, prod_cyc, spc, 1, swap_rng, wid, vtop, satt, sacc))
-        prod_run = pe + 1
-        _apply_living_epoch_step(eta_val=1.15, k4_gain=0.35)
+    for _ in range(prod_ep):
+        rt_prod += int(lib.cdt_hremd_run_block(ptr_arr, lam_arr, M, prod_cyc, spc, 1, swap_rng, wid, wstate, satt, sacc))
         lib.cdt_get_stats(ptr_arr[0], st_p, sv3_p, None, None)
         lib.cdt_get_living_census(ptr_arr[0], cen_p)
         prod_profs.append(sv3_buf.copy())
@@ -916,30 +1038,30 @@ def run_living_3arm_hremd_ensemble(
         prod_d.append(d_cur)
         prod_KSL.append(K_SL)
         prod_KTL.append(K_TL)
+        prod_K4.append(K4_cur)
         prod_csl.append(float(cen_buf[20]))
         prod_ctl.append(float(cen_buf[23]))
         prod_r1.append(float(lib.cdt_get_r1_exact(ptr_arr[0])) / max(float(st_buf[4]) / 2.0, 1.0))
         prod_r32.append(float(st_buf[5]) / max(float(st_buf[4]), 1.0))
         prod_omax.append(float(st_buf[12]))
         prod_n0n4.append(float(st_buf[0]) / max(float(st_buf[6]), 1.0))
+        prod_prt.append(_compute_pr_t(sv3_buf))
         prod_vmax.append(float(st_buf[9]))
         prod_n4.append(float(st_buf[6]))
         prod_n41.append(float(st_buf[4]))
         prod_n32.append(float(st_buf[5]))
         prod_n0.append(float(st_buf[0]))
+        _apply_living_epoch_step(eta_val=1.15, k4_gain=0.35)
 
-        if prod_run >= prod_min and ((prod_run - prod_min) % 4 == 0 or prod_run == prod_max):
-            # Evaluate stationarity on the last 24 (or all available) production blocks
-            win = max(8, (2 * prod_run) // 3)
-            r1_w = np.array(prod_r1[-win:], dtype=np.float64)
-            r32_w = np.array(prod_r32[-win:], dtype=np.float64)
-            h = len(r1_w) // 2
-            dr1 = abs(float(np.mean(r1_w[h:])) - float(np.mean(r1_w[:h])))
-            dr32 = abs(float(np.mean(r32_w[h:])) - float(np.mean(r32_w[:h])))
-            rt_req = 1 if dev_mode else 3
-            if arm == "frozen_null" or (rt_prod >= rt_req and dr1 < 0.06 and dr32 < 0.015):
-                relaxed_ok = True
-                break
+    cut = prod_ep // 3
+    r1_w = np.array(prod_r1[cut:], dtype=np.float64)
+    r32_w = np.array(prod_r32[cut:], dtype=np.float64)
+    h_w = max(1, len(r1_w) // 2)
+    dr1_tail = abs(float(np.mean(r1_w[h_w:])) - float(np.mean(r1_w[:h_w])))
+    dr32_tail = abs(float(np.mean(r32_w[h_w:])) - float(np.mean(r32_w[:h_w])))
+    rt_req = 1 if dev_mode else 3
+    # Identical measured stationarity criterion for ALL arms (NO automatic credit for Frozen! P1.2 fix!)
+    relaxed_ok = bool(rt_prod >= rt_req and dr1_tail < 0.06 and dr32_tail < 0.015)
 
     # Export dual on unbiased slot 0 for geodesic dH
     lib.cdt_get_stats(ptr_arr[0], st_p, sv3_p, None, None)
@@ -957,13 +1079,13 @@ def run_living_3arm_hremd_ensemble(
     dH_geo = float(m078.compute_dH_geo(lib, nbr5, t_simp, sv3_buf, seed=seeds[0] + 47))
 
     all_mod50 = True
+    max_sync_err = 0.0
     for mi in range(M):
         all_mod50 = all_mod50 and (int(lib.cdt_verify_mod50(ptr_arr[mi])) == 0)
+        max_sync_err = max(max_sync_err, float(lib.cdt_r1_sync_err(ptr_arr[mi])))
         lib.cdt_destroy(ptr_arr[mi])
     assert all_mod50, "mod50 check failed in 3-arm run!"
 
-    # Measure final relaxed window (last 2/3 of Phase 2 production)
-    cut = prod_run // 3
     profs_tail = prod_profs[cut:]
     al = m078.com_align_profiles(np.array(profs_tail, dtype=np.int32))
     n4_m = float(np.mean(prod_n4[cut:]))
@@ -974,19 +1096,29 @@ def run_living_3arm_hremd_ensemble(
     omax_m = float(np.mean(prod_omax[cut:]))
     phase = m078.classify_cdt_phase(c3["R2"], omax_m, r32_m, float(np.mean(prod_n0n4[cut:])), float(np.mean(prod_vmax[cut:])))
     acc_rates = [round(float(sacc[i]) / max(float(satt[i]), 1.0), 3) for i in range(M - 1)]
+    k4_tail = prod_K4[cut:]
+    sampling_regime = "adaptive_k4_frozen_couplings" if arm == "frozen_null" else "adaptive_nonstationary_living_trajectory"
 
     return {
         "arm": arm, "init_id": init_cfg["init_id"], "T": T, "target_N4": target_N4, "M": M,
+        "sampling_regime": sampling_regime,
         "kappa0_init": k0_init, "delta_init": d_init, "init_diagnostics": init_diag,
         "kappa0_tail_mean": float(np.mean(prod_k0[cut:])), "kappa0_tail_sd": float(np.std(prod_k0[cut:])),
         "delta_tail_mean": float(np.mean(prod_d[cut:])), "delta_tail_sd": float(np.std(prod_d[cut:])),
         "kappa0_final": float(k0_cur), "delta_final": float(d_cur),
         "K_SL_tail_mean": float(np.mean(prod_KSL[cut:])), "K_TL_tail_mean": float(np.mean(prod_KTL[cut:])),
         "c_sl_tail_mean": float(np.mean(prod_csl[cut:])), "c_tl_tail_mean": float(np.mean(prod_ctl[cut:])),
-        "K4_crit": float(K4_cur), "mu_vol": float(2.0 * eps_vol * (n4_m - target_N4)),
-        "prod_epochs_run": prod_run, "relaxed_ok": bool(relaxed_ok), "round_trips": int(rt_prod),
+        "K4_crit": float(np.mean(k4_tail)), "K4_prod_min": float(min(prod_K4)), "K4_prod_max": float(max(prod_K4)),
+        "K4_tail_span": float(max(k4_tail) - min(k4_tail)),
+        "mu_vol": float(2.0 * eps_vol * (n4_m - target_N4)),
+        "ad_epochs_run": ad_ep, "prod_epochs_run": prod_ep, "prod_samples": len(profs_tail),
+        "total_moves_after_growth": int(M * (ad_ep * ad_cyc + prod_ep * prod_cyc) * spc),
+        "relaxed_ok": bool(relaxed_ok), "round_trips": int(rt_prod),
+        "R1_tail_split_diff": dr1_tail, "r32_tail_split_diff": dr32_tail,
         "swap_acc_rates": acc_rates, "min_swap_acc": float(min(acc_rates)) if acc_rates else 0.0,
-        "N4_mean": n4_m, "r32_mean": r32_m, "Omax_mean": omax_m, "R1_mean": float(np.mean(prod_r1[cut:])),
+        "max_r1_sync_err_end": max_sync_err,
+        "N4_mean": n4_m, "r32_mean": r32_m, "Omax_mean": omax_m,
+        "PR_t_mean": float(np.mean(prod_prt[cut:])), "R1_mean": float(np.mean(prod_r1[cut:])),
         "cos3_fit": c3, "stalk_over_A": float(c3["v_stalk"] / max(c3["A"], 1.0)),
         "phase": phase, "dH_geo": dH_geo,
         "a_lPl_2d": float(ms["method_A"]["a_lPl_2d"]),
@@ -996,17 +1128,18 @@ def run_living_3arm_hremd_ensemble(
         "k0_trace_sub": [round(float(x), 4) for x in k0_trace[::max(1, len(k0_trace) // 16)]],
         "delta_trace_sub": [round(float(x), 4) for x in d_trace[::max(1, len(d_trace) // 16)]],
         "c_sl_trace_sub": [round(float(x), 4) for x in csl_trace[::max(1, len(csl_trace) // 16)]],
-        # Keep raw tail arrays strictly for pooling (stripped before JSON serialization)
-        "profs": profs_tail, "omax_s": prod_omax[cut:], "r32_s": prod_r32[cut:],
-        "n0n4_s": prod_n0n4[cut:], "prt_s": [0.0] * len(profs_tail), "vmax_s": prod_vmax[cut:],
+        # Retain complete tail geometry & series arrays directly for receipt-only reconstruction (P2.5)
+        "profs": [p.tolist() for p in profs_tail], "omax_s": prod_omax[cut:], "r32_s": prod_r32[cut:],
+        "n0n4_s": prod_n0n4[cut:], "prt_s": prod_prt[cut:], "vmax_s": prod_vmax[cut:],
+        "r1_s": prod_r1[cut:], "k4_s": k4_tail,
         "n4_s": prod_n4[cut:], "n41_s": prod_n41[cut:], "n32_s": prod_n32[cut:], "n0_s": prod_n0[cut:],
         "elapsed_s": round(time.time() - t0, 2),
     }
 
 
-def pool_hremd_replicas(reps: List[Dict[str, Any]], pt_id: str, tier: str) -> Dict[str, Any]:
+def pool_hremd_replicas(reps: List[Dict[str, Any]], pt_id: str, tier: str, dev_mode: bool = False) -> Dict[str, Any]:
     """Pool independent H-REMD ensembles with strict complete-replica jackknife enforcement
-    (Module 117 R2 P1.1 discipline: ALL n_rep finite LOO omissions required when n_rep >= 3)."""
+    (Module 117 R2 P1.1 discipline), true ensemble-mean couplings (P2.2), and global relaxation check (P1.3)."""
     reps_for_m078 = []
     for idx, r in enumerate(reps):
         reps_for_m078.append({
@@ -1022,26 +1155,39 @@ def pool_hremd_replicas(reps: List[Dict[str, Any]], pt_id: str, tier: str) -> Di
         })
     pooled = m117.pool_and_diagnose_point(reps_for_m078)
     pooled["target_N4"] = float(reps[0]["target_N4"])
-    # Add H-REMD & start-memory diagnostics
+    # True ensemble-mean couplings (fixes m078 inheriting replica-0 couplings on Living pools, P2.2!)
+    pooled["kappa0"] = float(np.mean([r.get("kappa0", r.get("kappa0_tail_mean", 0.0)) for r in reps]))
+    pooled["delta"] = float(np.mean([r.get("delta", r.get("delta_tail_mean", 0.0)) for r in reps]))
+    pooled["sampling_regime"] = str(reps[0].get("sampling_regime", "unknown"))
     pooled["round_trips_per_rep"] = [int(r["round_trips"]) for r in reps]
     pooled["min_swap_acc_per_rep"] = [float(r["min_swap_acc"]) for r in reps]
     pooled["relaxed_ok_per_rep"] = [bool(r["relaxed_ok"]) for r in reps]
     pooled["R1_per_rep"] = [float(r.get("R1_prod_mean", r.get("R1_mean", 0.0))) for r in reps]
     pooled["r32_per_rep"] = [float(r["r32_mean"]) for r in reps]
     pooled["start_tags"] = [r.get("init_id", "cold" if r.get("cold") else "warm") for r in reps]
-    # Compute Warm-vs-Cold (or PhaseB-vs-PhaseA) start discrepancy directly
     if len(reps) >= 2:
         g0_idx = [i for i, tag in enumerate(pooled["start_tags"]) if tag in ("warm", "InitA_PhaseA_Warm")]
         g1_idx = [i for i, tag in enumerate(pooled["start_tags"]) if tag in ("cold", "InitB_PhaseB")]
         if g0_idx and g1_idx:
             pooled["two_start_R1_gap"] = float(abs(np.mean([pooled["R1_per_rep"][i] for i in g0_idx]) - np.mean([pooled["R1_per_rep"][i] for i in g1_idx])))
             pooled["two_start_r32_gap"] = float(abs(np.mean([pooled["r32_per_rep"][i] for i in g0_idx]) - np.mean([pooled["r32_per_rep"][i] for i in g1_idx])))
+    rt_req = 1 if dev_mode else 3
+    r1_gap = float(pooled.get("two_start_R1_gap", float("nan")))
+    pooled["local_r32_equilibration_ok"] = bool(pooled.get("equilibration_ok", False))
+    pooled["global_relaxation_ok"] = bool(
+        all(pooled["relaxed_ok_per_rep"])
+        and min(pooled["round_trips_per_rep"]) >= rt_req
+        and math.isfinite(r1_gap) and r1_gap < 0.14
+        and pooled["local_r32_equilibration_ok"]
+    )
+    # Retain raw replica geometry profiles for receipt-only reconstruction (P2.5)
+    pooled["replica_raw_profs"] = [r["profs"] for r in reps]
     return pooled
 
 
-def strip_raw_series(r: Dict[str, Any]) -> Dict[str, Any]:
-    drop = {"profs", "omax_s", "r32_s", "n0n4_s", "prt_s", "vmax_s", "n4_s", "n41_s", "n32_s", "n0_s"}
-    return {k: v for k, v in r.items() if k not in drop}
+def keep_receipt_record(r: Dict[str, Any]) -> Dict[str, Any]:
+    """Keep full receipt record (including raw geometry & series arrays for standalone auditability, P2.5)."""
+    return dict(r)
 
 
 def adjudicate(data: Dict[str, Any]) -> Dict[str, Any]:
@@ -1063,9 +1209,12 @@ def adjudicate(data: Dict[str, Any]) -> Dict[str, Any]:
     p1_s0_warm_cds = False
     all_mod50 = True
     max_rel_n4_err = 0.0
+    all_3arm_budgets_equal = True
+    all_p1_k4_shared = True
 
     for key, rec in p1["runs"].items():
         all_mod50 = all_mod50 and bool(rec["mod50_ok"])
+        all_p1_k4_shared = all_p1_k4_shared and bool(rec.get("K4_shared_fixed", False))
         if rec["eps_coeff"] >= 0.50:
             max_rel_n4_err = max(max_rel_n4_err, abs(rec["N4_mean"] - rec["target_N4"]) / rec["target_N4"])
 
@@ -1100,6 +1249,7 @@ def adjudicate(data: Dict[str, Any]) -> Dict[str, Any]:
     sw, sc = p1["runs"]["S0_SOFT_WARM"], p1["runs"]["S0_SOFT_COLD"]
     p1_summary["S0_OVER_SOFT_CONTROL"] = {
         "soft_warm_R1": sw["R1_prod_mean"], "soft_cold_R1": sc["R1_prod_mean"],
+        "soft_8chain_warm_R1": sw["all_chains_R1_mean"], "soft_8chain_cold_R1": sc["all_chains_R1_mean"],
         "soft_warm_R2": sw["cos3_fit"]["R2"], "soft_cold_R2": sc["cos3_fit"]["R2"],
         "soft_abs_R1_gap": abs(sw["R1_prod_mean"] - sc["R1_prod_mean"]),
         "soft_8chain_abs_R1_gap": abs(sw["all_chains_R1_mean"] - sc["all_chains_R1_mean"]),
@@ -1126,6 +1276,11 @@ def adjudicate(data: Dict[str, Any]) -> Dict[str, Any]:
             all_mod50 = all_mod50 and bool(r["mod50_ok"])
             all_noclamp = all_noclamp and (not bool(r["hit_clamp"]))
             max_rel_n4_err = max(max_rel_n4_err, abs(r["N4_mean"] - r["target_N4"]) / r["target_N4"])
+        # Verify 100% identical move & sample budgets across Living, Uncoupled c=1, and Frozen (P1.2!)
+        move_set = {int(r["total_moves_after_growth"]) for r in l_runs + c1_runs + f_runs}
+        samp_set = {int(r["prod_samples"]) for r in l_runs + c1_runs + f_runs}
+        if len(move_set) != 1 or len(samp_set) != 1:
+            all_3arm_budgets_equal = False
         for r in f_runs:
             max_frozen_dev = max(
                 max_frozen_dev,
@@ -1188,7 +1343,7 @@ def adjudicate(data: Dict[str, Any]) -> Dict[str, Any]:
             "frozen_PhaseB_r32": r32_fB, "frozen_PhaseB_Omax": omax_fB, "frozen_PhaseA_r32": r32_fA,
             "pooled_living_phase": pooled_liv["phase"], "pooled_living_R2": float(pooled_liv["cos3_fit"]["R2"]),
             "pooled_living_stalk_over_A": float(pooled_liv["stalk_over_A"]),
-            "pooled_living_dH_geo": float(pooled_liv["dH_geo"]),
+            "pooled_living_dH_geo": _f(pooled_liv["dH_geo"]),
             "pooled_living_min_RT": min(pooled_liv["round_trips_per_rep"]),
         }
 
@@ -1207,26 +1362,26 @@ def adjudicate(data: Dict[str, Any]) -> Dict[str, Any]:
             mA = rec["minisuperspace"]["method_A"]
             jk = rec["full_replica_jk"]
             n_rep = int(rec["n_replicas"])
-            a2_val = float(mA["a_lPl_2d"])
-            a2d_val = float(mA["a_lPl_2d_debiased"])
+            a2_val = _f(mA["a_lPl_2d"])
+            a2d_val = _f(mA["a_lPl_2d_debiased"])
             loo_raw = jk.get("loo_a_lPl_2d_vals", [])
             jk_ok = bool((len(loo_raw) == n_rep if n_rep >= 3 else True) and math.isfinite(a2_val))
             loo_deb = jk.get("loo_a_lPl_2d_debiased_vals")
             jk_deb_ok = bool((len(loo_deb) == n_rep if (n_rep >= 3 and loo_deb is not None) else jk_ok) and math.isfinite(a2d_val))
             jk_ok_vec.append(jk_ok)
             a2s.append(a2_val)
-            a2_ses.append(float(jk["a_lPl_2d_se_conservative"]) if jk_ok else float("nan"))
+            a2_ses.append(_f(jk["a_lPl_2d_se_conservative"]) if jk_ok else float("nan"))
             a2d_s.append(a2d_val)
-            a2d_ses.append(float(jk["a_lPl_2d_debiased_se_conservative"]) if jk_deb_ok else float("nan"))
-            R2s.append(float(rec["cos3_fit"]["R2"]))
-            ws.append(float(rec["cos3_fit"]["w"]))
-            As.append(float(rec["cos3_fit"]["A"]))
-            vss.append(float(rec["cos3_fit"]["v_stalk"]))
-            soAs.append(float(rec["stalk_over_A"]))
-            dHs.append(float(rec["dH_geo"]))
+            a2d_ses.append(_f(jk["a_lPl_2d_debiased_se_conservative"]) if jk_deb_ok else float("nan"))
+            R2s.append(_f(rec["cos3_fit"]["R2"]))
+            ws.append(_f(rec["cos3_fit"]["w"]))
+            As.append(_f(rec["cos3_fit"]["A"]))
+            vss.append(_f(rec["cos3_fit"]["v_stalk"]))
+            soAs.append(_f(rec["stalk_over_A"]))
+            dHs.append(_f(rec["dH_geo"]))
             phases.append(str(rec["phase"]))
-            r1_gaps.append(float(rec.get("two_start_R1_gap", float("nan"))))
-            r32_gaps.append(float(rec.get("two_start_r32_gap", float("nan"))))
+            r1_gaps.append(_f(rec.get("two_start_R1_gap")))
+            r32_gaps.append(_f(rec.get("two_start_r32_gap")))
             min_rts.append(min(rec["round_trips_per_rep"]))
 
         fit_raw = m117.fit_fss_curve(N4s, a2s, a2_ses, base_N4)
@@ -1237,18 +1392,26 @@ def adjudicate(data: Dict[str, Any]) -> Dict[str, Any]:
         gam_A = float(np.polyfit(logN, np.log(np.maximum(As, 1e-6)), 1)[0])
         top = series_by_tier[top_tier]
         vd_top = top["r32_variance_decomposition"]
-        max_lag1_top = float(max(d["r32_lag1_autocorr"] for d in top["replica_diagnostics"]))
-        cond1 = (top["phase"] == "PHASE_C_DS" and float(top["cos3_fit"]["R2"]) >= 0.85)
+        max_lag1_top = float(max(_f(d["r32_lag1_autocorr"]) for d in top["replica_diagnostics"]))
+        rt_req = 1 if dev_mode else 3
+        top_r1_gap = _f(top.get("two_start_R1_gap"))
+        global_rel_top = bool(
+            all(top.get("relaxed_ok_per_rep", [False]))
+            and min(top["round_trips_per_rep"]) >= rt_req
+            and math.isfinite(top_r1_gap) and top_r1_gap < 0.14
+        )
+        cond1 = (top["phase"] == "PHASE_C_DS" and _f(top["cos3_fit"]["R2"]) >= 0.85)
         cond2 = (
             fit_raw.get("ok", False)
-            and math.isfinite(fit_raw.get("pow_alpha_FSS", float("nan")))
-            and fit_raw["pow_alpha_FSS"] > 0.05
-            and math.isfinite(fit_raw.get("delta_AIC_pow_minus_const", float("nan")))
-            and fit_raw["delta_AIC_pow_minus_const"] < -2.0
+            and math.isfinite(_f(fit_raw.get("pow_alpha_FSS")))
+            and _f(fit_raw["pow_alpha_FSS"]) > 0.05
+            and math.isfinite(_f(fit_raw.get("delta_AIC_pow_minus_const")))
+            and _f(fit_raw["delta_AIC_pow_minus_const"]) < -2.0
         )
-        cond3 = (fit_raw.get("ok", False) and math.isfinite(fit_raw.get("chi2_pow_per_df", float("nan"))) and fit_raw["chi2_pow_per_df"] < 4.0)
-        cond4 = (vd_top["between_replica_chi_frac"] < 0.50)
-        cond5 = (vd_top["max_abs_replica_r32_drift"] < 0.025)
+        cond3 = (fit_raw.get("ok", False) and math.isfinite(_f(fit_raw.get("chi2_pow_per_df"))) and _f(fit_raw["chi2_pow_per_df"]) < 4.0)
+        cond4 = (_f(vd_top["between_replica_chi_frac"]) < 0.50)
+        cond5 = (_f(vd_top["max_abs_replica_r32_drift"]) < 0.025)
+        cond6_global = global_rel_top
         return {
             "label": label, "N4_vec": N4s, "T_vec": Ts, "T_over_N4_quarter_vec": trs,
             "phases": phases, "R2_cos3_vec": R2s, "w_vec": ws, "A_vec": As, "v_stalk_vec": vss,
@@ -1256,9 +1419,10 @@ def adjudicate(data: Dict[str, Any]) -> Dict[str, Any]:
             "a_lPl_2d_vec": a2s, "a_lPl_2d_se_vec": a2_ses, "jk_complete_vec": jk_ok_vec,
             "a_lPl_2d_debiased_vec": a2d_s, "a_lPl_2d_debiased_se_vec": a2d_ses,
             "two_start_R1_gap_vec": r1_gaps, "two_start_r32_gap_vec": r32_gaps, "min_RT_vec": min_rts,
-            "between_replica_chi_frac_top": float(vd_top["between_replica_chi_frac"]),
-            "max_abs_drift_top": float(vd_top["max_abs_replica_r32_drift"]),
+            "between_replica_chi_frac_top": _f(vd_top["between_replica_chi_frac"]),
+            "max_abs_drift_top": _f(vd_top["max_abs_replica_r32_drift"]),
             "max_lag1_autocorr_top": max_lag1_top,
+            "global_relaxation_ok_top": global_rel_top,
             "fss_fit_raw": fit_raw, "fss_fit_debiased": fit_deb,
             "strict_5cond_top": {
                 "cond1_phase_cds_R2_ge_085": cond1,
@@ -1266,7 +1430,8 @@ def adjudicate(data: Dict[str, Any]) -> Dict[str, Any]:
                 "cond3_chi2_pow_per_df_lt_4": cond3,
                 "cond4_between_rep_chi_frac_lt_050": cond4,
                 "cond5_max_rep_r32_drift_lt_0025": cond5,
-                "qualifies_2nd_order": bool(cond1 and cond2 and cond3 and cond4 and cond5),
+                "cond6_global_relaxation_full_return_and_low_R1_gap": cond6_global,
+                "qualifies_2nd_order": bool(cond1 and cond2 and cond3 and cond4 and cond5 and cond6_global),
             },
         }
 
@@ -1274,9 +1439,10 @@ def adjudicate(data: Dict[str, Any]) -> Dict[str, Any]:
     fss_s0 = _analyze_series({tn: p3["static_by_tier"][tn]["S0_K22_D60"] for tn in tier_names}, "Deep C_dS (2.20, 0.60)")
     fss_s2 = _analyze_series({tn: p3["static_by_tier"][tn]["S2_P2_372_18"] for tn in tier_names}, "Route-2 (3.72, 0.18)")
 
-    # Honest zero-prejudgment classification of Living relaxed scaling!
+    # Honest zero-prejudgment classification requiring explicit GLOBAL relaxation evidence (P1.3 fix!)
     liv_equil_clean = bool(
         liv_all_converged_couplings and liv_all_converged_geom and liv_all_pooled_cds
+        and fss_liv["global_relaxation_ok_top"]
         and sum(fss_liv["jk_complete_vec"]) >= 3
         and fss_liv["fss_fit_raw"].get("ok", False)
     )
@@ -1290,18 +1456,26 @@ def adjudicate(data: Dict[str, Any]) -> Dict[str, Any]:
     static_contracting = [pid for pid, rec in [("S0_K22_D60", fss_s0), ("S2_P2_372_18", fss_s2)] if rec["strict_5cond_top"]["qualifies_2nd_order"]]
     if static_contracting:
         static_3c2_verdict = f"SECOND_ORDER_UV_CONTRACTION_SUPPORTED_TO_{top_tier.upper()}"
-    elif fss_s2["strict_5cond_top"]["cond1_phase_cds_R2_ge_085"] and fss_s2["strict_5cond_top"]["cond4_between_rep_chi_frac_lt_050"] and fss_s2["strict_5cond_top"]["cond5_max_rep_r32_drift_lt_0025"]:
+    elif (
+        fss_s2["strict_5cond_top"]["cond1_phase_cds_R2_ge_085"]
+        and fss_s2["strict_5cond_top"]["cond4_between_rep_chi_frac_lt_050"]
+        and fss_s2["strict_5cond_top"]["cond5_max_rep_r32_drift_lt_0025"]
+        and fss_s2["strict_5cond_top"]["cond6_global_relaxation_full_return_and_low_R1_gap"]
+    ):
         static_3c2_verdict = f"RELAXED_FINITE_PLANCK_FLOOR_TO_{top_tier.upper()}"
     else:
         static_3c2_verdict = "EQUILIBRATION_OR_PHASE_LIMITED_TARGET_3C2_OPEN"
 
     def _stalk_and_4d_ok(fs: Dict[str, Any]) -> bool:
+        dHw = _f(fs["dH_from_width_fit"])
+        gamA = _f(fs["gamma_A_peak_fit"])
+        dHg = _f(fs["dH_geo_vec"][-1])
         return bool(
-            fs["R2_cos3_vec"][-1] >= 0.85
-            and math.isfinite(fs["dH_from_width_fit"]) and 2.5 <= fs["dH_from_width_fit"] <= 5.5
-            and 0.50 <= fs["gamma_A_peak_fit"] <= 1.00
-            and 3.3 <= fs["dH_geo_vec"][-1] <= 4.7
-            and (fs["stalk_over_A_vec"][-1] < fs["stalk_over_A_vec"][0] or fs["stalk_over_A_vec"][-1] < 0.25)
+            _f(fs["R2_cos3_vec"][-1]) >= 0.85
+            and math.isfinite(dHw) and 2.5 <= dHw <= 5.5
+            and math.isfinite(gamA) and 0.50 <= gamA <= 1.00
+            and math.isfinite(dHg) and 3.3 <= dHg <= 4.7
+            and (_f(fs["stalk_over_A_vec"][-1]) < _f(fs["stalk_over_A_vec"][0]) or _f(fs["stalk_over_A_vec"][-1]) < 0.25)
         )
 
     gates = {
@@ -1312,6 +1486,7 @@ def adjudicate(data: Dict[str, Any]) -> Dict[str, Any]:
         "G2B_c99_st1_db_tilted_and_st2_pl": bool(data["engine_self_tests"]["passed"]),
         "G3_all_manifolds_mod50_and_canonical_centering": bool(
             all_mod50 and all_noclamp and max_frozen_dev < 1e-12 and max_rel_n4_err < 0.045
+            and all_3arm_budgets_equal and all_p1_k4_shared
         ),
         "H1_hremd_ergodic_roundtrips_and_hysteresis_collapse": bool(
             p1_hremd_rt_ok and p1_hremd_swap_ok and p1_hremd_hyst_ok and p1_s0_warm_cds
@@ -1340,6 +1515,8 @@ def adjudicate(data: Dict[str, Any]) -> Dict[str, Any]:
         "diagnostics": {
             "all_mod50": all_mod50,
             "all_noclamp": all_noclamp,
+            "all_3arm_budgets_equal": all_3arm_budgets_equal,
+            "all_p1_k4_shared": all_p1_k4_shared,
             "max_frozen_dev": max_frozen_dev,
             "max_rel_n4_err": max_rel_n4_err,
             "d_init_BA": d_init_BA,
@@ -1380,18 +1557,30 @@ def make_figure(data: Dict[str, Any]) -> None:
     ]
     x = np.arange(len(cats))
     wb = 0.35
-    ax.bar(x - wb / 2, w_vals, width=wb, color="#E67E22", edgecolor="#222222", label="Warm Flat Start (zero seed)")
-    ax.bar(x + wb / 2, c_vals, width=wb, color="#2E86C1", edgecolor="#222222", label="Cold Shaped Start")
+    ax.bar(x - wb / 2, w_vals, width=wb, color="#E67E22", edgecolor="#222222", label="Warm Flat Start (slot 0)")
+    ax.bar(x + wb / 2, c_vals, width=wb, color="#2E86C1", edgecolor="#222222", label="Cold Shaped Start (slot 0)")
+    # Overlay 8-chain means for non-swapping local/over-soft controls (P2.6!)
+    local_idx = [0, 1, 3]
+    w8_vals = [
+        p1s["S0_OVER_SOFT_CONTROL"]["soft_warm_R1"] if "soft_8chain_warm_R1" not in p1s["S0_OVER_SOFT_CONTROL"] else p1s["S0_OVER_SOFT_CONTROL"]["soft_8chain_warm_R1"],
+        p1s["S0"]["local_8chain_warm_R1"], p1s["LIV"]["local_8chain_warm_R1"],
+    ]
+    c8_vals = [
+        p1s["S0_OVER_SOFT_CONTROL"]["soft_cold_R1"] if "soft_8chain_cold_R1" not in p1s["S0_OVER_SOFT_CONTROL"] else p1s["S0_OVER_SOFT_CONTROL"]["soft_8chain_cold_R1"],
+        p1s["S0"]["local_8chain_cold_R1"], p1s["LIV"]["local_8chain_cold_R1"],
+    ]
+    ax.scatter([i - wb / 2 for i in local_idx], w8_vals, marker="D", s=34, color="#A04000", edgecolors="white", lw=0.7, zorder=6, label="8-chain mean (Warm / Cold)")
+    ax.scatter([i + wb / 2 for i in local_idx], c8_vals, marker="D", s=34, color="#154360", edgecolors="white", lw=0.7, zorder=6)
     for i in range(len(cats)):
-        ax.text(i - wb / 2, w_vals[i] + 0.015, f"{w_vals[i]:.2f}", ha="center", va="bottom", fontsize=7.0, fontweight="bold")
-        ax.text(i + wb / 2, c_vals[i] + 0.015, f"{c_vals[i]:.2f}", ha="center", va="bottom", fontsize=7.0, fontweight="bold")
+        ax.text(i - wb / 2, max(w_vals[i], w8_vals[local_idx.index(i)] if i in local_idx else 0.0) + 0.018, f"{w_vals[i]:.2f}", ha="center", va="bottom", fontsize=7.0, fontweight="bold")
+        ax.text(i + wb / 2, max(c_vals[i], c8_vals[local_idx.index(i)] if i in local_idx else 0.0) + 0.018, f"{c_vals[i]:.2f}", ha="center", va="bottom", fontsize=7.0, fontweight="bold")
     ax.set_xticks(x); ax.set_xticklabels(cats, fontsize=7.5)
-    ax.set_ylim(0.0, max(max(w_vals), max(c_vals)) + 0.18)
+    ax.set_ylim(0.0, max(max(w_vals), max(c_vals), max(w8_vals), max(c8_vals)) + 0.20)
     ax.set_ylabel(r"Unbiased $\lambda=0$ Dipole Order Parameter $R_1$")
     p1_tier = data["part1_hysteresis_8k"]["tier"]
     p1_T = data["part1_hysteresis_8k"]["T"]
-    ax.set_title(rf"A. Zero-Hysteresis Audit ({p1_tier}, $T={p1_T}$): Canonical H-REMD vs. Controls", fontweight="bold")
-    ax.legend(loc="upper left", fontsize=7.2, frameon=True, facecolor="white")
+    ax.set_title(rf"A. Shared-$K_4$ Hysteresis Audit ({p1_tier}, $T={p1_T}$): H-REMD vs. Controls", fontweight="bold")
+    ax.legend(loc="upper left", fontsize=6.7, frameon=True, facecolor="white")
     ax.grid(axis="y", alpha=0.25)
 
     # Panel B: Part 2 3-Arm Causal Phase-Plane Equilibration (Phase B & Phase A -> Living vs c=1 vs Frozen)
@@ -1414,10 +1603,10 @@ def make_figure(data: Dict[str, Any]) -> None:
     ax.scatter([pt_top["k0_liv_mean"]], [pt_top["delta_liv_mean"]], s=110, color="#8E44AD", edgecolors="black", zorder=6)
     ax.scatter([pt_top["k0_c1_mean"]], [pt_top["delta_c1_mean"]], s=110, color="#27AE60", edgecolors="black", zorder=6)
     ax.annotate("Phase B start\n(1.80, -0.20)", xy=(1.80, -0.20), xytext=(1.95, 0.10), fontsize=7.0, arrowprops=dict(arrowstyle="->", lw=0.8))
-    ax.annotate("Phase A start\n(5.00, +0.20)", xy=(5.00, 0.20), xytext=(4.05, -0.05), fontsize=7.0, arrowprops=dict(arrowstyle="->", lw=0.8))
+    ax.annotate("Phase A start\n(5.00, +0.20)", xy=(5.00, 0.20), xytext=(4.15, -0.14), fontsize=7.0, arrowprops=dict(arrowstyle="->", lw=0.8))
     ax.set_xlabel(r"Bare Gravitational Coupling $\kappa_0$")
     ax.set_ylabel(r"Bare Anisotropy Coupling $\Delta$")
-    ax.set_title(rf"B. 3-Arm Causal Phase Rescue ({top_tn}): Living $c(G)$ vs. $c\equiv 1$ vs. Frozen", fontweight="bold")
+    ax.set_title(rf"B. 3-Arm Causal Coupling Flow ({top_tn}): Living $c(G)$ vs. $c\equiv 1$ vs. Frozen", fontweight="bold")
     ax.legend(loc="upper left", fontsize=6.9, frameon=True, facecolor="white")
     ax.grid(True, alpha=0.25)
 
@@ -1432,12 +1621,12 @@ def make_figure(data: Dict[str, Any]) -> None:
         fp = fss[key]
         N4s = np.array(fp["N4_vec"], dtype=np.float64) / 1000.0
         ax.plot(N4s, fp["stalk_over_A_vec"], fmt, color=col, lw=1.8, ms=5.5,
-                label=rf"{lbl} ($d_H^w$={fp['dH_from_width_fit']:.2f}, $d_H^g$={fp['dH_geo_vec'][-1]:.2f})")
-    ax.axhline(0.20, color="#555555", ls=":", lw=1.1, label="Minimal-stalk threshold (0.20)")
+                label=rf"{lbl} ($d_H^w$={_f(fp['dH_from_width_fit']):.2f}, $d_H^g$={_f(fp['dH_geo_vec'][-1]):.2f})")
+    ax.axhline(0.25, color="#555555", ls=":", lw=1.1, label="H3 stalk reference (0.25 or decreasing)")
     ax.set_xscale("log", base=2)
     ax.set_xlabel(r"Total 4-volume $N_4$ (thousands, $T / N_4^{1/4} \approx 4.35$)")
     ax.set_ylabel(r"Relative Stalk Volume $v_{\mathrm{stalk}} / A$")
-    ax.set_title(r"C. Canonical Stalk Condensation & 4D Hausdorff Scaling ($6\mathrm{k} \to 24\mathrm{k}$)", fontweight="bold")
+    ax.set_title(r"C. Canonical Stalk Ratio & 4D Hausdorff Diagnostics ($6\mathrm{k} \to 24\mathrm{k}$)", fontweight="bold")
     ax.legend(loc="best", fontsize=6.9, frameon=True, facecolor="white")
     ax.grid(True, alpha=0.25)
 
@@ -1447,13 +1636,13 @@ def make_figure(data: Dict[str, Any]) -> None:
     for key, col, fmt, lbl in styles_c:
         fp = fss[key]
         N4s = np.array(fp["N4_vec"], dtype=np.float64) / 1000.0
-        a2s = np.array(fp["a_lPl_2d_vec"], dtype=np.float64)
-        ses = np.array(fp["a_lPl_2d_se_vec"], dtype=np.float64)
+        a2s = np.array([_f(v) for v in fp["a_lPl_2d_vec"]], dtype=np.float64)
+        ses = np.array([_f(v) for v in fp["a_lPl_2d_se_vec"]], dtype=np.float64)
         jk_ok = np.array(fp["jk_complete_vec"], dtype=bool)
         ok_m = jk_ok & np.isfinite(a2s) & np.isfinite(ses)
         inc_m = (~jk_ok) & np.isfinite(a2s)
         fr = fp["fss_fit_raw"]
-        f_txt = f"α={fr.get('pow_alpha_FSS', float('nan')):.2f}, ΔAIC={fr.get('delta_AIC_pow_minus_const', float('nan')):.1f}" if fr.get("ok") else "n/a"
+        f_txt = f"α={_f(fr.get('pow_alpha_FSS')):.2f}, ΔAIC={_f(fr.get('delta_AIC_pow_minus_const')):.1f}" if fr.get("ok") else "n/a"
         ax.errorbar(N4s[ok_m], a2s[ok_m], yerr=ses[ok_m], fmt=fmt, color=col, lw=1.8, ms=5.5, capsize=3.5, label=f"{lbl} ({f_txt})")
         if np.any(inc_m):
             ax.plot(N4s[inc_m], a2s[inc_m], fmt[0], color=col, markerfacecolor="white", markeredgewidth=1.5, ms=6.0)
@@ -1463,8 +1652,8 @@ def make_figure(data: Dict[str, Any]) -> None:
     ymax = max(all_a_hi) * 1.25 if all_a_hi else 2.0
     ax.set_ylim(-0.35, max(1.8, ymax))
     ax.set_xlabel(r"Total 4-volume $N_4$ (thousands)")
-    ax.set_ylabel(r"Relaxed Effective Lattice Spacing $a / \ell_{\mathrm{Pl}}$ (complete LOO-JK SE)")
-    ax.set_title("D. Relaxed 4D Continuum-Limit vs. Finite Planck-Cutoff FSS", fontweight="bold")
+    ax.set_ylabel(r"Effective Lattice Spacing $a / \ell_{\mathrm{Pl}}$ (complete 4-rep LOO-JK SE)")
+    ax.set_title("D. 4D Effective Planck Spacing FSS (Global-Relaxation-Gated)", fontweight="bold")
     ax.legend(loc="upper left", fontsize=6.7, frameon=True, facecolor="white")
     ax.grid(True, alpha=0.25)
     g = adj["gates"]
@@ -1480,7 +1669,7 @@ def make_figure(data: Dict[str, Any]) -> None:
     )
 
     fig.suptitle(
-        "EXP-LP-118 (Module 118 / Rung 2.21): Globally Relaxed 4D Canonical H-REMD & 3-Arm Living CliffordCLR Audit",
+        "EXP-LP-118 R2 (Module 118 / Rung 2.21): 4D Canonical H-REMD & 3-Arm Living CliffordCLR Audit",
         fontsize=10.6, fontweight="bold", y=0.985,
     )
     fig.tight_layout(rect=(0, 0, 1, 0.96))
@@ -1497,7 +1686,7 @@ def verify_receipt() -> None:
     if actual_sha != expected_sha:
         raise SystemExit(f"SHA-256 MISMATCH: {actual_sha} != {expected_sha}")
     d = json.loads(raw.decode("utf-8"))
-    adj = adjudicate(d)
+    adj = sanitize_json_strict(adjudicate(d))
     if (
         adj["gates"] != d["adjudication"]["gates"]
         or adj["living_relaxed_scaling_tag"] != d["adjudication"]["living_relaxed_scaling_tag"]
@@ -1563,44 +1752,60 @@ def main() -> None:
         assert st_res["passed"], f"Self-tests failed: {st_res}"
 
         # ----------------------------------------------------------------------
-        # PART 1: Zero-Hysteresis Audit (Canonical H-REMD vs Matched Local vs Over-Soft)
+        # PART 1: Shared-K4 Hysteresis Audit (Canonical H-REMD vs Matched Local vs Over-Soft)
         # ----------------------------------------------------------------------
-        print("\n[Part 1] Matched-Budget Zero-Hysteresis Audit (Warm Flat vs. Cold Shaped)...", flush=True)
+        print("\n[Part 1] Shared-K4 Matched-Budget Hysteresis Audit (Warm Flat vs. Cold Shaped)...", flush=True)
         t_p1 = PART1_DEV if dev_mode else PART1_CONF
+        # Pre-calibrate ONE shared physical K4 per (point, eps) so Warm & Cold & H-REMD & Local
+        # share the 100% IDENTICAL physical Hamiltonian (P1.3 remediation!).
+        p1_cal_k4: Dict[str, float] = {
+            "S0_CANON": calibrate_shared_k4(
+                lib, t_p1["T"], float(t_p1["N4"]), 2.20, 0.60, 0.916, CANON_EPS_COEFF,
+                [make_seed(9, 0, mi) for mi in range(t_p1["M"])], dev_mode,
+            ),
+            "S0_SOFT": calibrate_shared_k4(
+                lib, t_p1["T"], float(t_p1["N4"]), 2.20, 0.60, 0.916, SOFT_EPS_COEFF,
+                [make_seed(9, 1, mi) for mi in range(t_p1["M"])], dev_mode,
+            ),
+            "LIV_CANON": calibrate_shared_k4(
+                lib, t_p1["T"], float(t_p1["N4"]), 2.99, 0.51, 0.975, CANON_EPS_COEFF,
+                [make_seed(9, 2, mi) for mi in range(t_p1["M"])], dev_mode,
+            ),
+        }
+        print(f"  Part 1 shared calibrated K4: { {k: round(v, 5) for k, v in p1_cal_k4.items()} }", flush=True)
         p1_runs: Dict[str, Any] = {}
         p1_specs = [
-            ("S0_HREMD_WARM",  2.20, 0.60, 0.916, False, CANON_EPS_COEFF, True),
-            ("S0_HREMD_COLD",  2.20, 0.60, 0.916, True,  CANON_EPS_COEFF, True),
-            ("S0_LOCAL_WARM",  2.20, 0.60, 0.916, False, CANON_EPS_COEFF, False),
-            ("S0_LOCAL_COLD",  2.20, 0.60, 0.916, True,  CANON_EPS_COEFF, False),
-            ("S0_SOFT_WARM",   2.20, 0.60, 0.916, False, SOFT_EPS_COEFF,  False),
-            ("S0_SOFT_COLD",   2.20, 0.60, 0.916, True,  SOFT_EPS_COEFF,  False),
-            ("LIV_HREMD_WARM", 2.99, 0.51, 0.975, False, CANON_EPS_COEFF, True),
-            ("LIV_HREMD_COLD", 2.99, 0.51, 0.975, True,  CANON_EPS_COEFF, True),
-            ("LIV_LOCAL_WARM", 2.99, 0.51, 0.975, False, CANON_EPS_COEFF, False),
-            ("LIV_LOCAL_COLD", 2.99, 0.51, 0.975, True,  CANON_EPS_COEFF, False),
+            ("S0_HREMD_WARM",  2.20, 0.60, p1_cal_k4["S0_CANON"],  False, CANON_EPS_COEFF, True),
+            ("S0_HREMD_COLD",  2.20, 0.60, p1_cal_k4["S0_CANON"],  True,  CANON_EPS_COEFF, True),
+            ("S0_LOCAL_WARM",  2.20, 0.60, p1_cal_k4["S0_CANON"],  False, CANON_EPS_COEFF, False),
+            ("S0_LOCAL_COLD",  2.20, 0.60, p1_cal_k4["S0_CANON"],  True,  CANON_EPS_COEFF, False),
+            ("S0_SOFT_WARM",   2.20, 0.60, p1_cal_k4["S0_SOFT"],   False, SOFT_EPS_COEFF,  False),
+            ("S0_SOFT_COLD",   2.20, 0.60, p1_cal_k4["S0_SOFT"],   True,  SOFT_EPS_COEFF,  False),
+            ("LIV_HREMD_WARM", 2.99, 0.51, p1_cal_k4["LIV_CANON"], False, CANON_EPS_COEFF, True),
+            ("LIV_HREMD_COLD", 2.99, 0.51, p1_cal_k4["LIV_CANON"], True,  CANON_EPS_COEFF, True),
+            ("LIV_LOCAL_WARM", 2.99, 0.51, p1_cal_k4["LIV_CANON"], False, CANON_EPS_COEFF, False),
+            ("LIV_LOCAL_COLD", 2.99, 0.51, p1_cal_k4["LIV_CANON"], True,  CANON_EPS_COEFF, False),
         ]
-        # In Part 1, hold blks fixed at t_p1["blks"] for 100% identical move budget across H-REMD & Local!
-        for idx, (lbl, k0, dl, k4i, cold, ec, sw) in enumerate(p1_specs):
+        for idx, (lbl, k0, dl, k4_sh, cold, ec, sw) in enumerate(p1_specs):
             m_seeds = [make_seed(10, idx, mi) for mi in range(t_p1["M"])]
             sw_seed = make_seed(11, idx, 0)
             res = run_static_hremd_ensemble(
-                lib, t_p1["T"], float(t_p1["N4"]), k0, dl, k4i, cold, t_p1["lams"], ec, sw,
-                t_p1["blks"], t_p1["blks"], t_p1["cpb"], t_p1["spc"],
-                m_seeds, sw_seed, dev_mode, export_dH=False,
+                lib, t_p1["T"], float(t_p1["N4"]), k0, dl, k4_sh, cold, t_p1["lams"], ec, sw,
+                t_p1["blks"], t_p1["cpb"], t_p1["spc"],
+                m_seeds, sw_seed, dev_mode, export_dH=False, K4_fixed=k4_sh,
             )
-            p1_runs[lbl] = strip_raw_series(res)
+            p1_runs[lbl] = keep_receipt_record(res)
             print(
-                f"  P1 {lbl:15s}: R1={res['R1_prod_mean']:.3f} R2={res['cos3_fit']['R2']:.3f} "
-                f"vs={res['cos3_fit']['v_stalk']:4.1f} r32={res['r32_mean']:.4f} RT={res['round_trips']:2d} "
-                f"min_acc={res['min_swap_acc']:.2f} ({res['elapsed_s']:.0f}s)",
+                f"  P1 {lbl:15s}: K4={res['K4_crit']:.4f} R1={res['R1_prod_mean']:.3f} R1_8ch={res['all_chains_R1_mean']:.3f} "
+                f"R2={res['cos3_fit']['R2']:.3f} vs={res['cos3_fit']['v_stalk']:4.1f} r32={res['r32_mean']:.4f} "
+                f"RT={res['round_trips']:2d} min_acc={res['min_swap_acc']:.2f} ({res['elapsed_s']:.0f}s)",
                 flush=True,
             )
 
         # ----------------------------------------------------------------------
-        # PART 2: 3-Arm Causal Living CliffordCLR Equilibration (Phase B vs Phase A)
+        # PART 2: 3-Arm Causal Living CliffordCLR (100% Identical Fixed Budget Across All 3 Arms!)
         # ----------------------------------------------------------------------
-        print("\n[Part 2] 3-Arm Causal Living CliffordCLR (Phase-B Pancake vs. Phase-A Warm Flat)...", flush=True)
+        print("\n[Part 2] 3-Arm Causal Living CliffordCLR (Symmetric Budget, Pure Phase B vs. Phase A)...", flush=True)
         p2_liv_by_tier: Dict[str, List[Dict[str, Any]]] = {}
         p2_c1_by_tier: Dict[str, List[Dict[str, Any]]] = {}
         p2_frz_by_tier: Dict[str, List[Dict[str, Any]]] = {}
@@ -1616,56 +1821,56 @@ def main() -> None:
                     sw_seed = make_seed(25 + ti, ii, ri)
                     res = run_living_3arm_hremd_ensemble(
                         lib, "living_coupled", tcfg["T"], float(tcfg["N4"]), icfg, tcfg["lams"],
-                        tcfg["liv_ad_ep"], tcfg["liv_ad_cyc"], tcfg["liv_prod_min"], tcfg["liv_prod_max"],
+                        tcfg["liv_ad_ep"], tcfg["liv_ad_cyc"], tcfg["liv_prod_ep"],
                         tcfg["liv_prod_cyc"], tcfg["spc"], m_seeds, sw_seed, dev_mode,
                     )
                     liv_raw.append(res)
                     print(
                         f"  P2 {tn:4s} LIV {icfg['init_id']:17s} r{ri}: k0={res['kappa0_tail_mean']:.3f} D={res['delta_tail_mean']:.3f} "
                         f"r32={res['r32_mean']:.3f} R1={res['R1_mean']:.3f} R2={res['cos3_fit']['R2']:.3f} "
-                        f"vs/A={res['stalk_over_A']:.2f} RT={res['round_trips']} ({res['elapsed_s']:.0f}s)",
+                        f"vs/A={res['stalk_over_A']:.2f} RT={res['round_trips']} rel={res['relaxed_ok']} ({res['elapsed_s']:.0f}s)",
                         flush=True,
                     )
-                # Arm 2: Uncoupled c=1 ODE Control (identical budget & H-REMD!)
+                # Arm 2: Uncoupled c=1 ODE Control (100% identical fixed budget & H-REMD!)
                 for ri in range(tcfg["ctrl_reps_per_init"]):
                     m_seeds = [make_seed(30 + ti, ii * 10 + ri, mi) for mi in range(tcfg["M"])]
                     sw_seed = make_seed(35 + ti, ii, ri)
                     res = run_living_3arm_hremd_ensemble(
                         lib, "uncoupled_c1", tcfg["T"], float(tcfg["N4"]), icfg, tcfg["lams"],
-                        tcfg["liv_ad_ep"], tcfg["liv_ad_cyc"], tcfg["liv_prod_min"], tcfg["liv_prod_max"],
+                        tcfg["liv_ad_ep"], tcfg["liv_ad_cyc"], tcfg["liv_prod_ep"],
                         tcfg["liv_prod_cyc"], tcfg["spc"], m_seeds, sw_seed, dev_mode,
                     )
                     c1_raw.append(res)
                     print(
                         f"  P2 {tn:4s} C=1 {icfg['init_id']:17s} r{ri}: k0={res['kappa0_tail_mean']:.3f} D={res['delta_tail_mean']:.3f} "
                         f"r32={res['r32_mean']:.3f} R1={res['R1_mean']:.3f} R2={res['cos3_fit']['R2']:.3f} "
-                        f"RT={res['round_trips']} ({res['elapsed_s']:.0f}s)",
+                        f"RT={res['round_trips']} rel={res['relaxed_ok']} ({res['elapsed_s']:.0f}s)",
                         flush=True,
                     )
-                # Arm 3: Frozen-CLR Null (dK/dt = 0, identical budget & H-REMD!)
+                # Arm 3: Frozen-CLR Null (dK/dt = 0, 100% IDENTICAL fixed budget & measured stationarity!)
                 for ri in range(tcfg["ctrl_reps_per_init"]):
                     m_seeds = [make_seed(40 + ti, ii * 10 + ri, mi) for mi in range(tcfg["M"])]
                     sw_seed = make_seed(45 + ti, ii, ri)
                     res = run_living_3arm_hremd_ensemble(
                         lib, "frozen_null", tcfg["T"], float(tcfg["N4"]), icfg, tcfg["lams"],
-                        tcfg["liv_ad_ep"], tcfg["liv_ad_cyc"], tcfg["liv_prod_min"], tcfg["liv_prod_min"],
+                        tcfg["liv_ad_ep"], tcfg["liv_ad_cyc"], tcfg["liv_prod_ep"],
                         tcfg["liv_prod_cyc"], tcfg["spc"], m_seeds, sw_seed, dev_mode,
                     )
                     frz_raw.append(res)
                     print(
                         f"  P2 {tn:4s} FRZ {icfg['init_id']:17s} r{ri}: k0={res['kappa0_final']:.3f} D={res['delta_final']:.3f} "
-                        f"r32={res['r32_mean']:.3f} Omax={res['Omax_mean']:.3f} ph={res['phase']} ({res['elapsed_s']:.0f}s)",
+                        f"r32={res['r32_mean']:.3f} Omax={res['Omax_mean']:.3f} ph={res['phase']} RT={res['round_trips']} rel={res['relaxed_ok']} ({res['elapsed_s']:.0f}s)",
                         flush=True,
                     )
-            p3_liv_pooled_by_tier[tn] = pool_hremd_replicas(liv_raw, "LIVING_COUPLED", tn)
-            p2_liv_by_tier[tn] = [strip_raw_series(r) for r in liv_raw]
-            p2_c1_by_tier[tn] = [strip_raw_series(r) for r in c1_raw]
-            p2_frz_by_tier[tn] = [strip_raw_series(r) for r in frz_raw]
+            p3_liv_pooled_by_tier[tn] = pool_hremd_replicas(liv_raw, "LIVING_COUPLED", tn, dev_mode=dev_mode)
+            p2_liv_by_tier[tn] = [keep_receipt_record(r) for r in liv_raw]
+            p2_c1_by_tier[tn] = [keep_receipt_record(r) for r in c1_raw]
+            p2_frz_by_tier[tn] = [keep_receipt_record(r) for r in frz_raw]
 
         # ----------------------------------------------------------------------
-        # PART 3: Relaxed Static 4D Scaling (S0 & S2, half Warm + half Cold per tier!)
+        # PART 3: Fixed-Budget Static 4D Scaling (S0 & S2, half Warm + half Cold per tier!)
         # ----------------------------------------------------------------------
-        print("\n[Part 3] Relaxed Static 4D Scaling (S0 & S2, Warm+Cold Bracket per Volume)...", flush=True)
+        print("\n[Part 3] Fixed-Budget Static 4D Scaling (S0 & S2, Warm+Cold Bracket per Volume)...", flush=True)
         p3_static_by_tier: Dict[str, Dict[str, Any]] = {}
         for ti, tcfg in enumerate(tiers):
             tn = tcfg["tier"]
@@ -1680,24 +1885,30 @@ def main() -> None:
                     res = run_static_hremd_ensemble(
                         lib, tcfg["T"], float(tcfg["N4"]), pt["kappa0"], pt["delta"], pt["K4_init"],
                         cold, tcfg["lams"], CANON_EPS_COEFF, True,
-                        tcfg["stat_blks_min"], tcfg["stat_blks_max"], tcfg["stat_cpb"], tcfg["spc"],
-                        m_seeds, sw_seed, dev_mode, export_dH=True,
+                        tcfg["stat_blks"], tcfg["stat_cpb"], tcfg["spc"],
+                        m_seeds, sw_seed, dev_mode, export_dH=True, K4_fixed=None,
                     )
                     reps_pt.append(res)
                     print(
                         f"  P3 {tn:4s} {pid:12s} r{ri} ({'COLD' if cold else 'WARM'}): R1={res['R1_prod_mean']:.3f} "
                         f"R2={res['cos3_fit']['R2']:.3f} vs/A={res['stalk_over_A']:.2f} r32={res['r32_mean']:.4f} "
-                        f"a2={res['a_lPl_2d']:.3f} RT={res['round_trips']} ({res['elapsed_s']:.0f}s)",
+                        f"a2={res['a_lPl_2d']:.3f} RT={res['round_trips']} rel={res['relaxed_ok']} ({res['elapsed_s']:.0f}s)",
                         flush=True,
                     )
-                p3_static_by_tier[tn][pid] = pool_hremd_replicas(reps_pt, pid, tn)
+                p3_static_by_tier[tn][pid] = pool_hremd_replicas(reps_pt, pid, tn, dev_mode=dev_mode)
 
     payload: Dict[str, Any] = {
         "experiment_id": "EXP-LP-118",
-        "rung": "Rung 2.21 (Target 3C-2 — Globally Relaxed 4D Canonical H-REMD & 3-Arm Living CliffordCLR Audit)",
+        "revision": "R2",
+        "r1_immutable_archive": {
+            "relpath": "experiments/lattice_physics/results/exp_lp118_r1_results.json",
+            "sha256": "a89098aa1bd4102bb54037b25fda16906a6fe5512ae9dd39237be2f9254d7465",
+        },
+        "rung": "Rung 2.21 (Target 3C-2 — R2 Audited 4D Canonical H-REMD & 3-Arm Living CliffordCLR Audit)",
         "lean_module": "Foundation/Rung2_Matter_3D/FourDCanonicalHremdRelaxationAndLivingEquilibriumLaw.lean",
         "mode": args.mode,
         "part1_config": t_p1,
+        "part1_calibrated_K4": p1_cal_k4,
         "tiers_config": tiers,
         "compiler": compiler_str,
         "provenance": prov,
@@ -1717,27 +1928,28 @@ def main() -> None:
         "total_elapsed_s": round(time.perf_counter() - t0, 2),
     }
     payload["adjudication"] = adjudicate(payload)
-    adj = payload["adjudication"]
+    payload_clean = sanitize_json_strict(payload)
+    adj = payload_clean["adjudication"]
 
-    print(f"\n[EXP-LP-118] DONE in {payload['total_elapsed_s']}s | living={adj['living_relaxed_scaling_tag']} | static={adj['static_3c2_verdict']}", flush=True)
+    print(f"\n[EXP-LP-118 R2] DONE in {payload_clean['total_elapsed_s']}s | living={adj['living_relaxed_scaling_tag']} | static={adj['static_3c2_verdict']}", flush=True)
     for k, fp in adj["part3_fss"].items():
         fr = fp["fss_fit_raw"]
         print(
-            f"  FSS {k:14s}: a_vec={[round(x,3) for x in fp['a_lPl_2d_vec']]} | "
-            f"vs/A={[round(x,3) for x in fp['stalk_over_A_vec']]} | R2={[round(x,3) for x in fp['R2_cos3_vec']]} | "
-            f"alpha={fr.get('pow_alpha_FSS', float('nan')):.3f} dAIC={fr.get('delta_AIC_pow_minus_const', float('nan')):.2f} "
-            f"dH_w={fp['dH_from_width_fit']:.2f}",
+            f"  FSS {k:14s}: a_vec={[round(_f(x),3) for x in fp['a_lPl_2d_vec']]} | "
+            f"vs/A={[round(_f(x),3) for x in fp['stalk_over_A_vec']]} | R2={[round(_f(x),3) for x in fp['R2_cos3_vec']]} | "
+            f"alpha={_f(fr.get('pow_alpha_FSS')):.3f} dAIC={_f(fr.get('delta_AIC_pow_minus_const')):.2f} "
+            f"dH_w={_f(fp['dH_from_width_fit']):.2f}",
             flush=True,
         )
     print(f"  Gates: {adj['gates']}", flush=True)
 
     if not args.no_write_receipt:
         RESULTS_DIR.mkdir(parents=True, exist_ok=True)
-        raw_txt = json.dumps(payload, indent=2) + "\n"
+        raw_txt = json.dumps(payload_clean, indent=2, allow_nan=False) + "\n"
         RESULTS_JSON.write_text(raw_txt, encoding="utf-8")
         sha = hashlib.sha256(raw_txt.encode("utf-8")).hexdigest()
         RESULTS_SHA.write_text(f"{sha}  {RESULTS_JSON.name}\n", encoding="utf-8")
-        make_figure(payload)
+        make_figure(payload_clean)
         print(f"  SHA-256: {sha}")
         verify_receipt()
 
