@@ -1,11 +1,11 @@
 {"totals_by_semantic_tier":
  {"unrooted": 310,
-  "standalone_mathematics": 2233,
+  "standalone_mathematics": 2236,
   "spine_law_strict": 436,
   "spine_conjunction_bundle": 140,
   "scaffold": 39,
   "primitive_mention_only": 49,
-  "eft_interface_bridged": 75,
+  "eft_interface_bridged": 77,
   "controller": 130},
  "summary_by_rung":
  [{"total": 2938,
@@ -30,16 +30,16 @@
     "primitive_mention_only": 0,
     "eft_interface_bridged": 0,
     "controller": 0}},
-  {"total": 472,
+  {"total": 477,
    "rung": 2,
    "by_semantic_tier":
    {"unrooted": 7,
-    "standalone_mathematics": 364,
+    "standalone_mathematics": 367,
     "spine_law_strict": 4,
     "spine_conjunction_bundle": 22,
     "scaffold": 0,
     "primitive_mention_only": 0,
-    "eft_interface_bridged": 75,
+    "eft_interface_bridged": 77,
     "controller": 0}}],
  "spine_conjunction_bundle_nodes":
  [{"total_conjuncts": 4,
@@ -1278,7 +1278,7 @@
    "Foundation.Rung2.ZeroParameterDiophantineSpectrumSu5QuantizationAndRadiativeResonance.clr_zero_parameter_reduction_master_bridge"}],
  "schema_version": 1,
  "rung2_breakdown":
- {"total": 472,
+ {"total": 477,
   "nodes":
   [{"uses_typed_bridge": true,
     "total_conjuncts": 21,
@@ -2444,6 +2444,66 @@
     "kind": "proven",
     "decl":
     "Foundation.Rung2.FourDCanonicalHremdRelaxationAndLivingEquilibriumLaw.s1_dipole_invariance_and_shared_k4_hremd_detailed_balance_law"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 3,
+    "title":
+    "PART 1 (MOD 119) — EXACT NON-LOCAL VOLUME-TELEPORT `T(28 ⊕ 82)` INVARIANCE & DETAILED BALANCE",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.FourDNonLocalTeleportAndVolumeTemperingRelaxationLaw.nonlocal_teleport_28_82_action_invariance_and_detailed_balance_law"},
+   {"uses_typed_bridge": true,
+    "total_conjuncts": 1,
+    "title":
+    "PART 4A (MOD 119) — ROOTED NON-LOCAL TELEPORT, STRICTLY-CONVEX `V-PT` & LIVING STATIONARY BRIDGE",
+    "spine_conjuncts": 1,
+    "semantic_tier": "eft_interface_bridged",
+    "root": "rooted",
+    "reaches_spine_law": true,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.FourDNonLocalTeleportAndVolumeTemperingRelaxationLaw.nonlocal_teleport_volume_pt_and_living_stationary_bridge"},
+   {"uses_typed_bridge": true,
+    "total_conjuncts": 1,
+    "title":
+    "PART 4B (MOD 119) — NON-VACUOUS NON-LOCAL TELEPORT, `V-PT` & LIVING STATIONARY WITNESS",
+    "spine_conjuncts": 1,
+    "semantic_tier": "eft_interface_bridged",
+    "root": "rooted",
+    "reaches_spine_law": true,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.FourDNonLocalTeleportAndVolumeTemperingRelaxationLaw.nonlocal_teleport_volume_pt_and_living_stationary_witness"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 8,
+    "title":
+    "PART 3 (MOD 119) — ORTHOGONAL UMBRELLA HYSTERESIS, 3-STATE RT FSM & LIVING STATIONARITY",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.FourDNonLocalTeleportAndVolumeTemperingRelaxationLaw.orthogonal_umbrella_hysteresis_rt_fsm_and_living_stationarity_law"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 5,
+    "title":
+    "PART 2 (MOD 119) — STRICTLY-CONVEX FINITE-SIZE `V-PT` DETAILED BALANCE & EO/OE REVERSIBILITY",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.FourDNonLocalTeleportAndVolumeTemperingRelaxationLaw.strictly_convex_volume_pt_swap_db_and_eo_oe_reversibility_law"},
    {"uses_typed_bridge": true,
     "total_conjuncts": 1,
     "title":
@@ -6839,12 +6899,12 @@
     "decl": "Foundation.Rung2.weighted_pairwise_sqDist3_reflection_invariant"}],
   "by_semantic_tier":
   {"unrooted": 7,
-   "standalone_mathematics": 364,
+   "standalone_mathematics": 367,
    "spine_law_strict": 4,
    "spine_conjunction_bundle": 22,
    "scaffold": 0,
    "primitive_mention_only": 0,
-   "eft_interface_bridged": 75,
+   "eft_interface_bridged": 77,
    "controller": 0}},
  "primitive_mention_only_nodes":
  [{"title":
@@ -7182,7 +7242,7 @@
    "root": "rooted",
    "kind": "proven",
    "decl": "Foundation.Rung0.bareCoupling_does_not_determine_topology"}],
- "node_count": 3412,
+ "node_count": 3417,
  "eft_interface_bridged_nodes":
  [{"total_conjuncts": 21,
    "title":
@@ -7328,6 +7388,24 @@
    "kind": "proven",
    "decl":
    "Foundation.Rung2.FourDCanonicalHremdRelaxationAndLivingEquilibriumLaw.canonical_4d_hremd_relaxation_and_living_equilibrium_witness"},
+  {"total_conjuncts": 1,
+   "title":
+   "PART 4A (MOD 119) — ROOTED NON-LOCAL TELEPORT, STRICTLY-CONVEX `V-PT` & LIVING STATIONARY BRIDGE",
+   "spine_conjuncts": 1,
+   "rung": 2,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung2.FourDNonLocalTeleportAndVolumeTemperingRelaxationLaw.nonlocal_teleport_volume_pt_and_living_stationary_bridge"},
+  {"total_conjuncts": 1,
+   "title":
+   "PART 4B (MOD 119) — NON-VACUOUS NON-LOCAL TELEPORT, `V-PT` & LIVING STATIONARY WITNESS",
+   "spine_conjuncts": 1,
+   "rung": 2,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung2.FourDNonLocalTeleportAndVolumeTemperingRelaxationLaw.nonlocal_teleport_volume_pt_and_living_stationary_witness"},
   {"total_conjuncts": 1,
    "title":
    "PART 4A (MOD 117) — `.rooted` 4D CDT CONTINUUM FSS & LIVING ATTRACTOR BRIDGE (`eft_interface_bridged`)",
