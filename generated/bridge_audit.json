@@ -1,11 +1,11 @@
 {"totals_by_semantic_tier":
  {"unrooted": 310,
-  "standalone_mathematics": 2227,
+  "standalone_mathematics": 2230,
   "spine_law_strict": 436,
   "spine_conjunction_bundle": 140,
   "scaffold": 39,
   "primitive_mention_only": 49,
-  "eft_interface_bridged": 71,
+  "eft_interface_bridged": 73,
   "controller": 130},
  "summary_by_rung":
  [{"total": 2938,
@@ -30,16 +30,16 @@
     "primitive_mention_only": 0,
     "eft_interface_bridged": 0,
     "controller": 0}},
-  {"total": 462,
+  {"total": 467,
    "rung": 2,
    "by_semantic_tier":
    {"unrooted": 7,
-    "standalone_mathematics": 358,
+    "standalone_mathematics": 361,
     "spine_law_strict": 4,
     "spine_conjunction_bundle": 22,
     "scaffold": 0,
     "primitive_mention_only": 0,
-    "eft_interface_bridged": 71,
+    "eft_interface_bridged": 73,
     "controller": 0}}],
  "spine_conjunction_bundle_nodes":
  [{"total_conjuncts": 4,
@@ -1278,7 +1278,7 @@
    "Foundation.Rung2.ZeroParameterDiophantineSpectrumSu5QuantizationAndRadiativeResonance.clr_zero_parameter_reduction_master_bridge"}],
  "schema_version": 1,
  "rung2_breakdown":
- {"total": 462,
+ {"total": 467,
   "nodes":
   [{"uses_typed_bridge": true,
     "total_conjuncts": 21,
@@ -2384,6 +2384,66 @@
     "kind": "proven",
     "decl":
     "Foundation.Rung2.FiveDimBulkModulusCasimirGoldbergerWiseAndHierarchy.warped_ads5_goldberger_wise_ode_potential_and_hierarchy"},
+   {"uses_typed_bridge": true,
+    "total_conjuncts": 1,
+    "title":
+    "PART 4A (MOD 117) — `.rooted` 4D CDT CONTINUUM FSS & LIVING ATTRACTOR BRIDGE (`eft_interface_bridged`)",
+    "spine_conjuncts": 1,
+    "semantic_tier": "eft_interface_bridged",
+    "root": "rooted",
+    "reaches_spine_law": true,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.FourDQuantumGeometryContinuumFssAndLivingCdtAttractorLaw.canonical_4d_cdt_continuum_fss_and_living_attractor_bridge"},
+   {"uses_typed_bridge": true,
+    "total_conjuncts": 1,
+    "title":
+    "PART 4B (MOD 117) — NON-VACUOUS 4D CDT CONTINUUM FSS & LIVING ATTRACTOR WITNESS (`.rooted`, `eft_interface_bridged`)",
+    "spine_conjuncts": 1,
+    "semantic_tier": "eft_interface_bridged",
+    "root": "rooted",
+    "reaches_spine_law": true,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.FourDQuantumGeometryContinuumFssAndLivingCdtAttractorLaw.canonical_4d_cdt_continuum_fss_and_living_attractor_witness"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 4,
+    "title":
+    "PART 2 (MOD 117) — 4D HAUSDORFF SCALING COLLAPSE, STALK EVAPORATION & UV CONTINUUM FSS LAW",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.FourDQuantumGeometryContinuumFssAndLivingCdtAttractorLaw.cdt_4d_hausdorff_scaling_collapse_and_continuum_fss_law"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 3,
+    "title":
+    "PART 3 (MOD 117) — ANOVA SUSCEPTIBILITY DECOMPOSITION & LIVING `CliffordCLR` ATTRACTOR LAW",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.FourDQuantumGeometryContinuumFssAndLivingCdtAttractorLaw.replica_susceptibility_decomposition_and_living_clr_attractor_law"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 4,
+    "title":
+    "PART 1 (MOD 117) — TOTAL-`N_4` VOLUME-FIXING COUPLING INVARIANCE VS. `N_41` CONTAMINATION",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.FourDQuantumGeometryContinuumFssAndLivingCdtAttractorLaw.total_n4_fixing_coupling_invariance_and_n41_contamination_law"},
    {"uses_typed_bridge": false,
     "total_conjuncts": 18,
     "title":
@@ -6719,12 +6779,12 @@
     "decl": "Foundation.Rung2.weighted_pairwise_sqDist3_reflection_invariant"}],
   "by_semantic_tier":
   {"unrooted": 7,
-   "standalone_mathematics": 358,
+   "standalone_mathematics": 361,
    "spine_law_strict": 4,
    "spine_conjunction_bundle": 22,
    "scaffold": 0,
    "primitive_mention_only": 0,
-   "eft_interface_bridged": 71,
+   "eft_interface_bridged": 73,
    "controller": 0}},
  "primitive_mention_only_nodes":
  [{"title":
@@ -7062,7 +7122,7 @@
    "root": "rooted",
    "kind": "proven",
    "decl": "Foundation.Rung0.bareCoupling_does_not_determine_topology"}],
- "node_count": 3402,
+ "node_count": 3407,
  "eft_interface_bridged_nodes":
  [{"total_conjuncts": 21,
    "title":
@@ -7190,6 +7250,24 @@
    "kind": "proven",
    "decl":
    "Foundation.Rung2.ElitzurPlaquetteAlignmentSelectionAndAnisotropicLivingSlab.elitzur_living_anisotropic_slab_substrate_bridge"},
+  {"total_conjuncts": 1,
+   "title":
+   "PART 4A (MOD 117) — `.rooted` 4D CDT CONTINUUM FSS & LIVING ATTRACTOR BRIDGE (`eft_interface_bridged`)",
+   "spine_conjuncts": 1,
+   "rung": 2,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung2.FourDQuantumGeometryContinuumFssAndLivingCdtAttractorLaw.canonical_4d_cdt_continuum_fss_and_living_attractor_bridge"},
+  {"total_conjuncts": 1,
+   "title":
+   "PART 4B (MOD 117) — NON-VACUOUS 4D CDT CONTINUUM FSS & LIVING ATTRACTOR WITNESS (`.rooted`, `eft_interface_bridged`)",
+   "spine_conjuncts": 1,
+   "rung": 2,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung2.FourDQuantumGeometryContinuumFssAndLivingCdtAttractorLaw.canonical_4d_cdt_continuum_fss_and_living_attractor_witness"},
   {"total_conjuncts": 6,
    "title":
    "PART 4 (MOD 69) — STRICT ZERO-PIGGYBACKING TYPED `SubstrateSpec` BRIDGE FOR `1 < K_4D` `coherenceEinsteinPot < V0_plateau`, PLANCK-RIDGE METRIC UNITARITY CEILING & LOAD-BEARING `3 ≤ B.n_generations` MAJORANA SEESAW-PORTAL CORRIDOR (`.rooted`, `eft_interface_bridged`, 6/6 = 100% COVERAGE)",
