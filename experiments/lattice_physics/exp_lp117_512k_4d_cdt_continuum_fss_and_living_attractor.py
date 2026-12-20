@@ -1302,8 +1302,8 @@ def make_figure(data: Dict[str, Any]) -> None:
     ax.plot(l_n4, l_a2, "D--", color="#8E44AD", lw=1.5, ms=5.0, label="Living CliffordCLR (13/16 CROSSOVER)")
     dg = adj["diagnostics"]
     ax.set_xscale("log", base=2)
-    ax.set_xlabel(f"Total 4-volume N_4 (thousands, T/N_4^{{1/4}} ∈ [{dg['T_over_N4_quarter_min']:.2f}, {dg['T_over_N4_quarter_max']:.2f}])")
-    ax.set_ylabel("Effective lattice spacing a / ℓ_Pl (Method A, complete LOO-JK SE)")
+    ax.set_xlabel(rf"Total 4-volume $N_4$ (thousands, $T / N_4^{{1/4}} \in [{dg['T_over_N4_quarter_min']:.2f}, {dg['T_over_N4_quarter_max']:.2f}]$)")
+    ax.set_ylabel(r"Effective lattice spacing $a / \ell_{\mathrm{Pl}}$ (Method A, complete LOO-JK SE)")
     ax.set_title("A. 16× Volume Continuum-Limit FSS (32k → 512k, T = 80 → 160)", fontweight="bold")
     ax.legend(loc="best", fontsize=6.6, frameon=True, facecolor="white")
     ax.grid(True, alpha=0.25)
@@ -1312,10 +1312,10 @@ def make_figure(data: Dict[str, Any]) -> None:
     ax = axes[0, 1]
     s0 = fss["S0_K22_D60"]
     n4_k = np.array(s0["N4_vec"]) / 1000.0
-    ax.loglog(n4_k, s0["A_vec"], "o-", color="#2E86C1", lw=1.8, label=f"Peak A(N_4) ~ N_4^{{{s0['gamma_A_peak_fit']:.2f}}} (4D: 0.75)")
-    ax.loglog(n4_k, s0["w_vec"], "s-", color="#1B7A43", lw=1.8, label=f"Width w(N_4) ~ N_4^{{1/{s0['dH_from_width_fit']:.2f}}} (4D: 1/4)")
-    ax.loglog(n4_k, s0["v_stalk_vec"], "^--", color="#C0392B", lw=1.5, label=f"Stalk v_stalk (stalk/A: {s0['stalk_over_A_vec'][0]:.2f}→{s0['stalk_over_A_vec'][-1]:.2f})")
-    ax.set_xlabel("Total 4-volume N_4 (thousands)")
+    ax.loglog(n4_k, s0["A_vec"], "o-", color="#2E86C1", lw=1.8, label=rf"Peak $A(N_4) \sim N_4^{{{s0['gamma_A_peak_fit']:.2f}}}$ (4D: 0.75)")
+    ax.loglog(n4_k, s0["w_vec"], "s-", color="#1B7A43", lw=1.8, label=rf"Width $w(N_4) \sim N_4^{{1/{s0['dH_from_width_fit']:.2f}}}$ (4D: 1/4)")
+    ax.loglog(n4_k, s0["v_stalk_vec"], "^--", color="#C0392B", lw=1.5, label=rf"Stalk $v_{{\mathrm{{stalk}}}}$ (stalk/$A$: {s0['stalk_over_A_vec'][0]:.2f}→{s0['stalk_over_A_vec'][-1]:.2f})")
+    ax.set_xlabel(r"Total 4-volume $N_4$ (thousands)")
     ax.set_ylabel("De Sitter droplet observables (log scale)")
     ax.set_title("B. 4D Hausdorff Scaling & Stalk Growth (Deep C_dS 2.20, 0.60)", fontweight="bold")
     ax.legend(loc="best", fontsize=7.1, frameon=True, facecolor="white")
@@ -1350,21 +1350,24 @@ def make_figure(data: Dict[str, Any]) -> None:
 
     # Panel D: ANOVA Within-Replica Susceptibility Scaling (Drift-Limited at 512k) & Verdict Ledger
     ax = axes[1, 1]
+    all_chi_w = []
     for pid, (col, fmt, lbl) in styles.items():
         fp = fss[pid]
         N4s = np.array(fp["N4_vec"]) / 1000.0
+        all_chi_w.extend(fp["chi_r32_within_vec"])
         ax.plot(N4s, fp["chi_r32_within_vec"], fmt, color=col, lw=1.7, ms=5.2, label=f"{lbl} χ_within (exp={fp['chi_exp_within']:.2f})")
     ax.set_xscale("log", base=2)
     ax.set_yscale("log")
-    ax.set_xlabel("Total 4-volume N_4 (thousands)")
-    ax.set_ylabel("Within-replica susceptibility χ_within(N_32 / N_41)")
+    ax.set_ylim(1.4, max(all_chi_w) * 1.9)
+    ax.set_xlabel(r"Total 4-volume $N_4$ (thousands)")
+    ax.set_ylabel(r"Within-replica susceptibility $\chi_{\mathrm{within}}(N_{32}/N_{41})$")
     ax.set_title("D. Within-Replica Susceptibility (Drift-Limited at 512k) & 3C-2 Verdict", fontweight="bold")
     ax.legend(loc="upper left", fontsize=6.9, frameon=True, facecolor="white")
     ax.grid(True, which="both", alpha=0.22)
     note_d = (
         f"Verdict: {adj['verdict_3c2']}\n"
         f"Living: {adj['living_scaling_tag']}\n"
-        f"Static T/N_4^(1/4) ∈ [{dg['T_over_N4_quarter_min']:.2f}, {dg['T_over_N4_quarter_max']:.2f}] | max|μ_stat|={dg['max_abs_mu_static']:.4f}\n"
+        f"Static T/N4^(1/4) ∈ [{dg['T_over_N4_quarter_min']:.2f}, {dg['T_over_N4_quarter_max']:.2f}] | max|μ_stat|={dg['max_abs_mu_static']:.4f}\n"
         f"Gates: G1={adj['gates']['G1_virgin_philox_disjoint']} G2B={adj['gates']['G2B_c99_engine_self_tests_small_and_big_T160']} "
         f"G3={adj['gates']['G3_all_manifolds_mod50_constant_aspect_and_centered']} H1={adj['gates']['H1_4d_hausdorff_scaling_and_stalk_condensation']} "
         f"H2={adj['gates']['H2_living_clr_two_start_attractor_vs_frozen']} G4={adj['gates']['G4_target_3c2_second_order_uv_contraction_to_top_tier']}"
