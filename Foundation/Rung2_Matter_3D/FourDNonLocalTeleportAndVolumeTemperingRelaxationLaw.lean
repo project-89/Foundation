@@ -18,32 +18,49 @@ droplet relaxation stalled above `~8k` simplices (`RT = 0` at `14k–24k`) becau
 (ii) forcing the 1D volume dipole `R_1` alone leaves an orthogonal 3D-connectivity slow coordinate
 (`N_0 / N_4`) out of equilibrium across the non-convex droplet-nucleation barrier.
 
-Module 119 and its companion experiment `EXP-LP-119` establish the exact mathematical foundations
-and empirical adjudication of **Exact Non-Local Atomic Volume Teleportation `T(28 ⊕ 82)`** paired
-with **Strictly-Convex Finite-Size Volume Parallel Tempering (`V-PT`)** and **Two-Stage Living
-`CliffordCLR` Stationary Verification**:
+Module 119 and its companion experiment `EXP-LP-119` establish the exact algebraic,
+combinatorial, convex-analytic, and finite-state Markov-reversibility foundations accompanying
+**Exact Non-Local Atomic Volume Teleportation `T(28 ⊕ 82)`**, **Finite-Size Volume Parallel
+Tempering (`V-PT`)**, and **Two-Stage Living `CliffordCLR` Verification**:
 1. **Part 1 (`.mathematics`):** Exact combinatorial and bare-action invariance of the compound
    vertex-disjoint non-local move `T(28 ⊕ 82)` (`ΔN_0 = ΔN_{4,41} = ΔN_{4,32} = ΔN_4 = ΔN_{3,SL} = 0`,
    `ΔS_CDT ≡ 0` identically), exact Metropolis-Hastings detailed balance with proposal ratio
-   `n_{v8} / n'_{v8}` under arbitrary auxiliary potential `S_aux`, and exact zero-sum inter-slice
-   3-volume transport.
-2. **Part 2 (`.mathematics`):** Strictly-Convex Finite-Size Volume Parallel Tempering (`V-PT`) with
-   shared physical `(κ_0, Δ)` and signed `1/V` finite-size `K_4(V) = K_4^{(0)} + c_1 (1/V - 1/V_0)`:
-   exact cancellation of `(κ_0, Δ, N_0, N_{4,41})` in the swap exponent, exact two-replica MH swap
-   detailed balance, exact unbiased canonical physical Boltzmann marginal at slot `0`, strict
-   convexification `F''(N_4^*) + 2 ε_k > 0` across the concave droplet-nucleation inflection `N_4^*`,
-   standardized offset bound `|δ⟨N_4⟩_k| / σ_k = |δK_4| · σ_k`, and exact `π`-reversibility of the
-   symmetrized random-order even/odd double-swap kernel `Q = (P_E P_O + P_O P_E) / 2`.
-3. **Part 3 (`.mathematics`):** Orthogonal slow-coordinate umbrella hysteresis witness (opposing
-   mean forces `g_W > 0 > g_C` at identical 1D coordinate `u` certify non-equilibration of an
-   orthogonal coordinate `Q_⊥`), two-stage Living `CliffordCLR` separation + fixed-coupling
-   post-adaptation stationarity, and exact 3-state full-return round-trip FSM transition invariant
-   (zero credit for half-trips; every increment certifies a full `0 → M-1 → 0` return).
-4. **Part 4 (`.rooted`, `eft_interface_bridged`):** Constructive bridge & non-vacuous witness
-   instantiating any Rung-0 `SubstrateSpec S` (`r_4D = 5`) via Module 118 onto Parts 1–3.
-   *(Hard boundary: exact algebraic, combinatorial, convex-analytic, and Markov-reversibility laws;
-   realized 4D CDT swap rates, round trips, Warm-vs-Cold closure, 3-arm Living dynamics, and
-   relaxed UV `a/ℓ_Pl(N_4)` scaling are audited empirically in `EXP-LP-119`.)*
+   `n_{v8} / n'_{v8}` under arbitrary total actions `S_X, S_Y`, and exact zero-sum inter-slice
+   3-volume transport when `t_add ≠ t_rem`. *(Note: the C implementation also permits
+   vertex-disjoint same-slice proposals `t_add = t_rem`, which preserve exact detailed balance and
+   global counts with zero net inter-slice transport.)*
+2. **Part 2 (`.mathematics`):** Shared-`(κ_0, Δ)` Finite-Size Volume Parallel Tempering (`V-PT`)
+   with signed `1/V` schedule `K_4(V) = K_4^{(0)} + c_1 (1/V - 1/V_0)`:
+   - exact cancellation of `(κ_0, Δ, N_0, N_{4,41})` in the pairwise swap exponent and exact
+     two-replica Metropolis-Hastings swap detailed balance;
+   - exact shared-`K_4` pure-spring reduction and exact `1/V` endpoint interpolation;
+   - **conditional** strict convexification `F'' + 2 ε > 0` **given** an externally supplied
+     curvature lower bound `F'' ≥ -C_inf` and window width `σ < 1 / √C_inf`, together with the
+     idealized harmonic linear-response identity `|(-δK_4 / (2 ε))| / σ = |δK_4| · σ` *(neither
+     establishes an empirical curvature bound `C_inf` or equilibrium centering guarantee for
+     finite-size 4D CDT ladders, which must be audited empirically)*;
+   - exact `π`-reversibility of the symmetrized random-order even/odd double-swap kernel
+     `Q = (P_E P_O + P_O P_E) / 2` *(full product-measure invariance and unbiased slot-0
+     marginals follow under standard Markov invariance assumptions on the composite within-slot
+     and swap chain, not proved in isolation here)*.
+3. **Part 3 (`.mathematics`):**
+   - **(3A)** scalar force-disagreement lower bound: opposing scalar forces `g_W > 0 > g_C`
+     imply `max(|g_W - g_*|, |g_C - g_*|) ≥ (g_W - g_C) / 2 > 0` for any reference scalar `g_*`
+     *(pure scalar disagreement inequality; does not by itself identify an orthogonal slow
+     coordinate)*;
+   - **(3B)** exact 3-state full-return round-trip FSM transition invariant (zero credit for
+     half-trips; increment equals `1` iff returning to slot `0` from `.visitedTop`);
+   - **(3C)** unconditional Living `CliffordCLR` Bessel root ordering (`K_liv < K_1` for
+     `0 < c < 1`) plus the **conditional** triangle-inequality two-start bound
+     `|X_W - X_C| ≤ 2 ε` assuming proximity to a common reference `X_*` *(supplies no
+     convergence proof)*.
+4. **Part 4 (`.rooted`, `eft_interface_bridged`):** Constructive bridge (`Part 4A`) and
+   non-vacuous existence witness (`Part 4B`) instantiating any Rung-0 `SubstrateSpec S`
+   (`r_4D = 5`) via Module 118 onto explicitly listed subsets of Parts 1–3.
+   *(Hard boundary: exact algebraic, combinatorial, conditional convex-analytic, and finite-state
+   Markov-reversibility laws; realized 4D CDT swap rates, round trips, Warm-vs-Cold closure,
+   window centering, 3-arm Living dynamics, and UV `a/ℓ_Pl(N_4)` scaling are audited empirically
+   in `EXP-LP-119`.)*
 -/
 
 namespace Foundation.Rung2.FourDNonLocalTeleportAndVolumeTemperingRelaxationLaw
@@ -213,20 +230,23 @@ def eoOeSymKernel {n : ℕ} (P_E P_O : Fin n → Fin n → ℝ) (x y : Fin n) : 
     (1 / 2 : ℝ) * (∑ z : Fin n, P_O x z * P_E z y)
 
 /-- **Part 2 Headline Theorem (`root := .mathematics`):**
-Proves directly for Strictly-Convex Finite-Size Volume Parallel Tempering (`V-PT`):
-- **(2A) Exact Cancellation of `(κ_0, Δ, N_0, N_{4,41})` & Exact `V-PT` Swap Detailed Balance:**
+Proves directly for Shared-`(κ_0, Δ)` Finite-Size Volume Parallel Tempering (`V-PT`):
+- **(2A) Exact Cancellation of `(κ_0, Δ, N_0, N_{4,41})` & Exact Two-Replica `V-PT` Swap Detailed Balance:**
   For any shared `(κ_0, Δ)`, any two manifolds `(N_{0,a}, N_{41,a}, N_{32,a})` and
   `(N_{0,b}, N_{41,b}, N_{32,b})`, and any slot parameters `(K_{4,a}, ε_a, V_a)`, `(K_{4,b}, ε_b, V_b)`,
   the full CDT swap action difference equals `vptSwapDeltaS` identically and obeys exact two-replica
-  Metropolis-Hastings detailed balance;
+  Metropolis-Hastings detailed balance *(full product-measure invariance and unbiased slot-0
+  marginals follow under standard Markov invariance assumptions on the composite chain)*;
 - **(2B) Exact Shared-`K_4` Pure-Spring Reduction & Exact Endpoint Interpolation of `1/V` Law:**
   When `K_{4,a} = K_{4,b}`, the `K_4 N_4` terms cancel identically in `vptSwapDeltaS`; and for any
   `0 < V_bot < V_top`, setting `c_1 = (K4_bot - K4_top) / (1/V_bot - 1/V_top)` interpolates both
   endpoints identically (`vptFiniteSizeK4 ... V_top = K4_top` and `... V_bot = K4_bot`);
-- **(2C) Strict Convexification Across Concave Droplet-Nucleation Inflection & Offset Bound:**
-  If `F'' ≥ -C_inf` (`C_inf > 0`) and `0 < σ < 1 / √C_inf` with `ε = 1 / (2 σ²)`, then total
-  curvature satisfies `F'' + 2 ε > 0`; and the standardized mean volume shift under offset `δK_4`
-  satisfies `|(-δK_4 / (2 ε))| / σ = |δK_4| · σ`;
+- **(2C) Conditional Strict Convexification & Idealized Harmonic Offset Identity:**
+  **Assuming** an externally supplied curvature lower bound `F'' ≥ -C_inf` (`C_inf > 0`) and
+  `0 < σ < 1 / √C_inf` with `ε = 1 / (2 σ²)`, total quadratic curvature satisfies `F'' + 2 ε > 0`;
+  and the idealized harmonic linear-response offset satisfies `|(-δK_4 / (2 ε))| / σ = |δK_4| · σ`.
+  *(Hard boundary: conditional algebraic inequality only; does NOT establish an empirical `C_inf`
+  bound or measured window-centering guarantee for finite-size CDT ladders.)*
 - **(2D) Exact `π`-Reversibility of Symmetrized EO/OE Double-Swap Kernel:** Whenever `P_E` and
   `P_O` are each `π`-reversible on `Fin n`, `eoOeSymKernel P_E P_O` is strictly `π`-reversible. -/
 theorem strictly_convex_volume_pt_swap_db_and_eo_oe_reversibility_law :
@@ -393,10 +413,11 @@ def rtFsmStep (st : RtWalkerState) (atBottom atTop : Bool) : RtWalkerState × Na
 
 /-- **Part 3 Headline Theorem (`root := .mathematics`):**
 Proves directly:
-- **(3A) Orthogonal Slow-Coordinate Umbrella Hysteresis Witness:** For any umbrella stiffness
-  `κ > 0` and any true equilibrium slope `g_*`, if Warm and Cold umbrella runs at matching
-  coordinate satisfy opposing mean forces `g_W > 0 > g_C`, then `g_W - g_C > 0` and at least one
-  run deviates from `g_*` by strictly more than `0` (in fact `max(|g_W - g_*|, |g_C - g_*|) ≥ (g_W - g_C) / 2 > 0`);
+- **(3A) Scalar Force-Disagreement Lower Bound:** For any opposing real scalars `g_W > 0 > g_C`
+  and any reference value `g_*`, `g_W - g_C > 0` and
+  `max(|g_W - g_*|, |g_C - g_*|) ≥ (g_W - g_C) / 2 > 0`. *(Pure scalar disagreement inequality;
+  cannot by itself identify an orthogonal slow coordinate without empirical matching-coordinate
+  evidence.)*
 - **(3B) Exact 3-State Full-Return RT FSM Half-Trip Rejection & Full-Trip Certification:**
   - From `.unvisited`, visiting bottom alone (`atBottom = true, atTop = false`) or top alone
     (`atBottom = false, atTop = true`) produces `rtIncrement = 0`;
@@ -404,10 +425,10 @@ Proves directly:
     transitions to `.visitedTop` with `rtIncrement = 0`;
   - Only returning to bottom from `.visitedTop` (`atBottom = true, atTop = false`) produces
     `rtIncrement = 1` and resets cleanly to `.visitedBottom` for the next full round trip;
-- **(3C) Two-Stage Living `CliffordCLR` Separation & Post-Adaptation Fixed-Coupling Closure:**
-  Unconditional Bessel root separation (`0 < c < 1 ⟹ K_liv < K_1` and distinct `(κ_0, Δ)`)
-  paired with the two-start stationary closure bound `|X_W - X_C| ≤ 2 ε` under Stage-2 frozen
-  Living couplings. -/
+- **(3C) Unconditional Living `CliffordCLR` Separation & Conditional Triangle-Inequality Closure:**
+  Unconditional Bessel root ordering (`0 < c < 1 ⟹ K_liv < K_1`) paired with the **conditional**
+  triangle-inequality bound `|X_W - X_*| ≤ ε ∧ |X_C - X_*| ≤ ε ⟹ |X_W - X_C| ≤ 2 ε`
+  *(assumes proximity to a common reference `X_*`; supplies no convergence proof)*. -/
 theorem orthogonal_umbrella_hysteresis_rt_fsm_and_living_stationarity_law :
     (∀ g_W g_C g_star : ℝ, 0 < g_W → g_C < 0 →
       0 < g_W - g_C ∧
@@ -446,17 +467,19 @@ section Part4RootedBridgeAndWitness
 
 /-- **Part 4A Headline Bridge (`root := .rooted`, `eft_interface_bridged`):**
 Constructively instantiates any Rung-0 `SubstrateSpec S` (`r_4D = 5`, `K_inf = S.K_4D`) via
-`Module 118` Part 4A and conjoins the explicitly projected laws of Parts 1–3:
+`Module 118` Part 4A and conjoins **exactly** the following 11 projected conjuncts:
 1. Vacuum `CliffordCLR` equilibrium (`alignedCliffordCLR_U1 = 0`), `K_inf > 0`, `F_Bessel K_inf > 0`,
    cohesive `γ_PPN = 1`, and zero-tadpole stabilized cohesive equilibrium at `(1, 0, 1)`;
-2. Part 1 projected exact `T(28 ⊕ 82)` bare-action invariance and exact MH detailed balance;
-3. Part 2 projected exact `V-PT` swap detailed balance, strict convexification `F'' + 2 ε > 0`
-   across concave droplet-nucleation inflection `N_4^*`, and exact EO/OE double-swap reversibility;
-4. Part 3 projected exact 3-state full-return RT FSM half-trip rejection, orthogonal umbrella
-   hysteresis bound, and unconditional Living `K_liv < K_1` Bessel separation.
-*(Hard boundary: exact algebraic, convex-analytic, and Markov-reversibility laws; empirical
-`EXP-LP-119` 4D CDT relaxation, Living 3-arm dynamics, and UV `a/ℓ_Pl(N_4)` scaling are audited
-numerically.)* -/
+2. Part 1B projected exact `T(28 ⊕ 82)` Metropolis-Hastings detailed balance;
+3. Part 2A/2C/2D projected exact two-replica `V-PT` swap detailed balance, conditional strict
+   convexification `F'' + 2 ε > 0` (given `F'' ≥ -C_inf` and `σ < 1 / √C_inf`), and exact
+   `π`-reversibility of the symmetrized EO/OE double-swap kernel;
+4. Part 3B/3C projected exact 3-state RT FSM increment equivalence
+   `(rtFsmStep st atB atT).2 = 1 ↔ (atB = true ∧ st = .visitedTop)` and unconditional Living
+   `K_liv < K_1` Bessel root ordering.
+*(Bare-action invariance, zero-sum slice transport, `1/V` interpolation, scalar force-disagreement,
+and conditional triangle closure are proved in Parts 1–3 rather than projected here. Empirical
+4D CDT relaxation, Living 3-arm dynamics, and UV `a/ℓ_Pl(N_4)` scaling are audited in `EXP-LP-119`.)* -/
 theorem nonlocal_teleport_volume_pt_and_living_stationary_bridge
     (S : SubstrateSpec) (hr4 : S.r_4D = 5) :
     let K_inf := S.K_4D
@@ -499,10 +522,11 @@ theorem nonlocal_teleport_volume_pt_and_living_stationary_bridge
     exact (h2.2.2.2.1 F_pp C_inf σ 0 hC hσ hlt hF).1
 
 /-- **Part 4B Non-Vacuous Witness (`root := .rooted`, `eft_interface_bridged`):**
-Constructive non-vacuous existence witness projecting `r_4D = 5, r_5D = 7`, vacuum `CliffordCLR`
-equilibrium, `K_4D > 0`, `F_Bessel K_4D > 0`, `γ_PPN = 1`, exact `T(28 ⊕ 82)` detailed balance,
-exact `V-PT` swap detailed balance, strict convexification, EO/OE reversibility, 3-state RT FSM
-certification, and unconditional Living `K_liv < K_1` separation on `canonicalSubstrate_exists`. -/
+Constructive non-vacuous existence witness on `canonicalSubstrate_exists` projecting **exactly**
+`r_4D = 5, r_5D = 7`, vacuum `CliffordCLR` equilibrium, `K_4D > 0`, `F_Bessel K_4D > 0`,
+`γ_PPN = 1`, exact `T(28 ⊕ 82)` MH detailed balance, conditional `V-PT` strict convexification
+`F'' + 2 ε > 0`, exact 3-state RT FSM increment equivalence, and unconditional Living `K_liv < K_1`
+Bessel separation. *(Pairwise `V-PT` swap balance and EO/OE reversibility are proved in Parts 2 and 4A.)* -/
 theorem nonlocal_teleport_volume_pt_and_living_stationary_witness :
     ∃ S : SubstrateSpec,
       S.r_4D = 5 ∧ S.r_5D = 7 ∧
@@ -539,7 +563,7 @@ def node_nonlocal_teleport_28_82_action_invariance_and_detailed_balance_law : No
     imports := [
       "IMPORTED: Mathlib.{Real.exp_add, Real.exp_neg, Finset.sum_add_distrib, field_simp}",
       "MODEL: compound vertex-disjoint non-local volume-teleport move T(28 + 82) with uniform proposal q = 1 / (N_{3,SL} * n_{v8}) and MH ratio min(1, (n_{v8} / n'_{v8}) * exp(-dS))",
-      "SCOPE: proves directly (1A) exact invariance of all simplex counts (N_0, N_{4,41}, N_{4,32}, N_4, N_{3,SL}) and bare 4D CDT Regge action (dS_CDT = 0 identically); (1B) exact Metropolis-Hastings detailed balance for arbitrary total actions S_X, S_Y; and (1C) exact zero-sum inter-slice 3-volume transport across arbitrary distinct slices. HARD BOUNDARY: exact algebraic & detailed-balance law; PL-manifold link audit and empirical mixing speed are verified in EXP-LP-119"
+      "SCOPE: proves directly (1A) exact invariance of all simplex counts (N_0, N_{4,41}, N_{4,32}, N_4, N_{3,SL}) and bare 4D CDT Regge action (dS_CDT = 0 identically); (1B) exact Metropolis-Hastings detailed balance for arbitrary total actions S_X, S_Y; and (1C) exact zero-sum inter-slice 3-volume transport across arbitrary distinct slices (note: the C implementation also permits disjoint same-slice proposals, preserving DB and counts with zero net inter-slice transport). HARD BOUNDARY: exact algebraic & detailed-balance law; PL-manifold link audit and empirical mixing speed are verified in EXP-LP-119"
     ],
     title := "PART 1 (MOD 119) — EXACT NON-LOCAL VOLUME-TELEPORT `T(28 ⊕ 82)` INVARIANCE & DETAILED BALANCE",
     paper := "Foundation/Rung2_Matter_3D/FourDNonLocalTeleportAndVolumeTemperingRelaxationLaw.lean (Module 119, Part 1)" }
@@ -550,7 +574,7 @@ def node_strictly_convex_volume_pt_swap_db_and_eo_oe_reversibility_law : NodeMet
     imports := [
       "IMPORTED: Mathlib.{Real.exp_add, Real.sqrt_pos, Real.sq_sqrt, Finset.mul_sum}",
       "MODEL: shared-(kappa_0, Delta) Volume Parallel Tempering (V-PT) with signed 1/V finite-size K_4(V), quadratic volume window W_k(N_4) = K_4^{(k)} N_4 + eps_k (N_4 - V_k)^2, and symmetrized EO/OE double-swap kernel",
-      "SCOPE: proves directly (2A) exact cancellation of (kappa_0, Delta, N_0, N_{4,41}) in V-PT swaps and exact two-replica MH detailed balance; (2B) exact shared-K_4 pure-spring reduction and exact 1/V endpoint interpolation; (2C) strict convexification F'' + 2 eps > 0 whenever sigma < 1 / sqrt(C_inf) and standardized drift |d<N_4>|/sigma = |dK_4| * sigma; and (2D) exact pi-reversibility of symmetrized EO/OE double swaps. HARD BOUNDARY: exact equilibrium & convexity law; realized V-PT swap rates and round trips are audited empirically in EXP-LP-119"
+      "SCOPE: proves directly (2A) exact cancellation of (kappa_0, Delta, N_0, N_{4,41}) in pairwise V-PT swaps and exact two-replica MH detailed balance (full product-measure slot-0 marginal invariance follows under standard invariant-kernel assumptions on the composite chain); (2B) exact shared-K_4 pure-spring reduction and exact 1/V endpoint interpolation; (2C) conditional strict convexification F'' + 2 eps > 0 given externally supplied F'' >= -C_inf and sigma < 1 / sqrt(C_inf), plus idealized harmonic drift identity |(-dK_4/(2 eps))|/sigma = |dK_4| * sigma (no empirical curvature bound or measured window-centering guarantee is established here); and (2D) exact pi-reversibility of symmetrized EO/OE double swaps. HARD BOUNDARY: exact pairwise, conditional convexity & reversibility law; realized V-PT window offsets, swap rates, and round trips are audited empirically in EXP-LP-119"
     ],
     title := "PART 2 (MOD 119) — STRICTLY-CONVEX FINITE-SIZE `V-PT` DETAILED BALANCE & EO/OE REVERSIBILITY",
     paper := "Foundation/Rung2_Matter_3D/FourDNonLocalTeleportAndVolumeTemperingRelaxationLaw.lean (Module 119, Part 2)" }
@@ -561,7 +585,7 @@ def node_orthogonal_umbrella_hysteresis_rt_fsm_and_living_stationarity_law : Nod
     imports := [
       "IMPORTED: Foundation.Rung2.FourDCanonicalHremdRelaxationAndLivingEquilibriumLaw.living_3arm_causal_bessel_separation_and_hysteresis_closure_law (Module 118 Part 3)",
       "MODEL: 1D harmonic umbrella thermodynamic-integration forces (g_W, g_C), 3-state full-return RT FSM (unvisited -> visitedBottom -> visitedTop -> visitedBottom), and two-stage Living CliffordCLR stationary closure",
-      "SCOPE: proves directly (3A) orthogonal slow-coordinate hysteresis witness max(|g_W - g_*|, |g_C - g_*|) >= (g_W - g_C)/2 > 0 for opposing forces g_W > 0 > g_C; (3B) exact 3-state RT FSM half-trip rejection and strict 0 -> M-1 -> 0 increment equivalence; and (3C) unconditional Living K_liv < K_1 separation plus Stage-2 two-start closure |X_W - X_C| <= 2 eps. HARD BOUNDARY: exact metric, FSM, and fixed-point laws; empirical 18k umbrella obstruction and Living stationary scaling are audited in EXP-LP-119"
+      "SCOPE: proves directly (3A) scalar force-disagreement lower bound max(|g_W - g_*|, |g_C - g_*|) >= (g_W - g_C)/2 > 0 for opposing scalars g_W > 0 > g_C (pure scalar bound; does not independently identify an orthogonal slow coordinate); (3B) exact 3-state RT FSM half-trip rejection and strict 0 -> M-1 -> 0 increment equivalence; and (3C) unconditional Living K_liv < K_1 Bessel root ordering plus conditional triangle-inequality closure |X_W - X_C| <= 2 eps assuming proximity to a common reference X_* (supplies no convergence proof). HARD BOUNDARY: exact scalar-metric, FSM, and fixed-point laws; empirical 18k umbrella control and Living dynamics are audited in EXP-LP-119"
     ],
     title := "PART 3 (MOD 119) — ORTHOGONAL UMBRELLA HYSTERESIS, 3-STATE RT FSM & LIVING STATIONARITY",
     paper := "Foundation/Rung2_Matter_3D/FourDNonLocalTeleportAndVolumeTemperingRelaxationLaw.lean (Module 119, Part 3)" }
@@ -572,7 +596,7 @@ def node_nonlocal_teleport_volume_pt_and_living_stationary_bridge : NodeMeta :=
     imports := [
       "ROOTED: Foundation.Rung2.FourDCanonicalHremdRelaxationAndLivingEquilibriumLaw.canonical_4d_hremd_relaxation_and_living_equilibrium_bridge (Module 118 Part 4A)",
       "ROOTED: Foundation.Rung0.gS1_strictAnti (WeylDenominator.lean, unconditional via Bessel.scha_sharp)",
-      "SCOPE (eft_interface_bridged): constructive bridge instantiating SubstrateSpec (r_4D = 5) onto Parts 1-3 projected laws (exact T(28 + 82) detailed balance, exact V-PT swap detailed balance, strict convexification across droplet-nucleation inflection N_4^*, EO/OE double-swap reversibility, exact 3-state RT FSM half-trip rejection, and unconditional Living K_liv < K_1 separation). Empirical 4D CDT relaxation & UV continuum scaling remain audited in EXP-LP-119"
+      "SCOPE (eft_interface_bridged): constructive bridge instantiating SubstrateSpec (r_4D = 5) onto 11 explicitly projected conjuncts (vacuum CliffordCLR, K_4D > 0, F_Bessel > 0, gamma_PPN = 1, stabilized cohesive equilibrium, exact T(28 + 82) MH detailed balance, exact two-replica V-PT swap detailed balance, conditional strict convexification F'' + 2 eps > 0 given F'' >= -C_inf and sigma < 1/sqrt(C_inf), EO/OE double-swap pi-reversibility, exact 3-state RT FSM increment equivalence, and unconditional Living K_liv < K_1 separation). Empirical 4D CDT relaxation, window centering & UV scaling remain audited in EXP-LP-119"
     ],
     title := "PART 4A (MOD 119) — ROOTED NON-LOCAL TELEPORT, STRICTLY-CONVEX `V-PT` & LIVING STATIONARY BRIDGE",
     paper := "Foundation/Rung2_Matter_3D/FourDNonLocalTeleportAndVolumeTemperingRelaxationLaw.lean (Module 119, Part 4A)" }
@@ -583,7 +607,7 @@ def node_nonlocal_teleport_volume_pt_and_living_stationary_witness : NodeMeta :=
     imports := [
       "ROOTED: Foundation.Rung2.UnifiedPhysicsInterface.canonicalSubstrate_exists",
       "ROOTED: nonlocal_teleport_volume_pt_and_living_stationary_bridge (Module 119 Part 4A)",
-      "SCOPE (eft_interface_bridged): non-vacuous constructive existence witness projecting r_4D = 5, r_5D = 7, vacuum CliffordCLR equilibrium, K_4D > 0, F_Bessel K_4D > 0, gamma_PPN = 1, T(28 + 82) detailed balance, V-PT strict convexification, exact 3-state RT FSM certification, and unconditional Living K_liv < K_1 separation"
+      "SCOPE (eft_interface_bridged): non-vacuous constructive existence witness projecting r_4D = 5, r_5D = 7, vacuum CliffordCLR equilibrium, K_4D > 0, F_Bessel K_4D > 0, gamma_PPN = 1, exact T(28 + 82) MH detailed balance, conditional V-PT strict convexification, exact 3-state RT FSM increment equivalence, and unconditional Living K_liv < K_1 separation (V-PT swap balance and EO/OE reversibility are proved in Parts 2 and 4A)"
     ],
     title := "PART 4B (MOD 119) — NON-VACUOUS NON-LOCAL TELEPORT, `V-PT` & LIVING STATIONARY WITNESS",
     paper := "Foundation/Rung2_Matter_3D/FourDNonLocalTeleportAndVolumeTemperingRelaxationLaw.lean (Module 119, Part 4B)" }

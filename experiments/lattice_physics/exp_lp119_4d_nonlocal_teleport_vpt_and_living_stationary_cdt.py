@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
 EXP-LP-119 (Rung 2.22 / Target 3C-2 — Exact Non-Local Volume Teleport T(28 + 82),
-Strictly-Convex Finite-Size Volume Parallel Tempering (V-PT), Orthogonal-Obstruction Audit,
-& Two-Stage Living CliffordCLR Stationary Equilibrium Adjudication).
+Finite-Size Volume Parallel Tempering (V-PT), 1D-Umbrella Control,
+& Two-Stage Living CliffordCLR Verification — R2 Audited Edition).
 
 Lean 4 Companion:
   Foundation/Rung2_Matter_3D/FourDNonLocalTeleportAndVolumeTemperingRelaxationLaw.lean (Module 119)
@@ -11,40 +11,46 @@ Core Paradigm:
   "No AI, No Neural Networks — All Physics, Mathematics, and Geometry —
    ALWAYS ON A LIVING LATTICE (dK/dt != 0)."
 
-Scientific Architecture:
+Scientific Architecture (R2 Scope-Tightened):
   1. Exact Non-Local Atomic Volume-Teleport Move T(28 + 82) (Module 119 Part 1):
      simultaneously subdivides a random spacelike tetrahedron f on slice ts_add (dV = +3)
      and collapses a strictly vertex-disjoint order-8 vertex w on slice ts_rem (dV = -3).
      Preserves dN0 = dN4_41 = dN4_32 = dN4 = dN3_SL = 0 and dS_CDT = 0 identically, with exact
      MH acceptance min(1, (n_v8 / n_v8') * exp(-dS_aux)) verified to machine precision (G2A).
-  2. Strictly-Convex Finite-Size Volume Parallel Tempering (V-PT) (Module 119 Part 2):
+     Note: disjoint same-slice proposals (ts_add == ts_rem) are permitted; they preserve exact
+     detailed balance and global counts with zero net inter-slice 3-volume transport.
+  2. Shared-(kappa0, Delta) Finite-Size Volume Parallel Tempering (V-PT) (Module 119 Part 2):
      all M replicas share identical physical bare couplings (kappa0, Delta) with zero auxiliary
      bias at slot 0 (lam_r1 = 0, muca_gamma = 0), stepping target 4-volume from V_0 = N4_target
-     down to fluid V_min along the signed 1-parameter 1/V finite-size law K4(V) = K4_top + c1*(1/V - 1/V_top),
-     with strictly-convex window widths sigma_k <= 420-480 (2*eps_k >> |F''(N4*)|) eliminating
-     bimodal droplet-nucleation sliding. Uses a persistent 8-thread C99 barrier pool, symmetrized
-     random-order EO/OE double-swap sweeps, exact 3-state full-return RT FSM (0 -> M-1 -> 0), and
-     per-round C-level walker-span tracking (verified by live C half-trip rejection test G2B).
-  3. Part 1 (Algorithmic Benchmark & Orthogonal Obstruction Audit):
+     down to V_min along the signed 1-parameter 1/V schedule K4(V) = K4_top + c1*(1/V - 1/V_top),
+     with narrow quadratic windows (sigma_k <= max_sig; strict convexification in Module 119 Part 2C
+     is conditional on an externally supplied curvature lower bound F'' >= -C_inf and sigma < 1/sqrt(C_inf),
+     not an unconditional empirical guarantee on realized CDT ladders). Uses a persistent 8-thread C99
+     barrier pool, symmetrized random-order EO/OE double-swap sweeps, exact 3-state full-return RT FSM
+     (0 -> M-1 -> 0), and per-round C-level walker-span tracking (verified by live C test G2B).
+  3. Part 1 (Equal-Compute Algorithmic Benchmark & 1D-Umbrella Control):
      - Part 1A (6k T=28 & 10k T=34, S0, shared pre-calibrated K4_top, strictly equal move budgets):
        head-to-head Warm Flat vs. Cold Shaped comparison of Plain Local vs. Teleport-Only T(28+82)
-       vs. Strictly-Convex V-PT + T(28+82).
-     - Part 1B (18k T=56, S0): equilibrated 1D-umbrella thermodynamic-integration Warm vs. Cold
-       control directly measuring the opposing mean forces (dF/du_W > 0 > dF/du_C) and orthogonal
-       N0/N4 gap that obstruct 1D R1-only biasing (Module 119 Part 3A).
-  4. Part 2 (Symmetric-Budget 3-Arm Living CliffordCLR dK/dt != 0 Causal Triangle):
+       vs. V-PT + T(28+82). Primary equal-compute adjudication uses ALL eligible physical target chains
+       (all M chains for Plain Local and Teleport-Only, slot 0 for V-PT); slot-0 comparison is retained
+       as a secondary single-chain diagnostic.
+     - Part 1B (18k T=56, S0): 1D-umbrella thermodynamic-integration Warm vs. Cold control testing
+       whether opposing mean forces (dF/du_W > 0 > dF/du_C) occur at matching coordinate u.
+  4. Part 2 (3-Arm Living CliffordCLR dK/dt != 0 Causal Separation):
      across the constant-AJL-aspect 4D ladder 6k (T=28) -> 10k (T=34) -> 14k (T=38) -> 20k (T=42)
-     (T / N4^(1/4) = 3.18-3.53), runs Living Coupled c(G), Uncoupled c=1 ODE Control, and Frozen
-     Null from opposite Phase-B (1.80, -0.20) and Phase-A Warm (5.00, +0.20) extremes with 100%
-     equal fixed budgets and T(28+82) active on all arms, discovering the self-adjusted Living
-     locus (kappa0*, Delta*) at every volume.
-  5. Part 3 (Two-Stage Post-Adaptation Fixed-Coupling Stationary V-PT Equilibrium Verification
-     & UV Continuum Scaling Adjudication):
-     locks the converged Stage-1 Living couplings (kappa0*, Delta*) at every tier (6k, 10k, 14k, 20k)
-     and runs 4 independent Strictly-Convex V-PT + T(28+82) ensembles (2 Warm Flat + 2 Cold Shaped,
-     fixed Hamiltonian, zero dK/dt, zero auxiliary bias at slot 0) side-by-side against matched-budget
-     Bare S0 (2.20, 0.60), evaluating complete-replica jackknife a/l_Pl(N4), dH_geo, cos^3 de Sitter
-     profiles, and explicit Warm-vs-Cold global closure gating with zero prejudgment.
+     (T / N4^(1/4) = 3.18-3.53), runs Living Coupled c(G), Uncoupled c=1 ODE Control, and Frozen Null
+     from opposite initial bare-coupling extremes ((1.80, -0.20) vs. (5.00, +0.20)) with identical
+     per-chain move budgets and T(28+82) active on all arms. Reports post-growth phase classifications
+     (distinguishing opposite bare-coupling initializations from demonstrated opposite physical phases),
+     within-tail coupling drift (qualifying Stage-2 locked values as finite-trajectory tail averages),
+     explicit per-chain vs. aggregate arm move budgets, and a strict 1:1 matched-replication parity check.
+  5. Part 3 (Two-Stage Post-Adaptation Fixed-Coupling Stationary V-PT & UV Scaling Audit):
+     locks the Stage-1 Living finite-trajectory tail-average couplings at every tier (6k, 10k, 14k, 20k)
+     and runs 4 independent V-PT + T(28+82) ensembles (2 Warm Flat + 2 Cold Shaped, fixed Hamiltonian,
+     zero dK/dt, zero auxiliary bias at slot 0) side-by-side against matched-budget Bare S0 (2.20, 0.60).
+     Strictly gates any scientific continuum verdict on equilibrium, full-ladder RT turnover, and
+     comparable non-full-ring estimator support, reporting width decomposition, stalk/A, LOO T_blob
+     boundary switches, and 6k-14k non-full-ring sensitivity alongside descriptive fits.
 """
 from __future__ import annotations
 
@@ -85,9 +91,11 @@ TELEPORT_PERMILLE = 40  # 4.0% of Pachner steps attempt exact non-local T(28 + 8
 VPT_EPS0_COEFF = 0.14   # Canonical slot-0 total-N4 stiffness (tighter than EXP-LP-078's 0.10/N4)
 LIVING_EPS_COEFF = 0.55 # Canonical tight total-N4 stiffness during Stage-1 adaptive Living ODE
 
+# Opposite initial bare-coupling extremes (init_id strings preserved for R1 archive compatibility;
+# post-growth physical phase classification is audited explicitly rather than assumed).
 EXTREME_INITS: List[Dict[str, Any]] = [
-    {"init_id": "InitB_PhaseB",      "kappa0": 1.80, "delta": -0.20, "K4_init": 1.05, "cold": False, "desc": "Collapsed pure Phase-B pancake (zero seed)"},
-    {"init_id": "InitA_PhaseA_Warm", "kappa0": 5.00, "delta":  0.20, "K4_init": 1.22, "cold": False, "desc": "Warm Flat pure Phase-A branched polymer (zero seed)"},
+    {"init_id": "InitB_PhaseB",      "kappa0": 1.80, "delta": -0.20, "K4_init": 1.05, "cold": False, "desc": "Low-kappa0, negative-Delta bare-coupling start (zero seed; post-growth phase audited)"},
+    {"init_id": "InitA_PhaseA_Warm", "kappa0": 5.00, "delta":  0.20, "K4_init": 1.22, "cold": False, "desc": "High-kappa0, positive-Delta bare-coupling start (zero seed; post-growth phase audited)"},
 ]
 
 # Part 1A Head-to-Head Algorithmic Benchmark configs (strictly equal move budgets across all 3 algos!)
@@ -150,7 +158,8 @@ TIERS_DEV: List[Dict[str, Any]] = [
 
 
 class PhiloxStreamLedger:
-    """Deterministic Philox-style collision-free seed allocator (strictly zero reuse)."""
+    """Deterministic collision-free seed allocator using truncated SHA-256 stream derivation
+    feeding C xoroshiro128+ PRNGs (strictly zero reuse; legacy PhiloxStreamLedger class name)."""
     def __init__(self, namespace: int):
         self.namespace = int(namespace)
         self.records: List[Dict[str, Any]] = []
@@ -225,11 +234,14 @@ def _git_provenance() -> Dict[str, Any]:
 
 def build_exp119_c_source() -> str:
     """Extend EXP-LP-118's total-N4 C99 engine with:
-      1. Exact atomic non-local volume-teleport move T(28 + 82) + ST1 DB audit,
+      1. Exact atomic non-local volume-teleport move T(28 + 82) + ST1 DB audit
+         (vertex-disjoint; permits disjoint same-slice proposals preserving exact DB and counts
+         with zero net inter-slice transport),
       2. Piecewise-linear auxiliary bias B(R1) (for Part 1B umbrella control & ST1 audit),
-      3. Persistent 8-thread barrier pool + Strictly-Convex Finite-Size V-PT runner with
-         symmetrized random-order EO/OE double swaps, exact 3-state full-return RT FSM,
-         per-round walker min/max slot span tracking, and live C swap-DB & half-trip tests."""
+      3. Persistent 8-thread barrier pool + Finite-Size V-PT runner with symmetrized random-order
+         EO/OE double-swap sweeps, exact 3-state full-return RT FSM, per-round C-level walker
+         min/max slot span tracking, and live C swap-DB & half-trip tests.
+    (R2 note: C source is kept 100% byte-identical to R1 for exact kernel provenance parity.)"""
     src = m118.build_exp118_c_source()
 
     old_f = "double cos_t[CDT_MAX_T_SLICES], sin_t[CDT_MAX_T_SLICES];"
@@ -818,17 +830,18 @@ def compile_exp119_lib(td: str) -> Tuple[ctypes.CDLL, Dict[str, Any]]:
 
 
 def run_g0_mpmath_gate() -> Dict[str, Any]:
-    """50-digit mpmath verification of Module 119 Parts 1-3 algebraic, convex-analytic, and Markov laws."""
+    """50-digit mpmath verification of Module 119 Parts 1-3 algebraic, conditional convex-analytic, and Markov laws."""
     mp.mp.dps = 50
-    # 1. T(28 + 82) MH detailed balance
+    # 1. T(28 + 82) MH detailed balance using log-shifted fluxes (O(1) magnitude; no artificial denominator floor!)
     N3, nv8, nv8p = mp.mpf("2400"), mp.mpf("317"), mp.mpf("321")
     SX, SY = mp.mpf("1423.75"), mp.mpf("1424.18")
     dS = SY - SX
-    lhs = mp.exp(-SX) / (N3 * nv8) * min(mp.mpf(1), (nv8 / nv8p) * mp.exp(-dS))
-    rhs = mp.exp(-SY) / (N3 * nv8p) * min(mp.mpf(1), (nv8p / nv8) * mp.exp(dS))
-    tele_db_err = float(abs(lhs - rhs) / max(lhs, mp.mpf("1e-30")))
+    S_ref = min(SX, SY)
+    lhs = mp.exp(-(SX - S_ref)) / (N3 * nv8) * min(mp.mpf(1), (nv8 / nv8p) * mp.exp(-dS))
+    rhs = mp.exp(-(SY - S_ref)) / (N3 * nv8p) * min(mp.mpf(1), (nv8p / nv8) * mp.exp(dS))
+    tele_db_err = float(abs(lhs - rhs) / max(lhs, rhs))
 
-    # 2. V-PT swap cancellation + 2-replica DB + signed 1/V interpolation + convexification + drift bound
+    # 2. V-PT swap cancellation + 2-replica DB + signed 1/V interpolation + conditional convexification + drift identity
     k0, dl = mp.mpf("2.2"), mp.mpf("0.6")
     k4a, epsa, Va = mp.mpf("0.917"), mp.mpf("2.3e-6"), mp.mpf("10000")
     k4b, epsb, Vb = mp.mpf("0.919"), mp.mpf("2.5e-6"), mp.mpf("3000")
@@ -886,9 +899,17 @@ def run_g0_mpmath_gate() -> Dict[str, Any]:
     return {
         "passed": passed,
         "tele_db_rel_err": tele_db_err,
+        "tele_db_log_shifted": True,
         "vpt_cancel_err": vpt_cancel_err,
         "vpt_1_over_V_interp_err": interp_err,
+        "strict_convex_illustrative_C_inf": float(C_inf),
+        "strict_convex_illustrative_sig": float(sig),
         "strict_convex_curvature_sig420": conv_curv,
+        "strict_convex_scope_note": (
+            "Illustrative verification of the conditional Module 119 Part 2C inequality "
+            "(F'' >= -C_inf, sigma < 1/sqrt(C_inf)); does NOT establish an empirical curvature "
+            "bound or measured window-centering guarantee for EXP-LP-119 CDT ladders."
+        ),
         "standardized_drift_err": drift_err,
         "eo_oe_reversibility_err": float(eo_oe_err),
         "bessel_K1_r5": float(K1),
@@ -950,6 +971,11 @@ def run_engine_self_tests(lib: ctypes.CDLL, ledger: PhiloxStreamLedger) -> Dict[
         lib.cdt_destroy(mt)
     out["g2a_teleport"] = {
         "cases": tele_cases,
+        "same_slice_note": (
+            "cdt_move_teleport_28_82 permits strictly vertex-disjoint same-slice proposals "
+            "(ts_add == ts_rem), which preserve exact detailed balance and global simplex counts "
+            "with zero net inter-slice 3-volume transport."
+        ),
         "passed": all(v["passed"] for v in tele_cases.values()),
     }
 
@@ -1234,6 +1260,7 @@ def run_fixed_hamiltonian_vpt_or_local(
         "a_lPl_2d_se": float(ms["method_A"]["a_lPl_2d_se"]),
         "a_lPl_2d_debiased": float(ms["method_A"]["a_lPl_2d_debiased"]),
         "mod50_ok": all_mod50, "max_r1_sync_err_end": max_sync,
+        "r1_sync_err_note": "Evaluated after block-end cdt_sync_r1 resynchronization; live un-resynced drift is verified inside G2A_teleport.",
         "profs": [p.tolist() for p in profs],
         "omax_s": omax_s, "r32_s": r32_s, "n0n4_s": n0n4_s, "prt_s": prt_s, "vmax_s": vmax_s,
         "r1_s": r1_s, "n4_s": n4_s, "n41_s": n41_s, "n32_s": n32_s, "n0_s": n0_s,
@@ -1369,10 +1396,20 @@ def run_part2_3arm_tier_parallel(
         lib.cdt_get_stats(reps[i], st_p, sv3_p, None, None)
         lib.cdt_get_living_census(reps[i], cen_p)
         csl_tr[i].append(float(cen_buf[20])); ctl_tr[i].append(float(cen_buf[23]))
+        r32_i = float(st_buf[5] / max(st_buf[4], 1.0))
+        om_i = float(st_buf[12])
+        n0n4_i = float(st_buf[0] / max(st_buf[6], 1.0))
+        vmax_i = float(st_buf[9])
+        c3_i = m078.fit_cos3_profile(sv3_buf.astype(np.float64), float(st_buf[6]))
+        ph_i = m078.classify_cdt_phase(float(c3_i["R2"]), om_i, r32_i, n0n4_i, vmax_i)
         init_diags.append({
-            "r32_init": float(st_buf[5] / max(st_buf[4], 1.0)),
-            "Omax_init": float(st_buf[12]),
+            "r32_init": r32_i,
+            "Omax_init": om_i,
             "R1_init": float(lib.cdt_get_r1_exact(reps[i])) / max(float(st_buf[4]) / 2.0, 1.0),
+            "N0_N4_init": n0n4_i,
+            "vmax_frac_init": vmax_i,
+            "cos3_R2_init": float(c3_i["R2"]),
+            "post_growth_phase": ph_i,
             "c_sl_init": float(cen_buf[20]), "c_tl_init": float(cen_buf[23]),
         })
 
@@ -1443,11 +1480,15 @@ def run_part2_3arm_tier_parallel(
         c3 = m078.fit_cos3_profile(np.mean(al, axis=0), n4_m)
         arm = specs[i]["arm"]
         k4_t = pd["K4"][cut:]
+        k0_t = pd["k0"][cut:]
+        ht = max(1, len(k0_t) // 2)
         rec = {
-            "arm": arm, "init_id": specs[i]["init_cfg"]["init_id"], "T": T, "target_N4": target_N4,
+            "arm": arm, "init_id": specs[i]["init_cfg"]["init_id"], "rep": int(specs[i]["rep"]),
+            "T": T, "target_N4": target_N4,
             "sampling_regime": "adaptive_k4_frozen_couplings" if arm == "frozen_null" else "adaptive_nonstationary_living_trajectory",
             "kappa0_init": k0_arr[i], "delta_init": dl_arr[i], "init_diagnostics": init_diags[i],
-            "kappa0_tail_mean": float(np.mean(pd["k0"][cut:])), "kappa0_tail_sd": float(np.std(pd["k0"][cut:])),
+            "kappa0_tail_mean": float(np.mean(k0_t)), "kappa0_tail_sd": float(np.std(k0_t)),
+            "kappa0_tail_half_drift": float(np.mean(k0_t[ht:]) - np.mean(k0_t[:ht])),
             "delta_tail_mean": float(np.mean(pd["dl"][cut:])), "delta_tail_sd": float(np.std(pd["dl"][cut:])),
             "K_SL_tail_mean": float(np.mean(pd["KSL"][cut:])), "K_TL_tail_mean": float(np.mean(pd["KTL"][cut:])),
             "c_sl_tail_mean": float(np.mean(pd["csl"][cut:])), "c_tl_tail_mean": float(np.mean(pd["ctl"][cut:])),
@@ -1466,9 +1507,75 @@ def run_part2_3arm_tier_parallel(
     return grouped
 
 
+def enrich_part3_pooled_regime(pooled: Dict[str, Any], reps: List[Dict[str, Any]], pt_id: str, tier: str) -> Dict[str, Any]:
+    """Compute and attach estimator-regime diagnostics (LOO T_blob / full-ring boundary switches,
+    width w, background stalk/A, realized V-PT window offsets in nominal sigma, and geometry comparability)."""
+    reps_m078 = []
+    for idx, r in enumerate(reps):
+        reps_m078.append({
+            "pt_id": pt_id, "tier": tier, "rep": idx, "T": r["T"],
+            "kappa0": r["kappa0"], "delta": r["delta"],
+            "target_N4": r["target_N4"], "K4_crit": r["K4_crit"], "mu_vol": r["mu_vol"],
+            "mod50_ok": r["mod50_ok"], "profs": np.array(r["profs"], dtype=np.int32),
+            "omax_s": r["omax_s"], "r32_s": r["r32_s"], "n0n4_s": r["n0n4_s"],
+            "prt_s": r["prt_s"], "vmax_s": r["vmax_s"],
+            "n4_s": r["n4_s"], "n41_s": r["n41_s"], "n32_s": r["n32_s"], "n0_s": r["n0_s"],
+            "dH_geo": r["dH_geo"], "elapsed_s": r["elapsed_s"],
+        })
+    loo_T_blob: List[int] = []
+    loo_is_full_ring: List[bool] = []
+    n_rep = len(reps_m078)
+    if n_rep >= 3:
+        for omit_i in range(n_rep):
+            p_loo = m078.pool_fss_point([x for j, x in enumerate(reps_m078) if j != omit_i])
+            loo_T_blob.append(int(p_loo["minisuperspace"]["T_blob"]))
+            loo_is_full_ring.append(bool(p_loo["minisuperspace"]["is_full_ring"]))
+
+    T = int(pooled["T"])
+    T_blob = int(pooled["minisuperspace"]["T_blob"])
+    is_full_ring = bool(pooled["minisuperspace"]["is_full_ring"])
+    w_fit = float(pooled["cos3_fit"]["w"])
+    stalk_over_A = float(pooled["cos3_fit"]["v_stalk"] / max(float(pooled["cos3_fit"]["A"]), 1.0))
+    loo_boundary_switch = bool(len(set(loo_is_full_ring)) > 1) if loo_is_full_ring else False
+
+    max_off_sig = 0.0
+    max_off_detail: Dict[str, Any] = {}
+    for ri, r in enumerate(reps):
+        sn4 = r.get("slot_N4_mean", [])
+        vsc = r.get("V_schedule", [])
+        ssc = r.get("sig_schedule", [])
+        for sl in range(min(len(sn4), len(vsc), len(ssc))):
+            sig_k = float(ssc[sl])
+            if sig_k > 0.0:
+                off = abs(float(sn4[sl]) - float(vsc[sl])) / sig_k
+                if off >= max_off_sig:
+                    max_off_sig = off
+                    max_off_detail = {
+                        "rep": ri, "slot": sl, "slot_N4_mean": float(sn4[sl]),
+                        "V_target": float(vsc[sl]), "sig_nom": sig_k, "offset_sigma": round(off, 3),
+                    }
+
+    geometry_comparable_ok = bool((not is_full_ring) and (not loo_boundary_switch) and (stalk_over_A < 0.75))
+    pooled["estimator_regime"] = {
+        "T": T,
+        "T_blob": T_blob,
+        "is_full_ring": is_full_ring,
+        "w_fit": w_fit,
+        "stalk_over_A": stalk_over_A,
+        "loo_T_blob": loo_T_blob,
+        "loo_is_full_ring": loo_is_full_ring,
+        "loo_boundary_switch": loo_boundary_switch,
+        "max_window_offset_sigma": round(max_off_sig, 3),
+        "max_window_offset_detail": max_off_detail,
+        "geometry_comparable_ok": geometry_comparable_ok,
+    }
+    return pooled
+
+
 def pool_stationary_vpt_replicas(reps: List[Dict[str, Any]], pt_id: str, tier: str) -> Dict[str, Any]:
-    """Pool independent Fixed-Hamiltonian Strictly-Convex V-PT ensembles with complete-replica jackknife,
-    explicit Warm-vs-Cold two-start gap, walker span / RT reporting, and full raw profile retention."""
+    """Pool independent Fixed-Hamiltonian V-PT ensembles with complete-replica jackknife,
+    explicit Warm-vs-Cold two-start gap, walker span / RT reporting, estimator-regime diagnostics,
+    and full raw profile retention."""
     reps_m078 = []
     for idx, r in enumerate(reps):
         reps_m078.append({
@@ -1528,48 +1635,271 @@ def pool_stationary_vpt_replicas(reps: List[Dict[str, Any]], pt_id: str, tier: s
     all_cat = np.concatenate([np.array(r["profs"], dtype=np.int32) for r in reps], axis=0)
     pooled["mean_profile"] = np.mean(m078.com_align_profiles(all_cat), axis=0).tolist()
     pooled["replica_raw_profs"] = [r["profs"] for r in reps]
+    enrich_part3_pooled_regime(pooled, reps, pt_id, tier)
     return pooled
 
 
-def fit_uv_scaling_law(pooled_by_tier: Dict[str, Dict[str, Any]], tier_names: List[str], only_closed: bool = False) -> Dict[str, Any]:
-    """Fit a/l_Pl(N4) = A * N4^(-beta) using weighted log-log regression across tiers (or strictly closed tiers)."""
+def fit_uv_scaling_law(
+    pooled_by_tier: Dict[str, Dict[str, Any]],
+    tier_names: List[str],
+    only_closed: bool = False,
+    exclude_full_ring: bool = False,
+) -> Dict[str, Any]:
+    """Weighted log-log regression of a/l_Pl(N4) = A * N4^(-beta) with exact algebraic width/k1/volume
+    decomposition and strict scientific gating on equilibrium, full-RT turnover, and comparable geometry."""
     xs, ys, ses, used = [], [], [], []
+    ys_w, ys_n41, ys_c4, ys_k1 = [], [], [], []
+    per_tier_summary: List[Dict[str, Any]] = []
     for tn in tier_names:
         p = pooled_by_tier[tn]
+        reg = p.get("estimator_regime", {})
+        is_full = bool(reg.get("is_full_ring", p.get("minisuperspace", {}).get("is_full_ring", False)))
         if only_closed and not p.get("two_start_closure_ok", False):
+            continue
+        if exclude_full_ring and is_full:
             continue
         a_v = float(p.get("a_lPl_2d", float("nan")))
         a_se = float(p.get("a_lPl_2d_se", float("nan")))
         n4 = float(p.get("target_N4", 0.0))
+        w_fit = float(reg.get("w_fit", p.get("cos3_fit", {}).get("w", float("nan"))))
+        n4_m = float(p.get("N4_mean", n4))
+        n41_m = float(p.get("N41_mean", 0.0))
+        k1_2d = float(p.get("minisuperspace", {}).get("method_A", {}).get("k1_2d", float("nan")))
         if math.isfinite(a_v) and a_v > 0.0 and n4 > 0.0:
             xs.append(math.log(n4))
             ys.append(math.log(a_v))
             rel_se = (a_se / a_v) if (math.isfinite(a_se) and a_se > 0.0) else 0.10
             ses.append(max(rel_se, 0.015))
             used.append(tn)
+            ys_w.append(math.log(w_fit) if (math.isfinite(w_fit) and w_fit > 0.0) else float("nan"))
+            ys_n41.append(math.log(n41_m) if (math.isfinite(n41_m) and n41_m > 0.0) else float("nan"))
+            ys_c4.append(math.log(n4_m / n41_m) if (math.isfinite(n4_m) and n41_m > 0.0) else float("nan"))
+            ys_k1.append(math.log(k1_2d) if (math.isfinite(k1_2d) and k1_2d > 0.0) else float("nan"))
+            rts = p.get("round_trips_per_rep", [0])
+            per_tier_summary.append({
+                "tier": tn,
+                "target_N4": n4,
+                "a_lPl_2d": a_v,
+                "a_lPl_2d_se": a_se,
+                "w_fit": w_fit,
+                "stalk_over_A": float(reg.get("stalk_over_A", p.get("stalk_over_A", float("nan")))),
+                "T_blob": int(reg.get("T_blob", p.get("minisuperspace", {}).get("T_blob", 0))),
+                "is_full_ring": is_full,
+                "loo_T_blob": reg.get("loo_T_blob", []),
+                "loo_boundary_switch": bool(reg.get("loo_boundary_switch", False)),
+                "max_window_offset_sigma": reg.get("max_window_offset_sigma"),
+                "geometry_comparable_ok": bool(reg.get("geometry_comparable_ok", not is_full)),
+                "equilibration_ok": bool(p.get("local_r32_equilibration_ok", p.get("equilibration_ok", False))),
+                "all_swap_pairs_open": bool(p.get("all_swap_pairs_open", False)),
+                "two_start_closure_ok": bool(p.get("two_start_closure_ok", False)),
+                "min_rt": int(min(rts)) if rts else 0,
+            })
     if len(xs) < 2:
-        return {"n_tiers": len(xs), "tiers_used": used, "beta": None, "beta_se": None, "ratio_top_over_base": None, "verdict": "INSUFFICIENT_TIERS"}
+        return {
+            "n_tiers": len(xs), "tiers_used": used, "beta": None, "beta_se": None,
+            "z_score": None, "ratio_top_over_base": None,
+            "scientific_equilibrium_and_regime_ok": False,
+            "descriptive_slope_label": "INSUFFICIENT_TIERS",
+            "verdict": "INSUFFICIENT_TIERS",
+            "blocking_reasons": ["fewer_than_two_eligible_tiers"],
+        }
     lx = np.array(xs, dtype=np.float64); ly = np.array(ys, dtype=np.float64); w = 1.0 / (np.array(ses, dtype=np.float64) ** 2)
-    W = np.sum(w); xbar = np.sum(w * lx) / W; ybar = np.sum(w * ly) / W
+    W = float(np.sum(w)); xbar = float(np.sum(w * lx) / W); ybar = float(np.sum(w * ly) / W)
     Sxx = float(np.sum(w * (lx - xbar) ** 2))
     slope = float(np.sum(w * (lx - xbar) * (ly - ybar)) / max(Sxx, 1e-18))
     beta = -slope
-    # Combine nominal WLS variance and empirical scatter (conservative!)
     resid = ly - (ybar + slope * (lx - xbar))
     chi2_red = float(np.sum(w * resid * resid) / max(len(xs) - 2, 1)) if len(xs) > 2 else 1.0
     beta_se = math.sqrt(max(1.0, chi2_red) / max(Sxx, 1e-18))
     ratio = float(math.exp(ly[-1] - ly[0]))
+
+    def _wslope(vals: List[float]) -> Optional[float]:
+        arr = np.array(vals, dtype=np.float64)
+        if not np.all(np.isfinite(arr)):
+            return None
+        yb = float(np.sum(w * arr) / W)
+        return float(np.sum(w * (lx - xbar) * (arr - yb)) / max(Sxx, 1e-18))
+
+    sw = _wslope(ys_w); sn41 = _wslope(ys_n41); sc4 = _wslope(ys_c4); sk1 = _wslope(ys_k1)
+    decomp: Dict[str, Any] = {}
+    if None not in (sw, sn41, sc4, sk1):
+        bw = float(sw)
+        bn41 = -0.25 * float(sn41)
+        bc4 = 0.25 * float(sc4)
+        bk1 = -0.5 * float(sk1)
+        decomp = {
+            "width_w": bw,
+            "N41_quarter": bn41,
+            "C4_ratio": bc4,
+            "k1_2d": bk1,
+            "sum_check": bw + bn41 + bc4 + bk1,
+        }
+
+    all_closed = all(t["two_start_closure_ok"] for t in per_tier_summary)
+    all_eq = all(t["equilibration_ok"] for t in per_tier_summary)
+    all_full_rt = all(t["min_rt"] >= 1 for t in per_tier_summary)
+    all_geom_comp = all(t["geometry_comparable_ok"] for t in per_tier_summary)
+    any_full_ring = any(t["is_full_ring"] for t in per_tier_summary)
+    any_loo_switch = any(t["loo_boundary_switch"] for t in per_tier_summary)
+    max_stalk = max(t["stalk_over_A"] for t in per_tier_summary)
+
+    blocking: List[str] = []
+    if not all_eq:
+        blocking.append(f"local_equilibration_failed_{sum(1 for t in per_tier_summary if not t['equilibration_ok'])}_of_{len(per_tier_summary)}_tiers")
+    if not all_closed:
+        blocking.append(f"two_start_closure_failed_{sum(1 for t in per_tier_summary if not t['two_start_closure_ok'])}_of_{len(per_tier_summary)}_tiers")
+    if not all_full_rt:
+        blocking.append(f"incomplete_full_round_trips_{sum(1 for t in per_tier_summary if t['min_rt'] < 1)}_of_{len(per_tier_summary)}_tiers")
+    if any_full_ring:
+        blocking.append("full_ring_wrap_present")
+    if any_loo_switch:
+        blocking.append("loo_jackknife_boundary_condition_switch")
+    if max_stalk >= 0.75:
+        blocking.append(f"elevated_background_stalk_over_A_{max_stalk:.3f}")
+
     if beta > 0.05 and (beta - 2.0 * beta_se) > 0.0:
-        verdict = "CONTINUUM_CONTRACTION_SIGNAL"
+        desc_lbl = "NEGATIVE_SLOPE_DESCRIPTIVE"
     elif abs(beta) <= 0.06 or (abs(beta) < 2.0 * beta_se):
+        desc_lbl = "FLAT_DESCRIPTIVE"
+    else:
+        desc_lbl = "POSITIVE_SLOPE_DESCRIPTIVE"
+
+    sci_ok = bool(all_eq and all_closed and all_full_rt and all_geom_comp)
+    if not sci_ok:
+        verdict = "INCONCLUSIVE_UNRELAXED_OR_REGIME_SHIFTED"
+    elif desc_lbl == "NEGATIVE_SLOPE_DESCRIPTIVE":
+        verdict = "CONTINUUM_CONTRACTION_SIGNAL"
+    elif desc_lbl == "FLAT_DESCRIPTIVE":
         verdict = "FINITE_PLANCK_GRAIN_PLATEAU"
     else:
         verdict = "INCREASING_OR_NONCONTRACTING"
+
     return {
-        "n_tiers": len(xs), "tiers_used": used,
-        "beta": beta, "beta_se": beta_se, "z_score": (beta / beta_se) if beta_se > 0 else 0.0,
-        "ratio_top_over_base": ratio, "verdict": verdict,
+        "n_tiers": len(xs),
+        "tiers_used": used,
+        "beta": beta,
+        "beta_se": beta_se,
+        "z_score": (beta / beta_se) if beta_se > 0 else 0.0,
+        "ratio_top_over_base": ratio,
+        "beta_decomposition": decomp,
+        "all_tiers_equilibrated": all_eq,
+        "all_tiers_closed": all_closed,
+        "all_tiers_full_rt": all_full_rt,
+        "all_tiers_geometry_comparable": all_geom_comp,
+        "scientific_equilibrium_and_regime_ok": sci_ok,
+        "blocking_reasons": blocking,
+        "descriptive_slope_label": desc_lbl,
+        "verdict": verdict,
+        "per_tier_summary": per_tier_summary,
     }
+
+
+def audit_part2_post_growth_phases(lib: ctypes.CDLL, data: Dict[str, Any]) -> Dict[str, Any]:
+    """Deterministically replay the exact post-growth initial states of all Part 2 chains using
+    their locked seeds, verify exact match to retained init_diagnostics, and attach m078 phase
+    classifications (distinguishing opposite bare-coupling initializations from physical phases)."""
+    ns = int(data["seed_audit"]["namespace_hex"], 16)
+    ledger = PhiloxStreamLedger(ns)
+    p2 = data["part2_living_3arm"]
+    init_by_id = {ic["init_id"]: ic for ic in EXTREME_INITS}
+    max_replay_err = 0.0
+    counts_all: Dict[str, Dict[str, int]] = {"InitB_PhaseB": {}, "InitA_PhaseA_Warm": {}}
+    n_total = 0
+
+    for tc in data["tiers_config"]:
+        tn = tc["tier"]
+        T = int(tc["T"]); target_N4 = float(tc["N4"])
+        eps_vol = LIVING_EPS_COEFF / target_N4
+        min_N4, max_N4 = 20 * T, 190000
+        specs: List[Tuple[str, Dict[str, Any], int, int]] = []
+        for arm, grp_key, rpi in [
+            ("living_coupled", "living_by_tier", int(tc["liv_reps_per_init"])),
+            ("uncoupled_c1",   "uncoupled_c1_by_tier", int(tc["ctrl_reps_per_init"])),
+            ("frozen_null",    "frozen_by_tier", int(tc["ctrl_reps_per_init"])),
+        ]:
+            grp = p2[grp_key][tn]
+            idx_g = 0
+            for ic in EXTREME_INITS:
+                for r in range(rpi):
+                    sd = ledger.derive(f"p2_{tn}_{arm}_{ic['init_id']}", r)
+                    rec = grp[idx_g]
+                    assert rec["init_id"] == ic["init_id"], f"Order mismatch at {tn}/{arm}/{idx_g}"
+                    specs.append((arm, rec, r, sd))
+                    idx_g += 1
+        C = len(specs)
+        reps = (ctypes.c_void_p * C)()
+        k0_arr = [float(init_by_id[rec["init_id"]]["kappa0"]) for _, rec, _, _ in specs]
+        dl_arr = [float(init_by_id[rec["init_id"]]["delta"]) for _, rec, _, _ in specs]
+        k4_arr = [float(init_by_id[rec["init_id"]]["K4_init"]) for _, rec, _, _ in specs]
+        ep_arr = [eps_vol] * C
+        V_arr = [target_N4] * C
+        sd_arr = [sd for _, _, _, sd in specs]
+        cs_arr = [1 if init_by_id[rec["init_id"]]["cold"] else 0 for _, rec, _, _ in specs]
+        lib.cdt_vpt_parallel_grow_gen(
+            reps, C, min(C, 8), T,
+            (ctypes.c_double * C)(*k0_arr), (ctypes.c_double * C)(*dl_arr),
+            (ctypes.c_double * C)(*k4_arr), (ctypes.c_double * C)(*ep_arr), (ctypes.c_double * C)(*V_arr),
+            (ctypes.c_uint64 * C)(*sd_arr), (ctypes.c_int * C)(*cs_arr),
+            TELEPORT_PERMILLE, min_N4, max_N4,
+        )
+        st_buf = np.zeros(18, dtype=np.float64); sv3_buf = np.zeros(T, dtype=np.int32); cen_buf = np.zeros(26, dtype=np.float64)
+        st_p = st_buf.ctypes.data_as(ctypes.POINTER(ctypes.c_double))
+        sv3_p = sv3_buf.ctypes.data_as(ctypes.POINTER(ctypes.c_int))
+        cen_p = cen_buf.ctypes.data_as(ctypes.POINTER(ctypes.c_double))
+        for i, (_, rec, r_idx, _) in enumerate(specs):
+            lib.cdt_get_stats(reps[i], st_p, sv3_p, None, None)
+            lib.cdt_get_living_census(reps[i], cen_p)
+            r32_i = float(st_buf[5] / max(st_buf[4], 1.0))
+            om_i = float(st_buf[12])
+            r1_i = float(lib.cdt_get_r1_exact(reps[i])) / max(float(st_buf[4]) / 2.0, 1.0)
+            csl_i, ctl_i = float(cen_buf[20]), float(cen_buf[23])
+            n0n4_i = float(st_buf[0] / max(st_buf[6], 1.0))
+            vmax_i = float(st_buf[9])
+            c3_i = m078.fit_cos3_profile(sv3_buf.astype(np.float64), float(st_buf[6]))
+            ph_i = m078.classify_cdt_phase(float(c3_i["R2"]), om_i, r32_i, n0n4_i, vmax_i)
+            idg = rec["init_diagnostics"]
+            err = max(
+                abs(r32_i - float(idg["r32_init"])),
+                abs(om_i - float(idg["Omax_init"])),
+                abs(r1_i - float(idg["R1_init"])),
+                abs(csl_i - float(idg["c_sl_init"])),
+                abs(ctl_i - float(idg["c_tl_init"])),
+            )
+            max_replay_err = max(max_replay_err, err)
+            assert err < 1e-11, f"Post-growth replay mismatch {err:.3e} on {tn} {rec['arm']} {rec['init_id']} r{r_idx}"
+            idg["N0_N4_init"] = n0n4_i
+            idg["vmax_frac_init"] = vmax_i
+            idg["cos3_R2_init"] = float(c3_i["R2"])
+            idg["post_growth_phase"] = ph_i
+            rec["rep"] = int(r_idx)
+            iid = rec["init_id"]
+            counts_all.setdefault(iid, {})
+            counts_all[iid][ph_i] = counts_all[iid].get(ph_i, 0) + 1
+            n_total += 1
+            lib.cdt_destroy(reps[i])
+
+    return {
+        "n_chains_audited": n_total,
+        "max_init_diagnostics_replay_err": max_replay_err,
+        "post_growth_phase_counts_by_init": counts_all,
+        "nominal_initB_classified_PHASE_B": int(counts_all.get("InitB_PhaseB", {}).get("PHASE_B", 0)),
+        "nominal_initB_total": int(sum(counts_all.get("InitB_PhaseB", {}).values())),
+    }
+
+
+def _subsampled_tail_drift(rec: Dict[str, Any], tier_cfg: Dict[str, Any]) -> Tuple[float, float]:
+    """Compute subsampled within-tail kappa0 half-drift and end-minus-start drift from k0_trace_sub."""
+    tr = rec.get("k0_trace_sub", [])
+    ad_ep = int(tier_cfg["liv_ad_ep"]); pr_ep = int(tier_cfg["liv_prod_ep"])
+    tot_len = 1 + ad_ep + pr_ep
+    stride = max(1, tot_len // 16)
+    idxs = list(range(0, tot_len, stride))
+    t_start = ad_ep + (pr_ep // 3)
+    tail_vals = [float(tr[j]) for j, ep in enumerate(idxs) if ep >= t_start and j < len(tr)]
+    if len(tail_vals) < 2:
+        return 0.0, 0.0
+    mid = len(tail_vals) // 2
+    return float(np.mean(tail_vals[mid:]) - np.mean(tail_vals[:mid])), float(tail_vals[-1] - tail_vals[0])
 
 
 def adjudicate(data: Dict[str, Any]) -> Dict[str, Any]:
@@ -1577,14 +1907,22 @@ def adjudicate(data: Dict[str, Any]) -> Dict[str, Any]:
     p1b = data["part1b_1d_umbrella_obstruction"]
     p2 = data["part2_living_3arm"]
     p3 = data["part3_stationary_vpt_fss"]
+    tier_cfgs = {t["tier"]: t for t in data["tiers_config"]}
     tier_names = [t["tier"] for t in data["tiers_config"]]
 
-    # 1. Part 1A checks: shared K4, equal budgets, swap channel open, Warm->Cold improvement over plain local
+    # 1. Part 1A: Primary all-eligible-chain equal-compute benchmark + secondary slot-0 diagnostic (R2 P1.3)
     p1a_summary = {}
     for tn, blk in p1a.items():
         vpt_w, vpt_c = blk["convex_vpt_teleport"]["warm"], blk["convex_vpt_teleport"]["cold"]
         loc_w, loc_c = blk["plain_local"]["warm"], blk["plain_local"]["cold"]
         tel_w, tel_c = blk["teleport_only"]["warm"], blk["teleport_only"]["cold"]
+        all_loc_gap = abs(float(loc_w["all_chains_R1_mean"]) - float(loc_c["all_chains_R1_mean"]))
+        all_tel_gap = abs(float(tel_w["all_chains_R1_mean"]) - float(tel_c["all_chains_R1_mean"]))
+        all_vpt_gap = abs(float(vpt_w["all_chains_R1_mean"]) - float(vpt_c["all_chains_R1_mean"]))
+        if all_tel_gap <= all_loc_gap:
+            best_ctrl_algo, best_ctrl_gap = "teleport_only", all_tel_gap
+        else:
+            best_ctrl_algo, best_ctrl_gap = "plain_local", all_loc_gap
         p1a_summary[tn] = {
             "K4_shared": blk["K4_top"],
             "equal_budgets_exact": (
@@ -1592,12 +1930,34 @@ def adjudicate(data: Dict[str, Any]) -> Dict[str, Any]:
                 == loc_w["total_moves_after_growth"] == loc_c["total_moves_after_growth"]
                 == tel_w["total_moves_after_growth"] == tel_c["total_moves_after_growth"]
             ),
-            "plain_local_R1_gap": abs(loc_w["R1_prod_mean"] - loc_c["R1_prod_mean"]),
-            "plain_local_R1_q4_gap": abs(loc_w["R1_q4"] - loc_c["R1_q4"]),
-            "teleport_only_R1_gap": abs(tel_w["R1_prod_mean"] - tel_c["R1_prod_mean"]),
-            "teleport_only_R1_q4_gap": abs(tel_w["R1_q4"] - tel_c["R1_q4"]),
-            "vpt_teleport_R1_gap": abs(vpt_w["R1_prod_mean"] - vpt_c["R1_prod_mean"]),
-            "vpt_teleport_R1_q4_gap": abs(vpt_w["R1_q4"] - vpt_c["R1_q4"]),
+            "primary_all_eligible_R1_gaps": {
+                "plain_local": all_loc_gap,
+                "teleport_only": all_tel_gap,
+                "convex_vpt_teleport": all_vpt_gap,
+            },
+            "primary_all_eligible_R1_means": {
+                "plain_local_warm": float(loc_w["all_chains_R1_mean"]),
+                "plain_local_cold": float(loc_c["all_chains_R1_mean"]),
+                "teleport_only_warm": float(tel_w["all_chains_R1_mean"]),
+                "teleport_only_cold": float(tel_c["all_chains_R1_mean"]),
+                "convex_vpt_teleport_warm": float(vpt_w["all_chains_R1_mean"]),
+                "convex_vpt_teleport_cold": float(vpt_c["all_chains_R1_mean"]),
+            },
+            "strongest_equal_compute_control_algo": best_ctrl_algo,
+            "strongest_equal_compute_control_R1_gap": best_ctrl_gap,
+            "vpt_beats_strongest_equal_compute_control": bool(all_vpt_gap < best_ctrl_gap),
+            "secondary_slot0_plain_local_R1_gap": abs(loc_w["R1_prod_mean"] - loc_c["R1_prod_mean"]),
+            "secondary_slot0_plain_local_R1_q4_gap": abs(loc_w["R1_q4"] - loc_c["R1_q4"]),
+            "secondary_slot0_teleport_only_R1_gap": abs(tel_w["R1_prod_mean"] - tel_c["R1_prod_mean"]),
+            "secondary_slot0_teleport_only_R1_q4_gap": abs(tel_w["R1_q4"] - tel_c["R1_q4"]),
+            "secondary_slot0_vpt_teleport_R1_gap": abs(vpt_w["R1_prod_mean"] - vpt_c["R1_prod_mean"]),
+            "secondary_slot0_vpt_teleport_R1_q4_gap": abs(vpt_w["R1_q4"] - vpt_c["R1_q4"]),
+            "comparison_note": (
+                "All M independent plain_local and teleport_only chains sample the unbiased physical target "
+                "Hamiltonian (V_0, K4_top, eps0), whereas V-PT allocates M-1 auxiliary lower-volume slots. "
+                "Therefore all-eligible-chain pooling is the primary equal-compute benchmark; single slot-0 "
+                "gaps are retained strictly as secondary diagnostics."
+            ),
             "vpt_min_swap_acc": min(vpt_w["min_swap_acc"], vpt_c["min_swap_acc"]),
             "vpt_round_trips": [vpt_w["round_trips"], vpt_c["round_trips"]],
             "vpt_max_spans": [vpt_w["max_walker_span"], vpt_c["max_walker_span"]],
@@ -1605,9 +1965,10 @@ def adjudicate(data: Dict[str, Any]) -> Dict[str, Any]:
             "vpt_cold_R2_cos3": vpt_c["cos3_fit"]["R2"],
         }
 
-    # 2. Part 2 3-Arm Living causal separation across ALL tiers
+    # 2. Part 2: 3-Arm Living coupling separation, post-growth phase audit, tail drift, & budget parity (R2 P1.4)
     p2_sep = {}
     for tn in tier_names:
+        tc = tier_cfgs[tn]
         liv = p2["living_by_tier"][tn]
         unc = p2["uncoupled_c1_by_tier"][tn]
         frz = p2["frozen_by_tier"][tn]
@@ -1615,30 +1976,93 @@ def adjudicate(data: Dict[str, Any]) -> Dict[str, Any]:
         dl_liv = float(np.mean([r["delta_tail_mean"] for r in liv]))
         k0_unc = float(np.mean([r["kappa0_tail_mean"] for r in unc]))
         dl_unc = float(np.mean([r["delta_tail_mean"] for r in unc]))
-        ksl_liv = float(np.mean([r["K_SL_tail_mean"] for r in liv]))
-        ksl_unc = float(np.mean([r["K_SL_tail_mean"] for r in unc]))
-        ktl_liv = float(np.mean([r["K_TL_tail_mean"] for r in liv]))
-        ktl_unc = float(np.mean([r["K_TL_tail_mean"] for r in unc]))
-        # Opposite extreme convergence inside Living arm
-        k0_b = [r["kappa0_tail_mean"] for r in liv if r["init_id"] == "InitB_PhaseB"]
-        k0_a = [r["kappa0_tail_mean"] for r in liv if r["init_id"] == "InitA_PhaseA_Warm"]
-        p2_sep[tn] = {
-            "living_kappa0_mean": k0_liv, "living_delta_mean": dl_liv,
-            "uncoupled_kappa0_mean": k0_unc, "uncoupled_delta_mean": dl_unc,
-            "K_SL_liv_lt_K_SL_unc": bool(ksl_liv < ksl_unc),
-            "K_TL_liv_lt_K_TL_unc": bool(ktl_liv < ktl_unc),
-            "coupling_plane_dist_liv_vs_unc": float(math.hypot(k0_liv - k0_unc, dl_liv - dl_unc)),
-            "living_extreme_k0_gap": float(abs(np.mean(k0_b) - np.mean(k0_a))) if (k0_b and k0_a) else 0.0,
-            "equal_budgets_3arm": (
-                liv[0]["total_moves_after_growth"] == unc[0]["total_moves_after_growth"] == frz[0]["total_moves_after_growth"]
-            ),
+        ksl_liv_all = [float(r["K_SL_tail_mean"]) for r in liv]
+        ksl_unc_all = [float(r["K_SL_tail_mean"]) for r in unc]
+        ktl_liv_all = [float(r["K_TL_tail_mean"]) for r in liv]
+        ktl_unc_all = [float(r["K_TL_tail_mean"]) for r in unc]
+
+        # Opposite bare-coupling initializations (NOT claimed as opposite physical phases!)
+        k0_b = [float(r["kappa0_tail_mean"]) for r in liv if r["init_id"] == "InitB_PhaseB"]
+        k0_a = [float(r["kappa0_tail_mean"]) for r in liv if r["init_id"] == "InitA_PhaseA_Warm"]
+
+        # Tail drift across Living chains
+        drifts_sub = []
+        for r in liv:
+            hd, ed = _subsampled_tail_drift(r, tc)
+            drifts_sub.append({
+                "init_id": r["init_id"],
+                "k0_tail_half_drift_sub": round(hd, 4),
+                "k0_tail_end_minus_start_sub": round(ed, 4),
+                "k0_tail_half_drift_exact": r.get("kappa0_tail_half_drift"),
+            })
+        max_abs_half_drift = max(abs(x["k0_tail_half_drift_sub"]) for x in drifts_sub) if drifts_sub else 0.0
+
+        # Post-growth phase counts by initialization group (if audited)
+        ph_counts: Dict[str, Dict[str, int]] = {"InitB_PhaseB": {}, "InitA_PhaseA_Warm": {}}
+        for grp in (liv, unc, frz):
+            for r in grp:
+                ph = r.get("init_diagnostics", {}).get("post_growth_phase")
+                if ph:
+                    iid = r["init_id"]
+                    ph_counts.setdefault(iid, {})
+                    ph_counts[iid][ph] = ph_counts[iid].get(ph, 0) + 1
+
+        # Exact per-chain vs aggregate arm move budgets
+        all_chain_moves = [int(r["total_moves_after_growth"]) for grp in (liv, unc, frz) for r in grp]
+        per_chain_eq = (len(set(all_chain_moves)) == 1)
+        agg_moves = {
+            "living_coupled": int(sum(int(r["total_moves_after_growth"]) for r in liv)),
+            "uncoupled_c1": int(sum(int(r["total_moves_after_growth"]) for r in unc)),
+            "frozen_null": int(sum(int(r["total_moves_after_growth"]) for r in frz)),
+        }
+        agg_eq = (len(set(agg_moves.values())) == 1)
+
+        # Matched 1:1 replication sensitivity check (first replica per init across all 3 arms => 100% aggregate parity!)
+        liv_rep0 = []
+        for ic in EXTREME_INITS:
+            matches = [r for r in liv if r["init_id"] == ic["init_id"]]
+            if matches:
+                liv_rep0.append(matches[0])
+        m1_ksl_liv = [float(r["K_SL_tail_mean"]) for r in liv_rep0]
+        m1_ktl_liv = [float(r["K_TL_tail_mean"]) for r in liv_rep0]
+        m1_agg_liv = int(sum(int(r["total_moves_after_growth"]) for r in liv_rep0))
+        matched_1to1 = {
+            "n_chains_per_arm": len(liv_rep0),
+            "aggregate_moves_per_arm": m1_agg_liv,
+            "aggregate_moves_equal_1to1": bool(m1_agg_liv == agg_moves["uncoupled_c1"] == agg_moves["frozen_null"]),
+            "living_rep0_kappa0_tail_avg": float(np.mean([r["kappa0_tail_mean"] for r in liv_rep0])),
+            "living_rep0_delta_tail_avg": float(np.mean([r["delta_tail_mean"] for r in liv_rep0])),
+            "K_SL_liv_lt_K_SL_unc_all_pairs": bool(max(m1_ksl_liv) < min(ksl_unc_all)),
+            "K_TL_liv_lt_K_TL_unc_all_pairs": bool(max(m1_ktl_liv) < min(ktl_unc_all)),
         }
 
-    # 3. Part 3 Stationary V-PT Equilibrium & UV Scaling Adjudication (BOTH Living Stationary AND Bare S0!)
-    liv_fss_all = fit_uv_scaling_law(p3["living_stationary"], tier_names, only_closed=False)
-    liv_fss_closed = fit_uv_scaling_law(p3["living_stationary"], tier_names, only_closed=True)
-    s0_fss_all = fit_uv_scaling_law(p3["static_s0"], tier_names, only_closed=False)
-    s0_fss_closed = fit_uv_scaling_law(p3["static_s0"], tier_names, only_closed=True)
+        p2_sep[tn] = {
+            "parameter_status": "finite_trajectory_tail_average_not_asymptotic_equilibrium",
+            "living_kappa0_mean": k0_liv, "living_delta_mean": dl_liv,
+            "uncoupled_kappa0_mean": k0_unc, "uncoupled_delta_mean": dl_unc,
+            "frozen_kappa0_values": [float(r["kappa0_tail_mean"]) for r in frz],
+            "K_SL_liv_lt_K_SL_unc": bool(np.mean(ksl_liv_all) < np.mean(ksl_unc_all)),
+            "K_TL_liv_lt_K_TL_unc": bool(np.mean(ktl_liv_all) < np.mean(ktl_unc_all)),
+            "K_SL_liv_lt_K_SL_unc_all_pairs": bool(max(ksl_liv_all) < min(ksl_unc_all)),
+            "K_TL_liv_lt_K_TL_unc_all_pairs": bool(max(ktl_liv_all) < min(ktl_unc_all)),
+            "coupling_plane_dist_liv_vs_unc": float(math.hypot(k0_liv - k0_unc, dl_liv - dl_unc)),
+            "living_init_group_k0_gap": float(abs(np.mean(k0_b) - np.mean(k0_a))) if (k0_b and k0_a) else 0.0,
+            "living_max_abs_k0_tail_half_drift_sub": round(max_abs_half_drift, 4),
+            "living_tail_drift_by_chain": drifts_sub,
+            "post_growth_phase_counts_by_init": ph_counts,
+            "per_chain_moves_equal_3arm": per_chain_eq,
+            "aggregate_arm_moves": agg_moves,
+            "aggregate_arm_moves_equal_3arm": agg_eq,
+            "matched_1to1_sensitivity": matched_1to1,
+        }
+
+    # 3. Part 3 Stationary V-PT Equilibrium & UV Scaling Adjudication (strictly gated; R2 P1.1 & P1.2)
+    liv_fss_all = fit_uv_scaling_law(p3["living_stationary"], tier_names, only_closed=False, exclude_full_ring=False)
+    liv_fss_nonfull = fit_uv_scaling_law(p3["living_stationary"], tier_names, only_closed=False, exclude_full_ring=True)
+    liv_fss_closed = fit_uv_scaling_law(p3["living_stationary"], tier_names, only_closed=True, exclude_full_ring=False)
+    s0_fss_all = fit_uv_scaling_law(p3["static_s0"], tier_names, only_closed=False, exclude_full_ring=False)
+    s0_fss_nonfull = fit_uv_scaling_law(p3["static_s0"], tier_names, only_closed=False, exclude_full_ring=True)
+    s0_fss_closed = fit_uv_scaling_law(p3["static_s0"], tier_names, only_closed=True, exclude_full_ring=False)
 
     gates = {
         "G0_mpmath_50digit": bool(data["part_g0_mpmath"]["passed"]),
@@ -1646,26 +2070,66 @@ def adjudicate(data: Dict[str, Any]) -> Dict[str, Any]:
         "G_seed_disjoint": bool(data["seed_audit"]["all_disjoint"]),
         "P1A_equal_budgets": all(v["equal_budgets_exact"] for v in p1a_summary.values()),
         "P1A_vpt_all_pairs_open": all(v["vpt_min_swap_acc"] >= 0.05 for v in p1a_summary.values()),
+        "P1A_vpt_beats_strongest_all_eligible_control": all(v["vpt_beats_strongest_equal_compute_control"] for v in p1a_summary.values()),
         "P1B_orthogonal_obstruction_confirmed": bool(p1b["opposing_force_mid"]),
-        "P2_living_bessel_separation_all_tiers": all(v["K_SL_liv_lt_K_SL_unc"] and v["K_TL_liv_lt_K_TL_unc"] for v in p2_sep.values()),
-        "P2_equal_budgets_all_tiers": all(v["equal_budgets_3arm"] for v in p2_sep.values()),
+        "P2_living_bessel_separation_all_pairs_all_tiers": all(
+            v["K_SL_liv_lt_K_SL_unc_all_pairs"] and v["K_TL_liv_lt_K_TL_unc_all_pairs"] for v in p2_sep.values()
+        ),
+        "P2_matched_1to1_bessel_separation_all_tiers": all(
+            v["matched_1to1_sensitivity"]["K_SL_liv_lt_K_SL_unc_all_pairs"]
+            and v["matched_1to1_sensitivity"]["K_TL_liv_lt_K_TL_unc_all_pairs"]
+            and v["matched_1to1_sensitivity"]["aggregate_moves_equal_1to1"]
+            for v in p2_sep.values()
+        ),
+        "P2_per_chain_moves_equal_all_tiers": all(v["per_chain_moves_equal_3arm"] for v in p2_sep.values()),
+        "P2_aggregate_arm_moves_equal_all_tiers": all(v["aggregate_arm_moves_equal_3arm"] for v in p2_sep.values()),
         "P3_living_stationary_all_pairs_open": all(p3["living_stationary"][tn]["all_swap_pairs_open"] for tn in tier_names),
         "P3_s0_stationary_all_pairs_open": all(p3["static_s0"][tn]["all_swap_pairs_open"] for tn in tier_names),
         "P3_living_closed_tiers_count": int(sum(1 for tn in tier_names if p3["living_stationary"][tn]["two_start_closure_ok"])),
         "P3_s0_closed_tiers_count": int(sum(1 for tn in tier_names if p3["static_s0"][tn]["two_start_closure_ok"])),
+        "P3_total_production_round_trips": int(
+            sum(sum(p3["living_stationary"][tn]["round_trips_per_rep"]) + sum(p3["static_s0"][tn]["round_trips_per_rep"]) for tn in tier_names)
+        ),
+        "P3_living_uv_scientific_verdict_conclusive": bool(liv_fss_all["scientific_equilibrium_and_regime_ok"]),
+        "P3_s0_uv_scientific_verdict_conclusive": bool(s0_fss_all["scientific_equilibrium_and_regime_ok"]),
     }
 
     return {
+        "revision": "R2",
         "gates": gates,
         "part1a_summary": p1a_summary,
         "part2_separation_summary": p2_sep,
+        "part2_scope_note": (
+            "Part 2 demonstrates unconditional coupling separation (every Living chain has strictly lower mean "
+            "K_SL and K_TL than every Uncoupled c=1 chain at its tier, confirmed identically under strict 1:1 "
+            "matched-replication aggregate compute parity). Opposite initializations represent opposite bare-coupling "
+            "extremes rather than demonstrated opposite physical phases post-growth, and Stage-2 locked Living "
+            "parameters are finite-trajectory tail averages with residual downward kappa0 drift at larger volumes."
+        ),
         "part3_uv_scaling": {
             "living_stationary_all_tiers": liv_fss_all,
+            "living_stationary_non_full_ring_sensitivity": liv_fss_nonfull,
             "living_stationary_closed_tiers_only": liv_fss_closed,
             "static_s0_all_tiers": s0_fss_all,
+            "static_s0_non_full_ring_sensitivity": s0_fss_nonfull,
             "static_s0_closed_tiers_only": s0_fss_closed,
+            "living_vs_bare_attribution_note": (
+                "Both Living Stationary and Bare S0 exhibit the same qualitative descriptive contraction "
+                "across 6k-20k (and across 6k-14k excluding the full-ring 20k tier), driven predominantly by "
+                "fitted width growth w(N4) while background stalk/A rises sharply and 0/32 ensembles complete "
+                "a full round trip. This precludes attributing the descriptive trend specifically to Living "
+                "adaptation and renders the continuum scaling verdict INCONCLUSIVE pending full relaxation "
+                "and comparable non-wrapping geometry."
+            ),
         },
-        "infrastructure_pass": bool(gates["G0_mpmath_50digit"] and gates["G2_engine_self_tests"] and gates["G_seed_disjoint"] and gates["P1A_equal_budgets"] and gates["P2_equal_budgets_all_tiers"]),
+        "infrastructure_pass": bool(
+            gates["G0_mpmath_50digit"]
+            and gates["G2_engine_self_tests"]
+            and gates["G_seed_disjoint"]
+            and gates["P1A_equal_budgets"]
+            and gates["P2_per_chain_moves_equal_all_tiers"]
+            and gates["P2_matched_1to1_bessel_separation_all_tiers"]
+        ),
     }
 
 
@@ -1675,30 +2139,32 @@ def generate_figure(data: Dict[str, Any], out_png: Path) -> None:
     import matplotlib.pyplot as plt
 
     FIGURES_DIR.mkdir(parents=True, exist_ok=True)
-    fig, axes = plt.subplots(2, 3, figsize=(17.5, 10.2), dpi=160)
-    plt.subplots_adjust(hspace=0.34, wspace=0.28, top=0.90, bottom=0.08, left=0.06, right=0.98)
+    fig, axes = plt.subplots(2, 3, figsize=(18.2, 10.6), dpi=160)
+    plt.subplots_adjust(hspace=0.38, wspace=0.28, top=0.90, bottom=0.08, left=0.055, right=0.985)
 
-    # Panel A: Part 1A Head-to-Head Warm vs Cold R1 (q4) across 3 equal-budget algorithms!
+    # Panel A: Part 1A Primary All-Eligible-Chain Equal-Compute Benchmark (R2 P1.3!)
     ax = axes[0, 0]
     p1a = data["part1a_algorithmic_benchmark"]
     p1_tiers = list(p1a.keys())
-    algos = [("plain_local", "Plain\nLocal"), ("teleport_only", "Teleport\nT(28+82)"), ("convex_vpt_teleport", "Convex V-PT\n+ T(28+82)")]
+    algos = [("plain_local", "Plain\nLocal"), ("teleport_only", "Teleport\nT(28+82)"), ("convex_vpt_teleport", "V-PT +\nT(28+82)")]
     x_pos = np.arange(len(p1_tiers) * len(algos))
     w_vals, c_vals, xlabels = [], [], []
     for tn in p1_tiers:
         for ak, albl in algos:
-            w_vals.append(p1a[tn][ak]["warm"]["R1_q4"])
-            c_vals.append(p1a[tn][ak]["cold"]["R1_q4"])
+            w_vals.append(float(p1a[tn][ak]["warm"]["all_chains_R1_mean"]))
+            c_vals.append(float(p1a[tn][ak]["cold"]["all_chains_R1_mean"]))
             xlabels.append(f"{tn}\n{albl}")
-    ax.bar(x_pos - 0.18, w_vals, width=0.34, color="#E07A5F", label="Warm Flat Start (q4)")
-    ax.bar(x_pos + 0.18, c_vals, width=0.34, color="#3D405B", label="Cold Shaped Start (q4)")
+    ax.bar(x_pos - 0.18, w_vals, width=0.34, color="#E07A5F", label="Warm Flat (all eligible chains)")
+    ax.bar(x_pos + 0.18, c_vals, width=0.34, color="#3D405B", label="Cold Shaped (all eligible chains)")
+    for xi, (wv, cv) in enumerate(zip(w_vals, c_vals)):
+        ax.text(xi, max(wv, cv) + 0.015, f"Δ={abs(wv - cv):.3f}", ha="center", va="bottom", fontsize=7.0, fontweight="bold")
     ax.set_xticks(x_pos); ax.set_xticklabels(xlabels, fontsize=7.5)
-    ax.set_ylabel("Unbiased Slot-0 Dipole $R_1$ (q4)")
-    ax.set_title("A. Part 1A: Equal-Budget Warm vs. Cold $R_1$ Closure")
-    ax.set_ylim(0.0, max(max(w_vals + c_vals) * 1.28, 0.75))
-    ax.grid(axis="y", alpha=0.3); ax.legend(fontsize=8, loc="upper left")
+    ax.set_ylabel("All-Eligible Target Dipole $R_1$ Mean")
+    ax.set_title("A. Part 1A: Primary Equal-Compute All-Eligible-Chain $R_1$")
+    ax.set_ylim(0.0, max(max(w_vals + c_vals) * 1.32, 0.72))
+    ax.grid(axis="y", alpha=0.3); ax.legend(fontsize=7.6, loc="upper left")
 
-    # Panel B: Part 1B 1D-Umbrella Orthogonal-Obstruction Control
+    # Panel B: Part 1B 1D-Umbrella Control (honest opposing_force_mid disclosure)
     ax = axes[0, 1]
     p1b = data["part1b_1d_umbrella_obstruction"]
     uw = [w["u_mean"] for w in p1b["warm"]]; fw = [w["dF_du"] for w in p1b["warm"]]
@@ -1706,98 +2172,261 @@ def generate_figure(data: Dict[str, Any], out_png: Path) -> None:
     ax.axhline(0.0, color="gray", ls="--", lw=1.0)
     ax.plot(uw, fw, "o-", color="#E07A5F", lw=2.2, ms=7, label="Warm Umbrella $dF/du$")
     ax.plot(uc, fc, "s-", color="#3D405B", lw=2.2, ms=7, label="Cold Umbrella $dF/du$")
+    opp_str = "PASS" if p1b["opposing_force_mid"] else "FAIL (both + at mid)"
+    ax.text(0.03, 0.06, f"Opposing mid-force gate: {opp_str}", transform=ax.transAxes,
+            fontsize=7.6, bbox=dict(boxstyle="round,pad=0.3", fc="#FFF8E7", ec="#B08968", alpha=0.92))
     ax.set_xlabel("Measured Normalized Dipole $u = R_1 / S_0$")
     ax.set_ylabel("Mean Thermodynamic Force $dF/du$")
-    ax.set_title(f"B. Part 1B: 1D-Umbrella Orthogonal Obstruction ({int(p1b['N4'])//1000}k)")
-    ax.grid(alpha=0.3); ax.legend(fontsize=8, loc="upper left")
+    ax.set_title(f"B. Part 1B: 1D-Umbrella Force Control ({int(p1b['N4'])//1000}k)")
+    ax.grid(alpha=0.3); ax.legend(fontsize=7.8, loc="upper left")
 
-    # Panel C: Part 2 3-Arm Living CliffordCLR Separation across volume ladder
+    # Panel C: Part 2 3-Arm Living CliffordCLR Separation (plots ALL 3 actual arms incl. Frozen Null! R2 P2.3)
     ax = axes[0, 2]
     tier_names = [t["tier"] for t in data["tiers_config"]]
     n4_vals = [float(t["N4"]) for t in data["tiers_config"]]
     p2_sep = data["adjudication"]["part2_separation_summary"]
+    p2_raw = data["part2_living_3arm"]
     k0_liv = [p2_sep[tn]["living_kappa0_mean"] for tn in tier_names]
     k0_unc = [p2_sep[tn]["uncoupled_kappa0_mean"] for tn in tier_names]
-    ax.plot(n4_vals, k0_liv, "o-", color="#2A9D8F", lw=2.3, ms=7, label=r"Living Coupled $c(G)$ ($\kappa_0^*$)")
+    k0_frz_b = [min(r["kappa0_tail_mean"] for r in p2_raw["frozen_by_tier"][tn]) for tn in tier_names]
+    k0_frz_a = [max(r["kappa0_tail_mean"] for r in p2_raw["frozen_by_tier"][tn]) for tn in tier_names]
+    ax.plot(n4_vals, k0_liv, "o-", color="#2A9D8F", lw=2.3, ms=7, label=r"Living $c(G)$ tail avg ($\kappa_0^{\rm tail}$)")
     ax.plot(n4_vals, k0_unc, "s--", color="#E76F51", lw=2.0, ms=6, label=r"Uncoupled $c \equiv 1$ ODE Control")
-    ax.axhline(2.20, color="#3D405B", ls=":", lw=1.5, label=r"Bare $S_0$ ($\kappa_0 = 2.20$)")
-    ax.set_xlabel("Total 4-Volume $N_4$"); ax.set_ylabel(r"Self-Adjusted Gravitational Coupling $\kappa_0$")
-    ax.set_title("C. Part 2: 3-Arm Living CliffordCLR Causal Separation")
-    ax.set_ylim(1.8, max(max(k0_unc) + 0.5, 4.2))
-    ax.grid(alpha=0.3); ax.legend(fontsize=8, loc="best")
+    ax.plot(n4_vals, k0_frz_b, "v:", color="#6D597A", lw=1.7, ms=6, label=r"Frozen Null arm (InitB $= 1.80$)")
+    ax.plot(n4_vals, k0_frz_a, "^:", color="#8D99AE", lw=1.7, ms=6, label=r"Frozen Null arm (InitA $= 5.00$)")
+    ax.axhline(2.20, color="#3D405B", ls="-.", lw=1.2, alpha=0.75, label=r"Ref: Bare $S_0$ ($\kappa_0 = 2.20$)")
+    ax.set_xlabel("Total 4-Volume $N_4$"); ax.set_ylabel(r"Gravitational Coupling $\kappa_0$")
+    ax.set_title("C. Part 2: 3-Arm Living CliffordCLR Separation (All 3 Arms)")
+    ax.set_ylim(1.4, 5.45)
+    ax.grid(alpha=0.3); ax.legend(fontsize=7.0, loc="center right")
 
-    # Panel D: Part 3 Strictly-Convex V-PT Swap Acceptance & <N4> Staircase (top closed or largest tier)
+    # Panel D: Part 3 V-PT Swap Channels — Replica Mean & Min across ALL 4 replicas (R2 P2.3!)
     ax = axes[1, 0]
     p3 = data["part3_stationary_vpt_fss"]
     top_tn = tier_names[-1]
     liv_raw_top = p3["living_stationary_raw"][top_tn]
     s0_raw_top = p3["static_s0_raw"][top_tn]
-    ax.plot(range(len(liv_raw_top[0]["swap_acc_rates"])), liv_raw_top[0]["swap_acc_rates"], "o-", color="#2A9D8F", lw=2.0, label=f"Living {top_tn} Warm")
-    ax.plot(range(len(liv_raw_top[-1]["swap_acc_rates"])), liv_raw_top[-1]["swap_acc_rates"], "s--", color="#264653", lw=1.8, label=f"Living {top_tn} Cold")
-    ax.plot(range(len(s0_raw_top[0]["swap_acc_rates"])), s0_raw_top[0]["swap_acc_rates"], "^:", color="#E76F51", lw=1.8, label=f"Bare S0 {top_tn} Warm")
-    ax.axhline(0.05, color="red", ls=":", lw=1.0, alpha=0.6)
+    liv_arr = np.array([r["swap_acc_rates"] for r in liv_raw_top], dtype=np.float64)
+    s0_arr = np.array([r["swap_acc_rates"] for r in s0_raw_top], dtype=np.float64)
+    ks = np.arange(liv_arr.shape[1])
+    ax.plot(ks, np.mean(liv_arr, axis=0), "o-", color="#2A9D8F", lw=2.0, ms=4.5, label=f"Living {top_tn} Mean ({len(liv_raw_top)} reps)")
+    ax.plot(ks, np.min(liv_arr, axis=0), "v:", color="#264653", lw=1.5, ms=4.0, label=f"Living {top_tn} Min across reps")
+    ax.plot(ks, np.mean(s0_arr, axis=0), "s--", color="#E76F51", lw=1.9, ms=4.5, label=f"Bare S0 {top_tn} Mean ({len(s0_raw_top)} reps)")
+    ax.plot(ks, np.min(s0_arr, axis=0), "^:", color="#9B2226", lw=1.5, ms=4.0, label=f"Bare S0 {top_tn} Min across reps")
+    ax.axhline(0.05, color="red", ls="--", lw=1.0, alpha=0.65, label="Open-channel floor (0.05)")
+    tot_rt = data["adjudication"]["gates"]["P3_total_production_round_trips"]
+    ax.text(0.03, 0.05, f"Total full round trips across all tiers: {tot_rt}", transform=ax.transAxes,
+            fontsize=7.4, bbox=dict(boxstyle="round,pad=0.3", fc="#FDE8E8", ec="#C81E1E", alpha=0.92))
     ax.set_xlabel("Adjacent Volume-Window Pair Index $k$")
     ax.set_ylabel("V-PT Swap Acceptance Rate")
-    ax.set_title(f"D. Part 3: Strictly-Convex V-PT Swap Channels ({top_tn})")
-    ax.set_ylim(0.0, 0.85); ax.grid(alpha=0.3); ax.legend(fontsize=7.8, loc="upper right")
+    ax.set_title(f"D. Part 3: V-PT Swap Channels Across All Replicas ({top_tn})")
+    ax.set_ylim(0.0, 0.90); ax.grid(alpha=0.3); ax.legend(fontsize=6.9, loc="upper right")
 
-    # Panel E: Part 3 Unbiased Slot-0 Aligned De Sitter Profiles (base & top tier Living vs S0)
+    # Panel E: Part 3 Aligned Profiles with explicit unrelaxed & full-ring caveat (R2 P2.3!)
     ax = axes[1, 1]
     show_tn = tier_names[1] if len(tier_names) > 1 else tier_names[0]
-    for grp_key, col, lbl in [("living_stationary", "#2A9D8F", f"Living Stationary {show_tn}"), ("static_s0", "#3D405B", f"Bare S0 {show_tn}")]:
+    for grp_key, col, lbl in [("living_stationary", "#2A9D8F", f"Living {show_tn}"), ("static_s0", "#3D405B", f"Bare S0 {show_tn}")]:
         pr = p3[grp_key][show_tn]
         prof = np.array(pr["mean_profile"], dtype=np.float64)
         prof_norm = prof / max(float(np.sum(prof)), 1.0)
         ts = np.linspace(-0.5, 0.5, len(prof))
         r2v = pr.get("cos3_fit", {}).get("R2", 0.0)
+        stk = pr.get("estimator_regime", {}).get("stalk_over_A", pr.get("stalk_over_A", 0.0))
         r2_str = f"{r2v:.3f}" if (r2v is not None and math.isfinite(r2v)) else "n/a"
-        ax.plot(ts, prof_norm, "o-", color=col, lw=2.0, ms=3.5, label=f"{lbl} ($R^2={r2_str}$)")
+        ax.plot(ts, prof_norm, "o-", color=col, lw=2.0, ms=3.5, label=f"{lbl} ($R^2={r2_str}$, stalk/A={stk:.2f})")
+    ax.text(0.03, 0.05,
+            f"Diagnostic ({show_tn}): unrelaxed (RT=0, eq=Fail)\nTop tier ({top_tn}) wraps to full ring (T_blob=T)",
+            transform=ax.transAxes, fontsize=7.2,
+            bbox=dict(boxstyle="round,pad=0.3", fc="#FFF8E7", ec="#B08968", alpha=0.92))
     ax.set_xlabel("Aligned Proper Time $(t - t_{\\rm CoM}) / T$")
     ax.set_ylabel("Normalized Spatial 3-Volume $V_3(t) / V_{\\rm tot}$")
-    ax.set_title(f"E. Part 3: Unbiased Slot-0 De Sitter Profiles ({show_tn})")
-    ax.grid(alpha=0.3); ax.legend(fontsize=8, loc="upper right")
+    ax.set_title(f"E. Part 3: Slot-0 Aligned Profiles ({show_tn}, Unrelaxed)")
+    ax.grid(alpha=0.3); ax.legend(fontsize=7.3, loc="upper right")
 
-    # Panel F: Part 3 Relaxed UV Lattice Spacing a/l_Pl(N4) with clean non-clipping axes!
+    # Panel F: Part 3 Descriptive UV Spacing a/l_Pl(N4) with explicit INCONCLUSIVE / full-ring disclosure (R2 P1.1/P1.2/P2.3!)
     ax = axes[1, 2]
     all_lo, all_hi = [], []
     for grp_key, col, mk, lbl in [
         ("living_stationary", "#2A9D8F", "o-", "Living Stationary (Stage 2)"),
         ("static_s0",         "#3D405B", "s--", "Bare S0 (2.20, 0.60)"),
     ]:
-        xs_f, ys_f, es_f = [], [], []
+        xs_f, ys_f, es_f, fr_flags = [], [], [], []
         for tn, n4v in zip(tier_names, n4_vals):
             pr = p3[grp_key][tn]
             av = pr.get("a_lPl_2d"); ase = pr.get("a_lPl_2d_se")
             if av is not None and math.isfinite(av):
                 sev = ase if (ase is not None and math.isfinite(ase)) else 0.0
                 xs_f.append(n4v); ys_f.append(av); es_f.append(sev)
+                fr_flags.append(bool(pr.get("estimator_regime", {}).get("is_full_ring", False)))
                 all_lo.append(max(0.0, av - sev)); all_hi.append(av + sev)
         if xs_f:
             ax.errorbar(xs_f, ys_f, yerr=es_f, fmt=mk, color=col, lw=2.2, ms=6, capsize=4, label=lbl)
+            # Highlight full-ring tiers with open white-filled markers!
+            for x0, y0, is_fr in zip(xs_f, ys_f, fr_flags):
+                if is_fr:
+                    ax.plot(x0, y0, marker=mk[0], ms=8.5, mfc="white", mec=col, mew=2.0, zorder=5)
+    ax.plot([], [], marker="o", ms=7.5, mfc="white", mec="black", mew=1.8, ls="none", label="Open marker = full-ring wrap")
+    liv_uv = data["adjudication"]["part3_uv_scaling"]["living_stationary_all_tiers"]
+    s0_uv = data["adjudication"]["part3_uv_scaling"]["static_s0_all_tiers"]
+    liv_b = f"{liv_uv['beta']:.2f}" if liv_uv.get("beta") is not None else "n/a"
+    s0_b = f"{s0_uv['beta']:.2f}" if s0_uv.get("beta") is not None else "n/a"
+    liv_w = f"{liv_uv.get('beta_decomposition', {}).get('width_w', 0.0):+.2f}" if liv_uv.get("beta_decomposition") else "n/a"
+    s0_w = f"{s0_uv.get('beta_decomposition', {}).get('width_w', 0.0):+.2f}" if s0_uv.get("beta_decomposition") else "n/a"
+    ax.text(
+        0.03, 0.05,
+        f"VERDICT: INCONCLUSIVE (UNRELAXED / REGIME SHIFT)\n"
+        f"0 closed tiers | RT={tot_rt} | Bare S0 matches Living\n"
+        f"Desc. β: Liv={liv_b} (w:{liv_w}), S0={s0_b} (w:{s0_w})",
+        transform=ax.transAxes, fontsize=6.9,
+        bbox=dict(boxstyle="round,pad=0.32", fc="#FDE8E8", ec="#C81E1E", alpha=0.93),
+    )
     ax.set_xscale("log")
     ax.set_xticks(n4_vals); ax.get_xaxis().set_major_formatter(matplotlib.ticker.ScalarFormatter())
     if all_lo and all_hi:
-        lo = min(all_lo); hi = max(all_hi); pad = max(0.25 * (hi - lo), 0.15)
-        ax.set_ylim(max(0.0, lo - pad), hi + 1.45 * pad)
+        lo = min(all_lo); hi = max(all_hi); pad = max(0.30 * (hi - lo), 0.18)
+        ax.set_ylim(max(0.0, lo - 1.35 * pad), hi + 1.10 * pad)
     ax.set_xlabel("Total 4-Volume $N_4$")
-    ax.set_ylabel(r"UV Lattice Spacing $a / \ell_{\rm Pl}$")
-    ax.set_title("F. Part 3: Stationary V-PT UV Scaling $a/\\ell_{\\rm Pl}(N_4)$")
-    ax.grid(alpha=0.3); ax.legend(fontsize=8, loc="upper right")
+    ax.set_ylabel(r"Descriptive Estimator $a / \ell_{\rm Pl}$")
+    ax.set_title("F. Part 3: Descriptive UV Spacing (Unrelaxed / Inconclusive)")
+    ax.grid(alpha=0.3); ax.legend(fontsize=6.9, loc="upper right")
 
     mode_str = data["mode"].upper()
     fig.suptitle(
-        f"EXP-LP-119 ({mode_str}): Non-Local T(28+82) Teleport, Strictly-Convex V-PT & Two-Stage Living CliffordCLR",
-        fontsize=13.5, fontweight="bold", y=0.965,
+        f"EXP-LP-119 R2 ({mode_str}): Non-Local T(28+82), V-PT & Two-Stage Living CliffordCLR (Audited Diagnostic View)",
+        fontsize=13.2, fontweight="bold", y=0.965,
     )
     fig.savefig(out_png, dpi=160)
     plt.close(fig)
 
 
+def run_readjudicate_from_r1(r1_json_path: Path, no_write_receipt: bool) -> None:
+    """Deterministically re-adjudicate an immutable R1 confirmatory receipt without rerunning the 3h MC:
+      1. Verifies the R1 archive SHA-256 against its .sha256 sidecar,
+      2. Re-runs 50-digit log-shifted G0 gate (P2.2),
+      3. Compiles the byte-identical C99 engine (asserting exact c_source_sha256 parity with R1!)
+         solely to run the fast (~3s) post-growth initial-phase audit on all Part 2 chains (P1.4),
+      4. Recomputes LOO T_blob, full-ring switches, and window-offset diagnostics directly from the
+         locked raw Part 3 profiles/slot means (P1.2),
+      5. Re-runs R2 adjudication (P1.1-P1.5), regenerates Figure 143 (P2.3), and writes the locked R2
+         receipt + SHA-256 sidecar with full provenance linking to the immutable R1 archive."""
+    t_start = time.time()
+    r1_abs = (REPO_ROOT / r1_json_path).resolve() if not r1_json_path.is_absolute() else r1_json_path.resolve()
+    r1_sha_actual = hashlib.sha256(r1_abs.read_bytes()).hexdigest()
+    r1_sidecar = r1_abs.with_suffix(r1_abs.suffix + ".sha256")
+    if r1_sidecar.exists():
+        expected = r1_sidecar.read_text(encoding="utf-8").strip().split()[0]
+        assert expected == r1_sha_actual, f"R1 archive SHA mismatch: expected {expected}, got {r1_sha_actual}"
+
+    data = json.loads(r1_abs.read_text(encoding="utf-8"))
+    print(f"=== EXP-LP-119 R2 RE-ADJUDICATION from {r1_abs.relative_to(REPO_ROOT)} (sha256={r1_sha_actual[:16]}...) ===", flush=True)
+
+    # 1. Re-run log-shifted 50-digit G0 gate (P2.2)
+    g0 = run_g0_mpmath_gate()
+    assert g0["passed"], "G0 mpmath gate failed!"
+    data["part_g0_mpmath"] = g0
+    print(f"[G0 R2] passed={g0['passed']} log_shifted={g0['tele_db_log_shifted']} tele_db={g0['tele_db_rel_err']:.2e}", flush=True)
+
+    # 2. Annotate P2.1 same-slice note & P2.2 sync note on retained records without altering raw data
+    data["engine_self_tests"]["g2a_teleport"]["same_slice_note"] = (
+        "cdt_move_teleport_28_82 permits strictly vertex-disjoint same-slice proposals "
+        "(ts_add == ts_rem), which preserve exact detailed balance and global simplex counts "
+        "with zero net inter-slice 3-volume transport."
+    )
+    sync_note = "Evaluated after block-end cdt_sync_r1 resynchronization; live un-resynced drift is verified inside G2A_teleport."
+    for tn, blk in data["part1a_algorithmic_benchmark"].items():
+        for ak in ("plain_local", "teleport_only", "convex_vpt_teleport"):
+            for tag in ("warm", "cold"):
+                blk[ak][tag]["r1_sync_err_note"] = sync_note
+    for track_raw in ("living_stationary_raw", "static_s0_raw"):
+        for tn, raw_list in data["part3_stationary_vpt_fss"][track_raw].items():
+            for r in raw_list:
+                r["r1_sync_err_note"] = sync_note
+
+    # 3. Compile byte-identical C99 source & run fast post-growth phase audit on all Part 2 chains (P1.4)
+    with tempfile.TemporaryDirectory() as td:
+        lib, comp_meta = compile_exp119_lib(td)
+        assert comp_meta["c_source_sha256"] == data["compiler"]["c_source_sha256"], (
+            "C99 source hash diverged from R1! Keep C kernel byte-identical during R2 re-adjudication."
+        )
+        p2_pg = audit_part2_post_growth_phases(lib, data)
+    data["part2_living_3arm"]["post_growth_phase_audit"] = p2_pg
+    for tn, loc in data["part2_living_3arm"]["discovered_living_locus"].items():
+        loc["parameter_status"] = "finite_trajectory_tail_average"
+    print(
+        f"[P2 Post-Growth Audit] n={p2_pg['n_chains_audited']} max_replay_err={p2_pg['max_init_diagnostics_replay_err']:.2e} "
+        f"InitB_PHASE_B={p2_pg['nominal_initB_classified_PHASE_B']}/{p2_pg['nominal_initB_total']} "
+        f"counts={p2_pg['post_growth_phase_counts_by_init']}",
+        flush=True,
+    )
+
+    # 4. Enrich Part 3 pooled records with exact LOO T_blob, full-ring switch & window offset diagnostics (P1.2)
+    p3 = data["part3_stationary_vpt_fss"]
+    for track in ("living_stationary", "static_s0"):
+        for tc in data["tiers_config"]:
+            tn = tc["tier"]
+            enrich_part3_pooled_regime(p3[track][tn], p3[f"{track}_raw"][tn], track, tn)
+            reg = p3[track][tn]["estimator_regime"]
+            print(
+                f"  [P3 Regime {track:17s} {tn:3s}] w={reg['w_fit']:.3f} stalk/A={reg['stalk_over_A']:.3f} "
+                f"T_blob={reg['T_blob']} full={reg['is_full_ring']} LOO={reg['loo_T_blob']} "
+                f"max_off={reg['max_window_offset_sigma']:.2f}sig geom_ok={reg['geometry_comparable_ok']}",
+                flush=True,
+            )
+
+    # 5. Update provenance & re-adjudicate cleanly
+    r1_prov = dict(data["provenance"])
+    new_prov = _git_provenance()
+    new_prov["revision"] = "R2_readjudicated_from_locked_R1_simulation"
+    new_prov["r1_immutable_archive_relpath"] = str(r1_abs.relative_to(REPO_ROOT))
+    new_prov["r1_immutable_archive_sha256"] = r1_sha_actual
+    new_prov["r1_original_provenance"] = r1_prov
+    data["provenance"] = new_prov
+    data["revision"] = "R2"
+    data["readjudication_elapsed_s"] = round(time.time() - t_start, 2)
+    data["adjudication"] = adjudicate(data)
+    clean_data = _sanitize_json(data)
+
+    print("\n=== EXP-LP-119 R2 RE-ADJUDICATION SUMMARY ===", flush=True)
+    print("GATES:", json.dumps(clean_data["adjudication"]["gates"], indent=2), flush=True)
+    print("PART 1A PRIMARY:", json.dumps({
+        tn: {
+            "primary_all_eligible_R1_gaps": v["primary_all_eligible_R1_gaps"],
+            "strongest_ctrl": v["strongest_equal_compute_control_algo"],
+            "vpt_beats": v["vpt_beats_strongest_equal_compute_control"],
+        } for tn, v in clean_data["adjudication"]["part1a_summary"].items()
+    }, indent=2), flush=True)
+    print("PART 3 UV VERDICTS:", json.dumps({
+        k: {kk: v.get(kk) for kk in ("tiers_used", "beta", "beta_se", "beta_decomposition", "verdict", "blocking_reasons")}
+        for k, v in clean_data["adjudication"]["part3_uv_scaling"].items() if isinstance(v, dict)
+    }, indent=2), flush=True)
+
+    payload = json.dumps(clean_data, indent=2, allow_nan=False)
+    assert "/Users/" not in payload, "Local workstation path leak detected in JSON!"
+    if not no_write_receipt:
+        RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+        RESULTS_JSON.write_text(payload + "\n", encoding="utf-8")
+        digest = hashlib.sha256(RESULTS_JSON.read_bytes()).hexdigest()
+        RESULTS_SHA.write_text(f"{digest}  {RESULTS_JSON.name}\n", encoding="utf-8")
+        generate_figure(clean_data, FIGURE_PNG)
+        print(f"Wrote locked R2 receipt: {RESULTS_JSON.relative_to(REPO_ROOT)} (sha256={digest})", flush=True)
+        print(f"Wrote updated figure: {FIGURE_PNG.relative_to(REPO_ROOT)}", flush=True)
+    else:
+        with tempfile.TemporaryDirectory() as ftd:
+            generate_figure(clean_data, Path(ftd) / "r2_fig143_smoke.png")
+        print("(--no-write-receipt set; R2 JSON + path-leak + fig143 smoke checks PASSED)", flush=True)
+
+
 def main() -> None:
-    parser = argparse.ArgumentParser(description="EXP-LP-119: Non-Local Teleport, Strictly-Convex V-PT & Two-Stage Living CDT")
+    parser = argparse.ArgumentParser(description="EXP-LP-119: Non-Local Teleport, V-PT & Two-Stage Living CDT")
     parser.add_argument("--mode", choices=["dev", "confirmatory"], default="dev")
     parser.add_argument("--no-write-receipt", action="store_true")
+    parser.add_argument("--readjudicate-from", type=str, default=None,
+                        help="Path to immutable R1 receipt JSON to re-adjudicate deterministically without rerunning MC")
     args = parser.parse_args()
+
+    if args.readjudicate_from is not None:
+        run_readjudicate_from_r1(Path(args.readjudicate_from), args.no_write_receipt)
+        return
 
     t_global = time.time()
     dev_mode = (args.mode == "dev")
@@ -1884,7 +2513,10 @@ def main() -> None:
             dl_star = float(np.mean([r["delta_tail_mean"] for r in grp["living_coupled"]]))
             k4_star = float(np.mean([r["K4_crit"] for r in grp["living_coupled"]]))
             k0_unc = float(np.mean([r["kappa0_tail_mean"] for r in grp["uncoupled_c1"]]))
-            part2["discovered_living_locus"][tn] = {"kappa0_star": k0_star, "delta_star": dl_star, "K4_guess": k4_star}
+            part2["discovered_living_locus"][tn] = {
+                "kappa0_star": k0_star, "delta_star": dl_star, "K4_guess": k4_star,
+                "parameter_status": "finite_trajectory_tail_average",
+            }
             print(
                 f"  [P2 {tn}] Living: K0*={k0_star:.3f} Delta*={dl_star:.3f} K4={k4_star:.4f} | "
                 f"Uncoupled c=1: K0={k0_unc:.3f} | sep={abs(k0_star - k0_unc):.3f} ({grp['living_coupled'][0]['elapsed_s']:.0f}s)",
@@ -1940,6 +2572,7 @@ def main() -> None:
 
     data: Dict[str, Any] = {
         "experiment_id": "EXP-LP-119",
+        "revision": "R2",
         "rung": "2.22",
         "target": "3C-2",
         "lean_module": "Foundation/Rung2_Matter_3D/FourDNonLocalTeleportAndVolumeTemperingRelaxationLaw.lean",
