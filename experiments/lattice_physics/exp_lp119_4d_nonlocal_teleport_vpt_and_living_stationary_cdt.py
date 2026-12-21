@@ -2173,7 +2173,7 @@ def generate_figure(data: Dict[str, Any], out_png: Path) -> None:
     ax.plot(uw, fw, "o-", color="#E07A5F", lw=2.2, ms=7, label="Warm Umbrella $dF/du$")
     ax.plot(uc, fc, "s-", color="#3D405B", lw=2.2, ms=7, label="Cold Umbrella $dF/du$")
     opp_str = "PASS" if p1b["opposing_force_mid"] else "FAIL (both + at mid)"
-    ax.text(0.03, 0.06, f"Opposing mid-force gate: {opp_str}", transform=ax.transAxes,
+    ax.text(0.97, 0.06, f"Opposing mid-force gate: {opp_str}", transform=ax.transAxes, ha="right",
             fontsize=7.6, bbox=dict(boxstyle="round,pad=0.3", fc="#FFF8E7", ec="#B08968", alpha=0.92))
     ax.set_xlabel("Measured Normalized Dipole $u = R_1 / S_0$")
     ax.set_ylabel("Mean Thermodynamic Force $dF/du$")
@@ -2198,7 +2198,7 @@ def generate_figure(data: Dict[str, Any], out_png: Path) -> None:
     ax.set_xlabel("Total 4-Volume $N_4$"); ax.set_ylabel(r"Gravitational Coupling $\kappa_0$")
     ax.set_title("C. Part 2: 3-Arm Living CliffordCLR Separation (All 3 Arms)")
     ax.set_ylim(1.4, 5.45)
-    ax.grid(alpha=0.3); ax.legend(fontsize=7.0, loc="center right")
+    ax.grid(alpha=0.3); ax.legend(fontsize=7.0, loc="upper right", bbox_to_anchor=(0.985, 0.865))
 
     # Panel D: Part 3 V-PT Swap Channels — Replica Mean & Min across ALL 4 replicas (R2 P2.3!)
     ax = axes[1, 0]
@@ -2215,7 +2215,7 @@ def generate_figure(data: Dict[str, Any], out_png: Path) -> None:
     ax.plot(ks, np.min(s0_arr, axis=0), "^:", color="#9B2226", lw=1.5, ms=4.0, label=f"Bare S0 {top_tn} Min across reps")
     ax.axhline(0.05, color="red", ls="--", lw=1.0, alpha=0.65, label="Open-channel floor (0.05)")
     tot_rt = data["adjudication"]["gates"]["P3_total_production_round_trips"]
-    ax.text(0.03, 0.05, f"Total full round trips across all tiers: {tot_rt}", transform=ax.transAxes,
+    ax.text(0.97, 0.56, f"Total full round trips across all tiers: {tot_rt}", transform=ax.transAxes, ha="right",
             fontsize=7.4, bbox=dict(boxstyle="round,pad=0.3", fc="#FDE8E8", ec="#C81E1E", alpha=0.92))
     ax.set_xlabel("Adjacent Volume-Window Pair Index $k$")
     ax.set_ylabel("V-PT Swap Acceptance Rate")
@@ -2234,10 +2234,11 @@ def generate_figure(data: Dict[str, Any], out_png: Path) -> None:
         stk = pr.get("estimator_regime", {}).get("stalk_over_A", pr.get("stalk_over_A", 0.0))
         r2_str = f"{r2v:.3f}" if (r2v is not None and math.isfinite(r2v)) else "n/a"
         ax.plot(ts, prof_norm, "o-", color=col, lw=2.0, ms=3.5, label=f"{lbl} ($R^2={r2_str}$, stalk/A={stk:.2f})")
-    ax.text(0.03, 0.05,
+    ax.text(0.03, 0.04,
             f"Diagnostic ({show_tn}): unrelaxed (RT=0, eq=Fail)\nTop tier ({top_tn}) wraps to full ring (T_blob=T)",
             transform=ax.transAxes, fontsize=7.2,
             bbox=dict(boxstyle="round,pad=0.3", fc="#FFF8E7", ec="#B08968", alpha=0.92))
+    ax.set_ylim(0.002, max(float(np.max(np.array(p3["living_stationary"][show_tn]["mean_profile"]) / max(np.sum(p3["living_stationary"][show_tn]["mean_profile"]), 1.0))), 0.06) * 1.15)
     ax.set_xlabel("Aligned Proper Time $(t - t_{\\rm CoM}) / T$")
     ax.set_ylabel("Normalized Spatial 3-Volume $V_3(t) / V_{\\rm tot}$")
     ax.set_title(f"E. Part 3: Slot-0 Aligned Profiles ({show_tn}, Unrelaxed)")
