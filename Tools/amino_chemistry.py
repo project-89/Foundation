@@ -674,13 +674,14 @@ def eval_cp_complex(
 ) -> Dict[str, Any]:
     total_charge = int(sum(frag_charges))
     bas = lp96.build_basis(lib, bse, Z, basis_name)
-    r_full = lp96.solve_scf(lib, xyz_bohr, Z, bas, charge=total_charge, mult=1, tol=1e-10, need_grad=False)
+    scf_tol = 5e-10 if "+" in basis_name else 1e-10
+    r_full = lp96.solve_scf(lib, xyz_bohr, Z, bas, charge=total_charge, mult=1, tol=scf_tol, need_grad=False)
     e_ghosts = []
     for f_atoms, f_q in zip(frags, frag_charges):
         Z_gh = np.zeros_like(Z)
         for idx in f_atoms:
             Z_gh[idx] = Z[idx]
-        r_gh = lp96.solve_scf(lib, xyz_bohr, Z_gh, bas, charge=int(f_q), mult=1, tol=1e-10, need_grad=False)
+        r_gh = lp96.solve_scf(lib, xyz_bohr, Z_gh, bas, charge=int(f_q), mult=1, tol=scf_tol, need_grad=False)
         e_ghosts.append(float(r_gh["E"]))
     de_cp_kcal = (float(r_full["E"]) - sum(e_ghosts)) * HA_TO_KCAL
     disp_living = intermolecular_dispersion_kcal(Z, xyz_bohr, frags, atom_arms["living"])
@@ -1127,7 +1128,8 @@ def _run_one_amino_acid(args: Tuple[Any, ...]) -> Tuple[str, Dict[str, Any]]:
 
     # Stage 2: Primary electronic wavefunction + analytic gradient + ESP/Lowdin + covalent CLR
     bas_pr = lp96.build_basis(lib, bse, Z, primary_basis)
-    r_pr = lp96.solve_scf(lib, xyz_opt, Z, bas_pr, charge=q_net, mult=int(spec["mult"]), tol=1e-10, need_grad=True)
+    scf_tol_pr = 5e-10 if "+" in primary_basis else 1e-10
+    r_pr = lp96.solve_scf(lib, xyz_opt, Z, bas_pr, charge=q_net, mult=int(spec["mult"]), tol=scf_tol_pr, need_grad=True)
     gmax_pr = float(np.max(np.abs(r_pr["grad"])))
     q_low = compute_lowdin_charges(Z, r_pr["D_low"], bas_pr)
     q_esp, esp_rms, n_g = compute_esp_charges(lib, xyz_opt, Z, bas_pr, r_pr["Ptot"], q_low, q_net, atom_arms["living"])
@@ -1157,7 +1159,7 @@ def _run_one_amino_acid(args: Tuple[Any, ...]) -> Tuple[str, Dict[str, Any]]:
     mon_diff = None
     if do_diffuse_check and primary_basis != "6-31+G(d,p)":
         bas_df = lp96.build_basis(lib, bse, Z, "6-31+G(d,p)")
-        r_df = lp96.solve_scf(lib, xyz_opt, Z, bas_df, charge=q_net, mult=int(spec["mult"]), tol=1e-10, need_grad=False)
+        r_df = lp96.solve_scf(lib, xyz_opt, Z, bas_df, charge=q_net, mult=int(spec["mult"]), tol=5e-10, need_grad=False)
         mon_diff = {"basis": "6-31+G(d,p)", "E_Ha": float(r_df["E"]), "scf_converged": bool(r_df["converged"])}
 
     # Stage 3: Side-Chain...H2O hydration probe (6-31G opt -> primary basis CP + living disp)
@@ -1270,11 +1272,12 @@ def compute_block4_amino_acids(
     specs = ag.build_amino_acid_sidechains()
     diffuse_check_set = {"SER", "PHE", "VAL", "CYS"}
 
-    # Submit heaviest molecules first for optimal load balance; re-order canonically afterwards
-    aa_sched = sorted(specs.keys(), key=lambda k: (-len(specs[k]["Z"]), k))
+    # Submit heaviest molecules (and diffuse-checked species) first for optimal load balance; re-order canonically afterwards
+    aa_sched = sorted(specs.keys(), key=lambda k: (-len(specs[k]["Z"]) - (8 if k in diffuse_check_set else 0), k))
     tasks = [(k, specs[k], atom_arms, k in diffuse_check_set) for k in aa_sched]
     species_raw = dict(pool.map(_run_one_amino_acid, tasks))
     species = {k: species_raw[k] for k in sorted(specs.keys())}
+    print("[Stage A] Block 4: all 22 amino-acid species + water probes finished", flush=True)
 
     # Zero-table hydration scale: dG_hyd_chem = gamma_chem * SASA_np + dE_tot(Xaa...H2O) (NO N_POL_SITES!)
     def _hyd_scale(arm_name: str) -> Dict[str, Any]:
@@ -1374,6 +1377,7 @@ def compute_block4_amino_acids(
         rot_sub = _subtree(sp["bonds"], b, a)
         chi_tasks.append((lbl, sp, opt_ang, (a, b), rot_sub))
     chi_results = dict(pool.map(_run_chi_torsion, chi_tasks))
+    print("[Stage A] Block 4: 5 chi-torsion scans finished", flush=True)
 
     # Key biological reference pairs + Disulfide redox (largest first, canonical output order)
     ref_specs = ag.build_reference_pairs(np.asarray(species["ALA"]["xyz_ang"], dtype=np.float64))
