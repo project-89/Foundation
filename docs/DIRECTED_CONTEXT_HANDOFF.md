@@ -801,3 +801,56 @@ total additions across this branch; axiom cache self-check passed; zero
 cross-rung leaks; all root flags verified). The semantic bridge audit added 14
 strict spine laws (3 `.spine` + 11 `.rooted`) and 10 standalone mathematical
 results (0 conjunction bundles, 0 primitive-mention-only, 0 unrooted).
+
+### Past–future Hankel realization, living arbitration and reciprocal phase–bond extensions
+
+Two additional Rung-0 modules were added and audited on this branch prior to
+formal integration review:
+
+- **[HankelRealizationEntanglement](../Foundation/Rung0_Substrate/HankelRealizationEntanglement.lean)**
+  (14 registered Rung-0 theorems: 2 `spine_law_strict` `.rooted` bridges + 12
+  `.mathematics`): unifies bipartite Jordan–Wielandt `MotherPrimitive` /
+  `Spine.energy` / `SpineSU2.su2Energy` specialization, `p = 1/2` self-tuning
+  nematic-energy balanced realization and exact finite-rank WFA reconstruction;
+  orthogonal reset obstruction, unconditional real polar factorization,
+  between-mind orthogonal gauge intertwining, unconditional unitary Stinespring
+  dilation of CPTP Kraus channels with Born-rule non-negativity contrasted
+  against an unrestricted rank-1 linear readout; general past–future Rényi-2
+  entanglement `S₂(ρ) = log PR`, `log C_p = log I_φ + p · S₂(ρ)` (for positive
+  alignment), and MPS rank lower bound `1 ≤ PR ≤ rank(H_amp)` with memoryless
+  purity-collapse characterization; the constructive 3-bit parity separation
+  witness (including exact joint-to-conditional factorization across all 8
+  triples); Schur/centralizer intertwining rigidity and universal 2-operator
+  `O(r)` symmetry-breaking for all `r ≥ 2`; and single-bond living `Spine.clr`
+  operator-plasticity two-path commutation contrasted with the `η = 0` frozen
+  control. Audited by two read-only GPT-6.3 Astra rounds (R1: 0 P0, 3 P1
+  wording/scope repairs, 5 P2 polish items; R2: **PASS**, 0 P0 / 0 P1 / 0 P2).
+  All 14 theorems compiled with `-DwarningAsError=true` and depend strictly on
+  `[propext, Classical.choice, Quot.sound]` (`generated/registry.yaml`:
+  3,878 → 3,892 entries; +2 `spine_law_strict`, +12 `standalone_mathematics`,
+  +0 `spine_conjunction_bundle`).
+- **[LivingLatticeArbitrationAndReciprocalFeedback](../Foundation/Rung0_Substrate/LivingLatticeArbitrationAndReciprocalFeedback.lean)**
+  (7 registered Rung-0 theorems: 3 `.mathematics` + 4 `spine_law_strict`
+  `.rooted` bridges): lifts cleared-denominator prior-vs-live arbitration to
+  `ℝ`, full `O(D)` (`Rᵀ R = 1`, including `det = -1`), exact Amari `e`-geodesic
+  log-odds, and global quadratic-loss optimality over all `w ∈ ℝ`; wires
+  normalized bond-gated arbitration (`bondGate κ k = k / (k + κ)`) to living
+  `Spine.clr` habit-trap escape and reversible anti-aligned geometric
+  dissolution (`θ = π`) contrasted against `η = 0`; lifts interval reciprocal
+  `Spine` coherence ascent (`η ≥ 0, r ≠ 0`) with discharged positivity and
+  same-state living-vs-frozen instantaneous velocity separation; closes discrete
+  two-way reciprocal `Spine.canonPhaseFlow ↔ Spine.clr` locking inside the
+  zero-detuning capture box with all-time (`n ≥ 2`) strict separation over both
+  frozen-bond (`k → θ`) and frozen-phase (`θ → k`) controls; and generalizes
+  `O(r)` two-path commutation and bond-gated arbitration to arbitrary finite
+  multi-bond families `Fin E`. Audited by read-only GPT-6.3 Astra (R1: **PASS
+  WITH REPAIRS**, 0 P0, 0 P1, 7 P2 wording refinements applied prior to build;
+  100-digit 256-step independent trajectory check passed). All 7 theorems
+  compiled with `-DwarningAsError=true` and depend strictly on
+  `[propext, Classical.choice, Quot.sound]` (`generated/registry.yaml`:
+  3,892 → 3,899 entries = 3,898 proven + 1 assumed `Foundation.Rung1.K_BKT`;
+  +4 `spine_law_strict` to 581, +3 `standalone_mathematics` to 2,590, +0
+  `spine_conjunction_bundle`; 261 total additions across this branch).
+
+Neither read-only scientific review replaces the detached single-use integration
+certification gate (`docs/REVIEW_GATE_PROTOCOL.md`).
