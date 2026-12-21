@@ -1,11 +1,11 @@
 {"totals_by_semantic_tier":
  {"unrooted": 310,
-  "standalone_mathematics": 2239,
+  "standalone_mathematics": 2242,
   "spine_law_strict": 436,
   "spine_conjunction_bundle": 140,
   "scaffold": 39,
   "primitive_mention_only": 49,
-  "eft_interface_bridged": 79,
+  "eft_interface_bridged": 81,
   "controller": 130},
  "summary_by_rung":
  [{"total": 2938,
@@ -30,16 +30,16 @@
     "primitive_mention_only": 0,
     "eft_interface_bridged": 0,
     "controller": 0}},
-  {"total": 482,
+  {"total": 487,
    "rung": 2,
    "by_semantic_tier":
    {"unrooted": 7,
-    "standalone_mathematics": 370,
+    "standalone_mathematics": 373,
     "spine_law_strict": 4,
     "spine_conjunction_bundle": 22,
     "scaffold": 0,
     "primitive_mention_only": 0,
-    "eft_interface_bridged": 79,
+    "eft_interface_bridged": 81,
     "controller": 0}}],
  "spine_conjunction_bundle_nodes":
  [{"total_conjuncts": 4,
@@ -1278,7 +1278,7 @@
    "Foundation.Rung2.ZeroParameterDiophantineSpectrumSu5QuantizationAndRadiativeResonance.clr_zero_parameter_reduction_master_bridge"}],
  "schema_version": 1,
  "rung2_breakdown":
- {"total": 482,
+ {"total": 487,
   "nodes":
   [{"uses_typed_bridge": true,
     "total_conjuncts": 21,
@@ -2948,6 +2948,66 @@
     "kind": "proven",
     "decl":
     "Foundation.Rung2.InflatonRGUnitarityNonMinimalCeilingAndSeesawAmplitudeLock.rg_nonminimal_exponential_ceiling_and_conformal_invariance"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 4,
+    "title":
+    "PART 3 (MOD 121) — STEP-DOUBLING SIGN PRESERVATION, RATIO STABILITY & LIVING BATH",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.InscribedWallFreeFluidCloakingAndSplineEikonalConvergenceLaw.eikonal_step_doubling_sign_preservation_ratio_stability_and_living_bath_law"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 6,
+    "title":
+    "PART 2 (MOD 121) — FIXED-WALL COHESIVE EVEN EXCESS & COMPACT C^2 OCTAHEDRAL SUPPORT",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.InscribedWallFreeFluidCloakingAndSplineEikonalConvergenceLaw.fixed_wall_cohesive_even_excess_and_compact_c2_octahedral_support_law"},
+   {"uses_typed_bridge": true,
+    "total_conjuncts": 1,
+    "title":
+    "PART 4A (MOD 121) — ROOTED INSCRIBED WALL-FREE FLUID CLOAKING & SPLINE-EIKONAL BRIDGE",
+    "spine_conjuncts": 1,
+    "semantic_tier": "eft_interface_bridged",
+    "root": "rooted",
+    "reaches_spine_law": true,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.InscribedWallFreeFluidCloakingAndSplineEikonalConvergenceLaw.inscribed_wall_free_fluid_cloaking_and_spline_eikonal_bridge"},
+   {"uses_typed_bridge": true,
+    "total_conjuncts": 1,
+    "title":
+    "PART 4B (MOD 121) — NON-VACUOUS INSCRIBED WALL-FREE FLUID CLOAKING & SPLINE-EIKONAL WITNESS",
+    "spine_conjuncts": 1,
+    "semantic_tier": "eft_interface_bridged",
+    "root": "rooted",
+    "reaches_spine_law": true,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.InscribedWallFreeFluidCloakingAndSplineEikonalConvergenceLaw.inscribed_wall_free_fluid_cloaking_and_spline_eikonal_witness"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 3,
+    "title":
+    "PART 1 (MOD 121) — INSCRIBED WALL-FREE INTERIOR SPHERE & RAY-CHORD CONTAINMENT",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.InscribedWallFreeFluidCloakingAndSplineEikonalConvergenceLaw.inscribed_wall_free_sphere_and_ray_chord_containment_law"},
    {"uses_typed_bridge": false,
     "total_conjuncts": 8,
     "title":
@@ -6959,12 +7019,12 @@
     "decl": "Foundation.Rung2.weighted_pairwise_sqDist3_reflection_invariant"}],
   "by_semantic_tier":
   {"unrooted": 7,
-   "standalone_mathematics": 370,
+   "standalone_mathematics": 373,
    "spine_law_strict": 4,
    "spine_conjunction_bundle": 22,
    "scaffold": 0,
    "primitive_mention_only": 0,
-   "eft_interface_bridged": 79,
+   "eft_interface_bridged": 81,
    "controller": 0}},
  "primitive_mention_only_nodes":
  [{"title":
@@ -7302,7 +7362,7 @@
    "root": "rooted",
    "kind": "proven",
    "decl": "Foundation.Rung0.bareCoupling_does_not_determine_topology"}],
- "node_count": 3422,
+ "node_count": 3427,
  "eft_interface_bridged_nodes":
  [{"total_conjuncts": 21,
    "title":
@@ -7511,6 +7571,24 @@
    "kind": "proven",
    "decl":
    "Foundation.Rung2.InflatonRGUnitarityNonMinimalCeilingAndSeesawAmplitudeLock.inflaton_rg_unitarity_and_seesaw_substrate_bridge"},
+  {"total_conjuncts": 1,
+   "title":
+   "PART 4A (MOD 121) — ROOTED INSCRIBED WALL-FREE FLUID CLOAKING & SPLINE-EIKONAL BRIDGE",
+   "spine_conjuncts": 1,
+   "rung": 2,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung2.InscribedWallFreeFluidCloakingAndSplineEikonalConvergenceLaw.inscribed_wall_free_fluid_cloaking_and_spline_eikonal_bridge"},
+  {"total_conjuncts": 1,
+   "title":
+   "PART 4B (MOD 121) — NON-VACUOUS INSCRIBED WALL-FREE FLUID CLOAKING & SPLINE-EIKONAL WITNESS",
+   "spine_conjuncts": 1,
+   "rung": 2,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung2.InscribedWallFreeFluidCloakingAndSplineEikonalConvergenceLaw.inscribed_wall_free_fluid_cloaking_and_spline_eikonal_witness"},
   {"total_conjuncts": 37,
    "title":
    "PART 3 (MOD 82) — STRICT ZERO-PIGGYBACKING, ZERO-DEAD-FIELD `LargeVolumeLivingCDTFSSAndSpin2Package` MASTER BRIDGE (LIVING ROUTE-#2 FSS, BINDER OBSTRUCTION & SMEARED SPIN-2 QRC, `.rooted`, `eft_interface_bridged`)",
