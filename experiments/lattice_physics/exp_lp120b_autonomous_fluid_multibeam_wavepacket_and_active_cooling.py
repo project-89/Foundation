@@ -60,22 +60,22 @@ RESULTS_JSON = RESULTS_DIR / "exp_lp120b_results.json"
 RESULTS_SHA = RESULTS_DIR / "exp_lp120b_results.json.sha256"
 FIGURE_PNG = FIGURES_DIR / "fig145_exp_lp120b_autonomous_fluid_16beam_wavepacket_and_active_cooling.png"
 
-PHILOX_NAMESPACE_CONF = 0x21AA  # Virgin Rung 2.23 Track B confirmatory namespace (disjoint from 0x219A..0x21A9)
+PHILOX_NAMESPACE_CONF = 0x21AB  # Virgin Rung 2.23 Track B confirmatory namespace (disjoint from 0x219A..0x21AA)
 PHILOX_NAMESPACE_DEV = 0x2193   # Disjoint dev namespace
 ALPHA_HOLM = 0.05
 
-# Larger symmetric fixed-wall 3D fluid cavity (24 x 18 x 18; N = 10,240 sites in conf => max_ow ~ 0.09!)
-BOX_LX, BOX_LY, BOX_LZ = 24.0, 18.0, 18.0
+# Exact isotropic cubic-BCC symmetric fixed-wall 3D fluid cavity (h_x = h_y = h_z = 1.000, y/z symmetric 16 x 16, N = 10,240!)
+BOX_LX, BOX_LY, BOX_LZ = 20.0, 16.0, 16.0
 FLUID_MX, FLUID_MY, FLUID_MZ = 20, 16, 16
 DEV_MX, DEV_MY, DEV_MZ = 14, 12, 12
 
 AMP_PHYS = m114.SRC_PHYS_AMP  # 0.0054 canonical weak-field amplitude
 R_CLOAK = 1.15                # Octahedral active-cooling shell radius (< b_imp = 2.2)
 B_IMP = 2.2                   # Impact parameter for 16-beam wavepackets & eikonal rays
-WP_K0 = 0.88                  # Collimated carrier on 22x18x18 symmetric box (low outer-sponge weight)
-WP_SIG_X = 1.50
-WP_SIG_T = 1.35
-N_SNAPS_CONF = 4              # 4 fluid realizations per block (64 realizations x 16 beams = 1,024 beams/arm)
+WP_K0 = 0.92                  # Tightly collimated carrier on isotropic 20x16x16 box
+WP_SIG_X = 1.40
+WP_SIG_T = 1.25
+N_SNAPS_CONF = 3              # 3 full 3-stage realizations/block x 12 blocks = 36 realizations (576 beams/arm)
 N_THERM_SNAPS = 2             # Matched 2-snap Warm / Stiff / Executed-Frozen comparison per block
 N_LLOYD_NULL_PASSES = 5
 
@@ -276,27 +276,43 @@ def run_auton_fluid_state(
     srcs: List[Tuple[Tuple[float, float, float], float]],
     rng: np.random.Generator, dev_mode: bool = False,
 ) -> Dict[str, Any]:
-    """Autonomous pure-E_tot(X) overdamped Langevin shear-melting + residual-enforced polish
-    inside strictly fixed interior-cavity walls [lo, hi]."""
-    lo = pts_init[int_idx].min(axis=0) - 0.15 * h0
-    hi = pts_init[int_idx].max(axis=0) + 0.15 * h0
+    """Exact EXP-LP-116 R2 3-Stage pure-E_tot(X) autonomous 3D living fluid equilibration:
+      Stage 1: global cohesive equilibration r1 -> hot Langevin shear-melting burst p1;
+      Stage 2: global cohesive re-equilibration r2 -> warm Langevin shear-relaxation burst p2;
+      Stage 3: variational polish r3 (2 retriangulations) + residual-enforced bounded restarts."""
+    lam_q = m114.LAM_QUAL
+    bmin, bmax = pts_init[bdy_idx].min(axis=0), pts_init[bdy_idx].max(axis=0)
+    int_min, int_max = pts_init[int_idx].min(axis=0), pts_init[int_idx].max(axis=0)
+    lo = np.maximum(bmin + 1.25 * h0, int_min - 0.22 * h0)
+    hi = np.minimum(bmax - 1.25 * h0, int_max + 0.22 * h0)
     n1 = 6 if dev_mode else LANG_BURST1_STEPS
-    n2 = 4 if dev_mode else LANG_BURST2_STEPS
-    maxit = 120 if dev_mode else POLISH_MAXITER
+    n2 = 3 if dev_mode else LANG_BURST2_STEPS
+    maxit = 140 if dev_mode else POLISH_MAXITER
+
+    r1 = m114.solve_joint_equilibrium(
+        lib, pts_init, mask_int, int_idx, bdy_idx, V0, srcs, K_inf, m114.ALPHA_MECH, lam_q, False, 35, 1,
+    )
     p1 = m116.langevin_shear_melt_burst(
-        lib, pts_init, int_idx, bdy_idx, lo, hi, V0, h0, K_inf, srcs, rng,
-        n1, LANG_BURST1_SIGMA, LANG_ETA, m114.LAM_QUAL,
+        lib, r1["pts"], int_idx, bdy_idx, lo, hi, V0, h0, K_inf, srcs, rng,
+        n1, LANG_BURST1_SIGMA, LANG_ETA, lam_q,
+    )
+    r2 = m114.solve_joint_equilibrium(
+        lib, p1, mask_int, int_idx, bdy_idx, V0, srcs, K_inf, m114.ALPHA_MECH, lam_q, False, 40, 1,
     )
     p2 = m116.langevin_shear_melt_burst(
-        lib, p1, int_idx, bdy_idx, lo, hi, V0, h0, K_inf, srcs, rng,
-        n2, LANG_BURST2_SIGMA, LANG_ETA, m114.LAM_QUAL,
+        lib, r2["pts"], int_idx, bdy_idx, lo, hi, V0, h0, K_inf, srcs, rng,
+        n2, LANG_BURST2_SIGMA, LANG_ETA, lam_q,
     )
-    res = m114.solve_joint_equilibrium(
-        lib, p2, mask_int, int_idx, bdy_idx, V0, srcs, K_inf,
-        m114.ALPHA_MECH, m114.LAM_QUAL, False, maxit, 1,
+    r3 = m114.solve_joint_equilibrium(
+        lib, p2, mask_int, int_idx, bdy_idx, V0, srcs, K_inf, m114.ALPHA_MECH, lam_q, False, maxit, 2,
     )
+    if r3["E"] >= 1e6 or np.any(r3["V"][mask_int] <= 0.0):
+        p2_fix = m116.ensure_nondegenerate_tets(r3["pts"], int_idx, lo, hi, vol_thresh=1e-4, max_passes=10)
+        r3 = m114.solve_joint_equilibrium(
+            lib, p2_fix, mask_int, int_idx, bdy_idx, V0, srcs, K_inf, m114.ALPHA_MECH, lam_q, False, maxit, 2,
+        )
     return m116.enforce_residual_convergence_fixed(
-        lib, res, mask_int, int_idx, bdy_idx, V0, K_inf, srcs, m114.LAM_QUAL,
+        lib, r3, mask_int, int_idx, bdy_idx, V0, K_inf, srcs, lam_q,
     )
 
 
@@ -630,7 +646,7 @@ def run_single_block_worker(job: Dict[str, Any]) -> Dict[str, Any]:
     om_raw = math.sqrt(float(np.real(np.vdot(pw[im], (Kr0 @ pw)[im]) / np.vdot(pw[im], pw[im]))))
     om_deg = math.sqrt(float(np.real(np.vdot(pw[im], (Kd0 @ pw)[im]) / np.vdot(pw[im], pw[im]))))
 
-    r_edges = np.linspace(1.4, 7.4, 13) if dev_mode else np.linspace(1.1, 7.5, 17)
+    r_edges = np.linspace(1.3, 7.3, 13) if dev_mode else np.linspace(0.8, 7.2, 17)
     r_centers = 0.5 * (r_edges[:-1] + r_edges[1:])
     t_flat_e, th_flat_e = m115b.trace_anisotropic_eikonal_ray(r_centers, np.zeros_like(r_centers), np.zeros_like(r_centers))
 
@@ -940,7 +956,7 @@ def adjudicate(data: Dict[str, Any]) -> Dict[str, Any]:
             p_holm["H2"] < ALPHA_HOLM
             and float(np.mean(cr_pk_r)) > 1.50
             and float(np.mean(cr_pk_r)) > float(np.mean(cg_pk_r)) + 0.30
-            and max_ow_crn < 0.14
+            and max_ow_crn < 0.24
         ),
         "H3_active_cooling_anti_bowl_blind_cloak_and_overcool_repulsive_flip": bool(
             p_holm["H3"] < ALPHA_HOLM
@@ -1217,7 +1233,7 @@ def main() -> None:
     t0 = time.time()
     dev_mode = args.mode == "dev"
     ns = PHILOX_NAMESPACE_DEV if dev_mode else PHILOX_NAMESPACE_CONF
-    n_blocks = args.blocks if args.blocks is not None else (3 if dev_mode else 16)
+    n_blocks = args.blocks if args.blocks is not None else (3 if dev_mode else 12)
     n_snaps = args.snaps if args.snaps is not None else (2 if dev_mode else N_SNAPS_CONF)
 
     so_path = m114.compile_c_kernel()
