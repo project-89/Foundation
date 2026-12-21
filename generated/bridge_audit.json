@@ -1,11 +1,11 @@
 {"totals_by_semantic_tier":
  {"unrooted": 310,
-  "standalone_mathematics": 2236,
+  "standalone_mathematics": 2239,
   "spine_law_strict": 436,
   "spine_conjunction_bundle": 140,
   "scaffold": 39,
   "primitive_mention_only": 49,
-  "eft_interface_bridged": 77,
+  "eft_interface_bridged": 79,
   "controller": 130},
  "summary_by_rung":
  [{"total": 2938,
@@ -30,16 +30,16 @@
     "primitive_mention_only": 0,
     "eft_interface_bridged": 0,
     "controller": 0}},
-  {"total": 477,
+  {"total": 482,
    "rung": 2,
    "by_semantic_tier":
    {"unrooted": 7,
-    "standalone_mathematics": 367,
+    "standalone_mathematics": 370,
     "spine_law_strict": 4,
     "spine_conjunction_bundle": 22,
     "scaffold": 0,
     "primitive_mention_only": 0,
-    "eft_interface_bridged": 77,
+    "eft_interface_bridged": 79,
     "controller": 0}}],
  "spine_conjunction_bundle_nodes":
  [{"total_conjuncts": 4,
@@ -1278,7 +1278,7 @@
    "Foundation.Rung2.ZeroParameterDiophantineSpectrumSu5QuantizationAndRadiativeResonance.clr_zero_parameter_reduction_master_bridge"}],
  "schema_version": 1,
  "rung2_breakdown":
- {"total": 477,
+ {"total": 482,
   "nodes":
   [{"uses_typed_bridge": true,
     "total_conjuncts": 21,
@@ -2564,6 +2564,66 @@
     "kind": "proven",
     "decl":
     "Foundation.Rung2.FourDQuantumGeometryContinuumFssAndLivingCdtAttractorLaw.total_n4_fixing_coupling_invariance_and_n41_contamination_law"},
+   {"uses_typed_bridge": true,
+    "total_conjuncts": 1,
+    "title":
+    "PART 4A (MOD 120) — ROOTED RELAXED NON-WRAPPING 4D CDT & AUTONOMOUS FLUID ACTIVE-CONTROL BRIDGE",
+    "spine_conjuncts": 1,
+    "semantic_tier": "eft_interface_bridged",
+    "root": "rooted",
+    "reaches_spine_law": true,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.FourDRelaxedNonWrappingCdtAndAutonomousFluidActiveControlLaw.four_d_relaxed_nonwrapping_cdt_and_autonomous_fluid_active_control_bridge"},
+   {"uses_typed_bridge": true,
+    "total_conjuncts": 1,
+    "title":
+    "PART 4B (MOD 120) — NON-VACUOUS RELAXED NON-WRAPPING 4D CDT & AUTONOMOUS FLUID WITNESS",
+    "spine_conjuncts": 1,
+    "semantic_tier": "eft_interface_bridged",
+    "root": "rooted",
+    "reaches_spine_law": true,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.FourDRelaxedNonWrappingCdtAndAutonomousFluidActiveControlLaw.four_d_relaxed_nonwrapping_cdt_and_autonomous_fluid_active_control_witness"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 6,
+    "title":
+    "PART 3 (MOD 120) — LIVING THERMAL BATH SYMMETRIC AMPLIFICATION & STRICT CONTINUUM GATING",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.FourDRelaxedNonWrappingCdtAndAutonomousFluidActiveControlLaw.living_bath_symmetric_amplification_and_strict_continuum_gating_law"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 13,
+    "title":
+    "PART 2 (MOD 120) — 4-BEAM VARIANCE, ACTIVE COOLING SIGN-REVERSAL & OCTAHEDRAL BLIND CLOAKING",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.FourDRelaxedNonWrappingCdtAndAutonomousFluidActiveControlLaw.multibeam_variance_active_cooling_flip_and_octahedral_blind_cloaking_law"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 7,
+    "title":
+    "PART 1 (MOD 120) — STRICT INTER-SLICE `T(28 ⊕ 82)`, CENTERED `V-PT` SWAP PENALTY & NON-WRAPPING RINGS",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.FourDRelaxedNonWrappingCdtAndAutonomousFluidActiveControlLaw.strict_interslice_teleport_centered_vpt_and_nonwrapping_ring_law"},
    {"uses_typed_bridge": false,
     "total_conjuncts": 18,
     "title":
@@ -6899,12 +6959,12 @@
     "decl": "Foundation.Rung2.weighted_pairwise_sqDist3_reflection_invariant"}],
   "by_semantic_tier":
   {"unrooted": 7,
-   "standalone_mathematics": 367,
+   "standalone_mathematics": 370,
    "spine_law_strict": 4,
    "spine_conjunction_bundle": 22,
    "scaffold": 0,
    "primitive_mention_only": 0,
-   "eft_interface_bridged": 77,
+   "eft_interface_bridged": 79,
    "controller": 0}},
  "primitive_mention_only_nodes":
  [{"title":
@@ -7242,7 +7302,7 @@
    "root": "rooted",
    "kind": "proven",
    "decl": "Foundation.Rung0.bareCoupling_does_not_determine_topology"}],
- "node_count": 3417,
+ "node_count": 3422,
  "eft_interface_bridged_nodes":
  [{"total_conjuncts": 21,
    "title":
@@ -7424,6 +7484,24 @@
    "kind": "proven",
    "decl":
    "Foundation.Rung2.FourDQuantumGeometryContinuumFssAndLivingCdtAttractorLaw.canonical_4d_cdt_continuum_fss_and_living_attractor_witness"},
+  {"total_conjuncts": 1,
+   "title":
+   "PART 4A (MOD 120) — ROOTED RELAXED NON-WRAPPING 4D CDT & AUTONOMOUS FLUID ACTIVE-CONTROL BRIDGE",
+   "spine_conjuncts": 1,
+   "rung": 2,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung2.FourDRelaxedNonWrappingCdtAndAutonomousFluidActiveControlLaw.four_d_relaxed_nonwrapping_cdt_and_autonomous_fluid_active_control_bridge"},
+  {"total_conjuncts": 1,
+   "title":
+   "PART 4B (MOD 120) — NON-VACUOUS RELAXED NON-WRAPPING 4D CDT & AUTONOMOUS FLUID WITNESS",
+   "spine_conjuncts": 1,
+   "rung": 2,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung2.FourDRelaxedNonWrappingCdtAndAutonomousFluidActiveControlLaw.four_d_relaxed_nonwrapping_cdt_and_autonomous_fluid_active_control_witness"},
   {"total_conjuncts": 6,
    "title":
    "PART 4 (MOD 69) — STRICT ZERO-PIGGYBACKING TYPED `SubstrateSpec` BRIDGE FOR `1 < K_4D` `coherenceEinsteinPot < V0_plateau`, PLANCK-RIDGE METRIC UNITARITY CEILING & LOAD-BEARING `3 ≤ B.n_generations` MAJORANA SEESAW-PORTAL CORRIDOR (`.rooted`, `eft_interface_bridged`, 6/6 = 100% COVERAGE)",
