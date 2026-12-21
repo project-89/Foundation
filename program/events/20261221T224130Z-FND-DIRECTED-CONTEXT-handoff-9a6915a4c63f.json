@@ -1,0 +1,26 @@
+{
+  "actor": "lean-steward",
+  "at": "2026-12-21T22:41:30.502462Z",
+  "branch": "lean/directed-context-learning",
+  "commit": "89cc95b1337c618fa6578ef38123d5a55482564d",
+  "content_sha256": "9a6915a4c63f6bb6be840b0a974b7ebd8252d7c95d980463c93a12111b01c1be",
+  "id": "20261221T224130Z-FND-DIRECTED-CONTEXT-handoff-9a6915a4c63f",
+  "kind": "handoff",
+  "packet": "FND-DIRECTED-CONTEXT",
+  "payload": {
+    "dirty_paths": [],
+    "model": "gemini-neon",
+    "next_actions": [
+      "Run owner review-readiness and independent cross-model review-run."
+    ],
+    "provider": "other",
+    "role": "author",
+    "session": "20261221T223938Z-lean-steward-e99f8915",
+    "status": "complete",
+    "summary": "Hand off proposed FND-DIRECTED-CONTEXT bundle (261 new Rung-0 proofs across 7 modules, 3,899 total registry nodes, 581 spine_law_strict, zero sorry, standard Lean axioms only, refreshed umbrella fingerprints) for full detached independent certification.",
+    "validation": [
+      "ci/review_smoke.py --quick passed 81/81; ci/lean_cache.py verify passed (8113 artifacts); Astra scientific audits passed on HankelRealizationEntanglement (R2 PASS) and LivingLatticeArbitrationAndReciprocalFeedback (R1 PASS WITH REPAIRS, all 7 P2 applied)."
+    ]
+  },
+  "schema_version": 1
+}
