@@ -37,7 +37,31 @@ RESULTS_DIR = SCRIPT_PATH.parent / "results"
 FIGURES_DIR = SCRIPT_PATH.parent / "figures"
 RESULTS_JSON = RESULTS_DIR / "exp_lp120a_results.json"
 RESULTS_SHA = RESULTS_DIR / "exp_lp120a_results.json.sha256"
+CORRECTION_JSON = RESULTS_DIR / "exp_lp120a_r2_provenance_correction.json"
+CORRECTION_SHA = RESULTS_DIR / "exp_lp120a_r2_provenance_correction.json.sha256"
 FIGURE_PNG = FIGURES_DIR / "fig144_exp_lp120a_4d_centered_vpt_nonwrapping_living_cdt.png"
+LEAN_MODULE_PATH = REPO_ROOT / "Foundation/Rung2_Matter_3D/FourDRelaxedNonWrappingCdtAndAutonomousFluidActiveControlLaw.lean"
+
+
+def _git_provenance_120a() -> Dict[str, Any]:
+    """Track-A-specific provenance hashing EXP-LP-120A driver and Lean Module 120."""
+    def _cmd(argv: List[str]) -> str:
+        try:
+            return subprocess.check_output(argv, cwd=str(REPO_ROOT), text=True).strip()
+        except Exception:
+            return "unknown"
+    head = _cmd(["git", "rev-parse", "HEAD"])
+    branch = _cmd(["git", "rev-parse", "--abbrev-ref", "HEAD"])
+    dirty = bool(_cmd(["git", "status", "--porcelain"]))
+    return {
+        "git_head_sha": head,
+        "git_branch": branch,
+        "git_dirty": dirty,
+        "script_relpath": str(SCRIPT_PATH.relative_to(REPO_ROOT)),
+        "script_sha256": hashlib.sha256(SCRIPT_PATH.read_bytes()).hexdigest(),
+        "lean_module_relpath": str(LEAN_MODULE_PATH.relative_to(REPO_ROOT)),
+        "lean_module_sha256": hashlib.sha256(LEAN_MODULE_PATH.read_bytes()).hexdigest() if LEAN_MODULE_PATH.exists() else None,
+    }
 
 PHILOX_NAMESPACE_CONF = 0x21A9  # Virgin Rung 2.23 Track A confirmatory namespace (disjoint from 0x219A..0x21A8, 0x21AA)
 PHILOX_NAMESPACE_DEV = 0x2192   # Disjoint dev namespace
@@ -181,14 +205,29 @@ void cdt_audit_vpt_swap_db_120a(
     double k0b, double dlb, double k4b, double epsb, double Vb,
     double *out_max_err
 ) {
+    /* Forward swap action via genpt_action_120a */
     double s_aa = genpt_action_120a(ma, k0a, dla, k4a, epsa, Va);
     double s_bb = genpt_action_120a(mb, k0b, dlb, k4b, epsb, Vb);
     double s_ab = genpt_action_120a(ma, k0b, dlb, k4b, epsb, Vb);
     double s_ba = genpt_action_120a(mb, k0a, dla, k4a, epsa, Va);
-    double dS = (s_ab + s_ba) - (s_aa + s_bb);
-    double log_lhs = (dS > 0.0) ? -dS : 0.0;
-    double log_rhs = -dS + ((dS < 0.0) ? dS : 0.0);
-    *out_max_err = fabs(log_lhs - log_rhs);
+    double dS_fwd = (s_ab + s_ba) - (s_aa + s_bb);
+
+    /* Independent full-action recomputation from raw topological counts (N0, N4, N4_41)
+       for the reverse transition (ma in slot b, mb in slot a) -> (ma in slot a, mb in slot b) */
+    double na_0 = (double)ma->N0, na_4 = (double)ma->N4, na_41 = (double)ma->N4_41;
+    double nb_0 = (double)mb->N0, nb_4 = (double)mb->N4, nb_41 = (double)mb->N4_41;
+    double da_a = na_4 - Va, db_b = nb_4 - Vb, da_b = na_4 - Vb, db_a = nb_4 - Va;
+    double ind_aa = -(k0a + 6.0 * dla) * na_0 + k4a * na_4 + dla * na_41 + epsa * da_a * da_a;
+    double ind_bb = -(k0b + 6.0 * dlb) * nb_0 + k4b * nb_4 + dlb * nb_41 + epsb * db_b * db_b;
+    double ind_ab = -(k0b + 6.0 * dlb) * na_0 + k4b * na_4 + dlb * na_41 + epsb * da_b * da_b;
+    double ind_ba = -(k0a + 6.0 * dla) * nb_0 + k4a * nb_4 + dla * nb_41 + epsa * db_a * db_a;
+    double dS_rev = (ind_aa + ind_bb) - (ind_ab + ind_ba);
+
+    double err_antisym = fabs(dS_fwd + dS_rev);
+    double log_acc_fwd = (dS_fwd > 0.0) ? -dS_fwd : 0.0;
+    double log_acc_rev = (dS_rev > 0.0) ? -dS_rev : 0.0;
+    double err_db = fabs(log_acc_fwd - (-dS_fwd + log_acc_rev));
+    *out_max_err = (err_antisym > err_db) ? err_antisym : err_db;
 }
 """
     return src + "\n" + extra_c
@@ -313,6 +352,8 @@ def run_engine_self_tests(lib: ctypes.CDLL, ledger: m119.PhiloxStreamLedger) -> 
     lib.cdt_step_n(m2, 220000)
     lib.cdt_set_params(m2, KAPPA0_CANON, 0.917, DELTA_CANON, 0.50 / 5400.0, 5400.0, 0, 0.0, 760, 190000)
     lib.cdt_step_n(m2, 80000)
+    lib.cdt_sync_r1(m2)
+    r1_err_m2 = float(lib.cdt_r1_sync_err(m2))
     sw_err = ctypes.c_double()
     lib.cdt_audit_vpt_swap_db_120a(
         m, m2, KAPPA0_CANON, DELTA_CANON, 0.916, 1.0 / (2.0 * 240.0 ** 2), 6000.0,
@@ -325,13 +366,14 @@ def run_engine_self_tests(lib: ctypes.CDLL, ledger: m119.PhiloxStreamLedger) -> 
         "ST1_strict_teleport_acc": int(tacc.value),
         "ST1_strict_teleport_acc_rate": float(tacc.value) / n_trials,
         "ST1_max_db_err": float(tdb.value),
+        "ST1_r1_sync_err": r1_err,
         "ST1_mod50_fail": int(tm50.value),
         "ST2_vpt_swap_db_err": float(sw_err.value),
-        "ST2_r1_sync_err": r1_err,
+        "ST2_r1_sync_err": r1_err_m2,
         "ST2_mod50_fail": m50_2,
         "passed": bool(
             float(tdb.value) < 1e-12 and int(tm50.value) == 0 and int(tacc.value) > 0.70 * n_trials
-            and float(sw_err.value) < 1e-12 and r1_err < 1e-9 and m50_2 == 0
+            and float(sw_err.value) < 1e-12 and r1_err < 1e-9 and r1_err_m2 < 1e-9 and m50_2 == 0
         ),
     }
 
@@ -511,6 +553,7 @@ def run_fixed_hamiltonian_centered_vpt(
         "r32_mean": float(np.mean(r32_tr)), "N0_N4_mean": float(np.mean(n0n4_tr)),
         "cold": bool(cold_start),
         "slot_mean_N4": [float(x) for x in sn4_acc], "V_arr": [float(x) for x in V_arr], "eps_arr": [float(x) for x in eps_arr],
+        "slot_N4_mean": [float(x) for x in sn4_acc], "V_schedule": [float(x) for x in V_arr], "sig_schedule": [float(x) for x in sigs],
     }
 
     # Block-level LOO T_blob check
@@ -595,8 +638,15 @@ def run_part2_matched_3arm_living(
         "max_frozen_null_drift": float(max(k0_frz_drift)),
         "min_c_sl_living": float(min(r["c_sl_tail_mean"] for r in liv)),
         "max_c_sl_living": float(max(r["c_sl_tail_mean"] for r in liv)),
+        "post_growth_phases_per_replicate": {
+            arm: [
+                {"init_id": r["init_id"], "rep": int(r.get("rep", idx)), "post_growth_phase": r["init_diagnostics"]["post_growth_phase"]}
+                for idx, r in enumerate(grouped[arm])
+            ]
+            for arm in ("living_coupled", "uncoupled_c1", "frozen_null")
+        },
         "post_growth_phases": {
-            arm: {r["init_id"]: r["init_diagnostics"]["post_growth_phase"] for r in grouped[arm]}
+            arm: {f"{r['init_id']}_rep{r.get('rep', idx)}": r["init_diagnostics"]["post_growth_phase"] for idx, r in enumerate(grouped[arm])}
             for arm in ("living_coupled", "uncoupled_c1", "frozen_null")
         },
         "mod50_fail": int(mod50_fail),
@@ -684,7 +734,7 @@ def adjudicate(data: Dict[str, Any]) -> Dict[str, Any]:
             and max_off_all < 1.50
             and min_acc_all >= 0.10
         ),
-        "H3_nonwrapping_two_start_closure_and_full_rt": bool(
+        "H3_aggregate_closure_and_rt_progress": bool(
             n_closed >= 2 and tot_rt_all >= 1
         ),
         "H4_uv_continuum_fit_strictly_gated": bool(
@@ -826,14 +876,133 @@ def generate_figure(data: Dict[str, Any], out_png: Path) -> None:
     plt.close(fig)
 
 
+def emit_r2_provenance_correction() -> None:
+    """Preserves locked R1 exp_lp120a_results.json + .sha256 byte-for-byte untouched, and emits
+    exp_lp120a_r2_provenance_correction.json + .sha256 closing Track A R1 P1.1 and P2.1-P2.5."""
+    if not RESULTS_JSON.exists() or not RESULTS_SHA.exists():
+        raise FileNotFoundError("Locked R1 exp_lp120a_results.json or .sha256 missing!")
+    raw_bytes = RESULTS_JSON.read_bytes()
+    r1_sha = hashlib.sha256(raw_bytes).hexdigest()
+    expected_sha = RESULTS_SHA.read_text(encoding="utf-8").strip().split()[0]
+    if r1_sha != expected_sha:
+        raise RuntimeError(f"Locked R1 SHA mismatch: {r1_sha} != {expected_sha}")
+    r1 = json.loads(raw_bytes.decode("utf-8"))
+
+    # Verify historical R1 Track A file hashes across start (efa41c33f) and end (32747a6a2) commits
+    def _git_blob_sha(rev: str, rel: str) -> str:
+        blob = subprocess.check_output(["git", "show", f"{rev}:{rel}"], cwd=str(REPO_ROOT))
+        return hashlib.sha256(blob).hexdigest()
+
+    r1_start_sha = subprocess.check_output(["git", "rev-parse", "efa41c33f"], cwd=str(REPO_ROOT), text=True).strip()
+    r1_end_sha = subprocess.check_output(["git", "rev-parse", "32747a6a2"], cwd=str(REPO_ROOT), text=True).strip()
+    r1_driver_rel = "experiments/lattice_physics/exp_lp120a_4d_centered_vpt_nonwrapping_living_cdt.py"
+    r1_lean_rel = "Foundation/Rung2_Matter_3D/FourDRelaxedNonWrappingCdtAndAutonomousFluidActiveControlLaw.lean"
+    drv_sha_start = _git_blob_sha(r1_start_sha, r1_driver_rel)
+    drv_sha_end = _git_blob_sha(r1_end_sha, r1_driver_rel)
+    lean_sha_start = _git_blob_sha(r1_start_sha, r1_lean_rel)
+    lean_sha_end = _git_blob_sha(r1_end_sha, r1_lean_rel)
+    if drv_sha_start != drv_sha_end or lean_sha_start != lean_sha_end:
+        raise RuntimeError("Track A scientific sources differed between start and end commits!")
+
+    # P2.1: Reconstruct complete per-replicate post-growth phases from locked R1 raw chain records
+    p2_phases_per_rep = {}
+    for arm in ("living_coupled", "uncoupled_c1", "frozen_null"):
+        p2_phases_per_rep[arm] = [
+            {
+                "init_id": rec["init_id"],
+                "rep": int(rec.get("rep", idx)),
+                "post_growth_phase": rec["init_diagnostics"]["post_growth_phase"],
+            }
+            for idx, rec in enumerate(r1["part2_living_3arm"]["arms"][arm])
+        ]
+
+    # P2.2: Reconstruct true per-volume max_window_offset_sigma from locked R1 warm/cold fields
+    repaired_vol_offsets = {}
+    for v in r1["part3_volumes"]:
+        w_off = float(v["warm"]["max_window_offset_sigma"])
+        c_off = float(v["cold"]["max_window_offset_sigma"])
+        repaired_vol_offsets[v["id"]] = {
+            "warm_max_window_offset_sigma": w_off,
+            "cold_max_window_offset_sigma": c_off,
+            "true_max_window_offset_sigma": max(w_off, c_off),
+            "r1_nested_estimator_regime_reported": float(v["estimator_regime"]["max_window_offset_sigma"]),
+        }
+
+    # P2.3: Live execution of the strengthened independent full-action ST2 swap DB audit
+    with tempfile.TemporaryDirectory() as td:
+        lib, c_meta_r2 = compile_exp120a_lib(td)
+        st_ledger = m119.PhiloxStreamLedger(PHILOX_NAMESPACE_CONF)
+        st_r2 = run_engine_self_tests(lib, st_ledger)
+
+    # Verify unchanged verdicts on locked R1 data
+    r1_summary_recheck = adjudicate(r1)
+    prov_r2 = _git_provenance_120a()
+
+    corr: Dict[str, Any] = {
+        "artifact": "EXP-LP-120A_R2_PROVENANCE_AND_DIAGNOSTIC_CORRECTION",
+        "purpose": "Documents exact Track A R1 provenance (closing R1 P1.1) and repairs non-blocking diagnostic/labeling defects (P2.1-P2.5) while preserving the locked R1 confirmatory receipt and negative verdicts untouched.",
+        "preserved_r1_receipt": {
+            "relpath": str(RESULTS_JSON.relative_to(REPO_ROOT)),
+            "sha256": r1_sha,
+            "sidecar_verified": True,
+            "philox_namespace": f"0x{int(r1['philox_namespace']):04X}",
+            "r1_recorded_incorrect_provenance": r1["provenance"],
+        },
+        "corrected_r1_provenance": {
+            "git_head_sha_start": r1_start_sha,
+            "git_head_sha_end": r1_end_sha,
+            "intervening_commit_scope": "Commit 32747a6a2 modified only Track B (exp_lp120b); Track A driver and Module 120 had bit-identical SHA-256 across start and end commits.",
+            "script_relpath": r1_driver_rel,
+            "script_sha256_start_and_end": drv_sha_start,
+            "lean_module_relpath": r1_lean_rel,
+            "lean_module_sha256_start_and_end": lean_sha_start,
+            "c_kernel_sha256": r1["c_kernel"]["c_source_sha256"],
+        },
+        "r2_remediation_provenance": prov_r2,
+        "p2_repaired_diagnostics": {
+            "P2_1_part2_post_growth_phases_per_replicate": p2_phases_per_rep,
+            "P2_2_part3_true_max_window_offset_sigma": repaired_vol_offsets,
+            "P2_3_live_independent_full_action_ST1_ST2_check": st_r2,
+            "P2_3_r2_c_kernel_sha256": c_meta_r2["c_source_sha256"],
+            "P2_4_H3_scope_note": "H3_aggregate_closure_and_rt_progress is an aggregate progress gate (n_closed >= 2 and total_RT >= 1 across volumes); joint 3-gate qualification (non-wrapping + rt_min >= 1 + closed on the same volume) is enforced strictly by H4 (0/4 qualified).",
+            "P2_5_empirical_scope_note": "Part 2 is the Living CliffordCLR (dK/dt != 0) 3-arm causal experiment on 6.5k T=38 (1:1 parity 4/4/4); Part 3 is the fixed-Hamiltonian canonical-coupling (kappa0=2.20, delta=0.60) non-wrapping finite-size scaling control over 5k-12.5k (below EXP-LP-119's 20k wrapping failure).",
+        },
+        "preserved_verdicts_unchanged": {
+            "r1_gates": r1["summary"]["gates"],
+            "r2_recheck_gates": r1_summary_recheck["gates"],
+            "r1_overall_pass": r1["summary"]["overall_pass"],
+            "r2_recheck_overall_pass": r1_summary_recheck["overall_pass"],
+            "n_continuum_qualified": r1["summary"]["n_continuum_qualified"],
+            "n_non_wrapping": r1["summary"]["n_non_wrapping"],
+            "n_two_start_closed": r1["summary"]["n_two_start_closed"],
+            "total_RT_all_volumes": r1["summary"]["total_RT_all_volumes"],
+        },
+    }
+    payload = json.dumps(corr, indent=2, allow_nan=False)
+    if "/Users/" in payload:
+        raise RuntimeError("Local workstation path leak detected in R2 correction JSON!")
+    CORRECTION_JSON.write_text(payload + "\n", encoding="utf-8")
+    digest = hashlib.sha256(CORRECTION_JSON.read_bytes()).hexdigest()
+    CORRECTION_SHA.write_text(f"{digest}  {CORRECTION_JSON.name}\n", encoding="utf-8")
+    print(f"[EXP-LP-120A R2 CORRECTION] Wrote {CORRECTION_JSON.relative_to(REPO_ROOT)} (sha256={digest[:16]}...)", flush=True)
+    print(f"  Preserved R1 SHA={r1_sha[:16]}... | R1 driver SHA={drv_sha_start[:16]}... | R1 Lean SHA={lean_sha_start[:16]}...", flush=True)
+    print(f"  Live ST1/ST2 independent full-action check: passed={st_r2['passed']} st2_db={st_r2['ST2_vpt_swap_db_err']:.2e} st2_r1_sync={st_r2['ST2_r1_sync_err']:.2e}", flush=True)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="EXP-LP-120A: Centered Smooth-Poly V-PT & Non-Wrapping 4D Living CDT")
     ap.add_argument("--mode", choices=["dev", "conf"], default="conf")
     ap.add_argument("--threads", type=int, default=4)
     ap.add_argument("--no-write-receipt", action="store_true")
+    ap.add_argument("--emit-r2-correction", action="store_true")
     args = ap.parse_args()
 
+    if args.emit_r2_correction:
+        emit_r2_provenance_correction()
+        return
+
     t0 = time.time()
+    prov_start = _git_provenance_120a()
     dev_mode = args.mode == "dev"
     ns = PHILOX_NAMESPACE_DEV if dev_mode else PHILOX_NAMESPACE_CONF
     ledger = m119.PhiloxStreamLedger(ns)
@@ -910,7 +1079,20 @@ def main() -> None:
                 "elapsed_sec": float(time.time() - tv),
             })
 
-    prov = m119._git_provenance()
+    prov_end = _git_provenance_120a()
+    prov = {
+        "git_head_sha_start": prov_start["git_head_sha"],
+        "git_head_sha_end": prov_end["git_head_sha"],
+        "git_head_sha": prov_end["git_head_sha"],
+        "git_branch": prov_end["git_branch"],
+        "git_dirty_start": prov_start["git_dirty"],
+        "git_dirty_end": prov_end["git_dirty"],
+        "git_dirty": bool(prov_start["git_dirty"] or prov_end["git_dirty"]),
+        "script_relpath": prov_start["script_relpath"],
+        "script_sha256": prov_start["script_sha256"],
+        "lean_module_relpath": prov_start["lean_module_relpath"],
+        "lean_module_sha256": prov_start["lean_module_sha256"],
+    }
     seed_audit = {
         "namespace": f"0x{ns:04X}",
         "total_allocs": len(ledger.records),

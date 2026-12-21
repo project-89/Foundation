@@ -4,7 +4,7 @@ import Foundation.Rung2_Matter_3D.FourDNonLocalTeleportAndVolumeTemperingRelaxat
 
 /-!
 # Module 120 (Rung 2.23 / Parallel 2-Track Wave — Strict Inter-Slice Centered `V-PT`,
-# Non-Wrapping 4D Periodic Rings, 4-Beam Autonomous 3D Fluid Active Cooling & Blind
+# Non-Wrapping 4D Periodic Rings, Multi-Beam Autonomous 3D Fluid Active Cooling & Blind
 # Octahedral Cloaking, and Strict Continuum Gating: `EXP-LP-120A` & `EXP-LP-120B`)
 
 **Core Paradigm:** "No AI, No Neural Networks — All Physics, Mathematics, and Geometry —
@@ -14,16 +14,18 @@ ALWAYS ON A LIVING LATTICE (`dK/dt ≠ 0`)."
 Module 120 provides the exact algebraic, combinatorial, harmonic-center, multipole, and
 statistical-gating laws accompanying the two parallel Rung 2.23 experiments:
 - **Track A (`EXP-LP-120A`):** Upgrades `EXP-LP-119`'s non-local teleportation `T(28 ⊕ 82)` to
-  strict inter-slice (`t_add ≠ t_rem`) transport, eliminates `EXP-LP-119`'s `5.60 σ` mid-ladder
-  `V-PT` miscentering bottleneck via per-slot pre-production Robbins–Monro centering, and fixes
-  periodic-ring temporal wrapping (`T_blob = T` at `20k` in `EXP-LP-119`) by scaling `T ∝ N_4^{1/4}`
-  in the non-wrapping regime `2 w < T`.
-- **Track B (`EXP-LP-120B`, Weyl `Paper 07E` × Caelum `Paper 07F` Bridge):** Closes `EXP-LP-116`'s
-  direct 3D wavepacket precision miss via 4-beam orthogonal symmetric wavepackets (`+y, -y, +z, -z`)
-  on a larger fixed-wall autonomous pure-`E_tot` 3D living Delaunay fluid, and pairs matter-well
-  (`+A`) doubling with Active Cooling Anti-Bowl (`-A` repulsive/advancing flip), Blind Active
-  Cloaking (`+A` core + 6 octahedral active-cooling sources `-α A / 6` at `α = 1`, plus `α = 3/2`
-  over-cooling repulsive flip), and Living 3D XY `CliffordCLR` Thermal Bath amplification.
+  strict inter-slice (`t_add ≠ t_rem`) transport, targets `EXP-LP-119`'s `5.60 σ` mid-ladder
+  `V-PT` miscentering via smooth per-slot pre-production centering, and tests non-wrapping periodic
+  rings scaled as `T ∝ N_4^{1/4}` (`5k–12.5k`, below `EXP-LP-119`'s `20k` wrapping failure).
+  In `EXP-LP-120A`, Part 2 is the Living `CliffordCLR` (`dK/dt ≠ 0`) 3-arm causal experiment,
+  while Part 3 is the fixed-Hamiltonian (`κ_0 = 2.2, Δ = 0.6`) finite-size scaling baseline control.
+- **Track B (`EXP-LP-120B`, Weyl `Paper 07E` × Caelum `Paper 07F` Bridge):** Targets `EXP-LP-116`'s
+  direct 3D wavepacket precision miss via 16 symmetric bidirectional azimuthal wavepackets
+  (8 azimuths × `{+x, -x}`) on a symmetric fixed-wall autonomous pure-`E_tot` 3D living Delaunay
+  fluid, and pairs matter-well (`+A`) doubling with Active Cooling Anti-Bowl (`-A` repulsive /
+  advancing flip), Blind Octahedral Active Cloaking (`+A` core + 6 octahedral active-cooling
+  counter-sources `-α A / 6` at `α = 1`, plus `α = 3/2` over-cooling repulsive flip), and Living
+  3D XY `CliffordCLR` Thermal Bath amplification.
 
 Structure of Module 120 (5 registered nodes: 3 `.mathematics` + 2 `.rooted` `eft_interface_bridged`):
 1. **Part 1 (`.mathematics` — Track A):**
@@ -42,26 +44,29 @@ Structure of Module 120 (5 registered nodes: 3 `.mathematics` + 2 `.rooted` `eft
    non-Gaussian `N_4` distributions, realized `T_blob / T`, and RT counts are audited in `EXP-LP-120A`.)*
 2. **Part 2 (`.mathematics` — Track B):**
    - **(2A)** Multi-beam uncorrelated estimator variance scaling `v / M < v` for `v > 0, M ≥ 2`
-     (with `v / 4` at `M = 4`);
+     (illustrated at `M = 4`, with `M = 16` implemented in `EXP-LP-120B`);
    - **(2B)** Autonomous 3D living-fluid active-cooling sign-reversal & `2×` raw-`HOP` factor law:
      nonlinear ordering `K_0 e^{2u} < K_0 e^u < K_0` for matter wells (`u < 0`) vs.
-     `K_0 < K_0 e^u < K_0 e^{2u}` for active-cooling anti-bowls (`u > 0`), plus exact linearized
-     fixed-wall odd sign-reversal under `(Φ, Ψ_bar) ↦ (-Φ, -Ψ_bar)` and exact `-4 K_0 Φ'` vs.
-     `-2 K_0 Φ'` (`2×` gradient ratio);
-   - **(2C)** Exact octahedral 6-point shell multipole cancellation (all odd multipoles
-     `Odd (a + b + c)` including dipole `ℓ = 1` and octupole `ℓ = 3`, plus all 6 traceless
-     quadrupole `ℓ = 2` components vanish identically), exact leading-order monopole blind active
-     cloaking at `α = 1` (`s_mat + 6 (-s_mat / 6) = 0`, `Φ_ext = 0`, vacuum raw-`HOP` speed `K_0`),
-     under-cooled attraction (`0 ≤ α < 1`), and over-cooled repulsive sign flip (`α > 1`, exact
-     `-(1/2) (s_mat / r)` at `α = 3/2`).
-   *(Hard boundary: exact continuum/multipole/linear-response identities; nonlinear 3D autonomous
-   Delaunay fluid equilibration, direct 4-beam wavepacket bending/Shapiro, and finite-`r_c/b` `ℓ ≥ 4`
-   residuals are audited empirically in `EXP-LP-120B`.)*
+     `K_0 < K_0 e^u < K_0 e^{2u}` for active-cooling anti-bowls (`u > 0`), exact linearized
+     fixed-wall odd sign-reversal under `(Φ, Ψ_bar) ↦ (-Φ, -Ψ_bar)`, exact `-4 K_0 Φ'` vs.
+     `-2 K_0 Φ'` (`2×` gradient ratio), and exact differential two-ray `Ψ_bar` cancellation;
+   - **(2C)** Exact ideal point-source octahedral 6-point shell multipole cancellation (all odd
+     multipoles `Odd (a + b + c)` including dipole `ℓ = 1` and octupole `ℓ = 3`, plus all 6
+     traceless quadrupole `ℓ = 2` components vanish identically), exact leading-order monopole
+     blind active cloaking at `α = 1` (`s_mat + 6 (-s_mat / 6) = 0`, `Φ_ext = 0`, vacuum raw-`HOP`
+     speed `K_0`), under-cooled attraction (`0 ≤ α < 1`), and over-cooled repulsive sign flip
+     (`α > 1`, exact `-(1/2) (s_mat / r)` at `α = 3/2`).
+   *(Hard boundary: exact continuum/ideal-multipole/linear-response identities; nonlinear 3D
+   autonomous Delaunay fluid equilibration, direct 16-beam wavepacket bending/Shapiro, finite-width
+   source confinement, and finite-`r_c/b` `ℓ ≥ 4` residuals are audited empirically in `EXP-LP-120B`.)*
 3. **Part 3 (`.mathematics` — Unified Living Bath & Strict Continuum Verdict Gating):**
-   - **(3A)** Unconditional Living `CliffordCLR` Bessel root ordering (`K_liv < K_1` for `0 < c < 1`)
-     paired with strict symmetric susceptibility amplification `|S_src| / K_1 < |S_src| / K_liv` and
+   - **(3A)** Conditional Living `CliffordCLR` Bessel root ordering (`K_liv < K_1` whenever positive
+     stationary equilibria `K_liv > 0` and `K_1 > 0` exist for `0 < c < 1, r > 0`, i.e., above the
+     `c · r > 4` death line; e.g. at `r = 5, c = 4/5` no positive living root exists) paired with
+     strict symmetric algebraic susceptibility amplification `|S_src| / K_1 < |S_src| / K_liv` and
      exact sign-symmetry `|-S_src| / K_liv = |S_src| / K_liv` across matter wells (`+A`) and active
-     cooling anti-bowls (`-A`);
+     cooling anti-bowls (`-A`) — distinct from the empirical `R_0 × Δ_gap` flux amplification and
+     numerical fluid relaxation measured in `EXP-LP-120B`;
    - **(3B)** Strict three-gate continuum qualification `continuumPointQualified`: proves that any
      periodic-ring wrap (`T ≤ T_blob`), zero full round trips (`rt_min = 0`), or unclosed hysteresis
      (`tol < gap`) strictly disqualifies a volume point, while non-wrapping + `rt_min ≥ 1` +
@@ -410,11 +415,15 @@ def continuumPointQualified (T_blob T : ℝ) (rt_min : ℕ) (gap tol : ℝ) : Pr
 
 /-- **Part 3 Headline Theorem (`root := .mathematics`):**
 Proves directly:
-- **(3A) Unconditional Living `CliffordCLR` Thermal Bath Ordering & Symmetric `+A / -A`
-  Susceptibility Amplification:** For `0 < c < 1, r > 0`, Living `CliffordCLR` yields strictly
-  softer stiffness `K_liv < K_1`; and for any nonzero source `S_src ≠ 0` and `0 < K_liv < K_1`,
+- **(3A) Conditional Living `CliffordCLR` Thermal Bath Ordering & Symmetric `+A / -A` Algebraic
+  Susceptibility Amplification:** For `0 < c < 1, r > 0`, **whenever positive stationary equilibria
+  `0 < K_liv` and `0 < K_1` both exist** satisfying `c * R0 K_liv = 2 * K_liv / r` and
+  `R0 K_1 = 2 * K_1 / r` (which requires the living survival regime `4 < c * r`; at `r = 5, c = 4/5`
+  no positive living root exists), Living `CliffordCLR` yields strictly softer stiffness
+  `K_liv < K_1`; and for any nonzero source `S_src ≠ 0` and `0 < K_liv < K_1`,
   `bathSusceptibility S_src K_1 < bathSusceptibility S_src K_liv` with exact sign symmetry
-  `bathSusceptibility (-S_src) K_liv = bathSusceptibility S_src K_liv`;
+  `bathSusceptibility (-S_src) K_liv = bathSusceptibility S_src K_liv` (algebraic `|S_src|/K` law,
+  distinct from empirical `R_0 × Δ_gap` flux amplification and numerical fluid relaxation);
 - **(3B) Strict Three-Gate Continuum Verdict Qualification:** Any periodic-ring wrap (`T ≤ T_blob`),
   zero full round trips (`rt_min = 0`), or unclosed hysteresis (`tol < gap`) strictly disqualifies
   a point (`¬ continuumPointQualified`); conversely, `T_blob < T`, `1 ≤ rt_min`, and conditional
@@ -477,10 +486,12 @@ conjuncts:
    odd-multipole cancellation (`Odd (a + b + c)`), and exact blind-cloak monopole cancellation &
    vacuum speed at `α = 1` (`monopoleExtPotential s_mat 1 r = 0` &
    `fixedWallUnweightedRawHopSpeedSq K_inf 0 0 0 0 θ = K_inf`);
-4. Part 3A/3B projected unconditional Living `K_liv < K_1` separation with symmetric susceptibility
-   amplification (`bathSusceptibility S_src K_1 < bathSusceptibility S_src K_liv`) and strict
-   disqualification of wrapped (`T ≤ T_blob`) or zero-RT (`rt_min = 0`) continuum points.
-*(Hard boundary: exact algebraic, combinatorial, multipole, and gating laws; empirical 4D CDT
+4. Part 3A/3B projected conditional Living `K_liv < K_1` separation (whenever both positive
+   stationary equilibria exist for `0 < c < 1, r > 0`), the strict algebraic susceptibility
+   inequality (`bathSusceptibility S_src K_1 < bathSusceptibility S_src K_liv`, without projecting
+   the separate sign-equality conjunct proved in Part 3A), and strict disqualification of wrapped
+   (`T ≤ T_blob`) or zero-RT (`rt_min = 0`) continuum points.
+*(Hard boundary: exact algebraic, combinatorial, ideal-multipole, and gating laws; empirical 4D CDT
 relaxation and 3D autonomous fluid wavepacket/active-cooling results are audited in
 `EXP-LP-120A` and `EXP-LP-120B`.)* -/
 theorem four_d_relaxed_nonwrapping_cdt_and_autonomous_fluid_active_control_bridge
@@ -542,8 +553,9 @@ Constructive non-vacuous existence witness on `canonicalSubstrate_exists` projec
 `r_4D = 5`, `r_5D = 7`, vacuum `CliffordCLR` equilibrium, `K_4D > 0`, `F_Bessel K_4D > 0`,
 `γ_PPN = 1`, exact mean-to-mean `V-PT` swap-penalty identity `vptSwapDeltaS = vptCenteredSwapDeltaS`,
 scale-invariant non-wrapping ring margin `0 < ringDropletMargin (α s) (c_w s)`, linearized
-active-cooling odd sign-reversal at `K_4D`, exact blind-cloak monopole cancellation & vacuum speed
-at `α = 1`, unconditional Living `K_liv < K_1` separation, and zero-RT continuum disqualification. -/
+active-cooling odd sign-reversal at `K_4D`, exact ideal-source blind-cloak monopole cancellation &
+vacuum speed at `α = 1`, conditional Living `K_liv < K_1` separation (whenever both positive
+stationary equilibria exist), and zero-RT continuum disqualification. -/
 theorem four_d_relaxed_nonwrapping_cdt_and_autonomous_fluid_active_control_witness :
     ∃ S : SubstrateSpec,
       S.r_4D = 5 ∧ S.r_5D = 7 ∧
@@ -600,9 +612,9 @@ def node_multibeam_variance_active_cooling_flip_and_octahedral_blind_cloaking_la
       "IMPORTED: Foundation.Rung2.AutonomousThermalShearMeltingFluidRawHopLaw.fixed_wall_volume_conservation_gradient_doubling_and_delay_limit_law (Module 116 Part 2)",
       "IMPORTED: Mathlib.{Fin.sum_univ_six, Odd.neg_pow, Real.exp_lt_exp, HasDerivAt.neg, field_simp}",
       "MODEL: M-beam uncorrelated estimator variance v/M, nonlinear K_0 exp(2u) vs K_0 exp(u) raw-HOP speed, linearized fixed-wall raw-HOP speed under (Phi, Psi_bar) -> (-Phi, -Psi_bar), and 6-point octahedral active-cooling shell around a central source s_mat < 0",
-      "SCOPE: proves directly (2A) strict variance reduction 0 < v/M < v for M >= 2 and v/4 at M = 4; (2B) nonlinear raw-HOP ordering for matter wells (u < 0) vs active-cooling anti-bowls (u > 0), exact linearized fixed-wall odd sign-reversal and -4 K_0 Phi' derivative (2x magnitude ratio), and exact differential two-ray Psi_bar-cancellation (4 K_0 (Phi_1 - Phi_2) vs 2 K_0 (Phi_1 - Phi_2)); and (2C) exact cancellation of every odd Cartesian multipole (Odd (a+b+c), including dipole and octupole) and all 6 traceless quadrupole components on the 6-point octahedral shell, exact leading-order monopole blind cloaking and vacuum speed K_0 at alpha = 1, under-cooled attraction (0 <= alpha < 1), and over-cooled repulsive flip (alpha > 1, exact -(1/2)(s_mat/r) at alpha = 3/2). HARD BOUNDARY: continuum/multipole/linear-response laws; 3D autonomous Delaunay fluid multi-beam wavepacket and active-cooling/cloaking dynamics are audited in EXP-LP-120B"
+      "SCOPE: proves directly (2A) strict variance reduction 0 < v/M < v for M >= 2 and v/4 at M = 4 (with M = 16 implemented in EXP-LP-120B); (2B) nonlinear raw-HOP ordering for matter wells (u < 0) vs active-cooling anti-bowls (u > 0), exact linearized fixed-wall odd sign-reversal and -4 K_0 Phi' derivative (2x magnitude ratio), and exact differential two-ray Psi_bar-cancellation (4 K_0 (Phi_1 - Phi_2) vs 2 K_0 (Phi_1 - Phi_2)); and (2C) exact cancellation of every odd Cartesian multipole (Odd (a+b+c), including dipole and octupole) and all 6 traceless quadrupole components on the ideal 6-point octahedral shell, exact leading-order monopole blind cloaking and vacuum speed K_0 at alpha = 1, under-cooled attraction (0 <= alpha < 1), and over-cooled repulsive flip (alpha > 1, exact -(1/2)(s_mat/r) at alpha = 3/2). HARD BOUNDARY: continuum/ideal-multipole/linear-response laws; 3D autonomous Delaunay fluid multi-beam wavepacket dynamics, source confinement, and active-cooling/cloaking are audited in EXP-LP-120B"
     ],
-    title := "PART 2 (MOD 120) — 4-BEAM VARIANCE, ACTIVE COOLING SIGN-REVERSAL & OCTAHEDRAL BLIND CLOAKING",
+    title := "PART 2 (MOD 120) — MULTI-BEAM VARIANCE, ACTIVE COOLING SIGN-REVERSAL & OCTAHEDRAL BLIND CLOAKING",
     paper := "Foundation/Rung2_Matter_3D/FourDRelaxedNonWrappingCdtAndAutonomousFluidActiveControlLaw.lean (Module 120, Part 2)" }
 
 def node_living_bath_symmetric_amplification_and_strict_continuum_gating_law : NodeMeta :=
@@ -611,8 +623,8 @@ def node_living_bath_symmetric_amplification_and_strict_continuum_gating_law : N
     imports := [
       "IMPORTED: Foundation.Rung2.FourDNonLocalTeleportAndVolumeTemperingRelaxationLaw.orthogonal_umbrella_hysteresis_rt_fsm_and_living_stationarity_law (Module 119 Part 3)",
       "IMPORTED: Mathlib.{div_lt_div_of_pos_left, abs_pos, abs_neg}",
-      "MODEL: Living CliffordCLR Bessel root ordering K_liv < K_1, dimensionless susceptibility |S_src|/K, and three-gate continuum verdict predicate continuumPointQualified (T_blob < T, rt_min >= 1, gap <= tol)",
-      "SCOPE: proves directly (3A) unconditional Living CliffordCLR ordering K_liv < K_1 (0 < c < 1) and strict symmetric susceptibility amplification |S_src|/K_1 < |S_src|/K_liv with |-S_src|/K_liv = |S_src|/K_liv across matter (+A) and active cooling (-A); and (3B) strict disqualification of wrapped (T <= T_blob), zero-RT (rt_min = 0), or unclosed (tol < gap) volume points, plus conditional qualification from T_blob < T, rt_min >= 1, and tol/2 reference proximity. HARD BOUNDARY: algebraic/fixed-point/gating laws; empirical Living bath amplification and 4D CDT continuum qualification are audited in EXP-LP-120A and EXP-LP-120B"
+      "MODEL: Living CliffordCLR Bessel root ordering K_liv < K_1 (conditional on both positive equilibria existing), algebraic susceptibility |S_src|/K, and three-gate continuum verdict predicate continuumPointQualified (T_blob < T, rt_min >= 1, gap <= tol)",
+      "SCOPE: proves directly (3A) conditional Living CliffordCLR ordering K_liv < K_1 whenever positive stationary equilibria K_liv > 0 and K_1 > 0 exist for 0 < c < 1, r > 0 (above the c*r > 4 death line), plus strict algebraic susceptibility amplification |S_src|/K_1 < |S_src|/K_liv and exact sign symmetry |-S_src|/K_liv = |S_src|/K_liv across matter (+A) and active cooling (-A); and (3B) strict disqualification of wrapped (T <= T_blob), zero-RT (rt_min = 0), or unclosed (tol < gap) volume points, plus conditional qualification from T_blob < T, rt_min >= 1, and tol/2 reference proximity. HARD BOUNDARY: algebraic/fixed-point/gating laws (distinct from empirical R_0*dgap flux amplification and numerical fluid relaxation); empirical Living bath amplification and 4D CDT continuum qualification are audited in EXP-LP-120A and EXP-LP-120B"
     ],
     title := "PART 3 (MOD 120) — LIVING THERMAL BATH SYMMETRIC AMPLIFICATION & STRICT CONTINUUM GATING",
     paper := "Foundation/Rung2_Matter_3D/FourDRelaxedNonWrappingCdtAndAutonomousFluidActiveControlLaw.lean (Module 120, Part 3)" }
@@ -623,7 +635,7 @@ def node_four_d_relaxed_nonwrapping_cdt_and_autonomous_fluid_active_control_brid
     imports := [
       "ROOTED: Foundation.Rung2.FourDNonLocalTeleportAndVolumeTemperingRelaxationLaw.nonlocal_teleport_volume_pt_and_living_stationary_bridge (Module 119 Part 4A)",
       "ROOTED: Foundation.Rung2.AutonomousThermalShearMeltingFluidRawHopLaw.fixed_wall_volume_conservation_gradient_doubling_and_delay_limit_law (Module 116 Part 2)",
-      "SCOPE (eft_interface_bridged): constructive bridge instantiating SubstrateSpec (r_4D = 5) onto 13 explicitly projected conjuncts (vacuum CliffordCLR, K_4D > 0, F_Bessel > 0, gamma_PPN = 1, stabilized cohesive equilibrium, strict inter-slice involution symmetry, exact mean-to-mean V-PT swap-penalty identity, scale-invariant non-wrapping ring margin, 4-beam variance v/4, linearized fixed-wall active-cooling odd sign-reversal at K_4D, octahedral odd-multipole cancellation, exact blind-cloak monopole cancellation & vacuum speed at alpha = 1, and Living K_liv < K_1 with symmetric susceptibility amplification plus wrapped/zero-RT continuum disqualification). Empirical 4D CDT relaxation and 3D autonomous fluid results remain audited in EXP-LP-120A and EXP-LP-120B"
+      "SCOPE (eft_interface_bridged): constructive bridge instantiating SubstrateSpec (r_4D = 5) onto 13 explicitly projected conjuncts (vacuum CliffordCLR, K_4D > 0, F_Bessel > 0, gamma_PPN = 1, stabilized cohesive equilibrium, strict inter-slice involution symmetry, exact mean-to-mean V-PT swap-penalty identity, scale-invariant non-wrapping ring margin, 4-beam variance v/4, linearized fixed-wall active-cooling odd sign-reversal at K_4D, octahedral odd-multipole cancellation, exact ideal-source blind-cloak monopole cancellation & vacuum speed at alpha = 1, and conditional Living K_liv < K_1 when both positive equilibria exist with the strict algebraic susceptibility inequality |S_src|/K_1 < |S_src|/K_liv plus wrapped/zero-RT continuum disqualification). Empirical 4D CDT relaxation and 3D autonomous fluid results remain audited in EXP-LP-120A and EXP-LP-120B"
     ],
     title := "PART 4A (MOD 120) — ROOTED RELAXED NON-WRAPPING 4D CDT & AUTONOMOUS FLUID ACTIVE-CONTROL BRIDGE",
     paper := "Foundation/Rung2_Matter_3D/FourDRelaxedNonWrappingCdtAndAutonomousFluidActiveControlLaw.lean (Module 120, Part 4A)" }
@@ -634,7 +646,7 @@ def node_four_d_relaxed_nonwrapping_cdt_and_autonomous_fluid_active_control_witn
     imports := [
       "ROOTED: Foundation.Rung2.UnifiedPhysicsInterface.canonicalSubstrate_exists",
       "ROOTED: four_d_relaxed_nonwrapping_cdt_and_autonomous_fluid_active_control_bridge (Module 120 Part 4A)",
-      "SCOPE (eft_interface_bridged): non-vacuous constructive existence witness projecting r_4D = 5, r_5D = 7, vacuum CliffordCLR equilibrium, K_4D > 0, F_Bessel K_4D > 0, gamma_PPN = 1, exact mean-to-mean V-PT swap-penalty identity, scale-invariant non-wrapping ring margin, linearized fixed-wall active-cooling odd sign-reversal at K_4D, exact blind-cloak monopole cancellation & vacuum speed at alpha = 1, unconditional Living K_liv < K_1 separation, and zero-RT continuum disqualification"
+      "SCOPE (eft_interface_bridged): non-vacuous constructive existence witness projecting r_4D = 5, r_5D = 7, vacuum CliffordCLR equilibrium, K_4D > 0, F_Bessel K_4D > 0, gamma_PPN = 1, exact mean-to-mean V-PT swap-penalty identity, scale-invariant non-wrapping ring margin, linearized fixed-wall active-cooling odd sign-reversal at K_4D, exact ideal-source blind-cloak monopole cancellation & vacuum speed at alpha = 1, conditional Living K_liv < K_1 separation when both positive equilibria exist, and zero-RT continuum disqualification"
     ],
     title := "PART 4B (MOD 120) — NON-VACUOUS RELAXED NON-WRAPPING 4D CDT & AUTONOMOUS FLUID WITNESS",
     paper := "Foundation/Rung2_Matter_3D/FourDRelaxedNonWrappingCdtAndAutonomousFluidActiveControlLaw.lean (Module 120, Part 4B)" }
