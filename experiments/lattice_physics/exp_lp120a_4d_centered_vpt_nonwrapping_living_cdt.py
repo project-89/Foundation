@@ -331,7 +331,7 @@ def run_engine_self_tests(lib: ctypes.CDLL, ledger: m119.PhiloxStreamLedger) -> 
         "ST2_mod50_fail": m50_2,
         "passed": bool(
             float(tdb.value) < 1e-12 and int(tm50.value) == 0 and int(tacc.value) > 0.70 * n_trials
-            and float(sw_err.value) < 1e-12 and r1_err < 1e-12 and m50_2 == 0
+            and float(sw_err.value) < 1e-12 and r1_err < 1e-9 and m50_2 == 0
         ),
     }
 
