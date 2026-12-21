@@ -1,0 +1,175 @@
+{
+  "artifact": "EXP-LP-120A_R2_PROVENANCE_AND_DIAGNOSTIC_CORRECTION",
+  "purpose": "Documents exact Track A R1 provenance (closing R1 P1.1) and repairs non-blocking diagnostic/labeling defects (P2.1-P2.5) while preserving the locked R1 confirmatory receipt and negative verdicts untouched.",
+  "preserved_r1_receipt": {
+    "relpath": "experiments/lattice_physics/results/exp_lp120a_results.json",
+    "sha256": "d36579d05f913c3a5ea3c82c00fb78391af7277bc4a87d21276819de71cef1ea",
+    "sidecar_verified": true,
+    "philox_namespace": "0x21A9",
+    "r1_recorded_incorrect_provenance": {
+      "git_head": "32747a6a2b24d5473ac3008e91af82decd833562",
+      "git_dirty": false,
+      "script_relpath": "experiments/lattice_physics/exp_lp119_4d_nonlocal_teleport_vpt_and_living_stationary_cdt.py",
+      "script_sha256": "db367c309ce81959d5e2f0d9e64b4585e30f5b814f513dd525f2419bd1da96eb",
+      "lean_module_relpath": "Foundation/Rung2_Matter_3D/FourDNonLocalTeleportAndVolumeTemperingRelaxationLaw.lean",
+      "lean_module_sha256": "56057ebc044fa961699f7eab0da74794afbe359ca6d8a2265196f565a85fe85f",
+      "timestamp_utc": "2026-12-21T10:58:42Z"
+    }
+  },
+  "corrected_r1_provenance": {
+    "git_head_sha_start": "efa41c33ff4f92ab683e283085c7b12f38ed2c33",
+    "git_head_sha_end": "32747a6a2b24d5473ac3008e91af82decd833562",
+    "intervening_commit_scope": "Commit 32747a6a2 modified only Track B (exp_lp120b); Track A driver and Module 120 had bit-identical SHA-256 across start and end commits.",
+    "script_relpath": "experiments/lattice_physics/exp_lp120a_4d_centered_vpt_nonwrapping_living_cdt.py",
+    "script_sha256_start_and_end": "69067f4c68d95180915c88ab11735d3b4172a6612b45988fb7dd350a669a79f7",
+    "lean_module_relpath": "Foundation/Rung2_Matter_3D/FourDRelaxedNonWrappingCdtAndAutonomousFluidActiveControlLaw.lean",
+    "lean_module_sha256_start_and_end": "5cf7e347a83d9dcdbeef1161d56bf374a396e9cd3b1ef938dd79609337ff10d9",
+    "c_kernel_sha256": "0dd2f41930a3e03653c969a514519eee0d531b8af651c9cf7bf71cf3fb137474"
+  },
+  "r2_remediation_provenance": {
+    "git_head_sha": "219a2ad998212edb0ef6083addad3b5e65a097f8",
+    "git_branch": "exp/rung24b-os-pauli-bridge-removal",
+    "git_dirty": false,
+    "script_relpath": "experiments/lattice_physics/exp_lp120a_4d_centered_vpt_nonwrapping_living_cdt.py",
+    "script_sha256": "bafb7a6c2dcdc940a109fb3061c10fd5285370c58de4bffec9e79a072e48ee30",
+    "lean_module_relpath": "Foundation/Rung2_Matter_3D/FourDRelaxedNonWrappingCdtAndAutonomousFluidActiveControlLaw.lean",
+    "lean_module_sha256": "0d20cec90ce99c4f21b3a788b9ee95bd90b5d860bb2e76c047454a5ecead78d1"
+  },
+  "p2_repaired_diagnostics": {
+    "P2_1_part2_post_growth_phases_per_replicate": {
+      "living_coupled": [
+        {
+          "init_id": "InitB_PhaseB",
+          "rep": 0,
+          "post_growth_phase": "CROSSOVER"
+        },
+        {
+          "init_id": "InitB_PhaseB",
+          "rep": 1,
+          "post_growth_phase": "CROSSOVER"
+        },
+        {
+          "init_id": "InitA_PhaseA_Warm",
+          "rep": 0,
+          "post_growth_phase": "PHASE_A"
+        },
+        {
+          "init_id": "InitA_PhaseA_Warm",
+          "rep": 1,
+          "post_growth_phase": "PHASE_A"
+        }
+      ],
+      "uncoupled_c1": [
+        {
+          "init_id": "InitB_PhaseB",
+          "rep": 0,
+          "post_growth_phase": "CROSSOVER"
+        },
+        {
+          "init_id": "InitB_PhaseB",
+          "rep": 1,
+          "post_growth_phase": "CROSSOVER"
+        },
+        {
+          "init_id": "InitA_PhaseA_Warm",
+          "rep": 0,
+          "post_growth_phase": "PHASE_A"
+        },
+        {
+          "init_id": "InitA_PhaseA_Warm",
+          "rep": 1,
+          "post_growth_phase": "PHASE_A"
+        }
+      ],
+      "frozen_null": [
+        {
+          "init_id": "InitB_PhaseB",
+          "rep": 0,
+          "post_growth_phase": "CROSSOVER"
+        },
+        {
+          "init_id": "InitB_PhaseB",
+          "rep": 1,
+          "post_growth_phase": "PHASE_B"
+        },
+        {
+          "init_id": "InitA_PhaseA_Warm",
+          "rep": 0,
+          "post_growth_phase": "PHASE_A"
+        },
+        {
+          "init_id": "InitA_PhaseA_Warm",
+          "rep": 1,
+          "post_growth_phase": "PHASE_A"
+        }
+      ]
+    },
+    "P2_2_part3_true_max_window_offset_sigma": {
+      "V1_5k": {
+        "warm_max_window_offset_sigma": 0.41398584532028054,
+        "cold_max_window_offset_sigma": 0.5064707438737229,
+        "true_max_window_offset_sigma": 0.5064707438737229,
+        "r1_nested_estimator_regime_reported": 0.0
+      },
+      "V2_6p5k": {
+        "warm_max_window_offset_sigma": 0.7326545454545449,
+        "cold_max_window_offset_sigma": 0.778181818181818,
+        "true_max_window_offset_sigma": 0.778181818181818,
+        "r1_nested_estimator_regime_reported": 0.0
+      },
+      "V3_9k": {
+        "warm_max_window_offset_sigma": 0.6192075219260258,
+        "cold_max_window_offset_sigma": 0.501874210007662,
+        "true_max_window_offset_sigma": 0.6192075219260258,
+        "r1_nested_estimator_regime_reported": 0.0
+      },
+      "V4_12p5k": {
+        "warm_max_window_offset_sigma": 0.8801578416386803,
+        "cold_max_window_offset_sigma": 1.083353178465588,
+        "true_max_window_offset_sigma": 1.083353178465588,
+        "r1_nested_estimator_regime_reported": 0.0
+      }
+    },
+    "P2_3_live_independent_full_action_ST1_ST2_check": {
+      "ST1_strict_teleport_trials": 15000,
+      "ST1_strict_teleport_acc": 13901,
+      "ST1_strict_teleport_acc_rate": 0.9267333333333333,
+      "ST1_max_db_err": 2.220446049250313e-16,
+      "ST1_r1_sync_err": 1.0231815394945443e-12,
+      "ST1_mod50_fail": 0,
+      "ST2_vpt_swap_db_err": 0.0,
+      "ST2_r1_sync_err": 0.0,
+      "ST2_mod50_fail": 0,
+      "passed": true
+    },
+    "P2_3_r2_c_kernel_sha256": "d6630442c092738c4e00264e15843d0d36ab15c3dd21b139450c23a39a7d62d0",
+    "P2_4_H3_scope_note": "H3_aggregate_closure_and_rt_progress is an aggregate progress gate (n_closed >= 2 and total_RT >= 1 across volumes); joint 3-gate qualification (non-wrapping + rt_min >= 1 + closed on the same volume) is enforced strictly by H4 (0/4 qualified).",
+    "P2_5_empirical_scope_note": "Part 2 is the Living CliffordCLR (dK/dt != 0) 3-arm causal experiment on 6.5k T=38 (1:1 parity 4/4/4); Part 3 is the fixed-Hamiltonian canonical-coupling (kappa0=2.20, delta=0.60) non-wrapping finite-size scaling control over 5k-12.5k (below EXP-LP-119's 20k wrapping failure)."
+  },
+  "preserved_verdicts_unchanged": {
+    "r1_gates": {
+      "G0_mpmath_55dps_mod120": true,
+      "G1_virgin_philox_disjoint": true,
+      "G2_strict_teleport_and_vpt_swap_db_mod50": true,
+      "H1_living_clifford_clr_unconditional_3arm_matched_parity": true,
+      "H2_centered_vpt_eliminates_miscentering_and_wrapping": false,
+      "H3_nonwrapping_two_start_closure_and_full_rt": true,
+      "H4_uv_continuum_fit_strictly_gated": false
+    },
+    "r2_recheck_gates": {
+      "G0_mpmath_55dps_mod120": true,
+      "G1_virgin_philox_disjoint": true,
+      "G2_strict_teleport_and_vpt_swap_db_mod50": true,
+      "H1_living_clifford_clr_unconditional_3arm_matched_parity": true,
+      "H2_centered_vpt_eliminates_miscentering_and_wrapping": false,
+      "H3_aggregate_closure_and_rt_progress": true,
+      "H4_uv_continuum_fit_strictly_gated": false
+    },
+    "r1_overall_pass": false,
+    "r2_recheck_overall_pass": false,
+    "n_continuum_qualified": 0,
+    "n_non_wrapping": 4,
+    "n_two_start_closed": 2,
+    "total_RT_all_volumes": 2
+  }
+}
