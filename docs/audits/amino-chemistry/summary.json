@@ -1,0 +1,49 @@
+{
+  "gates": {
+    "diagnostics": {
+      "A2_ang_0_vs_90_kcal": [
+        -7.522705997437699,
+        1.2365774714401767
+      ],
+      "A2_coop_ratio": 1.4097330599261517,
+      "A2_dimer_dE_CP_kcal": -4.440424975298351,
+      "A2_dimer_dE_tot_kcal": -7.291026104006236,
+      "A2_gamma_chem_kcal_per_A2": 0.2011316173531758,
+      "A3_ala_chiral_kcal": 1.728890024636927,
+      "A3_amide_2h_c1_c2": [
+        2.880310678819275,
+        26.759739343128764
+      ],
+      "A3_amide_2h_max_err_kcal": 0.18749846708013962,
+      "A3_gly_sym_kcal": 8.560748129590593e-10,
+      "A3_rho_desolv": 1.7469965358209871,
+      "A4_all_conv": true,
+      "A4_all_cov_supercritical": true,
+      "A4_all_e3_invariant": true,
+      "A4_all_q": true,
+      "A4_ions_strictly_stronger_dE": true,
+      "A4_n14_composite_p": 0.01860467428070843,
+      "A4_n14_composite_rho": 0.6175824175824175,
+      "A4_n14_direct_water_rho": 0.9032967032967033,
+      "A4_n14_sasa_null_rho": 0.432967032967033,
+      "A5_additive_rec_wins": 61,
+      "A5_replace_PR_cmp": 2.5191957218385856,
+      "A5_replace_PR_ext": 5.028481118672967,
+      "A5_replace_dPR_ext_vs_base": 6.84130773769324,
+      "A5_replace_decoys_below_native": {
+        "1crn": 0,
+        "1pgb": 0,
+        "1vii": 3
+      },
+      "A5_replace_rec_wins": 60,
+      "A5_shuffled_mean_wins": 54.0
+    },
+    "gate_A1_atoms": true,
+    "gate_A2_water": true,
+    "gate_A3_peptide": true,
+    "gate_A4_amino_acids": false,
+    "gate_A5_transfer": false
+  },
+  "pre_run_bundle_sha256": "8e57cff084fc0463d8522af03ed651a1e4fc4ce4af6e28464af026ac44ad0aa7",
+  "schema": "rung31_stageA_summary_v1_1"
+}
