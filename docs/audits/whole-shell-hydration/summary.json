@@ -1,0 +1,44 @@
+{
+  "gates": {
+    "diagnostics": {
+      "B1_eps_w_tet": 72.4407221189008,
+      "B1_gamma_CP_kcal_A2": 0.0963533483375491,
+      "B1_gamma_CP_mN_m": 66.94341582447899,
+      "B2_gamma_eff_oil_water": 0.04801563277230846,
+      "B2_max_e3_err_kcal": 7.482903185973555e-14,
+      "B2_max_quad_diff_kcal": 0.01115253940896821,
+      "B3_max_ion_dG_kcal": -39.04645871730797,
+      "B3_n14_sasa_null_rho": -0.11208791208791209,
+      "B3_n14_whole_shell_p": 2.7738827125447993e-07,
+      "B3_n14_whole_shell_rho": 0.9472527472527472,
+      "B4_ablation_gamma_cp_below": {
+        "1crn": 0,
+        "1pgb": 0,
+        "1vii": 0
+      },
+      "B4_replace_PR_cmp": -2.1405179971228296,
+      "B4_replace_PR_ext": -0.7097211230877154,
+      "B4_replace_below_native": {
+        "1crn": 0,
+        "1pgb": 0,
+        "1vii": 0
+      },
+      "B4_replace_dPR_ext_vs_base": 1.103105495932558,
+      "B4_replace_wins": 58,
+      "B4_shuffled_mean_wins": 54.865,
+      "B4_shuffled_perm_p": 0.14427860696517414,
+      "B4_stageA_h_at_gamma_eff_below": {
+        "1crn": 0,
+        "1pgb": 0,
+        "1vii": 0
+      },
+      "B4_stageA_h_at_gamma_eff_wins": 58
+    },
+    "gate_B1_water_dielectric": true,
+    "gate_B2_whole_shell_exactness": true,
+    "gate_B3_amino_hydration": false,
+    "gate_B4_protein_transfer": true
+  },
+  "pre_run_bundle_sha256": "040f783711f9f8f4e83669a536493d5a4a33ec93f9776d7822f9c56f75533817",
+  "schema": "rung31_stageA2_summary_v1_0"
+}

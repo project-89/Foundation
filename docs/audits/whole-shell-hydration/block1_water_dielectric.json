@@ -1,0 +1,80 @@
+{
+  "R_OO_polished_ang": 2.9882704945627583,
+  "T_K": 310.0,
+  "a_w_ROO2_A2": 8.929760548674352,
+  "alpha_water_living_A3": 2.2189955820057614,
+  "born_prefactor_tet": 0.9861956097240632,
+  "cooperativity_CP_ratio": 1.3308057032245233,
+  "dF_surf_CP_kcal": 0.8604123287173234,
+  "dielectric_by_arm": {
+    "frozen": {
+      "alpha_water_A3": 2.2189955820078766,
+      "born_prefactor_tet": 0.9861956097240708,
+      "eps_inf_sc": 2.603525551960488,
+      "eps_inf_tet": 1.8771916540904132,
+      "eps_w_bare_rigid_tet": 43.30518038847431,
+      "eps_w_sc": 156.46417280723784,
+      "eps_w_tet": 72.44072211894118,
+      "n_optical_tet": 1.370106438963927,
+      "phi_CM_sc": 0.3483255461192346,
+      "phi_CM_tet": 0.22624407879475897
+    },
+    "living": {
+      "alpha_water_A3": 2.2189955820057614,
+      "born_prefactor_tet": 0.9861956097240632,
+      "eps_inf_sc": 2.603525551958142,
+      "eps_inf_tet": 1.8771916540893328,
+      "eps_w_bare_rigid_tet": 43.30518038847431,
+      "eps_w_sc": 156.46417280707863,
+      "eps_w_tet": 72.4407221189008,
+      "n_optical_tet": 1.3701064389635327,
+      "phi_CM_sc": 0.3483255461189026,
+      "phi_CM_tet": 0.2262440787945433
+    }
+  },
+  "eps_inf_tet": 1.8771916540893328,
+  "eps_w_bare_rigid_tet": 43.30518038847431,
+  "eps_w_sc": 156.46417280707863,
+  "eps_w_tet": 72.4407221189008,
+  "g_Kirkwood_tetrahedral": 2.3333333333333335,
+  "gamma_CP_kcal_per_A2": 0.0963533483375491,
+  "gamma_CP_mN_per_m": 66.94341582447899,
+  "kBT_kcal": 0.6160333201786573,
+  "living_water_clr_CP": {
+    "K_bulk": 1.4742699694568588,
+    "K_surf": 0.0,
+    "Lambda_w_CP_kcal": 21.141721888595953,
+    "V_bulk": -0.04069736293246001,
+    "c_bulk": 0.8333333333333334,
+    "c_surf": 0.625,
+    "ode_bulk_to_wall": {
+      "f_end": 2.429527057428187e-05,
+      "k_end": 0.010502769981100642,
+      "k_start": 1.4742699694568588,
+      "max_step_dF": -5.11622711021852e-07
+    },
+    "ode_wall_exact_zero_control": {
+      "f_end": 0.0,
+      "k_end": 0.0,
+      "k_start": 0.0,
+      "max_step_dF": 0.0
+    },
+    "ode_wall_to_bulk": {
+      "f_end": -0.8604123287173281,
+      "k_end": 1.4742699472322107,
+      "k_start": 0.010502769981100642,
+      "max_step_dF": 1.176836406102666e-14
+    },
+    "r_bulk": 6.0
+  },
+  "mu_water_esp_D": 2.2655187461477526,
+  "n_optical_tet": 1.3701064389635327,
+  "rho_sc_A_inv3": 0.037474882500597544,
+  "rho_tet_A_inv3": 0.024340650187015787,
+  "schema": "rung31_stageA2_block1_water_dielectric_v1_0",
+  "stageA_gamma_tot_kcal_per_A2": 0.2011316173531758,
+  "u2_CP_matched_kcal": 4.130464377183261,
+  "u4_CP_per_HB_kcal": 5.496845550121213,
+  "y_KF_sc": 14.641135617949434,
+  "y_KF_tet": 9.509696539048038
+}
