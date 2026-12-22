@@ -1,0 +1,37 @@
+{
+  "gates": {
+    "diagnostics": {
+      "C1_eps_w_tet": 72.4407221189008,
+      "C1_gamma_CP_mN_m": 66.94341582447899,
+      "C1_y_packing_tet": 0.3779042257393232,
+      "C2_gamma_eff_A3": 0.05190666405034548,
+      "C2_max_e3_err": 9.381384558082573e-15,
+      "C2_max_quad_diff": 0.00963544442362263,
+      "C3_max_ion_dG_kcal": -54.53479293153896,
+      "C3_n14_mae_kcal": 1.0180480062557122,
+      "C3_n14_mean_resid_kcal": -0.06391497829796103,
+      "C3_n14_p": 5.08105389232908e-08,
+      "C3_n14_rho": 0.9604395604395607,
+      "C4_replace_PR_cmp": -2.756985612151114,
+      "C4_replace_PR_ext": -1.4854929960553347,
+      "C4_replace_below_native": {
+        "1crn": 0,
+        "1pgb": 0,
+        "1vii": 0
+      },
+      "C4_replace_dPR_ext_vs_base": 0.3273336229649386,
+      "C4_replace_wins": 54,
+      "C4_scale_specific_beats_both_old": false,
+      "C4_shuffled_mean_wins": 53.85,
+      "C4_shuffled_perm_p": 0.5970149253731343,
+      "C4_stageA2_at_gA3_wins": 58,
+      "C4_stageA_at_gA3_wins": 59
+    },
+    "gate_C1_water_rspt_forcebalance": true,
+    "gate_C2_minkowski_r6_exactness": true,
+    "gate_C3_zero_point_hydration": true,
+    "gate_C4_protein_transfer": false
+  },
+  "pre_run_bundle_sha256": "9858b779e63fb0ef1457e3cebdb416a0e92c44e2503708b554715a140cc96179",
+  "schema": "rung31_stageA3_summary_v1_0"
+}
