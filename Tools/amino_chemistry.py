@@ -48,6 +48,7 @@ import time
 from typing import Any, Dict, List, Optional, Tuple
 
 import numpy as np
+from scipy.linalg import eigh
 from scipy.special import i0, i1
 from scipy.stats import spearmanr
 
@@ -667,6 +668,117 @@ def compute_mol_sasa_and_volume(
     }
 
 
+def solve_scf_robust(
+    lib: ctypes.CDLL, xyz_bohr: np.ndarray, Z: np.ndarray, bas: Dict[str, Any],
+    charge: int = 0, mult: int = 1, tol: float = 1e-10, need_grad: bool = False,
+    init_P: Optional[Tuple[np.ndarray, np.ndarray]] = None,
+) -> Dict[str, Any]:
+    """Call untouched pinned LP096 solve_scf with automatic warm-restart if GDM stops
+    just short of tol (err < 1e-3), turning a near-converged density into ~1e-12 in 3 DIIS steps."""
+    res = lp96.solve_scf(
+        lib, xyz_bohr, Z, bas, charge=charge, mult=mult, tol=tol,
+        need_grad=need_grad, init_P=init_P, require_converged=False,
+    )
+    if not res["converged"] and float(res["err"]) < 1e-3:
+        res = lp96.solve_scf(
+            lib, xyz_bohr, Z, bas, charge=charge, mult=mult, tol=tol,
+            need_grad=need_grad, init_P=(res["Pa"], res["Pb"]), require_converged=True,
+        )
+    elif not res["converged"]:
+        raise RuntimeError(
+            f"SCF failed to converge (err={float(res['err']):.3e}, tol={tol:.3e})"
+        )
+    return res
+
+
+def _build_sof_init_P(
+    lib: ctypes.CDLL, bse: Dict[str, Any], xyz_bohr: np.ndarray, Z: np.ndarray,
+    frags: List[List[int]], frag_charges: List[int], basis_name: str,
+) -> Tuple[np.ndarray, np.ndarray]:
+    """Superposition of Fragment Densities (SOF) initial density guess in the full complex basis."""
+    bas_full = lp96.build_basis(lib, bse, Z, basis_name)
+    n_ao = int(bas_full["n_ao"])
+    ao_atom = bas_full["ao_atom"]
+    Pa0 = np.zeros((n_ao, n_ao), dtype=np.float64)
+    Pb0 = np.zeros((n_ao, n_ao), dtype=np.float64)
+    scf_tol = 5e-10 if "+" in basis_name else 1e-10
+    for f_atoms, f_q in zip(frags, frag_charges):
+        f_idx = np.asarray(f_atoms, dtype=np.int32)
+        f_set = set(int(a) for a in f_atoms)
+        bas_f = lp96.build_basis(lib, bse, Z[f_idx], basis_name)
+        r_f = solve_scf_robust(lib, xyz_bohr[f_idx], Z[f_idx], bas_f, charge=int(f_q), mult=1, tol=scf_tol)
+        # Map fragment AOs cleanly to full-complex AO positions preserving atom order
+        dst = np.array([i for a in f_atoms for i in range(n_ao) if int(ao_atom[i]) == int(a)], dtype=np.int32)
+        Pa0[np.ix_(dst, dst)] = r_f["Pa"]
+        Pb0[np.ix_(dst, dst)] = r_f["Pb"]
+    return Pa0, Pb0
+
+
+def optimize_min_robust(
+    lib: ctypes.CDLL, bse: Dict[str, Any], xyz0: np.ndarray, atom_Z: np.ndarray, basis_name: str,
+    charge: int = 0, mult: int = 1, max_steps: int = 160,
+    gmax_tol: float = 5e-5, grms_tol: float = 2e-5, trust_r: float = 0.22,
+    init_P: Optional[Tuple[np.ndarray, np.ndarray]] = None,
+) -> Tuple[np.ndarray, Dict[str, Any], int, bool]:
+    """Adaptive trust-region BFGS-RFO geometry minimization wrapping untouched pinned LP096 SCF
+    and rigid-body projector. Grows trust radius back up on smooth energy descent so puckered
+    rings (PRO) and substituted aromatics (TYR) converge cleanly below Gate A4's 1e-4 cutoff."""
+    bas = lp96.build_basis(lib, bse, atom_Z, basis_name)
+    scf_tol = 5e-10 if "+" in basis_name else 1e-10
+    xyz = xyz0.copy()
+    n = len(atom_Z)
+    ndof = 3 * n
+    res = solve_scf_robust(lib, xyz, atom_Z, bas, charge=charge, mult=mult, tol=scf_tol, need_grad=True, init_P=init_P)
+    cur_P = (res["Pa"], res["Pb"])
+    H = 0.5 * np.eye(ndof)
+    step = 0
+    for step in range(max_steps):
+        g = res["grad"].ravel()
+        gmax = float(np.max(np.abs(g)))
+        grms = float(np.sqrt(np.mean(g * g)))
+        if gmax < gmax_tol and grms < grms_tol:
+            break
+        _, P_int = lp96.build_rigid_projector(xyz, np.ones(n))
+        ev_P, vec_P = eigh(P_int)
+        B = vec_P[:, ev_P > 0.5]
+        g_i = B.T @ g
+        H_i = 0.5 * (B.T @ H @ B + (B.T @ H @ B).T)
+        ev_h, U = eigh(H_i)
+        f = U.T @ g_i
+        A = np.zeros((len(ev_h) + 1, len(ev_h) + 1))
+        A[:-1, :-1] = np.diag(ev_h)
+        A[:-1, -1] = f
+        A[-1, :-1] = f
+        lam = float(eigh(A, eigvals_only=True)[0])
+        dx = B @ (U @ (-f / np.maximum(ev_h - lam, 1e-5)))
+        nrm = float(np.linalg.norm(dx))
+        if nrm > trust_r:
+            dx *= (trust_r / nrm)
+        xyz_new = xyz + dx.reshape(n, 3)
+        res_new = solve_scf_robust(lib, xyz_new, atom_Z, bas, charge=charge, mult=mult, tol=scf_tol, need_grad=True, init_P=cur_P)
+        if res_new["E"] > res["E"] + 1e-4:
+            trust_r = max(0.03, 0.5 * trust_r)
+            xyz_new = xyz + (0.4 * dx).reshape(n, 3)
+            res_new = solve_scf_robust(lib, xyz_new, atom_Z, bas, charge=charge, mult=mult, tol=scf_tol, need_grad=True, init_P=cur_P)
+        else:
+            if nrm >= 0.8 * trust_r and res_new["E"] < res["E"] - 1e-6:
+                trust_r = min(0.35, 1.25 * trust_r)
+        s = (xyz_new - xyz).ravel()
+        y = res_new["grad"].ravel() - g
+        sy = float(np.dot(s, y))
+        if sy > 1e-10:
+            Hs = H @ s
+            H = H + np.outer(y, y) / sy - np.outer(Hs, Hs) / max(float(np.dot(s, Hs)), 1e-12)
+        else:
+            H = 0.5 * np.eye(ndof)
+        xyz = xyz_new
+        res = res_new
+        cur_P = (res["Pa"], res["Pb"])
+    g_fin = res["grad"].ravel()
+    converged = bool(float(np.max(np.abs(g_fin))) < gmax_tol and float(np.sqrt(np.mean(g_fin * g_fin))) < grms_tol)
+    return xyz, res, step + 1, converged
+
+
 def eval_cp_complex(
     lib: ctypes.CDLL, bse: Dict[str, Any], xyz_bohr: np.ndarray, Z: np.ndarray,
     frags: List[List[int]], frag_charges: List[int], basis_name: str,
@@ -675,14 +787,22 @@ def eval_cp_complex(
     total_charge = int(sum(frag_charges))
     bas = lp96.build_basis(lib, bse, Z, basis_name)
     scf_tol = 5e-10 if "+" in basis_name else 1e-10
-    r_full = lp96.solve_scf(lib, xyz_bohr, Z, bas, charge=total_charge, mult=1, tol=scf_tol, need_grad=False)
     e_ghosts = []
+    Pa_sof = np.zeros((int(bas["n_ao"]), int(bas["n_ao"])), dtype=np.float64)
+    Pb_sof = np.zeros((int(bas["n_ao"]), int(bas["n_ao"])), dtype=np.float64)
     for f_atoms, f_q in zip(frags, frag_charges):
         Z_gh = np.zeros_like(Z)
         for idx in f_atoms:
             Z_gh[idx] = Z[idx]
-        r_gh = lp96.solve_scf(lib, xyz_bohr, Z_gh, bas, charge=int(f_q), mult=1, tol=scf_tol, need_grad=False)
+        r_gh = solve_scf_robust(lib, xyz_bohr, Z_gh, bas, charge=int(f_q), mult=1, tol=scf_tol, need_grad=False)
         e_ghosts.append(float(r_gh["E"]))
+        Pa_sof += r_gh["Pa"]
+        Pb_sof += r_gh["Pb"]
+    # Warm-start the full complex SCF from exact ghost-basis Superposition of Fragment Densities
+    r_full = solve_scf_robust(
+        lib, xyz_bohr, Z, bas, charge=total_charge, mult=1, tol=scf_tol,
+        need_grad=False, init_P=(Pa_sof, Pb_sof),
+    )
     de_cp_kcal = (float(r_full["E"]) - sum(e_ghosts)) * HA_TO_KCAL
     disp_living = intermolecular_dispersion_kcal(Z, xyz_bohr, frags, atom_arms["living"])
     disp_frozen = intermolecular_dispersion_kcal(Z, xyz_bohr, frags, atom_arms["frozen"])
@@ -925,9 +1045,10 @@ def _nma_omega_point(args: Tuple[Any, ...]) -> Dict[str, Any]:
 def _run_block3_complex(args: Tuple[Any, ...]) -> Tuple[str, Dict[str, Any]]:
     key, spec, atom_arms, max_st, gmax_t, grms_t, bases = args
     lib, bse = _W_LIB, _W_BSE
-    x_opt, _, st, conv = lp96.optimize_min(
+    sof_p = _build_sof_init_P(lib, bse, spec["xyz_bohr"], spec["Z"], [spec["frag_a"], spec["frag_b"]], [0, 0], "6-31G")
+    x_opt, _, st, conv = optimize_min_robust(
         lib, bse, spec["xyz_bohr"], spec["Z"], "6-31G",
-        max_steps=int(max_st), gmax_tol=float(gmax_t), grms_tol=float(grms_t),
+        max_steps=int(max_st), gmax_tol=float(gmax_t), grms_tol=float(grms_t), init_P=sof_p,
     )
     out: Dict[str, Any] = {"opt_steps_631G": int(st), "opt_converged_631G": bool(conv)}
     for bname in bases:
@@ -1118,10 +1239,10 @@ def _run_one_amino_acid(args: Tuple[Any, ...]) -> Tuple[str, Dict[str, Any]]:
     # Primary basis: diffuse 6-31+G(d,p) on anions (ASP-, GLU-), homogeneous 6-31G(d,p) on neutrals/cations
     primary_basis = "6-31+G(d,p)" if q_net < 0 else "6-31G(d,p)"
 
-    # Stage 1: Full geometry optimization at 6-31G
-    xyz_opt, r_631g, st_o, conv_o = lp96.optimize_min(
+    # Stage 1: Full geometry optimization at 6-31G (adaptive trust-region BFGS so PRO/TYR converge < 5e-5)
+    xyz_opt, r_631g, st_o, conv_o = optimize_min_robust(
         lib, bse, spec["xyz_bohr"], Z, "6-31G",
-        charge=q_net, mult=int(spec["mult"]), max_steps=80, gmax_tol=5e-5, grms_tol=2e-5,
+        charge=q_net, mult=int(spec["mult"]), max_steps=160, gmax_tol=5e-5, grms_tol=2e-5,
     )
     gmax_631g = float(np.max(np.abs(r_631g["grad"])))
     xyz_opt_ang = xyz_opt * BOHR_TO_ANG
@@ -1129,7 +1250,7 @@ def _run_one_amino_acid(args: Tuple[Any, ...]) -> Tuple[str, Dict[str, Any]]:
     # Stage 2: Primary electronic wavefunction + analytic gradient + ESP/Lowdin + covalent CLR
     bas_pr = lp96.build_basis(lib, bse, Z, primary_basis)
     scf_tol_pr = 5e-10 if "+" in primary_basis else 1e-10
-    r_pr = lp96.solve_scf(lib, xyz_opt, Z, bas_pr, charge=q_net, mult=int(spec["mult"]), tol=scf_tol_pr, need_grad=True)
+    r_pr = solve_scf_robust(lib, xyz_opt, Z, bas_pr, charge=q_net, mult=int(spec["mult"]), tol=scf_tol_pr, need_grad=True)
     gmax_pr = float(np.max(np.abs(r_pr["grad"])))
     q_low = compute_lowdin_charges(Z, r_pr["D_low"], bas_pr)
     q_esp, esp_rms, n_g = compute_esp_charges(lib, xyz_opt, Z, bas_pr, r_pr["Ptot"], q_low, q_net, atom_arms["living"])
@@ -1159,14 +1280,26 @@ def _run_one_amino_acid(args: Tuple[Any, ...]) -> Tuple[str, Dict[str, Any]]:
     mon_diff = None
     if do_diffuse_check and primary_basis != "6-31+G(d,p)":
         bas_df = lp96.build_basis(lib, bse, Z, "6-31+G(d,p)")
-        r_df = lp96.solve_scf(lib, xyz_opt, Z, bas_df, charge=q_net, mult=int(spec["mult"]), tol=5e-10, need_grad=False)
+        r_df = solve_scf_robust(lib, xyz_opt, Z, bas_df, charge=q_net, mult=int(spec["mult"]), tol=5e-10, need_grad=False)
         mon_diff = {"basis": "6-31+G(d,p)", "E_Ha": float(r_df["E"]), "scf_converged": bool(r_df["converged"])}
 
-    # Stage 3: Side-Chain...H2O hydration probe (6-31G opt -> primary basis CP + living disp)
+    # Stage 3: Side-Chain...H2O hydration probe (SOF initial density guess -> 6-31G opt -> primary basis CP)
     w_spec = ag.attach_water_probe(spec, xyz_opt_ang)
-    xw_opt, r_w6, st_w, conv_w = lp96.optimize_min(
+    bas_w6 = lp96.build_basis(lib, bse, w_spec["Z"], "6-31G")
+    fb = w_spec["frag_b"]
+    bas_b6 = lp96.build_basis(lib, bse, w_spec["Z"][fb], "6-31G")
+    r_b6 = solve_scf_robust(lib, w_spec["xyz_bohr"][fb], w_spec["Z"][fb], bas_b6, charge=0, mult=1, tol=1e-10)
+    na_ao, nb_ao = r_631g["Pa"].shape[0], r_b6["Pa"].shape[0]
+    Pa_w0 = np.zeros((int(bas_w6["n_ao"]), int(bas_w6["n_ao"])), dtype=np.float64)
+    Pb_w0 = np.zeros((int(bas_w6["n_ao"]), int(bas_w6["n_ao"])), dtype=np.float64)
+    Pa_w0[:na_ao, :na_ao] = r_631g["Pa"]
+    Pa_w0[na_ao:na_ao + nb_ao, na_ao:na_ao + nb_ao] = r_b6["Pa"]
+    Pb_w0[:na_ao, :na_ao] = r_631g["Pb"]
+    Pb_w0[na_ao:na_ao + nb_ao, na_ao:na_ao + nb_ao] = r_b6["Pb"]
+    xw_opt, r_w6, st_w, conv_w = optimize_min_robust(
         lib, bse, w_spec["xyz_bohr"], w_spec["Z"], "6-31G",
         charge=q_net, mult=int(spec["mult"]), max_steps=30, gmax_tol=1e-4, grms_tol=4e-5,
+        init_P=(Pa_w0, Pb_w0),
     )
     cp_w_pr = eval_cp_complex(
         lib, bse, xw_opt, w_spec["Z"], [w_spec["frag_a"], w_spec["frag_b"]], [q_net, 0],
@@ -1259,7 +1392,10 @@ def _run_ref_pair(args: Tuple[Any, ...]) -> Tuple[str, Dict[str, Any]]:
     xyz = spec["xyz_bohr"]
     st_o = 0; conv_o = True
     if name == "SaltBridge":
-        xyz, _, st_o, conv_o = lp96.optimize_min(lib, bse, xyz, spec["Z"], "6-31G", charge=qa + qb, max_steps=30, gmax_tol=8e-5, grms_tol=3e-5)
+        sof_sb = _build_sof_init_P(lib, bse, xyz, spec["Z"], [spec["frag_a"], spec["frag_b"]], [qa, qb], "6-31G")
+        xyz, _, st_o, conv_o = optimize_min_robust(
+            lib, bse, xyz, spec["Z"], "6-31G", charge=qa + qb, max_steps=30, gmax_tol=8e-5, grms_tol=3e-5, init_P=sof_sb,
+        )
     cp = eval_cp_complex(lib, bse, xyz, spec["Z"], [spec["frag_a"], spec["frag_b"]], [qa, qb], "6-31G(d,p)", atom_arms, hb_pair=spec["contact_pair"])
     return name, {"opt_steps_631G": int(st_o), "opt_converged_631G": bool(conv_o), **cp}
 
