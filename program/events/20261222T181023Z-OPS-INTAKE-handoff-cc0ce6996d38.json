@@ -1,0 +1,27 @@
+{
+  "actor": "foundation-intake-author",
+  "at": "2026-12-22T18:10:23.018882Z",
+  "branch": "lean/continuous-thought-oscillator-laws",
+  "commit": "2cc183f564ec2fdfd61d854129b9789817cd03c7",
+  "content_sha256": "cc0ce6996d38603eb48e2ea4c937772d8c27346694e4f86bfec36c492499eaae",
+  "id": "20261222T181023Z-OPS-INTAKE-handoff-cc0ce6996d38",
+  "kind": "handoff",
+  "packet": "OPS-INTAKE",
+  "payload": {
+    "dirty_paths": [
+      "?? program/events/20261222T181022Z-FND-CONTINUOUS-THOUGHT-decision-f136acc8472a.json",
+      "?? program/packets/FND-CONTINUOUS-THOUGHT.json"
+    ],
+    "model": "gemini-4-neon",
+    "next_actions": [
+      "Transition FND-CONTINUOUS-THOUGHT to proposed and run owner review-readiness."
+    ],
+    "provider": "other",
+    "role": "author",
+    "session": "20261222T181022Z-foundation-intake-author-59f30627",
+    "status": "complete",
+    "summary": "Registered local formal scout packet FND-CONTINUOUS-THOUGHT covering Families 1-8 and alternating free-capital ascent.",
+    "validation": []
+  },
+  "schema_version": 1
+}

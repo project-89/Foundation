@@ -1,0 +1,68 @@
+{
+  "$schema": "../schema/packet.schema.json",
+  "artifacts": [],
+  "claim_ids": [
+    "LM-THOUGHT-CONTINUOUS",
+    "LM-ROUTING-DIRECTIONAL",
+    "LM-BINDING-JOINT",
+    "LM-EP-LOCAL-LEARNING"
+  ],
+  "history": [
+    {
+      "actor": "foundation-intake-author",
+      "at": "2026-12-22T18:10:22.541037Z",
+      "event_id": "20261222T181022Z-FND-CONTINUOUS-THOUGHT-decision-f136acc8472a",
+      "initial": true,
+      "reason": "Formalize Rung-0 Continuous Thought, Whole-Network Alternating Free-Capital Ascent, and Mode A Foundation Pack (Families 1-8, +20 theorems) for consolidated detached full-suite review-gate certification.",
+      "stage": "scout"
+    }
+  ],
+  "id": "FND-CONTINUOUS-THOUGHT",
+  "lane": "foundation",
+  "next_action": "Transition FND-CONTINUOUS-THOUGHT to proposed and run owner review-readiness (--full).",
+  "objective": "Formalize Rung-0 Continuous Thought, Whole-Network Alternating Free-Capital Ascent, and Mode A Foundation Pack (Families 1-8, +20 theorems) for consolidated detached full-suite review-gate certification.",
+  "prerequisites": [],
+  "priority": "P0",
+  "roles": {
+    "author": "lean-steward",
+    "integrator": "lean-steward",
+    "orchestrator": "michael",
+    "referee": "fresh-continuous-thought-referee",
+    "scout": "lean-steward"
+  },
+  "stage": "scout",
+  "success_criteria": [
+    "Prove Families 1-8 and whole-network alternating free-capital ascent for both smooth Bessel R0 and bistable R_gww with 0 sorry and allowlisted axioms only.",
+    "Pass cold-start cross-model adversarial audits and consolidated detached full-suite review-gate certification before guarded local main cutover."
+  ],
+  "title": "Continuous thought, alternating free-capital ascent, and Mode A rim/basin stability",
+  "work_kind": "formal",
+  "write_scope": [
+    "Foundation.lean",
+    "Foundation/Rung0_Substrate/ContinuousThoughtAndOscillatorRoutingLaws.lean",
+    "Foundation/Rung0_Substrate/FiniteStepAlternatingCoherenceAscent.lean",
+    "Foundation/Rung0_Substrate/ProspectiveBasinCorrelatedSurvivalAndRimStability.lean",
+    "README.md",
+    "docs/referee_transcripts/CONTINUOUS_THOUGHT_MODE_A.md",
+    "experiments/lm_core/reconciliation/FORMAL_DECLARATION_MAP_2026-08-07.md",
+    "experiments/lm_core/reconciliation/formal_map/formal_declaration_map.json",
+    "experiments/lm_core/reconciliation/formal_map/formal_declaration_map.tsv",
+    "experiments/lm_core/reconciliation/size_parametric_star_chain_clr_joint_process_opaque_audit.json",
+    "experiments/lm_core/reconciliation/size_parametric_star_chain_joint_process_absorption_opaque_audit.json",
+    "experiments/lm_core/reconciliation/size_parametric_star_chain_joint_process_continuous_time_completion_opaque_audit.json",
+    "experiments/lm_core/reconciliation/size_parametric_star_chain_joint_process_local_polynomial_completion_opaque_audit.json",
+    "experiments/lm_core/tests/test_size_parametric_star_chain_joint_process_continuous_time_completion_opaque_audit.py",
+    "experiments/lm_core/tests/test_size_parametric_star_chain_joint_process_local_polynomial_completion_opaque_audit.py",
+    "generated/BRIDGE_AUDIT.md",
+    "generated/bridge_audit.json",
+    "generated/living_mind_inventory.json",
+    "generated/living_mind_status.md",
+    "generated/program_graph.json",
+    "generated/program_status.md",
+    "generated/registry.yaml",
+    "program/events/*-FND-CONTINUOUS-THOUGHT-*.json",
+    "program/events/*-OPS-INTAKE-handoff-*.json",
+    "program/events/20261222T181022Z-FND-CONTINUOUS-THOUGHT-decision-f136acc8472a.json",
+    "program/packets/FND-CONTINUOUS-THOUGHT.json"
+  ]
+}
