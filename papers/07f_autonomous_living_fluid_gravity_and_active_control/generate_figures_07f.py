@@ -472,7 +472,7 @@ def make_fig05():
     ax.set_ylim(0.0, 1.50)
     ax.set_title("(a) 32k -> 512k Static FSS (117 R2: G4 FAIL)")
     ax.legend(loc="lower right", fontsize=6.5)
-    ax.text(0.03, 0.96, "No contracting point (0/3)\nS0 stalk/A: 0.161 -> 0.419\nS2 512k lag-1 = 0.9975",
+    ax.text(0.03, 0.96, "No contracting point (0/3; S1 3/5 JK)\nS0 stalk/A: 0.161 -> 0.419\nS2 512k lag-1 = 0.9975",
             transform=ax.transAxes, fontsize=6.4, va="top", bbox=dict(boxstyle="round,pad=0.2", fc="white", ec="#CCCCCC"))
 
     # Panel B: 3-Arm 1:1 Parity Living CliffordCLR Coupling Separation (118 R2 + 120A)
@@ -490,10 +490,10 @@ def make_fig05():
     ax.set_xticks(x_t); ax.set_xticklabels(["118\n6k", "118\n9k", "118\n14k", "118\n24k", "120A\n6.5k"], fontsize=7.3)
     ax.set_ylabel("Spacelike Coupling $K_{\\mathrm{SL}}$")
     ax.set_ylim(1.30, 1.52)
-    ax.set_title("(b) Living vs. Uncoupled $c\\equiv 1$ Separation")
+    ax.set_title("(b) Finite-Traj. Living vs. $c\\equiv 1$ Ordering")
     ax.legend(loc="center left", fontsize=6.1)
-    ax.text(0.03, 0.05, "All-pairs $K_{\\mathrm{SL}}^{\\mathrm{liv}} < K_{\\mathrm{SL}}^{(1)}$\n100% tiers (118, 119, 120A)",
-            transform=ax.transAxes, fontsize=6.4, bbox=dict(boxstyle="round,pad=0.2", fc="white", ec="#CCCCCC"))
+    ax.text(0.03, 0.05, "All-pairs $K_{\\mathrm{SL}}^{\\mathrm{liv}} < K_{\\mathrm{SL}}^{(1)}$\nFinite traj. (118 H2 FAIL, 119, 120A)",
+            transform=ax.transAxes, fontsize=6.2, bbox=dict(boxstyle="round,pad=0.2", fc="white", ec="#CCCCCC"))
 
     # Panel C: EXP-LP-120A Joint-Qualification Gap vs Round Trips (Why Target 3C-2 Stays OPEN)
     ax = axes[2]
@@ -517,7 +517,7 @@ def make_fig05():
     ax.text(0.50, 0.94, "4/4 non-wrapping\n2/4 closed (RT=0)\n1/4 RT>=1 (open)\n0/4 jointly qualified",
             transform=ax.transAxes, fontsize=6.3, va="top", bbox=dict(boxstyle="round,pad=0.2", fc="white", ec="#CCCCCC"))
 
-    fig.suptitle("Honest 4D Simplicial Continuum Audit (EXP-LP-117 R2 to 120A): Living Separation Confirmed, Target 3C-2 Strictly Open", fontsize=10.0, fontweight="bold", y=0.96)
+    fig.suptitle("Honest 4D Simplicial Continuum Audit (EXP-LP-117 R2 to 120A): Living Ordering Observed, Target 3C-2 Strictly Open", fontsize=10.0, fontweight="bold", y=0.96)
     save_rgb_png(fig, "fig05_4d_cdt_continuum_audit_and_living_separation.png")
 
 
@@ -537,7 +537,7 @@ def make_fig06():
 
     # Panel A: Cross-Rung 3D Living-Fluid Convergence Trajectory
     ax = axes[0]
-    stages = ["114 R2\nFixed\nCage", "114 R2\nIso-Cov\nCure", "115B R2\nRaw-HOP\nFixed", "116 R2\nUniform\nAuton", "120B R2\n20x16x16\n16-Beam", "121 R1\n22x18x18\nSpline", "121 R2\n22x20x20\nContained"]
+    stages = ["114 R2\nRigid+Site\nReadout", "114 R2\nBreath+Eul\nVol Readout", "115B R2\nRaw-HOP\nFixed", "116 R2\nUniform\nAuton", "120B R2\n20x16x16\n16-Beam", "121 R1\n22x18x18\nSpline", "121 R2\n22x20x20\nContained"]
     x = np.arange(len(stages))
     sh_vals = [
         d114["shapiro_rigid_site_dyn_site_ro"]["mean"],
@@ -561,8 +561,8 @@ def make_fig06():
         d121r1["autonomous_fluid_crn"]["pkt_raw_bend_odd"]["se"],
         d121r2["autonomous_fluid_crn"]["pkt_raw_bend_odd"]["se"],
     ]
-    ax.plot(x, sh_vals, "o-", color=C_TEAL, ms=6.0, lw=2.0, label="Eikonal / Volume Shapiro Delay / K-Only")
-    ax.errorbar(pk_x, pk_vals, yerr=pk_se, fmt="s-", color=C_BLUE, capsize=3.5, ms=5.8, lw=1.8, label="Direct 3D Raw-HOP Wavepacket Bend (±SE)")
+    ax.plot(x, sh_vals, "o-", color=C_TEAL, ms=6.0, lw=2.0, label="Odd-Sym. Eikonal / Vol Shapiro / K-Only")
+    ax.errorbar(pk_x, pk_vals, yerr=pk_se, fmt="s-", color=C_BLUE, capsize=3.5, ms=5.8, lw=1.8, label="Direct 3D Raw-HOP Odd Wavepacket Bend (±SE)")
     ax.axhline(2.0, color=C_RED, ls="--", lw=1.1, label="GR 2.0x Doubling Target")
     ax.axhline(1.0, color=C_GRAY, ls=":", lw=0.9, label="Scalar K-Only (1.0x)")
     ax.set_xticks(x); ax.set_xticklabels(stages, fontsize=7.0)
@@ -571,7 +571,7 @@ def make_fig06():
     ax.set_title("(a) 3D Living-Fluid Progression (Rungs 2.17 -> 2.24)")
     ax.legend(loc="lower right", fontsize=6.6)
 
-    # Panel B: Transparent Pre-Registered Gate & Audit Matrix across All 12 Locked Runs
+    # Panel B: Transparent Pre-Registered Gate & Audit Matrix across All 13 Locked Suites
     ax = axes[1]
     rows = [
         "113 R2", "114 R2", "115A R2", "115B R2", "115C R2", "116 R2",
@@ -602,10 +602,10 @@ def make_fig06():
         "7/8 (G4B 256k OPEN); PASS",
         "6/7 (H3 1-beam); PASS",
         "5/7 (3C-2 OPEN); PASS",
-        "4/7 (3C-2 OPEN); PASS",
-        "P2 liv PASS; 3C-2 OPEN",
+        "4/7 (H1-H3 FAIL; 3C-2 OPEN)",
+        "P2 liv ord.; 3C-2 OPEN",
         "4/4 non-wrap; 0/4 qual",
-        "6/7 (H3 -1.31); B11 held",
+        "6/7 (H3 -1.312); B11 held",
         "5/7 (B11 closed); P1 ray",
         "5/7 (G3/H2/H4); PASS",
     ]
