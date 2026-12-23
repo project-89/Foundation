@@ -84,7 +84,7 @@ def make_fig01():
     # Panel A: EXP-LP-114 R2 Anisotropic HOP pathology vs Iso-Cov Cure & 2x2x2 Shapiro recovery
     ax = axes[0]
     s114 = d114["adjudication"]["summary"]
-    cats = ["Fixed-Conn\nRaw HOP", "Iso-Cov\nFluid Cure", "Rigid+Site\nShapiro", "Breath+Euler\nVol Shapiro"]
+    cats = ["Fixed-Conn\nRaw HOP", "Iso-Cov\nDiagnostic", "Rigid+Site\nShapiro", "Breath+Euler\nVol Shapiro"]
     bend_v = [
         s114["raw_hop_matched_conn_bend"]["mean"],
         s114["iso_fluid_cov_hop_bend"]["mean"],
@@ -112,7 +112,7 @@ def make_fig01():
     ax.set_xticks(x); ax.set_xticklabels(cats, fontsize=7.3)
     ax.set_ylabel("Ratio to K-Only Baseline")
     ax.set_ylim(0.0, 3.15)
-    ax.set_title("(a) Joint-Adjoint Diagnosis & Cure (114 R2)")
+    ax.set_title("(a) Joint-Adjoint Diagnosis & Readout (114 R2)")
     ax.legend(loc="upper right", fontsize=6.6)
     ax.text(0.03, 0.96, f"|dS_rr/dS_tt|={s114['abs_dS_rr_over_dS_tt']['mean']:.3f} (cage)\ng_mesh={s114['g_mesh_breath']['mean']:.4f}",
             transform=ax.transAxes, fontsize=6.6, va="top", bbox=dict(boxstyle="round,pad=0.2", fc="white", ec="#CCCCCC"))
@@ -171,7 +171,7 @@ def make_fig01():
     ax.set_title("(c) 4-Arm Unweighted Raw-HOP (115B R2)")
     ax.legend(loc="upper left", fontsize=6.6)
 
-    fig.suptitle("Joint-Adjoint Equilibrium Cure, Multi-Seed Refinement, and Unweighted Raw-HOP Causal Separation", fontsize=10.2, fontweight="bold", y=0.96)
+    fig.suptitle("Joint-Adjoint Equilibrium, Multi-Seed Refinement, and Unweighted Raw-HOP Causal Separation", fontsize=10.2, fontweight="bold", y=0.96)
     save_rgb_png(fig, "fig01_joint_adjoint_refinement_and_rewiring.png")
 
 
@@ -629,7 +629,7 @@ def make_fig06():
             ax.text(xp, i, labels_cell[v], ha="center", va="center", fontsize=6.4, fontweight="bold", color=txt_colors[v])
         ax.text(3.15, i, notes[i], ha="left", va="center", fontsize=6.4, color="#222222")
 
-    fig.suptitle("Cross-Rung 3D Living-Fluid Convergence and Complete Pre-Registered Gate / Audit Custody Ledger", fontsize=10.0, fontweight="bold", y=0.96)
+    fig.suptitle("Cross-Rung 3D Living-Fluid Progression and Complete Pre-Registered Gate / Audit Custody Ledger", fontsize=10.0, fontweight="bold", y=0.96)
     save_rgb_png(fig, "fig06_cross_rung_convergence_and_falsification_map.png")
 
 
