@@ -1,0 +1,66 @@
+{
+  "$schema": "../schema/packet.schema.json",
+  "artifacts": [],
+  "claim_ids": [
+    "FND-SCALE-SUBSTRATE-INVARIANCE",
+    "LM-BODY-RECIPROCAL",
+    "LM-COHERENCE-CAUSAL",
+    "LM-EP-LOCAL-LEARNING"
+  ],
+  "history": [
+    {
+      "actor": "foundation-intake-author",
+      "at": "2026-12-24T04:40:02.293732Z",
+      "event_id": "20261224T044002Z-FND-LIVING-LLG-decision-23001d5e3c00",
+      "initial": true,
+      "reason": "Formalize the Rung-0 Living LLG Gyrotropic Coherence Bridge (6 theorems: Gilbert/SU(2) Lohe Mother identity, zero-cost precession and living free-capital ascent, dissipationless and overdamped limit obstructions with chiral circulation, SO(3)/O(D) equivariance and mirror chirality, living-vs-frozen stale-bond separation, and discrete Rodrigues/Cayley alternating ascent) for detached full-suite review-gate certification.",
+      "stage": "scout"
+    }
+  ],
+  "id": "FND-LIVING-LLG",
+  "lane": "foundation",
+  "next_action": "Transition FND-LIVING-LLG to proposed and run owner review-readiness (--full).",
+  "objective": "Formalize the Rung-0 Living LLG Gyrotropic Coherence Bridge (6 theorems: Gilbert/SU(2) Lohe Mother identity, zero-cost precession and living free-capital ascent, dissipationless and overdamped limit obstructions with chiral circulation, SO(3)/O(D) equivariance and mirror chirality, living-vs-frozen stale-bond separation, and discrete Rodrigues/Cayley alternating ascent) for detached full-suite review-gate certification.",
+  "prerequisites": [],
+  "priority": "P0",
+  "roles": {
+    "author": "lean-steward",
+    "integrator": "lean-steward",
+    "orchestrator": "michael",
+    "referee": "fresh-living-llg-referee",
+    "scout": "lean-steward"
+  },
+  "stage": "scout",
+  "success_criteria": [
+    "Prove all 6 Rung-0 Living LLG Gyrotropic Coherence Bridge theorems (spine_law_strict, 0 sorry, allowlisted axioms only, strictly Rung-0 imports).",
+    "Pass cold-start cross-model adversarial audits and detached full-suite review-gate certification before guarded local main cutover."
+  ],
+  "title": "Living LLG gyrotropic coherence bridge and discrete Rodrigues/Cayley alternating ascent",
+  "work_kind": "formal",
+  "write_scope": [
+    "Foundation.lean",
+    "Foundation/Rung0_Substrate/LivingLLGGyrotropicCoherence.lean",
+    "README.md",
+    "docs/referee_transcripts/LIVING_LLG_GYROTROPIC.md",
+    "experiments/lm_core/reconciliation/FORMAL_DECLARATION_MAP_2026-08-07.md",
+    "experiments/lm_core/reconciliation/formal_map/formal_declaration_map.json",
+    "experiments/lm_core/reconciliation/formal_map/formal_declaration_map.tsv",
+    "experiments/lm_core/reconciliation/size_parametric_star_chain_clr_joint_process_opaque_audit.json",
+    "experiments/lm_core/reconciliation/size_parametric_star_chain_joint_process_absorption_opaque_audit.json",
+    "experiments/lm_core/reconciliation/size_parametric_star_chain_joint_process_continuous_time_completion_opaque_audit.json",
+    "experiments/lm_core/reconciliation/size_parametric_star_chain_joint_process_local_polynomial_completion_opaque_audit.json",
+    "experiments/lm_core/tests/test_size_parametric_star_chain_joint_process_continuous_time_completion_opaque_audit.py",
+    "experiments/lm_core/tests/test_size_parametric_star_chain_joint_process_local_polynomial_completion_opaque_audit.py",
+    "generated/BRIDGE_AUDIT.md",
+    "generated/bridge_audit.json",
+    "generated/living_mind_inventory.json",
+    "generated/living_mind_status.md",
+    "generated/program_graph.json",
+    "generated/program_status.md",
+    "generated/registry.yaml",
+    "program/events/*-FND-LIVING-LLG-*.json",
+    "program/events/*-OPS-INTAKE-handoff-*.json",
+    "program/events/20261224T044002Z-FND-LIVING-LLG-decision-23001d5e3c00.json",
+    "program/packets/FND-LIVING-LLG.json"
+  ]
+}
