@@ -15,11 +15,18 @@
       "initial": true,
       "reason": "Formalize the Rung-0 Living LLG Gyrotropic Coherence Bridge (6 theorems: Gilbert/SU(2) Lohe Mother identity, zero-cost precession and living free-capital ascent, dissipationless and overdamped limit obstructions with chiral circulation, SO(3)/O(D) equivariance and mirror chirality, living-vs-frozen stale-bond separation, and discrete Rodrigues/Cayley alternating ascent) for detached full-suite review-gate certification.",
       "stage": "scout"
+    },
+    {
+      "actor": "lean-steward",
+      "at": "2026-12-24T04:41:36.197806Z",
+      "event_id": "20261224T044136Z-FND-LIVING-LLG-transition-4531628c15e0",
+      "reason": "Submit the complete Astra-audited Rung-0 Living LLG Gyrotropic Coherence Bridge (6 theorems, 3,925 Lean nodes, 601 spine_law_strict, 0 sorry, Astra R2 PASS 0 P0 / 0 P1 / 0 P2) for detached full-suite review-gate certification.",
+      "stage": "proposed"
     }
   ],
   "id": "FND-LIVING-LLG",
   "lane": "foundation",
-  "next_action": "Transition FND-LIVING-LLG to proposed and run owner review-readiness (--full).",
+  "next_action": "Run owner review-readiness (--full) and independent detached full-suite certification under REVIEW_GATE_PROTOCOL.md.",
   "objective": "Formalize the Rung-0 Living LLG Gyrotropic Coherence Bridge (6 theorems: Gilbert/SU(2) Lohe Mother identity, zero-cost precession and living free-capital ascent, dissipationless and overdamped limit obstructions with chiral circulation, SO(3)/O(D) equivariance and mirror chirality, living-vs-frozen stale-bond separation, and discrete Rodrigues/Cayley alternating ascent) for detached full-suite review-gate certification.",
   "prerequisites": [],
   "priority": "P0",
@@ -30,7 +37,7 @@
     "referee": "fresh-living-llg-referee",
     "scout": "lean-steward"
   },
-  "stage": "scout",
+  "stage": "proposed",
   "success_criteria": [
     "Prove all 6 Rung-0 Living LLG Gyrotropic Coherence Bridge theorems (spine_law_strict, 0 sorry, allowlisted axioms only, strictly Rung-0 imports).",
     "Pass cold-start cross-model adversarial audits and detached full-suite review-gate certification before guarded local main cutover."
