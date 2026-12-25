@@ -1,0 +1,136 @@
+{
+  "artifact": "EXP-LP-122_R2_SCOPE_AND_DIAGNOSTIC_CORRECTION",
+  "purpose": "Preserves locked R1 confirmatory receipt exp_lp122_results.json + .sha256 + fig149 byte-for-byte untouched while closing R1 P1.1 (withdrawing Phase-A melting claim via direct V1 top-slot phase replay), P1.2 (correcting EXP-LP-120A historical baseline comparison), and P2.1-P2.4 (Part 4B docstring, SHA-256/xoroshiro128+ naming, max(SE_WLS, SE_LOO) decomposition, and raw-profile replay provenance).",
+  "preserved_r1_receipt": {
+    "relpath": "experiments/lattice_physics/results/exp_lp122_results.json",
+    "sha256": "73b18beff4b7007b42a63e6a49ccd94accc96331d2bdbdb58fe3c7b5fcc6e873",
+    "sidecar_verified": true,
+    "locked_pre_run_commit": "33c098342c0f4bc7707f76a4ba1587148688b407",
+    "locked_r1_driver_sha256": "491508792c22bfa8a21fc8bf4fdbfc650cc2fb16c18f7e311e423915d2414183",
+    "locked_r1_lean_sha256": "a00048b8dfc7bb8b88c323b7f6e302a762ba8a92d4e8cc13a01260545d7ed9a7",
+    "locked_r1_c_kernel_sha256": "944c27cfce910af8fb61b108946812f639f11a3e43503c76dec7c5eb0d71f272",
+    "stream_namespace": "0x21AF"
+  },
+  "r2_remediation_provenance": {
+    "git_head_sha": "de4c63fc09c661191dd37c57c0aa75a846604464",
+    "git_branch": "exp/rung24b-os-pauli-bridge-removal",
+    "git_dirty": false,
+    "script_relpath": "experiments/lattice_physics/exp_lp122_4d_ballistic_deo_melting_bridge_and_settled_living_cdt.py",
+    "script_sha256": "36c78c2af9b1b1ceac5d5adf662d717a870f0116071ed7584d1c6643c5030c5c",
+    "lean_module_relpath": "Foundation/Rung2_Matter_3D/FourDBallisticDeoMeltingBridgeAndSettledLivingCdtLaw.lean",
+    "lean_module_sha256": "eea9ec85ed47daf74c7bff6e8e1bd7f37c323ce6630d1bbfe5b0a8f45da5e1e9"
+  },
+  "p1_1_direct_top_slot_v1_replay": {
+    "finding_closed": "P1.1 \u2014 kappa_0 = 3.40 top slot does NOT reach Phase A (N32/N41 < 0.20 required by m078.classify_cdt_phase); verified Phase-A melting and droplet-memory erasure claims are withdrawn.",
+    "v1_top_slot_measurements": {
+      "warm": {
+        "slot_index": 15,
+        "kappa0_top": 3.4,
+        "replay_slot0_RT_exact_match": true,
+        "replay_slot0_R1_abs_err": 0.0,
+        "top_slot_R1_mean": 0.15973970741099025,
+        "top_slot_N32_over_N41_mean": 0.6749538467254746,
+        "top_slot_N32_over_N41_min": 0.6026871401151631,
+        "top_slot_Omax_mean": 0.054914263737380946,
+        "top_slot_N0_over_N4_mean": 0.12188360808548077,
+        "top_slot_cos3_R2_agg": 0.7479227201516994,
+        "top_slot_aggregate_phase": "CROSSOVER",
+        "top_slot_phase_A_count": 0,
+        "top_slot_n_blocks": 30,
+        "top_slot_phase_counts": {
+          "CROSSOVER": 29,
+          "PHASE_C_DS": 1
+        }
+      },
+      "cold": {
+        "slot_index": 15,
+        "kappa0_top": 3.4,
+        "replay_slot0_RT_exact_match": true,
+        "replay_slot0_R1_abs_err": 0.0,
+        "top_slot_R1_mean": 0.21498415039050173,
+        "top_slot_N32_over_N41_mean": 0.6798834394642401,
+        "top_slot_N32_over_N41_min": 0.6011635423400129,
+        "top_slot_Omax_mean": 0.05935115662630965,
+        "top_slot_N0_over_N4_mean": 0.12166891144373292,
+        "top_slot_cos3_R2_agg": 0.8796957460935773,
+        "top_slot_aggregate_phase": "PHASE_C_DS",
+        "top_slot_phase_A_count": 0,
+        "top_slot_n_blocks": 30,
+        "top_slot_phase_counts": {
+          "CROSSOVER": 28,
+          "PHASE_C_DS": 2
+        }
+      }
+    },
+    "r2_c_kernel_sha256": "944c27cfce910af8fb61b108946812f639f11a3e43503c76dec7c5eb0d71f272",
+    "c_kernel_unchanged_from_r1": true
+  },
+  "p1_2_corrected_exp120a_baseline_comparison": {
+    "finding_closed": "P1.2 \u2014 Corrected EXP-LP-120A (commit efa41c33f) historical baseline in Module 122 and EXP-LP-122 docstrings.",
+    "exp120a_part2_living_already_had_strict_teleport": true,
+    "exp120a_part2_teleport_permille": 40,
+    "exp122_part3_teleport_permille": 20,
+    "exp120a_part3_min_swap_acc_5k": 0.08212,
+    "exp120a_part3_max_spans_12p5k": {
+      "warm": "14/17",
+      "cold": "12/17"
+    },
+    "sweep_protocol_difference": "EXP-LP-120A used randomized EO/OE double sweeps per round; EXP-LP-122 Part 2 SEO_Vonly/SEO_k0PT use 1 random-parity sweep per round matching DEO_k0PT.",
+    "living_settlement_causal_scope": "EXP-LP-122 Part 3's tighter bare-coupling settlement (kappa0 gap 0.1312 -> 0.0009, half-drift 0.1314 -> 0.0035) accompanies longer relaxation (24M vs 8.16M moves/chain), TELE_PERMILLE=20 (vs 40), and 2-point epoch averaging together; individual causal contributions are not isolated, and spatial-geometry R1 gap remains open (0.1159)."
+  },
+  "p2_remediations": {
+    "P2_1_module122_part4b_docstring": "Removed stray joint-swap DB wording from Part 4B witness docstring to match theorem signature and NodeMeta verbatim (joint-swap DB remains proved in Part 2B and Part 4A).",
+    "P2_2_seed_allocator_note": "Inherited class PhiloxStreamLedger derives unique 64-bit seeds via truncated SHA-256 stream keys feeding xoroshiro128+; 442/442 confirmatory streams verified disjoint.",
+    "P2_3_uv_regression_se_decomposition": {
+      "method_A_raw": {
+        "beta": -0.7841654495637984,
+        "se_wls": 0.06179280890961423,
+        "se_loo": 0.017083389885679715,
+        "reported_se_max_wls_loo": 0.06179280890961423,
+        "dominant_se_source": "SE_WLS",
+        "status": "descriptive_unqualified_0_of_4_4gate"
+      },
+      "method_A_hartlap_debiased": {
+        "beta": -0.8996746192367541,
+        "se_wls": 0.06179280890961054,
+        "se_loo": 0.05180577256505349,
+        "reported_se_max_wls_loo": 0.06179280890961054,
+        "dominant_se_source": "SE_WLS",
+        "status": "descriptive_unqualified_0_of_4_4gate"
+      },
+      "method_B": {
+        "beta": -0.8224808946526154,
+        "se_wls": 0.06388434834777718,
+        "se_loo": 0.0776235915561655,
+        "reported_se_max_wls_loo": 0.0776235915561655,
+        "dominant_se_source": "SE_LOO",
+        "status": "descriptive_unqualified_0_of_4_4gate"
+      }
+    },
+    "P2_4_receipt_granularity_note": "Compact JSON receipt retains aligned mean profiles and summary statistics; full per-block raw profiles and underlying covariance estimators are deterministically reproducible by replay from locked commit 33c098342."
+  },
+  "preserved_r1_verdicts_unchanged": {
+    "r1_gates": {
+      "G0_mpmath_55dps_mod122": true,
+      "G1_virgin_philox_disjoint": true,
+      "G2_strict_teleport_joint_swap_db_deo_fsm_mod50": true,
+      "H1_equal_compute_deo_k0pt_beats_seo_controls": true,
+      "H2_settled_living_clifford_clr_3arm_closes_m2": true,
+      "H3_ballistic_nonwrapping_centered_multi_rt_ladder": false,
+      "H4_strict_4gate_qualified_uv_continuum_fit": false
+    },
+    "r2_recheck_gates": {
+      "G0_mpmath_55dps_mod122": true,
+      "G1_virgin_philox_disjoint": true,
+      "G2_strict_teleport_joint_swap_db_deo_fsm_mod50": true,
+      "H1_equal_compute_deo_k0pt_beats_seo_controls": true,
+      "H2_settled_living_clifford_clr_3arm_closes_m2": true,
+      "H3_ballistic_nonwrapping_centered_multi_rt_ladder": false,
+      "H4_strict_4gate_qualified_uv_continuum_fit": false
+    },
+    "r1_overall_pass": false,
+    "r2_recheck_overall_pass": false,
+    "n_continuum_qualified_122": 0,
+    "total_RT_all_volumes": 36
+  }
+}
