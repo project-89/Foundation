@@ -16,18 +16,18 @@ Scientific Structure:
              ST1 (strict inter-slice T_strict(28+82) DB),
              ST2 (independent full-action 5-parameter joint (V, kappa0, Delta, K4, eps) swap DB),
              ST3 (live DEO alternating-parity, half-trip rejection, and exact 1/2 ballistic rate FSM).
-  - Part 2:  Directive #0 Equal-Compute 3-Way Algorithmic Bake-Off on 6.5k (T=38):
-             (1) SEO_Vonly (EXP-LP-120A reversible volume-only baseline control),
-             (2) SEO_k0PT  (reversible SEO on fixed-N_4 equi-rejected kappa_0 melting bridge),
-             (3) DEO_k0PT  (non-reversible ballistic DEO on the exact same locked kappa_0 bridge),
-             at 100% matched total local MC moves across all 3 arms!
+  - Part 2:  Directive #0 Equal-Compute 3-Way Algorithmic Bake-Off on 5k (T=36):
+             (1) SEO_Vonly (EXP-LP-120A reversible volume-only baseline control, M=12),
+             (2) SEO_k0PT  (reversible SEO on fixed-N_4 equi-rejected kappa_0 melting bridge, M=16),
+             (3) DEO_k0PT  (non-reversible ballistic DEO on the exact same locked kappa_0 bridge, M=16),
+             at 100% matched total local MC moves (216,000,000 moves/start) across all 3 arms!
   - Part 3:  Settled Living CliffordCLR (dK/dt != 0) 3-Arm Causal Equilibration on 6.5k (T=38):
              strict 1:1 parity (4/4/4 chains), strict inter-slice teleportation active symmetrically,
              3x deeper relaxation (48 adapt + 48 prod epochs x 250k = 24M moves/chain) with 2-point
              epoch averaging closing Paper 07F M2.
   - Part 4:  4-Volume Non-Wrapping Continuum UV Ladder (5k, 6.5k, 9k, 12.5k; T/N4^{1/4} in [4.23, 4.35])
              using locked ballistic DEO + fixed-N_4 equi-rejected kappa_0 Phase-A melting bridge
-             (M = 18, 20, 24, 28 scaling as sqrt(N_4)), strict 4-gate qualification
+             (kappa_0 in [2.20, 3.40]; thread-balanced M = 16, 24, 24, 32), strict 4-gate qualification
              (non-wrapping + rt_min >= 2 + R1_wc_gap <= 0.06 + R1_half_drift <= 0.08),
              canonical minisuperspace a/l_Pl extraction (raw + Hartlap-debiased), and weighted
              log-log UV scaling fit beta with LOO jackknife SE.
@@ -72,42 +72,43 @@ PHILOX_NAMESPACE_DEV = 0x2191
 
 KAPPA0_CANON = 2.20
 DELTA_CANON = 0.60
-KAPPA0_MELT_MAX = 3.60      # Verified Phase-A melting endpoint at fixed N_4 (smooth K_4, high overlap)
+KAPPA0_MELT_MAX = 3.40      # Verified Phase-A melting endpoint at fixed N_4 (smooth K_4, high overlap ~0.65)
 TELE_PERMILLE = 20          # 2.0% strict inter-slice T_strict(28+82) active across all arms
 CLOSURE_TOL_R1 = 0.06       # Strict two-start R1 closure tolerance (Module 122 Part 3B)
 DRIFT_TOL_R1 = 0.08         # Strict tail half-drift bound (Module 122 Part 3B)
 RT_MIN_QUAL = 2             # Strengthened multi-RT qualification gate (rt_min >= 2)
 V3_BLOB_THRESH = 55.0
 
-# Part 2 Equal-Compute 3-Way Bake-Off on 6.5k (T=38):
-# M_v = 12 (SEO_Vonly) vs M_k = 20 (SEO_k0PT & DEO_k0PT)
-# Exact move parity: 12 * 400 == 20 * 240 == 4,800 slot-rounds/block!
+# Part 2 Equal-Compute 3-Way Bake-Off on 5k (T=36):
+# M_v = 12 (SEO_Vonly) vs M_k = 16 (SEO_k0PT & DEO_k0PT, exact 2 slots/thread)
+# Exact move parity: 12 * 240 == 16 * 180 == 2,880 slot-rounds/block (216M total local moves/start!)
 BAKEOFF_CONF: Dict[str, Any] = {
-    "id": "Bakeoff_6p5k", "N4": 6500.0, "T": 38, "V_min": 2000.0, "max_sig": 250.0,
-    "M_v": 12, "M_k": 20, "kappa0_max": KAPPA0_MELT_MAX,
-    "burn_blks": 8, "prod_blks": 24,
-    "rpb_v": 400, "rpb_k": 240,  # 12 * 400 = 4,800 == 20 * 240 = 4,800 exact!
+    "id": "Bakeoff_5k", "N4": 5000.0, "T": 36, "V_min": 1800.0, "max_sig": 240.0,
+    "M_v": 12, "M_k": 16, "kappa0_max": KAPPA0_MELT_MAX,
+    "burn_blks": 6, "prod_blks": 24,
+    "rpb_v": 240, "rpb_k": 180,  # 12 * 240 = 2,880 == 16 * 180 = 2,880 exact!
     "spr": 2500,
 }
 BAKEOFF_DEV: Dict[str, Any] = {
     "id": "Bakeoff_5k_dev", "N4": 5000.0, "T": 36, "V_min": 1800.0, "max_sig": 250.0,
-    "M_v": 10, "M_k": 18, "kappa0_max": KAPPA0_MELT_MAX,
+    "M_v": 12, "M_k": 16, "kappa0_max": KAPPA0_MELT_MAX,
     "burn_blks": 2, "prod_blks": 6,
-    "rpb_v": 180, "rpb_k": 100,  # 10 * 180 = 1,800 == 18 * 100 = 1,800 exact!
+    "rpb_v": 120, "rpb_k": 90,   # 12 * 120 = 1,440 == 16 * 90 = 1,440 exact!
     "spr": 1500,
 }
 
 # Part 4 Non-Wrapping 4-Volume Continuum UV Ladder (T / N_4^{1/4} in [4.23, 4.35])
-# Ballistic DEO + Fixed-N_4 Equi-Rejected kappa_0 Phase-A Melting Bridge (M scales as sqrt(N_4): 18, 20, 24, 28)
+# Ballistic DEO + Fixed-N_4 Equi-Rejected kappa_0 Phase-A Melting Bridge
+# Exact multiples of 8 threads (M = 16, 24, 24, 32 => 2, 3, 3, 4 slots/thread; 100% load-balanced!)
 CONF_VOLUME_LADDER: List[Dict[str, Any]] = [
-    {"id": "V1_5k",    "N4": 5000.0,  "T": 36, "M": 18, "kappa0_max": KAPPA0_MELT_MAX, "burn_blks": 14, "prod_blks": 34, "rpb": 240, "spr": 2500},
-    {"id": "V2_6p5k",  "N4": 6500.0,  "T": 38, "M": 20, "kappa0_max": KAPPA0_MELT_MAX, "burn_blks": 14, "prod_blks": 36, "rpb": 240, "spr": 2500},
-    {"id": "V3_9k",    "N4": 9000.0,  "T": 42, "M": 24, "kappa0_max": KAPPA0_MELT_MAX, "burn_blks": 16, "prod_blks": 40, "rpb": 240, "spr": 2500},
-    {"id": "V4_12p5k", "N4": 12500.0, "T": 46, "M": 28, "kappa0_max": KAPPA0_MELT_MAX, "burn_blks": 16, "prod_blks": 46, "rpb": 240, "spr": 2500},
+    {"id": "V1_5k",    "N4": 5000.0,  "T": 36, "M": 16, "kappa0_max": KAPPA0_MELT_MAX, "burn_blks": 12, "prod_blks": 30, "rpb": 240, "spr": 2500},
+    {"id": "V2_6p5k",  "N4": 6500.0,  "T": 38, "M": 24, "kappa0_max": KAPPA0_MELT_MAX, "burn_blks": 14, "prod_blks": 34, "rpb": 240, "spr": 2500},
+    {"id": "V3_9k",    "N4": 9000.0,  "T": 42, "M": 24, "kappa0_max": KAPPA0_MELT_MAX, "burn_blks": 16, "prod_blks": 36, "rpb": 240, "spr": 2500},
+    {"id": "V4_12p5k", "N4": 12500.0, "T": 46, "M": 32, "kappa0_max": KAPPA0_MELT_MAX, "burn_blks": 18, "prod_blks": 40, "rpb": 240, "spr": 2500},
 ]
 DEV_VOLUME_LADDER: List[Dict[str, Any]] = [
-    {"id": "V1_5k",    "N4": 5000.0,  "T": 36, "M": 18, "kappa0_max": KAPPA0_MELT_MAX, "burn_blks": 2, "prod_blks": 10, "rpb": 80, "spr": 1500},
-    {"id": "V2_6p5k",  "N4": 6500.0,  "T": 38, "M": 20, "kappa0_max": KAPPA0_MELT_MAX, "burn_blks": 2, "prod_blks": 10, "rpb": 80, "spr": 1500},
+    {"id": "V1_5k",    "N4": 5000.0,  "T": 36, "M": 16, "kappa0_max": KAPPA0_MELT_MAX, "burn_blks": 2, "prod_blks": 10, "rpb": 80, "spr": 1500},
+    {"id": "V2_6p5k",  "N4": 6500.0,  "T": 38, "M": 24, "kappa0_max": KAPPA0_MELT_MAX, "burn_blks": 2, "prod_blks": 10, "rpb": 80, "spr": 1500},
 ]
 
 
@@ -1331,7 +1332,7 @@ def generate_figure(data: Dict[str, Any], out_png: Path) -> None:
         ax.plot(xs_g, accs_m, "-o", ms=3.2, lw=1.6, color=cols_p[i % len(cols_p)],
                 label=f"{v['id']} M={v['M']} (min={min(accs_m):.2f}, eqEff={eqe:.3f})")
     ax.axhline(0.25, color="#DC2626", ls="--", lw=1.0, label="Gate floor (0.25)")
-    ax.set_xlabel("Normalized Gap Coordinate along kappa_0 in [2.20, 3.60]")
+    ax.set_xlabel(f"Normalized Gap Coordinate along kappa_0 in [{KAPPA0_CANON:.2f}, {KAPPA0_MELT_MAX:.2f}]")
     ax.set_ylabel("Mean Adjacent Swap Acceptance a_k")
     ax.set_ylim(0.0, 1.0)
     ax.set_title("C. Cauchy-Schwarz Equi-Rejection Profiles (All 4 Volumes)", fontsize=9.8, fontweight="bold")
