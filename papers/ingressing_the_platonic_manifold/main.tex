@@ -1,0 +1,210 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=0.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=teal!60!black,urlcolor=blue!55!black]{hyperref}
+
+\hypersetup{
+  pdftitle={Ingressing the Platonic Manifold: A Scale-Invariant Coupled-Oscillator Law Spanning Emergent Gauge Physics, Molecular Space, Detachable Non-Neural Minds, and Perturbational Consciousness},
+  pdfauthor={Michael Sharpe},
+  pdfcreator={LaTeX},
+  pdfproducer={pdfTeX}
+}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\code}[1]{\texttt{\footnotesize #1}}
+\newcommand{\tier}[1]{{\small\textsf{\textbf{#1}}}}
+\sloppy
+\newcommand{\Fsf}{\mathcal{F}_{\mathrm{spec\text{-}free}}}
+\newcommand{\Fneq}{F_{\mathrm{neq}}}
+\newcommand{\Fvfe}{F_{\mathrm{VFE}}}
+\newcommand{\rhogram}{\rho_{\mathrm{gram}}}
+\newcommand{\PR}{\mathrm{PR}}
+\newcommand{\Tr}{\mathrm{Tr}}
+
+\title{\textbf{Ingressing the Platonic Manifold:}\\
+\large A Scale-Invariant Coupled-Oscillator Law Spanning Emergent Gauge Physics, Molecular Space, Detachable Non-Neural Minds, and Perturbational Consciousness}
+
+\author{Michael Sharpe\\
+\small Coherence Lattice Research Program (\code{project-89/\allowbreak{}Foundation})\\
+\small \code{papers/\allowbreak{}ingressing\_\allowbreak{}the\_\allowbreak{}platonic\_\allowbreak{}manifold/\allowbreak{}}\\
+\small Series Designation: \code{LP-01} $\cdot$ Version \code{0.\allowbreak{}1.\allowbreak{}0} (Pre-Publication Backbone, Draft)}
+
+\date{December 25, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Michael Levin's \emph{Ingressing Minds}~\cite{levin2026ingressing}, \emph{TAME}~\cite{levin2022tame}, \emph{Scale-Free Biology}~\cite{fields2020scalefree}, and generic quantum free-energy framework~\cite{fields2022free} propose that physical matter, chemical ensembles, and non-neural cellular collectives ingress pre-existing mathematical patterns from a Platonic space of forms across scales. Replacing asymptotic metaphor with explicit finite-time dynamics---using zero neural networks and zero learned black-box weights---we synthesize a single living coupled-oscillator law ($\dot{K}_e \neq 0$) backed by $3{,}945$ Lean~4 registry nodes ($3{,}944$ kernel-proven theorems plus $1$ legacy bypassed Rung-1 constant, $0$ \code{sorry}, standard axioms only) in \code{project-89/\allowbreak{}Foundation}. Two Rung-0 unifications anchor the dynamics: (1)~a bath-augmented metriplectic / GENERIC split ($13$ theorems) separating reversible zero-cost gyroscopic circulation ($L$) from dissipative Coherence Learning Rule ascent ($M$), with exact non-reducibility, Onsager reciprocity, Clifford cancellation, and \code{ReafferentCut} walls; and (2)~Spectral-Free Coherence Capital $\Fsf = I_\phi - \sum_e U_r(k_e) + T_{\mathrm{spec}} S_2(\rhogram)$ ($7$ theorems), strictly separating variational, Helmholtz nonequilibrium, and coherence-capital free energies while proving a non-collapsed living stationary configuration above $T_c$ (numerical linearization shows a partial-range saddle; dynamical stability is \tier{HYPOTHESIS}). Across scales, we integrate $91$ Lean~4 molecular-field/Darboux theorems with audited \code{R3D v1.\allowbreak{}1--v3} and exploratory \code{M2D-L20}/\code{M3D-26} benchmarks, $100\%/100\%$ Suite~6 reflected \code{FoldCore} body-swap transplants (\code{U10}, $25/25$ checks across $4$ probes), $27$ perturbational consciousness theorems with frozen \code{protocols-v0.\allowbreak{}9} ($98/100$ sensitivity, $0/220$ FPR), and Rung-2/3 Candidate Framework bridges---preserving every falsification on equal footing alongside prospective ingestion slots for sibling papers \code{LP-02}--\code{LP-04}.
+\end{abstract}
+
+\noindent\textbf{Epistemic Tiers Declared:} \tier{PROVEN (Lean 4)} $\cdot$ \tier{ALGEBRAIC IDENTITY} $\cdot$ \tier{MEASURED (Audited)} $\cdot$ \tier{PRELIMINARY / EXPLORATORY} $\cdot$ \tier{HYPOTHESIS} $\cdot$ \tier{FALSIFIED / RETIRED}.\\
+\textbf{Standing Mathematical Philosophy:} \emph{No Neural Networks in the Substrate $\cdot$ All Physics, Math \& Geometry $\cdot$ Always a Living Lattice ($\dot{K}_e \neq 0$).}
+
+\section{Introduction: From Ingression of Platonic Forms to Explicit Finite-Time Physics}
+
+Across developmental biology, regenerative medicine, and basal cognition, Michael Levin and collaborators have presented extensive experimental and theoretical evidence that anatomical and cognitive order is neither reducible to bottom-up genomic lookup nor confined to synaptic brains~\cite{levin2026ingressing,fields2022free,levin2022tame,levin2021cell,fields2020scalefree,levin2019self,whited2019cogd,durant2017longterm,pezzulo2015remembering,shomrat2013planarians,kriegman2020xenobots,gumuskaya2024anthrobots,gumuskaya2025anthrobots}. Planaria retain behavioral memory across complete head amputation and regeneration~\cite{shomrat2013planarians}; transient pharmacological gap-junction blockade induces persistent, re-amputation-stable two-headed anatomical attractors with zero genetic change~\cite{durant2017longterm,pezzulo2015remembering,levin2021cell}; self-constructing somatic collectives (\emph{Anthrobots}) and amphibian biobots (\emph{Xenobots}) exhibit novel motility and repair without evolutionary brain history~\cite{kriegman2020xenobots,gumuskaya2024anthrobots,gumuskaya2025anthrobots}; and cross-scale agency is framed through \emph{TAME}~\cite{levin2022tame}, \emph{Scale-Free Biology}~\cite{fields2020scalefree}, generic quantum free-energy Markov blankets~\cite{fields2022free}, and the \emph{ingression} of structured non-physical patterns from a Platonic space of forms~\cite{levin2026ingressing}.
+
+This flagship synthesis (\code{LP-01}) engages that program from pure coupled-oscillator physics, invariant analytical geometry, and machine-checked Lean~4 formal verification. Every substrate mechanism uses zero neural networks and zero learned black-box weights; when frozen open-weights language models ($\dot{K}=0$) appear in cross-modal benchmarks, their weights serve strictly as static coupling topologies sampling an invariant manifold fixed up to orthogonal transformation $Q^* \in O(D)$, whereas genuine adaptive agency requires live coupling plasticity ($\dot{K}_e \neq 0$).
+
+\subsection{Four Non-Negotiable Scientific Boundaries}
+Every manuscript in the four-paper series (\code{LP-01}--\code{LP-04}) enforces four explicit walls:
+\begin{enumerate}
+  \item \textbf{Three Free Energies Kept Strictly Distinct:} Variational free energy $\Fvfe$ (literature definition in~\cite{fields2022free}), isothermal Helmholtz nonequilibrium free energy $\Fneq[p]$ (\code{FiniteNonequilibriumFreeEnergy.\allowbreak{}lean}), and free / spectral-free coherence capital $F$, $\Fsf$ (\code{JointCoherenceAscent.\allowbreak{}lean}, \code{SpectralFreeCoherenceCapital.\allowbreak{}lean}) are never conflated; exact definitions, conditional Gibbs bridges, and divergence counterexamples appear in Section~\ref{sec:three-fe} without claiming a general formal identification with variational inference.
+  \item \textbf{Classical Running Cores vs.\ Emergent Rung-2 Candidate Framework:} Compiled \code{coherence-core} (\code{U10}/\code{U11}) and \code{Living Mind} runtimes execute strictly \emph{classical} real-sphere coupled-oscillator physics obeying the Bell LHV ceiling $|S| \le 2$ (\code{chsh\_\allowbreak{}measure\_\allowbreak{}lhv\_\allowbreak{}bound}). Our $367$ Rung-2 quantum/gauge/horizon theorems (\tier{PROVEN (Lean 4)} under finite algebraic premises) sit strictly inside a \tier{PRELIMINARY / EXPLORATORY} Candidate Framework; we make zero claim that our compiled software runs literal quantum biology.
+  \item \textbf{Capital vs.\ Capability Kept Distinct:} Rising free coherence capital never alone proves intelligence or adaptive benefit. Every functional claim requires an independent behavioral/predictive endpoint, matched frozen ($\dot{K}=0$) and scrambled controls, and preregistered kill conditions.
+  \item \textbf{Equal-Footing Honest Negatives:} Refuted hypotheses, structural obstructions, and negative controls are preserved permanently in Section~\ref{sec:negatives}.
+\end{enumerate}
+
+\section{Unified Rung-0 Mathematical Backbone (\texorpdfstring{\tier{PROVEN (Lean 4)}}{PROVEN (Lean 4)})}
+
+All formal counts below are extracted deterministically by \code{reproduce.\allowbreak{}py} from \code{project-89/\allowbreak{}Foundation} commit \code{e1b0a5c93} (\code{generated/\allowbreak{}registry.\allowbreak{}yaml} SHA-256 \code{031ffb6d.\allowbreak{}.\allowbreak{}.\allowbreak{}}; \code{generated/\allowbreak{}bridge\_\allowbreak{}audit.\allowbreak{}json} SHA-256 \code{f33b8f1f.\allowbreak{}.\allowbreak{}.\allowbreak{}}): \textbf{$3{,}945$ registered Lean~4 nodes} ($3{,}944$ \code{proven} + $1$ legacy bypassed Rung-1 \code{assumed} constant \code{Foundation.\allowbreak{}Rung1.\allowbreak{}K\_\allowbreak{}BKT}), $0$ \code{sorry}, $0$ custom axioms (axioms strictly $\subseteq \{\code{propext}, \code{Classical.\allowbreak{}choice}, \code{Quot.\allowbreak{}sound}\}$), spanning Rung~0 ($3{,}571$), Rung~1 ($2$), Rung~2 ($367$), and Rung~3 ($5$), with \code{spine\_\allowbreak{}law\_\allowbreak{}strict = 612} and \code{standalone\_\allowbreak{}mathematics = 2,605}. Our curated \code{LP-01} theorem appendix (\code{THEOREM\_\allowbreak{}CITATION\_\allowbreak{}APPENDIX.\allowbreak{}md}) verifies $29$ core modules covering $252$ kernel-certified \code{NodeMeta} declarations.
+
+\subsection{The Mother Primitive and Living Bond Plasticity}
+Every substrate energy across Abelian $U(1)$~\cite{kuramoto1984chemical}, non-Abelian $SU(2)$/Lohe~\cite{lohe2009nonabelian}, gauge-twisted lattices, and living cognitive cores descends from one matrix-oscillator interaction functional (\code{MotherPrimitive.\allowbreak{}lean}, $5$ nodes; coordinate-free lift \code{CliffordMotherPrimitive.\allowbreak{}lean}, $6$ nodes):
+\begin{equation}
+  H_G(U) = -\sum_{i,j} K_{ij}\,\mathrm{Re}\,\Tr\!\bigl(U_i^\dagger R_{ij} U_j\bigr),
+  \qquad
+  H_{\mathrm{Cl}}(\Psi) = -\sum_{i,j} K_{ij}\,\mathcal{T}\!\bigl(\widetilde{\Psi}_i R_{ij} \Psi_j\bigr).
+\end{equation}
+Couplings adapt locally via the Coherence Learning Rule (\code{Spine.\allowbreak{}lean}, \code{CLR.\allowbreak{}lean}, \code{JointCoherenceAscent.\allowbreak{}lean}, \code{SpineCoherenceAscent.\allowbreak{}lean}):
+\begin{equation}
+  \dot{\phi}_i = -\partial_{\phi_i} H(\phi, k),
+  \qquad
+  \dot{k}_e = \eta\!\left[R_0(k_e)\cos\Delta\phi_e - \frac{2k_e}{r}\right]
+            = -\eta R_0(k_e)\bigl(U'_r(k_e) - \cos\Delta\phi_e\bigr),
+\end{equation}
+where $R_0 = I_1/I_0$ and $U'_r(k) = 2k/(r R_0(k))$ (with $U_r$ strictly convex on $k > 0$ when $r > 0$). Along any differentiable solution $(\phi(t), k(t))$ of these displayed phase and bond ODEs with $k_e > 0$, $r \neq 0$, and $\eta \ge 0$ ($\eta = 0$ is the frozen-coupling control), \code{joint\_\allowbreak{}dissipation}, \code{clrDrift\_\allowbreak{}eq\_\allowbreak{}mobility\_\allowbreak{}form}, and \code{joint\_\allowbreak{}coherence\_\allowbreak{}ascent} (\code{JointCoherenceAscent.\allowbreak{}lean}, $3$ nodes) prove exact ascent of free coherence capital $F(\phi, k) = \sum_e k_e \cos\Delta\phi_e - \sum_e U_r(k_e)$ without timescale separation (following gradient ascent in the natural metric $d\phi^2 + \sum_e dk_e^2/(\eta R_0(k_e))$ for $\eta > 0$):
+\begin{equation}
+  \frac{dF}{dt} = \sum_i (\partial_{\phi_i} H)^2 + \sum_e \eta R_0(k_e)\bigl(U'_r(k_e) - \cos\Delta\phi_e\bigr)^2 \ge 0.
+\end{equation}
+\code{FiniteStepAlternatingCoherenceAscent.\allowbreak{}lean} ($3$ \code{spine\_\allowbreak{}law\_\allowbreak{}strict} nodes) extends this to arbitrary-horizon discrete alternating updates (stabilized state half-step followed by admissible positive-bond \code{CLR} half-step) across both smooth Bessel \code{r0Profile} and bistable rational \code{gwwProfile} ($R_{\mathrm{gww}}$) under $2 w_e \eta \le r$ and explicit profile/stabilization premises, with counterexamples when stabilization or step limits are violated.
+
+\subsection{Exact Separation of Three Free Energies}
+\label{sec:three-fe}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Exact separation across the three free-energy quantities relevant to Levin-program dialogue.}
+\label{tab:three-fe}
+\begin{tabularx}{\textwidth}{L{2.9cm} L{3.6cm} L{4.2cm} X}
+\toprule
+\textbf{Quantity} & \textbf{Definition} & \textbf{Role / Proven Relation} & \textbf{Separation / Divergence Witness} \\
+\midrule
+Variational Free Energy $\Fvfe$ (lit.\ def.~\cite{fields2022free}) & $D_{\mathrm{KL}}(q(\psi)\,\|\,p(\psi|o)) - \ln p(o)$ & Statistical upper bound on sensory surprisal relative to generative model $p(\psi, o)$. & Literature definition; not formally identified with physical oscillator potentials without an independent map. \\
+\addlinespace
+Helmholtz Nonequilibrium $\Fneq[p]$ (\code{FiniteNoneq.\allowbreak{}.\allowbreak{}.\allowbreak{}}, $3$ nodes) & $\langle E\rangle_p - \beta^{-1} S_{\mathrm{Sh}}[p]$, $F_{\mathrm{eq}} = -\beta^{-1}\ln Z$ & Exact strict-distribution identity ($\beta \neq 0$): $\Fneq[p] - F_{\mathrm{eq}} = \beta^{-1} D_{\mathrm{KL}}(p\|p_{\mathrm{eq}})$; lower bound $F_{\mathrm{eq}} \le \Fneq[p]$ for $\beta > 0$ (\code{equilibriumFreeEnergy\_\allowbreak{}le}, no uniqueness claimed there). & Conditional Gibbs bridge to thermal capital ($T\neq 0$, strict $p$): $\mathcal{C}_T(p,k) = T\ln Z_T(k) - \sum_e U(k_e) - T D_{\mathrm{KL}}(p\|\mathrm{Gibbs}_T(k))$; does not govern $\dot{K}\neq 0$. \\
+\addlinespace
+Coherence Capital $F, F_T, \Fsf$ (\code{Joint.\allowbreak{}.\allowbreak{}.\allowbreak{}}, \code{Thermal.\allowbreak{}.\allowbreak{}.\allowbreak{}}, \code{SpectralFree.\allowbreak{}.\allowbreak{}.\allowbreak{}}) & $F = I_\phi - \sum U_r(k_e)$; $F_T = \mathbb{E}_q[F] + T S_{\mathrm{Sh}}[q]$; $\Fsf = F + T_{\mathrm{spec}} S_2(\rhogram)$ & Bare $F$ ascends under \code{JointCoherenceAscent}; $F_T$ under \code{ThermalJoint...}; $\Fsf$ under \code{coupled\_\allowbreak{}living\_\allowbreak{}spectral\_\allowbreak{}free...} & Two-way $S_{\mathrm{Sh}}$ vs.\ $S_2$ separation; two distinct $t=0$ witnesses: (A)~overcost bond ($\dot{k}(0)<0$) where $\dot{F}(0)>0$ while $C_p$ falls; (B)~living \code{edge2} ($\dot{k}(0)>0$) where $\dot{\Fsf}(0)>0$ while $\dot{F}(0)<0$. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Table~\ref{tab:three-fe} summarizes the proved boundaries across variational, Helmholtz nonequilibrium, and coherence-capital free energies. In \code{SpectralFreeCoherenceCapital.\allowbreak{}lean}, \code{spectral\_\allowbreak{}free\_\allowbreak{}capital\_\allowbreak{}limits\_\allowbreak{}spine\_\allowbreak{}rooting\_\allowbreak{}and\_\allowbreak{}thermal\_\allowbreak{}separation} constructs a deterministic orthogonal pair with $S_{\mathrm{Sh}} = 0 < \ln 2 = S_2(\rhogram)$ and a uniform mixture of two consensus states with $S_2(\rhogram) = 0 < \ln 2 = S_{\mathrm{Sh}}[q]$, proving neither entropy subsumes the other; \code{spectral\_\allowbreak{}free\_\allowbreak{}honest\_\allowbreak{}tradeoff\_\allowbreak{}and\_\allowbreak{}divergence\_\allowbreak{}theorem} proves two distinct instantaneous ($t = 0$) sign reversals: Witness~A (aligned overcost bond, $r=1, \phi\equiv 0$, $\dot{k}(0)<0$), where bare $F$ and $\Fsf$ rise while $C_p = I_\phi \PR(G)^p$ falls for every $p \in \mathbb{R}$; and Witness~B (\code{edge2} living trajectory under coupled phase-repulsion + \code{Spine.\allowbreak{}clr} dynamics, $r_w = 4/R_0(1), T_{\mathrm{spec}}=2$), where $\dot{k}(0)>0$, $\dot{S}_2(0)>0$, and $\dot{\Fsf}(0)>0$ while bare $\dot{F}(0) < 0$.
+
+\subsection{The Maxwell Metriplectic Split and Impossibility Walls (13 Nodes)}
+Three Rung-0 modules (\code{MaxwellMetriplecticCore.\allowbreak{}lean} [$6$], \code{MaxwellMetriplecticDissipation.\allowbreak{}lean} [$3$], \code{MaxwellMetriplecticUnification.\allowbreak{}lean} [$4$], atop \code{LivingLLGGyrotropicCoherence.\allowbreak{}lean} [$6$]) lift the living organism into a closed bath-augmented metriplectic / GENERIC~\cite{grmela1997generic} system $\dot{\widehat{X}} = \widehat{L}\nabla E + \widehat{M}\nabla S$ (exact GENERIC on certified Jacobi/Lie--Poisson sectors; Almost-Poisson Metriplectic when multi-site state-dependent gates break Jacobi) projecting onto:
+\begin{equation}
+  \dot{q} = L_{\mathrm{sys}}(q)\,\nabla_q H_{\mathrm{sys}}(q) + M_{\mathrm{sys}}(q)\,\nabla_q F_T(q),
+  \qquad
+  \dot{F}_T = T\dot{S} = \langle \nabla_q F_T,\, M_{\mathrm{sys}}\nabla_q F_T\rangle \ge 0.
+\end{equation}
+\code{MaxwellMetriplecticCore.\allowbreak{}lean} also establishes directional transport as gradient contraction toward the affine projection target $\mathcal{T}_{f,t}(A) = (I - t t^\top) A (I - f f^\top) + t f^\top$ preserving the complementary orthogonal block. The four unification theorems in \code{MaxwellMetriplecticUnification.\allowbreak{}lean} prove sharp impossibility walls: (i)~symmetric PSD mobilities freeze identically at zero capital production ($g^\top M g = 0 \iff Mg = 0$: vanishing spin velocities and bond drifts on continuous \code{s2NetworkFreeCap}, and bond-step immobility on discrete \code{networkFreeCap}) and obey Onsager reciprocity ($g_1^\top M g_2 - g_2^\top M g_1 = 0$), whereas $L$ produces non-reciprocal chiral motion at zero capital cost; (ii)~antisymmetric couplings $K^-$ cancel identically from Clifford Mother energies with reciprocal links ($R_{ji} = \widetilde{R}_{ij}$) and Kuramoto gradients; (iii)~block-diagonal pure-$M$ systems with $M_X \succ 0$ forbid zero-back-action sensors ($M_X H_{XY} = 0 \implies H_{XY} = 0$); and (iv)~provenance-blind supercritical \code{Spine.\allowbreak{}clr} latches onto self-echoes indefinitely unless sealed by \code{ReafferentCut}.
+
+\subsection{Spectral-Free Coherence Capital and Non-Collapsed Stationary Coexistence (7 Nodes)}
+\code{SpectralFreeCoherenceCapital.\allowbreak{}lean} ($5$ \code{spine\_\allowbreak{}law\_\allowbreak{}strict} + $2$ \code{standalone\_\allowbreak{}mathematics}) unifies free coherence capital with spatial R\'enyi-2 entropy $S_2(\rhogram(z)) = -\log \Tr(\rhogram^2) = \log\PR(G(z))$ of $\rhogram(z) = \frac{1}{n}G(z)$:
+\begin{equation}
+  \Fsf(z, k) = I_\phi(z, k) - \sum_{e=1}^m U_r(k_e) + T_{\mathrm{spec}}\,S_2(\rhogram(z)).
+\end{equation}
+It proves: (1)~exact equivalence with \code{HankelRealizationEntanglement.\allowbreak{}rhoPast}, self-tuning repulsive Nematic Lohe force $\gamma_{\mathrm{sf}} = 2 T_{\mathrm{spec}}\PR(G)/n$, and full $O(D)$ equivariance (\code{gram\_\allowbreak{}density\_\allowbreak{}renyi2\_\allowbreak{}hankel\_\allowbreak{}bridge\_\allowbreak{}and\_\allowbreak{}od\_\allowbreak{}equivariance}); (2)~coupled living-lattice ascent ($\dot{K}\neq 0$) on both $S^1$ and 3D gyrotropic Living LLG (\code{coupled\_\allowbreak{}living\_\allowbreak{}spectral\_\allowbreak{}free\_\allowbreak{}coherence\_\allowbreak{}ascent}); (3)~the genuine geometric obstruction \code{gyrotropic\_\allowbreak{}spectral\_\allowbreak{}entropy\_\allowbreak{}degeneracy\_\allowbreak{}obstruction} ($L\nabla S_2 \neq 0$ in general, forcing spinning lifts to place $S_2$ inside $H_{\mathrm{eff}}$); and (4)~\code{non\_\allowbreak{}collapsing\_\allowbreak{}living\_\allowbreak{}coexistence\_\allowbreak{}theorem}: under zero external field and the smooth Bessel profile on a connected 4-oscillator living ring for $r > 12$ and $T_{\mathrm{spec}} > 2 k_{\mathrm{cons}}^*$, uniform consensus loses local optimality along symmetric cone opening and the objective admits an exact coupled full-3D stationary configuration $(x^*, k^*)$ with strictly positive zero-drift bonds ($k^* > 0$), vanishing 3D tangent forces, and $1 < \PR(G(x^*)) < 3$ strictly exceeding every unanimous state. \emph{Honest scope:} Lean certifies exact variational/stationary coexistence under these premises, not global attraction; separate numerical linearization shows $(x^*, k^*)$ is a saddle in parts of the parameter range, and dynamical stability or biological collapse prevention remains a \tier{HYPOTHESIS}.
+
+\subsection{Cognitive, Working-Context and Routing Primitives}
+Four Rung-0 modules formalize memory and routing laws instantiated in our detachable cores: \code{WorkingContextDelayedCredit.\allowbreak{}lean} ($11$ nodes: passive-carry erasure, write-gated delay invariance, exact forward--adjoint equivalence), \code{RawTokenHankelRealizationAndNewtonSnapping.\allowbreak{}lean} ($3$ nodes) + \code{HankelRealizationEntanglement.\allowbreak{}lean} ($14$ nodes: $GL(D)$-equivariant Newton snapping, Born-QMPS positivity), \code{LivingLatticeArbitrationAndReciprocalFeedback.\allowbreak{}lean} ($7$ nodes: fixed-blend obstruction, evidence-gated zero-harm arbitration, reciprocal phase--bond lock), and \code{ContinuousThoughtAndOscillatorRoutingLaws.\allowbreak{}lean} ($10$ nodes: two-stage resonant routing, \code{Fold-KV} phase-desync bound, polar role binding, silent \code{ReafferentCut} deliberation, detuned frequency-band separation, and \code{r0Profile} vs.\ bistable \code{gwwProfile} overhang separation).
+
+\section{Emergent Physics and Peptide Bridges (Rungs 2--3, Candidate Framework)}
+
+\code{Foundation} certifies $367$ Rung-2 nodes and $5$ Rung-3 nodes ($0$ \code{sorry}, standard axioms only). Each statement is \tier{PROVEN (Lean 4)} under explicit finite/algebraic premises while the physical correspondence remains a \tier{PRELIMINARY / EXPLORATORY} Candidate Framework:
+\begin{itemize}
+  \item \textbf{Dirac \& Clifford Sector} (\code{Dirac.\allowbreak{}lean} [$2$], \code{DiracVelocity.\allowbreak{}lean} [$4$]): chiral grading $\{\Gamma, H\} = 0$, Pauli anticommutator $\{\sigma_x, \sigma_y\} = 0$, Peierls velocity exclusion, and tetrahedral threshold $v_D^2 \ge 1/3$.
+  \item \textbf{Lattice Yang--Mills, OS Positivity, Busch--Gleason \& K\"ahler Boundary} (\code{LatticeYangMillsOSTensorBornAndKaehler.\allowbreak{}lean}, $3$ registered headline nodes bundling $40$ internal theorems/lemmas): local $SU(2)^V$ Wilson action and continuous-time non-Abelian Gauss's law; finite Osterwalder--Schrader reflection positivity, $Q_8 \subset SU(2)$ isometric Peter--Weyl projection onto the Bell singlet, partial-trace non-separability, and product-state CHSH ceiling $|S|\le 2$; finite-dimensional Busch--Gleason Born-rule uniqueness~\cite{busch2003gleason} for all $d \ge 1$; and K\"ahler Schr\"odinger equivalence plus the multi-particle dimension wall $\dim \mathbb{C}^N = N < 2^N = \dim(\mathbb{C}^2)^{\otimes N}$.
+  \item \textbf{Bell--CHSH LHV Ceiling, Tsirelson Bound \& $SU(2)\to SO(3)$ Double Cover} (\code{BellChshTsirelsonAndSpinDoubleCover.\allowbreak{}lean}, $2$ headline nodes bundling $39$ internal theorems/lemmas): measure-theoretic classical LHV ceiling $|S|\le 2$ (\code{chsh\_\allowbreak{}measure\_\allowbreak{}lhv\_\allowbreak{}bound}), $2\sqrt{2}$ singlet violation, universal finite-dimensional Tsirelson SOS bound, and continuous surjective double cover $\mathrm{unitary}\,\mathbb{H} \cong SU(2) \to SO(3)$ with kernel $\{\pm 1\}$ and $2\pi$-flip / $4\pi$-return spinor loop.
+  \item \textbf{Horizon Entropy, Sakharov Cancellation \& Rung-3 Peptides} (\code{BlackHoleEntropySakharovAreaLawAndHorizonCoherence.\allowbreak{}lean} [$4$], \code{MotherPrimitivePhysicsBridges.\allowbreak{}lean} [$8$], \code{LivingPeptideCliffordRotorsAndKineticAnnealing.\allowbreak{}lean} [$5$]): Peschel entanglement area bounds; conical-deficit replica cancellation $S_{\mathrm{EE}} = S_{\mathrm{BH}}$ under the minimally coupled 1-loop conical heat-kernel ansatz with non-minimal Wald/Kabat--Solodukhin contact shift; single-coupling fixed-area \code{Spine.\allowbreak{}clr} horizon-entropy monotonicity (Candidate Framework); $8$ rooted Rung-2 physics bridges; and $SE(3)$-invariant peptide-plane rotors with coupled conformational-bond Lyapunov descent and fixed-conformation equilibrium dominance over static couplings.
+\end{itemize}
+
+\section{Cross-Scale Empirical Record and Series Integration (\texorpdfstring{\code{LP-02}--\code{LP-04}}{LP-02--LP-04})}
+
+\subsection{Pillar I: Chemical and Electroceutical Platonic Space (\texorpdfstring{\code{LP-03}}{LP-03} Hub)}
+Verified on-disk assets span $91$ kernel-proven molecular geometry theorems (\code{MolecularFieldGeometry.\allowbreak{}lean} [$50$, SHA-256 \code{deb72999.\allowbreak{}.\allowbreak{}.\allowbreak{}}] + \code{DarbouxEnsembleGeometry.\allowbreak{}lean} [$41$, \code{ec6a009c.\allowbreak{}.\allowbreak{}.\allowbreak{}}], including Haussler R-convolution PSD~\cite{haussler1999convolution}), audited novel-scaffold benchmarks \code{R3D v1.\allowbreak{}1/\allowbreak{}v2/\allowbreak{}v3} ($N = 1{,}011$ FDA drugs, $N = 597$ ChEMBL single-protein bioisosteres, $20\times 5$ splits, $\max\mathrm{OOF\ ECFP4} < 0.40$), and wordless language-steering studies on \code{platonic-manifolds/\allowbreak{}main @ c82a6086}:
+\begin{itemize}
+  \item \textbf{\code{R3D v1.\allowbreak{}1/\allowbreak{}v2/\allowbreak{}v3} (\tier{MEASURED (Audited)}):} \code{v1.\allowbreak{}1} passed $4/10$ Holm (\code{H2a/\allowbreak{}b/\allowbreak{}c} 3D vs.\ 2D-residual $+2.51$--$+2.78\ \mathrm{pp}$; \code{H7} Procrustes LLM alignment $+0.0332$, $p_{\mathrm{Holm10}}=0.00999$; bug-fixed \code{H8 v1.\allowbreak{}1} in \code{FINDINGS\_\allowbreak{}R3D\_\allowbreak{}v1\_\allowbreak{}1.\allowbreak{}md} FAIL at $p=0.5336$, while JSON preserves archived \code{v1.\allowbreak{}0} \code{H8}); \code{v2} passed $2/8$ (\code{V2-H2} $+8.01\ \mathrm{pp}$ vs.\ size/charge; \code{V2-H8} calibrated 5-LLM steering $+0.9954$, $5/5$ LLMs sig, donor-specific post-hoc pure-Schur estimator); \code{v3} passed $2/7$ (\code{V3-H1} composite v3-vs-v2 Darboux Max $+4.07\ \mathrm{pp}$ over ROCS Combo, $p_{\mathrm{Holm7}}=0.0012$, with isolated local-frame increment $+1.35\ \mathrm{pp}$ [$p=0.0802$] Cohort~A and $+2.80\ \mathrm{pp}$ [$p=0.0121$] Cohort~B; \code{V3-H7} confirmatory \code{diag=0} Diffusion Nystr\"om $+7.08\ \mathrm{pp}$ over Nematic Lohe $\PR_{\mathrm{train}} \approx 28.8/192$, $p_{\mathrm{Holm7}} \le 0.0007$, with post-audit floor diagnostics at $0.01/0.001$ reaching $+7.95/+7.99\ \mathrm{pp}$ and a descriptive 5-of-20 repeat convergence check) and exposed the \textbf{PSD--localization trade-off} (local Darboux frames lift best-pose \code{max} $+2.80\ \mathrm{pp}$ on Cohort~B yet hurt Haussler sum-convolution \code{PSD} $-5.26\ \mathrm{pp}$). Standalone 3D trailed \code{2D\_\allowbreak{}E7c} by $-4.55\ \mathrm{pp}$ on Cohort~A (adjusted $p=0.4368$, nonsig) and $-11.19\ \mathrm{pp}$ on Cohort~B (adjusted $p\le 0.0032$, sig).
+  \item \textbf{\code{M2D-L20} \& \code{M3D-26} (\tier{PRELIMINARY / EXPLORATORY}, \code{c82a6086}):} Wordless 2D 3-trait compositional stacking (\code{a9c4d203.\allowbreak{}.\allowbreak{}.\allowbreak{}}, $300$ pairs $\times$ $2$ molecules $\times$ $4$ templates $= 2{,}400$ evals, exact mass lock $1.14\times 10^{-13}\ \mathrm{Da}$) reached $46.58\%$ (\code{OLMo-2}, $58.25\%$ \code{stack\_\allowbreak{}add\_\allowbreak{}raw}) and $29.67\%$ (\code{Qwen2.\allowbreak{}5}) \code{prior\_\allowbreak{}cal} 8-way vs.\ $12.50\%$ chance ($29.04\%/13.46\%$ \code{raw\_\allowbreak{}lp}), with candid per-stratum \code{P}$\to$\code{C} coupling in \code{Qwen2.\allowbreak{}5} ($58.12\ \mathrm{pp}$), Block~0 \code{G\_\allowbreak{}CLR} FAIL ($2/5$), \code{static\_\allowbreak{}e2e} nearly tying live on \code{OLMo-2} ($46.38\%$ vs.\ $46.58\%$) and beating live on \code{Qwen2.\allowbreak{}5} ($31.13\%$ vs.\ $29.67\%$), and \code{fg\_\allowbreak{}comp\_\allowbreak{}open} withdrawn. In \code{M3D-26} (\code{0dd2df48.\allowbreak{}.\allowbreak{}.\allowbreak{}}), molecule-blind taring passed \code{T1} ($p_{\mathrm{Holm}}=0.0005$: $99.44\%$ pair both-correct [$179/180$] / $99.72\%$ individual exact accuracy on both 7B families, $99.44\%$ pair swap reversal, $0.00\%$ pair / $50.00\%$ individual blind-2D, while \code{tared\_\allowbreak{}sign\_\allowbreak{}only} and \code{tared\_\allowbreak{}mag\_\allowbreak{}shuf} tied $99.44\%$ pair) and \code{Qwen2.\allowbreak{}5-7B}-specific $93.89\%$ ($169/180$ pair) chiral steering with $180/180$ exact $(-x,y,z)$ mirror flips and $100.0\%$ ($60/60$) second-seed conformer agreement, while \code{T2}/\code{T3}/\code{T4} ($0/6$ viewpoint reversal even on literal text) were unavailable and \code{T5b} failed. \code{M3D-27} (\code{4c743716}, \tier{HYPOTHESIS}) is pre-run/unexecuted with no confirmatory GPU receipt yet.
+\end{itemize}
+
+\subsection{Pillar II: Substrate-Independent Memory and Bioelectric Morphogenesis (\texorpdfstring{\code{LP-02}}{LP-02} Hub)}
+On immutable \code{\#![no\_\allowbreak{}std]} Rust \code{coherence-core} \code{U10 @ b29b1c6f} (\code{CCU7BLBH}, $74$ C ABI exports, $341$ Core Lean theorems, zero neural weights), \code{UNPLUGGED\_\allowbreak{}SYMBOLIC} scored $100\%$ across the $5$ symbolic baseline suites (Suites~1--5) in \code{coherence-llm} \code{research/\allowbreak{}foldcore-v2 @ 1b8bbe47}, and in the separate Suite~6 reflected body-swap experiment stateless shells achieved $100\%/100\%$ transfer and return (\code{SmolLM2-1.\allowbreak{}7B} $\to$ $2/2$ unplugged checks $\to$ $O(64)$ mirror reflection [$365{,}146\ \mathrm{B}$, $0$-bit digest \code{c9ec0da6.\allowbreak{}.\allowbreak{}.\allowbreak{}}] $\to$ $4/4$ \code{Qwen2.\allowbreak{}5-3B} transfer checks $\to$ $2/2$ \code{SmolLM2-1.\allowbreak{}7B} return checks, \code{b475321b.\allowbreak{}.\allowbreak{}.\allowbreak{}}), $0.0\%$ pretraining/trivia leaks across all shells, and $25/25$ boolean checks across $4$ native causal probes (\code{6bd185ed.\allowbreak{}.\allowbreak{}.\allowbreak{}}: reversals, zero-cost gyrotropic order at equal \code{free\_\allowbreak{}capital = 22.\allowbreak{}029116}, anti-echo refractory + silence \code{HOLD}, and unseen-stranger signed roles $+1/-1$ including $2/2$ on excluded bystanders vs.\ $0/2$ legacy \code{U9}). Candid limits: single-shell Ear/Mouth parsing remained bounded on Suites~2--3 (\code{SmolLM2} S2 $75\%/50\%$, S3 $33.33\%$ live vs.\ $83.33\%$ under \code{CUT\_\allowbreak{}PRECESSION}; \code{Qwen2.\allowbreak{}5-3B} S2 mouth $75\%$, S3 $83.33\%$); subsequent tip \code{c35c63d} added \code{Weld \#3} ($35/35$) and \code{LivingCodebaseMind} ($30/34$, $4$ candid failures); \code{Phase 12C HC2} falsified \code{U10\_\allowbreak{}local} at both \code{dyn512} and $50\mathrm{k}$ scales (\code{d3089a53}, flagging \code{fp\_\allowbreak{}recall} dilution at $50\mathrm{k}$ and \code{doc\_\allowbreak{}density} discounting at \code{dyn512} as source-consistent hypotheses pending \code{U11} internal instrumentation, with \code{U11} Stage~1 in final R2$\to$R3 audit and no shell receipts yet); and \code{DO-01.\allowbreak{}.\allowbreak{}DO-12} (\code{main @ 842f76c}, incl.\ \code{DO-01R} $67.85\%<70\%$) plus \code{DO-13.\allowbreak{}.\allowbreak{}DO-18} (unmerged local branches through \code{research/\allowbreak{}do18 @ 297f5b8}) preserve full negative custody where fixed/reset/simpler readers matched living writers.
+
+\subsection{Pillar III: Active Perturbational Consciousness (\texorpdfstring{\code{LP-04}}{LP-04} Hub)}
+\code{GoCMeasurementInvarianceAndPoiseLaws.\allowbreak{}lean} ($27/27$ theorems, \code{73d9a79d.\allowbreak{}.\allowbreak{}.\allowbreak{}}) proves equal-time stationary covariance invariance under drift increments $\Delta A = S\Sigma^{-1}$ with skew-symmetric $S$ ($S^\top = -S$) in the specified linear SDE (\code{N6-L}), feedforward DAG extinction (\code{N1-L}), LTI commutator extinction (\code{N2-L}), and monotone non-increasing component SNR and retained \code{PCIst}~\cite{comolatti2019pcist} count in baseline SD (\code{N4-L}). Empirically, blind human ECoG (\code{ds004370 PRIOS}, \code{3de122b1.\allowbreak{}.\allowbreak{}.\allowbreak{}}) returned paired \code{INCONCLUSIVE -- MANIPULATION CHECK UNMET} alongside an uncontested $0/14$ single-state direct-on-cortex curvature NULL, and \code{NHD-REM} (\code{95d98d8e.\allowbreak{}.\allowbreak{}.\allowbreak{}}) returned $0/16$ passive \code{O3} survivors, formally firing \code{F3-passive-static} while keeping blind human cohorts (\code{EPCTL13--29} $N=17$, \code{ds004541} $N=7$) $100\%$ sealed; earlier \code{v0.\allowbreak{}4}-era static-shape checks on \code{living-mind} are superseded and excluded. Frozen continuous-time \code{protocols-v0.\allowbreak{}9} (\code{d1f2df6f.\allowbreak{}.\allowbreak{}.\allowbreak{}}, Opus~5.5 R3 \code{APPROVE\_\allowbreak{}WITH\_\allowbreak{}MINOR\_\allowbreak{}EDITS} \code{0B/0M/6m/11n}, frozen at tag \code{protocols-v0.\allowbreak{}9 @ 2bd1c7d}, \code{torch\_\allowbreak{}loaded = False}) achieves $98/100$ ($98.0\%$) sensitivity and $0/220$ ($0.00\%$) FPR on \code{full4 = L \& late-C \& S \& F} across $320$ fresh-seed noisy pure-physics runs ($0.523\%$ synthetic Strang-RK2 $\tau_{\mathrm{decay}}$ spread across $64$--$512\ \mathrm{Hz}$; candid caveats: \code{L \& S \& F} gives identical $98/100$ and $0/220$ on the synthetic battery, and plain-LS 3-tap Hankel DMD shows slow-wave $10/10$ false-poise noise bias at $\omega=3\ \mathrm{rad/s}$ flagging TLS DMD for \code{v1.\allowbreak{}0}).
+
+\subsection{Prospective Ingestion Slots for Sibling Audited Empirical Receipts}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Structured ingestion matrix awaiting audited confirmatory receipts from prospective sibling tracks \code{LP-02}, \code{LP-03}, and \code{LP-04}.}
+\label{tab:ingestion}
+\begin{tabularx}{\textwidth}{L{2.2cm} L{3.3cm} X L{2.8cm}}
+\toprule
+\textbf{Track} & \textbf{Experiment} & \textbf{Proposed Endpoints \& Kill Conditions (Pending Preregistration Lock)} & \textbf{Receipt Status} \\
+\midrule
+\code{LP-02} (\code{[Turing]}) & \code{EXP-LEVIN-MORPH-01} & M1 polarity, M2 40\%-amputation recovery, M3 transient-blockade two-headed persistent attractor, M4 cross-amputation memory vs.\ 5 frozen/zero-diversity/scrambled controls ($N \ge 30$, Holm). & \tier{PROSPECTIVE / PENDING} \\
+\addlinespace
+\code{LP-03} (\code{[Pauling]}) & \code{EXP-LEVIN-ELEC-01} & E1 Bemis--Murcko disjoint bioelectric MoA clustering, E2 3D Darboux vs.\ 2D ECFP4 bioisostere lift, E3 blinded $O(D)$ Procrustes LLM convergence. & \tier{PROSPECTIVE / PENDING} \\
+\addlinespace
+\code{LP-04} (\code{[Helmholtz]}) & \code{EXP-LEVIN-GOC-01} & Untouched frozen \code{protocols-v0.\allowbreak{}9} across G1 \code{coherence-core} \code{U10}/\code{U11}, G2 \code{EXP-LEVIN-MORPH-01} bioelectric tissues, and G3 lightweight Python/NumPy wet-lab intake spec separating Tier-1 (\code{L \& late-C \& F}) from Tier-2 (\code{full4} requiring separable organizer $W$, $\mathrm{do}(W)$, and body-clamped closure); kill if FPR $>5\%$ or sens $<70\%$. & \tier{PROSPECTIVE / PENDING} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Falsified Paths, Obstructions, and Negative Controls}
+\label{sec:negatives}
+Every refuted path is retained permanently on equal footing: (1)~Tier-D lattice-physics retirements (\code{EXP-LP-033.\allowbreak{}.\allowbreak{}043}, legacy $1/137.036$ scalar-BKT, rigid 4D crystal gravity, SPARC soliton EOS, classical LHV Bell models); (2)~standalone 3D molecular fields trailing 2D graphs on novel scaffolds ($-4.55\ \mathrm{pp}$ Cohort~A adjusted $p=0.4368$ nonsig, $-11.19\ \mathrm{pp}$ Cohort~B adjusted $p\le 0.0032$ sig) and the Darboux PSD--localization penalty ($-5.26\ \mathrm{pp}$); (3)~static-snapshot living-plasticity nulls (\code{M2D-L20} Block~0 \code{G\_\allowbreak{}CLR} $2/5$ FAIL, \code{static\_\allowbreak{}e2e} $46.38\%$ vs.\ $46.58\%$ live \code{OLMo-2} and $31.13\% > 29.67\%$ \code{Qwen2.\allowbreak{}5}, \code{fg\_\allowbreak{}comp\_\allowbreak{}open} parser artifacts withdrawn; \code{M3D-26} \code{T4} $0/6$ viewpoint null and \code{T5b} FAIL); (4)~\code{Phase 12C HC2} falsification at both \code{dyn512} and $50\mathrm{k}$ scales (\code{fp\_\allowbreak{}recall} dilution and \code{doc\_\allowbreak{}density} discounting logged as source-consistent hypotheses pending \code{U11} instrumentation) and \code{DO-01.\allowbreak{}.\allowbreak{}DO-12} (\code{main @ 842f76c}, incl.\ \code{DO-01R} $67.85\%<70\%$) plus \code{DO-13.\allowbreak{}.\allowbreak{}DO-18} (unmerged local branches) repair/writer nulls; (5)~firing of \code{F3-passive-static} (\code{NHD-REM} $0/16$, \code{ds004370} paired \code{INCONCLUSIVE} + $0/14$ single-state null, \code{GPT-2} \code{S1/\allowbreak{}S2/\allowbreak{}S4} and \code{Pythia} \code{own\_\allowbreak{}twin} nulls); and (6)~formal obstructions (\code{non\_\allowbreak{}collapsing\_\allowbreak{}living\_\allowbreak{}coexistence\_\allowbreak{}theorem} Lean stationary balance + separate numerical partial-range saddle, \code{gyrotropic\_\allowbreak{}spectral\_\allowbreak{}entropy\_\allowbreak{}degeneracy\_\allowbreak{}obstruction}, \code{chsh\_\allowbreak{}measure\_\allowbreak{}lhv\_\allowbreak{}bound}, \code{N6-L} linear-SDE equal-time covariance invariance under $\Delta A = S\Sigma^{-1}$ with $S^\top = -S$, and \code{lohecore} held after \code{Gate 19F/\allowbreak{}20B/\allowbreak{}23A}).
+
+\section{Falsifiable Cross-Scale Predictions and Kill Conditions (\texorpdfstring{\tier{HYPOTHESIS}}{HYPOTHESIS})}
+\begin{table}[t]
+\centering
+\small
+\caption{Cross-scale falsification conditions governing the \code{LP-01}--\code{LP-04} unification conjecture.}
+\label{tab:kill-conditions}
+\begin{tabularx}{\textwidth}{L{3.5cm} X}
+\toprule
+\textbf{Falsification Axis} & \textbf{Explicit Kill Condition} \\
+\midrule
+1. Scale-Transfer Failure (\code{EXP-LEVIN-MORPH-01}) & Fails if coarse-grained living gap-junction \code{CLR} + $T_{\mathrm{spec}} S_2(\rho)$ variables miss perturbation bounds, or living tissues fail to establish superiority over matched frozen-bond ($\dot{K}=0$) controls on regeneration, two-headed editing, and cross-amputation memory (non-positive effect or $p_{\mathrm{Holm}} > 0.05$). \\
+\addlinespace
+2. Electroceutical Null (\code{EXP-LEVIN-ELEC-01}) & Fails if zero-NN 3D Darboux electrostatic fields fail to beat random or size/charge controls on Bemis--Murcko scaffold-disjoint bioelectric polarity clustering ($p_{\mathrm{Holm}} \ge 0.01$). \\
+\addlinespace
+3. Perturbational Failure (\code{EXP-LEVIN-GOC-01}) & Fails if untouched \code{protocols-v0.\allowbreak{}9} exceeds $5\%$ FPR on frozen-bond or gap-junction-blocked negative controls or drops below $70\%$ sensitivity on living poised cores/tissues. \\
+\addlinespace
+4. Capital--Capability Decoupling & Rising $F$ or $\Fsf$ without independent withheld-outcome advantage over matched simpler estimators earns zero credit toward intelligence. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Offline Reproducibility and Verification}
+Run \code{python3 -I -B papers/\allowbreak{}ingressing\_\allowbreak{}the\_\allowbreak{}platonic\_\allowbreak{}manifold/\allowbreak{}reproduce.\allowbreak{}py} (and identically with \code{-O}) to verify the \code{Foundation} registry ($3{,}945$ nodes) and bridge-audit totals, exact deterministic regeneration of \code{THEOREM\_\allowbreak{}CITATION\_\allowbreak{}APPENDIX.\allowbreak{}md} and \code{receipts/\allowbreak{}foundation\_\allowbreak{}theorem\_\allowbreak{}inventory.\allowbreak{}json} ($252$ curated \code{LP-01} declarations), axiom allowlists, core \code{paper.\allowbreak{}json} v1 fields/receipt SHA-256s/audit paths, and zero workstation-path leaks across text and PDF files offline with Python standard library alone (without recompiling Lean or re-executing sibling-repo empirical pipelines). The 15-minute executive summary for Michael Levin resides in \code{LEVIN\_\allowbreak{}BRIEFING\_\allowbreak{}DOSSIER.\allowbreak{}md}. \emph{Charter bibliography erratum vs.\ \code{617328da...}:} corrected~\cite{whited2019cogd} to Whited \& Levin (pp.~61--69) and~\cite{durant2017longterm} DOI to \code{10.\allowbreak{}1016/\allowbreak{}j.\allowbreak{}bpj.\allowbreak{}2017.\allowbreak{}04.\allowbreak{}011}.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}
