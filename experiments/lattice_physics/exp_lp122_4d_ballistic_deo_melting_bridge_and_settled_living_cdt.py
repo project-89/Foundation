@@ -2,35 +2,54 @@
 """
 EXP-LP-122 (Rung 2.25 / Target 3C-2 — 4D Spacetime Continuum Scaling & Settled Living CliffordCLR):
 Non-Reversible Ballistic Deterministic Even-Odd (DEO) Parallel Tempering + Fixed-N_4 Equi-Rejected
-kappa_0 Phase-A Melting Bridge + Settled Living CliffordCLR (dK/dt != 0) 3-Arm Equilibration on
+kappa_0 Coupling-Tempering Bridge + Settled Living CliffordCLR (dK/dt != 0) 3-Arm Equilibration on
 Non-Wrapping 4D CDT Periodic Rings (5k - 12.5k).
 
 Lean 4 Companion:
   Foundation/Rung2_Matter_3D/FourDBallisticDeoMeltingBridgeAndSettledLivingCdtLaw.lean
   (Module 122, Parts 1-4; 5 registered nodes: 3 .mathematics + 2 .rooted)
 
+R2 Scope & Diagnostic Correction Note (after Round-1 Cold Audit):
+  - Locked R1 confirmatory receipt (`exp_lp122_results.json`, sha256 `73b18beff4b7007b...`) and
+    `fig149` are preserved byte-for-byte untouched from commit `33c098342c0f4bc7707f76a4ba1587148688b407`.
+  - Direct top-slot replay on Part 4 V1 (`5k`, `kappa_0 = 3.40`) measures `N32/N41 ~ 0.675-0.680`
+    (`0/30` Phase-A frames vs. the `< 0.20` Phase-A criterion in `m078.classify_cdt_phase`). Thus
+    `kappa_0 = 3.40` is a C-to-crossover coupling-tempering endpoint, NOT a verified Phase-A
+    melting endpoint, and droplet-memory erasure claims are withdrawn.
+  - Historical baseline note (`EXP-LP-120A` at `efa41c33f`): `EXP-LP-120A` used randomized EO/OE
+    double sweeps per round (whereas Part 2's `SEO_Vonly` and `SEO_k0PT` controls use one
+    random-parity sweep per round matching `DEO_k0PT`), and `EXP-LP-120A` Part 2 already ran with
+    `TELEPORT_PERMILLE = 40` inherited from `m119` (vs. `20` here). Thus Part 3's tighter coupling
+    settlement accompanies longer relaxation (`24M` vs. `8.16M` moves/chain), `TELE_PERMILLE = 20`,
+    and 2-point epoch averaging jointly without isolating individual causal contributions.
+  - Allocator note: `PhiloxStreamLedger` (inherited legacy class name from `m119`) derives unique
+    64-bit seeds via truncated SHA-256 stream keys feeding `xoroshiro128+`.
+  - Regression uncertainty note: `fit_weighted_uv_power_law` reports `max(SE_WLS, SE_LOO)` (not
+    purely LOO jackknife SE when `SE_WLS > SE_LOO`). Full per-block raw profiles are not stored in
+    the compact JSON receipt and are reconstructed by deterministic replay from commit `33c098342`.
+
 Scientific Structure:
   - Part G0: 55-digit mpmath verification of Module 122 algebraic, Markov, equi-rejection,
-    joint 5-parameter swap DB, small-volume melting barrier, and Living Bessel identities.
+    joint 5-parameter swap DB, small-volume coupling-bridge barrier, and Living Bessel identities.
   - Part 1:  Live C99 engine self-tests:
              ST1 (strict inter-slice T_strict(28+82) DB),
              ST2 (independent full-action 5-parameter joint (V, kappa0, Delta, K4, eps) swap DB),
              ST3 (live DEO alternating-parity, half-trip rejection, and exact 1/2 ballistic rate FSM).
   - Part 2:  Directive #0 Equal-Compute 3-Way Algorithmic Bake-Off on 5k (T=36):
-             (1) SEO_Vonly (EXP-LP-120A reversible volume-only baseline control, M=12),
-             (2) SEO_k0PT  (reversible SEO on fixed-N_4 equi-rejected kappa_0 melting bridge, M=16),
+             (1) SEO_Vonly (single random-parity sweep volume-only baseline control, M=12),
+             (2) SEO_k0PT  (single random-parity sweep on fixed-N_4 equi-rejected kappa_0 bridge, M=16),
              (3) DEO_k0PT  (non-reversible ballistic DEO on the exact same locked kappa_0 bridge, M=16),
              at 100% matched total local MC moves (216,000,000 moves/start) across all 3 arms!
   - Part 3:  Settled Living CliffordCLR (dK/dt != 0) 3-Arm Causal Equilibration on 6.5k (T=38):
-             strict 1:1 parity (4/4/4 chains), strict inter-slice teleportation active symmetrically,
-             3x deeper relaxation (48 adapt + 48 prod epochs x 250k = 24M moves/chain) with 2-point
-             epoch averaging closing Paper 07F M2.
+             strict 1:1 parity (4/4/4 chains), strict inter-slice teleportation (20 permille) active
+             symmetrically, 48 adapt + 48 prod epochs x 250k = 24M moves/chain with 2-point epoch
+             averaging (bare couplings settle to gap=0.0009, drift=0.0035; geometry R1 gap remains open).
   - Part 4:  4-Volume Non-Wrapping Continuum UV Ladder (5k, 6.5k, 9k, 12.5k; T/N4^{1/4} in [4.23, 4.35])
-             using locked ballistic DEO + fixed-N_4 equi-rejected kappa_0 Phase-A melting bridge
+             using locked ballistic DEO + fixed-N_4 equi-rejected kappa_0 coupling-tempering bridge
              (kappa_0 in [2.20, 3.40]; thread-balanced M = 16, 24, 24, 32), strict 4-gate qualification
              (non-wrapping + rt_min >= 2 + R1_wc_gap <= 0.06 + R1_half_drift <= 0.08),
-             canonical minisuperspace a/l_Pl extraction (raw + Hartlap-debiased), and weighted
-             log-log UV scaling fit beta with LOO jackknife SE.
+             canonical minisuperspace a/l_Pl extraction (raw + Hartlap-debiased + Method B), and
+             weighted log-log UV scaling fit beta with conservative max(SE_WLS, SE_LOO) uncertainty.
 """
 from __future__ import annotations
 
@@ -61,18 +80,20 @@ RESULTS_DIR = SCRIPT_PATH.parent / "results"
 FIGURES_DIR = SCRIPT_PATH.parent / "figures"
 RESULTS_JSON = RESULTS_DIR / "exp_lp122_results.json"
 RESULTS_SHA = RESULTS_DIR / "exp_lp122_results.json.sha256"
+CORRECTION_JSON = RESULTS_DIR / "exp_lp122_r2_scope_and_diagnostic_correction.json"
+CORRECTION_SHA = RESULTS_DIR / "exp_lp122_r2_scope_and_diagnostic_correction.json.sha256"
 FIGURE_PNG = FIGURES_DIR / "fig149_exp_lp122_4d_ballistic_deo_melting_bridge_and_settled_living_cdt.png"
 LEAN_MODULE_PATH = (
     REPO_ROOT / "Foundation/Rung2_Matter_3D/FourDBallisticDeoMeltingBridgeAndSettledLivingCdtLaw.lean"
 )
 
-# Virgin Rung 2.25 Philox namespaces (verified unused across experiments/)
+# Virgin Rung 2.25 stream namespaces (SHA-256 stream keys -> xoroshiro128+; legacy PhiloxStreamLedger name)
 PHILOX_NAMESPACE_CONF = 0x21AF
 PHILOX_NAMESPACE_DEV = 0x2191
 
 KAPPA0_CANON = 2.20
 DELTA_CANON = 0.60
-KAPPA0_MELT_MAX = 3.40      # Verified Phase-A melting endpoint at fixed N_4 (smooth K_4, high overlap ~0.65)
+KAPPA0_MELT_MAX = 3.40      # High-overlap kappa_0 coupling-tempering endpoint at fixed N_4 (C-to-crossover flank; NOT verified Phase A — see R2 correction)
 TELE_PERMILLE = 20          # 2.0% strict inter-slice T_strict(28+82) active across all arms
 CLOSURE_TOL_R1 = 0.06       # Strict two-start R1 closure tolerance (Module 122 Part 3B)
 DRIFT_TOL_R1 = 0.08         # Strict tail half-drift bound (Module 122 Part 3B)
@@ -98,7 +119,7 @@ BAKEOFF_DEV: Dict[str, Any] = {
 }
 
 # Part 4 Non-Wrapping 4-Volume Continuum UV Ladder (T / N_4^{1/4} in [4.23, 4.35])
-# Ballistic DEO + Fixed-N_4 Equi-Rejected kappa_0 Phase-A Melting Bridge
+# Ballistic DEO + Fixed-N_4 Equi-Rejected kappa_0 Coupling-Tempering Bridge
 # Exact multiples of 8 threads (M = 16, 24, 24, 32 => 2, 3, 3, 4 slots/thread; 100% load-balanced!)
 CONF_VOLUME_LADDER: List[Dict[str, Any]] = [
     {"id": "V1_5k",    "N4": 5000.0,  "T": 36, "M": 16, "kappa0_max": KAPPA0_MELT_MAX, "burn_blks": 12, "prod_blks": 30, "rpb": 240, "spr": 2500},
@@ -517,9 +538,10 @@ def calibrate_fixed_n4_kappa0_equirejection(
     tag: str,
     dev_mode: bool,
 ) -> Dict[str, Any]:
-    """Pre-production calibration of a fixed-N_4 equi-rejected kappa_0 Phase-A melting ladder:
-      - All M slots share exact target volume N_4 and canonical eps0 = 0.14 / N_4 (zero volume diffusion!).
-      - kappa_0 spans [2.20, kappa0_max] (melting the de Sitter droplet at slot M-1).
+    """Pre-production calibration of a fixed-N_4 equi-rejected kappa_0 coupling-tempering ladder:
+      - All M slots share exact target volume N_4 and canonical eps0 = 0.14 / N_4 (avoiding large-V diffusion).
+      - kappa_0 spans [2.20, kappa0_max] (softening toward the C-to-crossover flank at slot M-1; direct
+        V1 replay confirms slot M-1 at kappa_0 = 3.40 stays in CROSSOVER/PHASE_C_DS with 0/30 Phase-A frames).
       - Stage 1 centers K_4(kappa_0) as a smooth cubic polynomial at tight eps_cal = 0.50 / N_4.
       - Stage 2 runs coupled DEO swaps at true eps0 with Syed et al. (2022) cumulative-barrier
         equi-rejection knot redistribution on rounds 1..3, followed by fixed-knot K_4 centering
@@ -854,8 +876,8 @@ def run_part2_equal_compute_bakeoff(
     ledger: m119.PhiloxStreamLedger, dev_mode: bool,
 ) -> Dict[str, Any]:
     """Part 2: Directive #0 Equal-Compute 3-Way Algorithmic Bake-Off:
-      1. SEO_Vonly (EXP-LP-120A reversible volume-only baseline control, M_v slots)
-      2. SEO_k0PT  (reversible SEO on fixed-N_4 equi-rejected kappa_0 melting bridge, M_k slots)
+      1. SEO_Vonly (single random-parity sweep volume-only baseline control, M_v slots)
+      2. SEO_k0PT  (single random-parity sweep on fixed-N_4 equi-rejected kappa_0 bridge, M_k slots)
       3. DEO_k0PT  (non-reversible ballistic DEO on the EXACT same locked kappa_0 bridge, M_k slots)
     All 3 arms spend the EXACT same total local MC moves (M * (burn + prod) * rpb * spr)."""
     N4 = float(cfg["N4"]); T = int(cfg["T"]); V_min = float(cfg["V_min"]); max_sig = float(cfg["max_sig"])
@@ -1322,7 +1344,7 @@ def generate_figure(data: Dict[str, Any], out_png: Path) -> None:
     )
     ax.legend(fontsize=7.2, loc="best"); ax.grid(alpha=0.25)
 
-    # Panel C: Equi-Rejection Acceptance & Phase-A Melting Profile Across All 4 Volumes
+    # Panel C: Equi-Rejection Acceptance Profile Across All 4 Volumes
     ax = axes[0, 2]
     cols_p = ["#2563EB", "#059669", "#D97706", "#7C3AED"]
     for i, v in enumerate(vols):
@@ -1401,12 +1423,261 @@ def generate_figure(data: Dict[str, Any], out_png: Path) -> None:
     plt.close(fig)
 
 
+def emit_r2_scope_and_diagnostic_correction(n_threads: int = 8) -> None:
+    """Preserves locked R1 exp_lp122_results.json + .sha256 + fig149 byte-for-byte untouched, and emits
+    exp_lp122_r2_scope_and_diagnostic_correction.json + .sha256 closing R1 P1.1, P1.2, and P2.1-P2.4."""
+    if not RESULTS_JSON.exists() or not RESULTS_SHA.exists():
+        raise FileNotFoundError("Locked R1 exp_lp122_results.json or .sha256 missing!")
+    raw_bytes = RESULTS_JSON.read_bytes()
+    r1_sha = hashlib.sha256(raw_bytes).hexdigest()
+    expected_sha = RESULTS_SHA.read_text(encoding="utf-8").strip().split()[0]
+    if r1_sha != expected_sha:
+        raise RuntimeError(f"Locked R1 SHA mismatch: {r1_sha} != {expected_sha}")
+    r1 = json.loads(raw_bytes.decode("utf-8"))
+
+    def _git_blob_sha(rev: str, rel: str) -> str:
+        blob = subprocess.check_output(["git", "show", f"{rev}:{rel}"], cwd=str(REPO_ROOT))
+        return hashlib.sha256(blob).hexdigest()
+
+    r1_commit = r1["provenance"]["git_head_sha_start"]
+    r1_drv_sha = _git_blob_sha(r1_commit, r1["provenance"]["script_relpath"])
+    r1_lean_sha = _git_blob_sha(r1_commit, r1["provenance"]["lean_module_relpath"])
+    if r1_drv_sha != r1["provenance"]["script_sha256"]:
+        raise RuntimeError("R1 driver SHA mismatch against locked R1 commit!")
+    if r1_lean_sha != r1["provenance"]["lean_module_sha256"]:
+        raise RuntimeError("R1 Lean module SHA mismatch against locked R1 commit!")
+
+    # Reconstruct exact locked R1 V1_5k production seeds via virgin stream allocator and replay
+    # top-slot (slot M-1, kappa_0 = 3.40) phase diagnostics directly (closing P1.1 with primary data!)
+    v1_rec = r1["part4_volumes"][0]
+    assert v1_rec["id"] == "V1_5k"
+    T = int(v1_rec["T"]); N4 = float(v1_rec["N4"]); M = int(v1_rec["M"])
+    V_arr = np.array(v1_rec["V_schedule"], dtype=np.float64)
+    k0_arr = np.array(v1_rec["kappa0_schedule"], dtype=np.float64)
+    dl_arr = np.full(M, DELTA_CANON, dtype=np.float64)
+    k4_arr = np.array(v1_rec["K4_locked"], dtype=np.float64)
+    eps_arr = np.array(v1_rec["eps_schedule"], dtype=np.float64)
+    pt_v1 = CONF_VOLUME_LADDER[0]
+    burn_blks, prod_blks, rpb, spr = int(pt_v1["burn_blks"]), int(pt_v1["prod_blks"]), int(pt_v1["rpb"]), int(pt_v1["spr"])
+
+    # Fast-forward PhiloxStreamLedger(0x21AF) through exact R1 allocation order up to p4_V1_5k_w / _c
+    replay_ledger = m119.PhiloxStreamLedger(PHILOX_NAMESPACE_CONF)
+    replay_ledger.derive("st1_strict_teleport_db", 0)
+    replay_ledger.derive("st2_joint_5param_swap_db", 0)
+    for i in range(4): replay_ledger.derive("st3_deo_fsm", i)
+    for i in range(12): replay_ledger.derive("cal_bo_vonly_slot", i)
+    replay_ledger.derive("cal_bo_vonly_swap", 0)
+    for i in range(16): replay_ledger.derive("cal_bo_k0pt_slot", i)
+    replay_ledger.derive("cal_bo_k0pt_swap", 0)
+    for arm_name, m_arm in [("SEO_Vonly", 12), ("SEO_k0PT", 16), ("DEO_k0PT", 16)]:
+        for sfx in ("w", "c"):
+            for i in range(m_arm): replay_ledger.derive(f"p2_{arm_name}_{sfx}_slot", i)
+            replay_ledger.derive(f"p2_{arm_name}_{sfx}_swap", 0)
+    for arm in ("living_coupled", "uncoupled_c1", "frozen_null"):
+        for ic in m119.EXTREME_INITS:
+            for r in range(2): replay_ledger.derive(f"p3_liv_{arm}_{ic['init_id']}", r)
+    for i in range(M): replay_ledger.derive("cal_p4_V1_5k_slot", i)
+    replay_ledger.derive("cal_p4_V1_5k_swap", 0)
+
+    top_slot_diag: Dict[str, Any] = {}
+    with tempfile.TemporaryDirectory() as td:
+        lib, c_meta_r2 = compile_exp122_lib(td)
+        k0_c = (ctypes.c_double * M)(*k0_arr)
+        dl_c = (ctypes.c_double * M)(*dl_arr)
+        k4_c = (ctypes.c_double * M)(*k4_arr)
+        ep_c = (ctypes.c_double * M)(*eps_arr)
+        V_c = (ctypes.c_double * M)(*V_arr)
+        st = np.zeros(18, dtype=np.float64); sv3 = np.zeros(T, dtype=np.int32)
+        stp = st.ctypes.data_as(ctypes.POINTER(ctypes.c_double))
+        svp = sv3.ctypes.data_as(ctypes.POINTER(ctypes.c_int))
+
+        for init_lbl, sfx, cold_flag in [("warm", "w", False), ("cold", "c", True)]:
+            seeds = [replay_ledger.derive(f"p4_V1_5k_{sfx}_slot", i) for i in range(M)]
+            sw_s = replay_ledger.derive(f"p4_V1_5k_{sfx}_swap", 0)
+            reps = (ctypes.c_void_p * M)()
+            lib.cdt_vpt_parallel_grow_gen(
+                reps, M, min(M, n_threads), T, k0_c, dl_c, k4_c, ep_c, V_c,
+                (ctypes.c_uint64 * M)(*seeds), (ctypes.c_int * M)(*([1 if cold_flag else 0] * M)),
+                TELE_PERMILLE, 20 * T, 190000,
+            )
+            sw_rng = (ctypes.c_uint64 * 2)(sw_s, (sw_s ^ 0x9E3779B97F4A7C15) | 1)
+            wid = (ctypes.c_int * M)(*range(M))
+            ws = (ctypes.c_int * M)(*[1 if i == 0 else 0 for i in range(M)])
+            wmin = (ctypes.c_int * M)(*range(M)); wmax = (ctypes.c_int * M)(*range(M))
+            satt = (ctypes.c_int64 * (M - 1))(*([0] * (M - 1)))
+            sacc = (ctypes.c_int64 * (M - 1))(*([0] * (M - 1)))
+            par_st = ctypes.c_int(0)
+            for _ in range(burn_blks):
+                lib.cdt_genpt_run_block_122(
+                    reps, k0_c, dl_c, k4_c, ep_c, V_c, M, min(M, n_threads),
+                    rpb, spr, 1, 1, ctypes.byref(par_st), sw_rng, wid, ws, None, None, satt, sacc,
+                )
+            for i in range(M):
+                wid[i] = i; ws[i] = 1 if i == 0 else 0; wmin[i] = i; wmax[i] = i
+            for j in range(M - 1):
+                satt[j] = 0; sacc[j] = 0
+
+            rt_tot = 0
+            s0_r1: List[float] = []
+            top_profs: List[np.ndarray] = []
+            top_r32: List[float] = []; top_omax: List[float] = []; top_n0n4: List[float] = []; top_vmax: List[float] = []
+            top_r1: List[float] = []; top_phases: List[str] = []
+            for _ in range(prod_blks):
+                rt_tot += int(lib.cdt_genpt_run_block_122(
+                    reps, k0_c, dl_c, k4_c, ep_c, V_c, M, min(M, n_threads),
+                    rpb, spr, 1, 1, ctypes.byref(par_st), sw_rng, wid, ws, wmin, wmax, satt, sacc,
+                ))
+                lib.cdt_get_stats(reps[0], stp, svp, None, None)
+                s0_r1.append(float(lib.cdt_get_r1_exact(reps[0])) / max(0.5 * float(st[4]), 1.0))
+
+                lib.cdt_get_stats(reps[M - 1], stp, svp, None, None)
+                top_profs.append(sv3.copy())
+                r32_i = float(st[5]) / max(float(st[4]), 1.0)
+                om_i = float(st[12])
+                n0n4_i = float(st[0]) / max(float(st[6]), 1.0)
+                vm_i = float(st[9])
+                r1_i = float(lib.cdt_get_r1_exact(reps[M - 1])) / max(0.5 * float(st[4]), 1.0)
+                c3_i = m078.fit_cos3_profile(sv3.astype(np.float64), float(st[6]))
+                ph_i = m078.classify_cdt_phase(float(c3_i["R2"]), om_i, r32_i, n0n4_i, vm_i)
+                top_r32.append(r32_i); top_omax.append(om_i); top_n0n4.append(n0n4_i)
+                top_vmax.append(vm_i); top_r1.append(r1_i); top_phases.append(ph_i)
+
+            for i in range(M):
+                lib.cdt_destroy(reps[i])
+
+            al_top = m078.com_align_profiles(np.array(top_profs, dtype=np.int32))
+            c3_top_agg = m078.fit_cos3_profile(np.mean(al_top, axis=0), N4)
+            agg_phase = m078.classify_cdt_phase(
+                float(c3_top_agg["R2"]), float(np.mean(top_omax)), float(np.mean(top_r32)),
+                float(np.mean(top_n0n4)), float(np.mean(top_vmax)),
+            )
+            r1_orig = float(v1_rec[init_lbl]["R1_mean"])
+            rt_orig = int(v1_rec[init_lbl]["RT"])
+            replay_err = abs(float(np.mean(s0_r1)) - r1_orig)
+            assert rt_tot == rt_orig and replay_err < 1e-12, f"V1 {init_lbl} replay mismatch!"
+            top_slot_diag[init_lbl] = {
+                "slot_index": M - 1,
+                "kappa0_top": float(k0_arr[-1]),
+                "replay_slot0_RT_exact_match": bool(rt_tot == rt_orig),
+                "replay_slot0_R1_abs_err": replay_err,
+                "top_slot_R1_mean": float(np.mean(top_r1)),
+                "top_slot_N32_over_N41_mean": float(np.mean(top_r32)),
+                "top_slot_N32_over_N41_min": float(np.min(top_r32)),
+                "top_slot_Omax_mean": float(np.mean(top_omax)),
+                "top_slot_N0_over_N4_mean": float(np.mean(top_n0n4)),
+                "top_slot_cos3_R2_agg": float(c3_top_agg["R2"]),
+                "top_slot_aggregate_phase": agg_phase,
+                "top_slot_phase_A_count": int(sum(1 for p in top_phases if p == "PHASE_A")),
+                "top_slot_n_blocks": len(top_phases),
+                "top_slot_phase_counts": {k: int(top_phases.count(k)) for k in sorted(set(top_phases))},
+            }
+
+    # Recompute explicit SE_WLS vs SE_LOO decomposition for P2.3 clarity
+    def _se_decomp(key_val: str, key_se: str) -> Dict[str, Any]:
+        vols = r1["part4_volumes"]
+        xs = np.array([math.log(p["N4"]) for p in vols], dtype=np.float64)
+        ys = np.array([math.log(max(p[key_val], 1e-12)) for p in vols], dtype=np.float64)
+        ses = np.array([max(p[key_se] / max(p[key_val], 1e-9), 0.015) for p in vols], dtype=np.float64)
+        ws = 1.0 / (ses * ses)
+        S = np.sum(ws); Sx = np.sum(ws * xs); Sy = np.sum(ws * ys)
+        Sxx = np.sum(ws * xs * xs); Sxy = np.sum(ws * xs * ys)
+        det = S * Sxx - Sx * Sx
+        beta = float((S * Sxy - Sx * Sy) / det)
+        se_wls = float(math.sqrt(S / det))
+        loo_b = []
+        for i in range(len(vols)):
+            m = np.ones(len(vols), dtype=bool); m[i] = False
+            Sm, Sxm, Sym = np.sum(ws[m]), np.sum(ws[m] * xs[m]), np.sum(ws[m] * ys[m])
+            Sxxm, Sxym = np.sum(ws[m] * xs[m] * xs[m]), np.sum(ws[m] * xs[m] * ys[m])
+            loo_b.append(float((Sm * Sxym - Sxm * Sym) / (Sm * Sxxm - Sxm * Sxm)))
+        se_loo = float(math.sqrt((len(vols) - 1) / len(vols) * np.sum((np.array(loo_b) - np.mean(loo_b)) ** 2)))
+        return {
+            "beta": beta, "se_wls": se_wls, "se_loo": se_loo,
+            "reported_se_max_wls_loo": max(se_wls, se_loo),
+            "dominant_se_source": "SE_WLS" if se_wls >= se_loo else "SE_LOO",
+            "status": "descriptive_unqualified_0_of_4_4gate",
+        }
+
+    r1_summary_recheck = adjudicate(r1)
+    prov_r2 = _git_provenance_122()
+
+    corr: Dict[str, Any] = {
+        "artifact": "EXP-LP-122_R2_SCOPE_AND_DIAGNOSTIC_CORRECTION",
+        "purpose": (
+            "Preserves locked R1 confirmatory receipt exp_lp122_results.json + .sha256 + fig149 "
+            "byte-for-byte untouched while closing R1 P1.1 (withdrawing Phase-A melting claim via direct "
+            "V1 top-slot phase replay), P1.2 (correcting EXP-LP-120A historical baseline comparison), "
+            "and P2.1-P2.4 (Part 4B docstring, SHA-256/xoroshiro128+ naming, max(SE_WLS, SE_LOO) "
+            "decomposition, and raw-profile replay provenance)."
+        ),
+        "preserved_r1_receipt": {
+            "relpath": str(RESULTS_JSON.relative_to(REPO_ROOT)),
+            "sha256": r1_sha,
+            "sidecar_verified": True,
+            "locked_pre_run_commit": r1_commit,
+            "locked_r1_driver_sha256": r1_drv_sha,
+            "locked_r1_lean_sha256": r1_lean_sha,
+            "locked_r1_c_kernel_sha256": r1["c_kernel"]["c_source_sha256"],
+            "stream_namespace": f"0x{int(r1['philox_namespace']):04X}",
+        },
+        "r2_remediation_provenance": prov_r2,
+        "p1_1_direct_top_slot_v1_replay": {
+            "finding_closed": "P1.1 — kappa_0 = 3.40 top slot does NOT reach Phase A (N32/N41 < 0.20 required by m078.classify_cdt_phase); verified Phase-A melting and droplet-memory erasure claims are withdrawn.",
+            "v1_top_slot_measurements": top_slot_diag,
+            "r2_c_kernel_sha256": c_meta_r2["c_source_sha256"],
+            "c_kernel_unchanged_from_r1": bool(c_meta_r2["c_source_sha256"] == r1["c_kernel"]["c_source_sha256"]),
+        },
+        "p1_2_corrected_exp120a_baseline_comparison": {
+            "finding_closed": "P1.2 — Corrected EXP-LP-120A (commit efa41c33f) historical baseline in Module 122 and EXP-LP-122 docstrings.",
+            "exp120a_part2_living_already_had_strict_teleport": True,
+            "exp120a_part2_teleport_permille": 40,
+            "exp122_part3_teleport_permille": TELE_PERMILLE,
+            "exp120a_part3_min_swap_acc_5k": 0.08212,
+            "exp120a_part3_max_spans_12p5k": {"warm": "14/17", "cold": "12/17"},
+            "sweep_protocol_difference": "EXP-LP-120A used randomized EO/OE double sweeps per round; EXP-LP-122 Part 2 SEO_Vonly/SEO_k0PT use 1 random-parity sweep per round matching DEO_k0PT.",
+            "living_settlement_causal_scope": "EXP-LP-122 Part 3's tighter bare-coupling settlement (kappa0 gap 0.1312 -> 0.0009, half-drift 0.1314 -> 0.0035) accompanies longer relaxation (24M vs 8.16M moves/chain), TELE_PERMILLE=20 (vs 40), and 2-point epoch averaging together; individual causal contributions are not isolated, and spatial-geometry R1 gap remains open (0.1159).",
+        },
+        "p2_remediations": {
+            "P2_1_module122_part4b_docstring": "Removed stray joint-swap DB wording from Part 4B witness docstring to match theorem signature and NodeMeta verbatim (joint-swap DB remains proved in Part 2B and Part 4A).",
+            "P2_2_seed_allocator_note": "Inherited class PhiloxStreamLedger derives unique 64-bit seeds via truncated SHA-256 stream keys feeding xoroshiro128+; 442/442 confirmatory streams verified disjoint.",
+            "P2_3_uv_regression_se_decomposition": {
+                "method_A_raw": _se_decomp("a_lPl_2d", "a_lPl_2d_se"),
+                "method_A_hartlap_debiased": _se_decomp("a_lPl_2d_debiased", "a_lPl_2d_debiased_se"),
+                "method_B": _se_decomp("a_lPl_2d_B", "a_lPl_2d_B_se"),
+            },
+            "P2_4_receipt_granularity_note": "Compact JSON receipt retains aligned mean profiles and summary statistics; full per-block raw profiles and underlying covariance estimators are deterministically reproducible by replay from locked commit 33c098342.",
+        },
+        "preserved_r1_verdicts_unchanged": {
+            "r1_gates": r1["summary"]["gates"],
+            "r2_recheck_gates": r1_summary_recheck["gates"],
+            "r1_overall_pass": r1["summary"]["overall_pass"],
+            "r2_recheck_overall_pass": r1_summary_recheck["overall_pass"],
+            "n_continuum_qualified_122": r1["summary"]["n_continuum_qualified_122"],
+            "total_RT_all_volumes": r1["summary"]["total_RT_all_volumes"],
+        },
+    }
+    payload = json.dumps(corr, indent=2, allow_nan=False)
+    if "/Users/" in payload:
+        raise RuntimeError("Local workstation path leak detected in R2 correction JSON!")
+    CORRECTION_JSON.write_text(payload + "\n", encoding="utf-8")
+    digest = hashlib.sha256(CORRECTION_JSON.read_bytes()).hexdigest()
+    CORRECTION_SHA.write_text(f"{digest}  {CORRECTION_JSON.name}\n", encoding="utf-8")
+    print(f"[EXP-LP-122 R2 CORRECTION] Wrote {CORRECTION_JSON.relative_to(REPO_ROOT)} (sha256={digest[:16]}...)", flush=True)
+    for k, v in top_slot_diag.items():
+        print(f"  V1 top-slot [{k}]: N32/N41={v['top_slot_N32_over_N41_mean']:.6f} (min={v['top_slot_N32_over_N41_min']:.6f}) agg_phase={v['top_slot_aggregate_phase']} PhaseA={v['top_slot_phase_A_count']}/{v['top_slot_n_blocks']} replay_err={v['replay_slot0_R1_abs_err']:.2e}", flush=True)
+
+
 def main() -> None:
-    ap = argparse.ArgumentParser(description="EXP-LP-122: Ballistic DEO, Equi-Rejected kappa0 Melting Bridge, and Settled Living 4D CDT")
+    ap = argparse.ArgumentParser(description="EXP-LP-122: Ballistic DEO, Equi-Rejected kappa0 Bridge, and Settled Living 4D CDT")
     ap.add_argument("--mode", choices=["dev", "conf"], default="conf")
     ap.add_argument("--threads", type=int, default=8)
     ap.add_argument("--no-write-receipt", action="store_true")
+    ap.add_argument("--emit-r2-correction", action="store_true")
     args = ap.parse_args()
+
+    if args.emit_r2_correction:
+        emit_r2_scope_and_diagnostic_correction(max(1, min(args.threads, 8)))
+        return
 
     t0 = time.time()
     prov_start = _git_provenance_122()

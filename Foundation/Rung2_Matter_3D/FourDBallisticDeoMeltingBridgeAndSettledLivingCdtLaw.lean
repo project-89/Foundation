@@ -4,25 +4,35 @@ import Foundation.Rung2_Matter_3D.FourDRelaxedNonWrappingCdtAndAutonomousFluidAc
 
 /-!
 # Module 122 (Rung 2.25 / `Target 3C-2` — Non-Reversible Ballistic DEO Parallel Tempering,
-# Exact Equi-Rejection Optimality, 2D `(V, κ_0)` Phase-A Melting-Bridge Detailed Balance,
+# Exact Equi-Rejection Optimality, Joint `(V, κ_0, Δ, K_4, ε)` Coupling-Bridge Detailed Balance,
 # Settled Living `CliffordCLR` Separation, and Multi-RT Continuum Gating: `EXP-LP-122`)
 
 **Core Paradigm:** "No AI, No Neural Networks — All Physics, Mathematics, and Geometry —
 ALWAYS ON A LIVING LATTICE (`dK/dt ≠ 0`)."
 
-**Scientific Purpose (`Target 3C-2` Closure & Paper 07F M2 Follow-Up):**
-`EXP-LP-120A` proved that centered non-wrapping `V-PT` opens swap acceptance (`18%–35%`) and
-achieves `100%` ladder span across `5k–12.5k`, yet hit three concrete bottlenecks:
-1. Reversible random-parity swaps (`SEO`) obey `O(M^2)` diffusive round-trip scaling (`RT = 1` at
-   `5k`, `RT = 0` at `6.5k/9k/12.5k`);
-2. Fixed `(κ_0, Δ) = (2.20, 0.60)` kept even the smallest `V_min` slot inside the de Sitter
-   droplet phase (`R_1 ≈ 0.10`), preserving droplet memory across trips;
-3. The Living `CliffordCLR` (`dK/dt ≠ 0`) 3-arm run used only local moves without strict
-   inter-slice teleportation `T_strict(28 ⊕ 82)` and an insufficient relaxation budget, leaving
-   a residual two-start `κ_0` gap (`0.1312`) and tail half-drift (`0.1314`).
+**Scientific Purpose (`Target 3C-2` Follow-Up & Paper 07F M2 Coupling Settlement):**
+In the preceding baseline `EXP-LP-120A` (locked at commit `efa41c33f`), centered non-wrapping
+`V-PT` using randomized EO/OE double sweeps achieved `4/4` non-wrapping profiles with minimum
+adjacent acceptance `0.08212` (at `5k`) and maximum walker spans of `14/17` (Warm) and `12/17`
+(Cold) at `12.5k`, yet hit three concrete limitations:
+1. Volume-only randomized EO/OE double-sweep `V-PT` produced `RT = 1/1` at `5k` and `RT = 0/0`
+   at `6.5k`, `9k`, and `12.5k`;
+2. Fixed `(κ_0, Δ) = (2.20, 0.60)` restricted tempering to volume shifts alone without a
+   coupling-tempering (`κ_0`) bridge (note: in `EXP-LP-122`, fixed-`N_4` `κ_0 ∈ [2.20, 3.40]`
+   markedly increases round-trip transport — `0 → 8 → 9` in Part 2 single-sweep comparison and
+   `36` total RTs in Part 4 — yet direct top-slot replay on `5k` measures `N32/N41 ≈ 0.675–0.680`
+   and `0/30` Phase-A frames vs. the `< 0.20` Phase-A threshold, so verified Phase-A melting and
+   droplet-memory erasure are explicitly NOT claimed);
+3. In `EXP-LP-120A` Part 2, the Living `CliffordCLR` (`dK/dt ≠ 0`) 3-arm run already executed with
+   strict inter-slice teleportation `T_strict(28 ⊕ 82)` active (`TELEPORT_PERMILLE = 40` inherited
+   from `EXP-LP-119`), but over `8.16M` moves/chain left a residual two-start `κ_0` gap (`0.1312`)
+   and tail half-drift (`0.1314`). `EXP-LP-122` Part 3's tighter bare-coupling settlement
+   (`gap = 0.0009`, `half-drift = 0.0035`) accompanies longer relaxation (`24M` moves/chain),
+   `TELE_PERMILLE = 20`, and 2-point epoch averaging together (without isolating individual causal
+   factors), while spatial-geometry `R1` hysteresis remains open (`R1_living_wc_gap = 0.1159`).
 
 Module 122 formalizes the exact closed-form Markov, optimization, joint-action swap, interval
-separation, and strengthened continuum-gating laws underpinning `EXP-LP-122`:
+separation, and strengthened continuum-gating laws accompanying `EXP-LP-122`:
 
 Structure of Module 122 (5 registered nodes: 3 `.mathematics` + 2 `.rooted` `eft_interface_bridged`):
 1. **Part 1 (`.mathematics` — Non-Reversible DEO Global Balance, Ballistic Speedup & Equi-Rejection):**
@@ -42,17 +52,18 @@ Structure of Module 122 (5 registered nodes: 3 `.mathematics` + 2 `.rooted` `eft
    *(Hard boundary: exact finite-state Markov and Syed-et-al. idealized asymptotic round-trip laws;
    empirical 4D CDT round-trip rates, bake-off gains, and acceptance profiles are audited in
    `EXP-LP-122`.)*
-2. **Part 2 (`.mathematics` — Exact Joint `(V, κ_0, Δ, K_4, ε)` Phase-A Melting-Bridge Swap Law):**
+2. **Part 2 (`.mathematics` — Exact Joint `(V, κ_0, Δ, K_4, ε)` Coupling-Bridge Swap Law):**
    - **(2A)** Exact bilinear decomposition, involution antisymmetry (`A ↔ B`), and pure-`κ_0`
      specialization `ΔS = (κ_{0,a} - κ_{0,b})(N_{0,A} - N_{0,B})` of the full 5-parameter 4D CDT
      swap action difference `jointSwapDeltaS122`;
    - **(2B)** Exact pairwise Metropolis detailed balance under arbitrary joint `(κ_0, K_4, Δ, ε, V)`
      slot parameters;
-   - **(2C)** Exact small-volume melting-bridge barrier reduction: under linear-in-volume vertex
+   - **(2C)** Exact small-volume coupling-bridge barrier reduction: under linear-in-volume vertex
      variance `Var(N_0) = σ_0^2 V`, crossing `Δκ_0 ≠ 0` at `0 < V_min < V_0` reduces the expected
      quadratic swap barrier strictly by factor `V_min / V_0 < 1` and strictly increases `exp(-B)`.
    *(Hard boundary: exact bare-action algebraic, Metropolis DB, and Gaussian variance-scaling laws;
-   realized non-Gaussian 4D CDT `N_0` fluctuations and Phase-A melting are audited in `EXP-LP-122`.)*
+   realized non-Gaussian 4D CDT `N_0` fluctuations and empirical top-slot phase diagnostics —
+   which did NOT reach Phase A at `κ_0 = 3.40` — are audited in `EXP-LP-122` and its R2 correction.)*
 3. **Part 3 (`.mathematics` — Settled Living `CliffordCLR` Separation & 4-Gate Continuum Qualification):**
    - **(3A)** Conditional Living `CliffordCLR` Bessel root ordering (`K_liv < K_1` above `c · r > 4`)
      combined with settled two-start interval separation: when `|K_A - K_B| ≤ δ < m` and both starts
@@ -407,7 +418,7 @@ theorem nonreversible_deo_global_balance_ballistic_speedup_and_equirejection_law
 end Part1NonReversibleDeoAndEquiRejection
 
 /-! ##########################################################################################
-    PART 2: JOINT `(V, κ_0, Δ, K_4, ε)` PHASE-A MELTING-BRIDGE SWAP LAW & SMALL-VOLUME SCALING
+    PART 2: JOINT `(V, κ_0, Δ, K_4, ε)` COUPLING-BRIDGE SWAP LAW & SMALL-VOLUME SCALING
     ########################################################################################## -/
 
 section Part2JointMeltingBridgeSwapAndBarrierScaling
@@ -439,8 +450,8 @@ Proves directly:
 - **(2B) Exact Full-Action Pairwise Metropolis Detailed Balance:** For arbitrary slot tuples
   `(κ_0, K_4, Δ, ε, V)` and configurations `(A, B)`,
   `exp(-(S_aa + S_bb)) * metroAccept122 ΔS = exp(-(S_ab + S_ba)) * metroAccept122 (-ΔS)`;
-- **(2C) Small-Volume Phase-A Melting-Bridge Barrier Scaling:** Under linear-in-volume vertex
-  variance `σ_0^2 V` (`σ_0^2 > 0`, `dκ ≠ 0`), placing the `κ_0` melting bridge at `0 < V_min < V_0`
+- **(2C) Small-Volume Coupling-Bridge Barrier Scaling:** Under linear-in-volume vertex
+  variance `σ_0^2 V` (`σ_0^2 > 0`, `dκ ≠ 0`), placing a `κ_0` bridge at `0 < V_min < V_0`
   strictly reduces the swap barrier by factor `V_min / V_0 < 1` and strictly raises `exp(-B)`. -/
 theorem joint_melting_bridge_swap_db_and_small_volume_barrier_law :
     ((∀ κ0_a K4_a Δ_a ε_a V_a κ0_b K4_b Δ_b ε_b V_b N0_A N41_A N32_A N0_B N41_B N32_B : ℝ,
@@ -616,7 +627,7 @@ Module 120 Part 4A and conjoins **exactly** the following 11 projected conjuncts
    ballistic speedup (`τ_SEO < τ_DEO` for `N ≥ 2`), and exact Cauchy–Schwarz equi-rejection upper
    bound (`τ_DEO ≤ τ_DEO*`);
 3. Part 2B/2C projected exact full-action 5-parameter joint swap Metropolis detailed balance and
-   strict small-volume melting-bridge barrier reduction (`V_min / V_0 < 1` and `exp(-B(V_0)) < exp(-B(V_min))`);
+   strict small-volume coupling-bridge barrier reduction (`V_min / V_0 < 1` and `exp(-B(V_0)) < exp(-B(V_min))`);
 4. Part 3A/3B projected conditional Living `CliffordCLR` ordering (`K_liv < K_1`), settled two-start
    interval disjointness (`max K_A K_B < K_1`, `K_A + δ < K_1`, `K_B + δ < K_1`), and strict
    disqualification of single-RT (`rt_min = 1`) or excess-drift continuum volume points.
@@ -681,12 +692,13 @@ theorem four_d_ballistic_deo_melting_bridge_and_settled_living_cdt_bridge
     exact h3.2.2.2.1 T_blob T 1 gap tol half_drift drift_tol (by omega)
 
 /-- **Part 4B Non-Vacuous Witness (`root := .rooted`, `eft_interface_bridged`):**
-Constructive non-vacuous existence witness on `canonicalSubstrate_exists` projecting `r_4D = 5`,
-`r_5D = 7`, vacuum `CliffordCLR` equilibrium, `K_4D > 0`, `F_Bessel K_4D > 0`, `γ_PPN = 1`,
-`DEO` global balance preservation, Syed et al. ballistic speedup (`τ_SEO < τ_DEO`), equi-rejection
-optimality (`τ_DEO ≤ τ_DEO*`), exact joint swap Metropolis detailed balance, small-volume
-melting-bridge barrier reduction, conditional Living `K_liv < K_1` separation, and single-RT
-continuum disqualification. -/
+Constructive non-vacuous existence witness on `canonicalSubstrate_exists` projecting **exactly**
+the following 12 conjuncts: `r_4D = 5`, `r_5D = 7`, vacuum `CliffordCLR` equilibrium, `K_4D > 0`,
+`F_Bessel K_4D > 0`, `γ_PPN = 1`, `DEO` global balance preservation, Syed et al. ballistic speedup
+(`τ_SEO < τ_DEO`), equi-rejection optimality (`τ_DEO ≤ τ_DEO*`), small-volume coupling-bridge
+barrier reduction (`V_min / V_0`), conditional Living `K_liv < K_1` separation, and single-RT
+continuum disqualification. (Exact 5-parameter joint swap Metropolis detailed balance is proved in
+Part 2B and projected in Part 4A, and is intentionally omitted from this witness projection.) -/
 theorem four_d_ballistic_deo_melting_bridge_and_settled_living_cdt_witness :
     ∃ S : SubstrateSpec,
       S.r_4D = 5 ∧ S.r_5D = 7 ∧
@@ -741,7 +753,7 @@ def node_joint_melting_bridge_swap_db_and_small_volume_barrier_law : NodeMeta :=
       "IMPORTED: Foundation.Rung2.FourDNonLocalTeleportAndVolumeTemperingRelaxationLaw.cdtTotalN4Action (Module 119 Part 1)",
       "IMPORTED: Mathlib.{Real.exp_add, Real.exp_lt_exp, Real.one_le_exp, Real.exp_le_one_iff, field_simp}",
       "MODEL: full 5-parameter 4D CDT swap action difference jointSwapDeltaS122 across arbitrary (kappa0, K4, Delta, eps, V) slots, pairwise Metropolis acceptance min(1, exp(-dS)), and Gaussian linear-in-volume vertex variance barrier (1/2) dkappa^2 sigma0^2 V",
-      "SCOPE: proves directly (2A) exact bilinear decomposition of jointSwapDeltaS122, exact involution antisymmetry under A <-> B, and pure-kappa0 specialization (kappa0_a - kappa0_b)(N0_A - N0_B); (2B) exact pairwise Metropolis detailed balance exp(-(S_aa + S_bb)) * min(1, exp(-dS)) = exp(-(S_ab + S_ba)) * min(1, exp(dS)); and (2C) exact small-volume melting-bridge barrier reduction factor V_min / V_0 < 1 and strict exp(-B) gain when crossing Delta kappa0 at 0 < V_min < V_0. HARD BOUNDARY: bare-action algebra, Metropolis DB, and Gaussian variance-scaling law; non-Gaussian 4D CDT vertex fluctuations and empirical Phase-A melting are audited in EXP-LP-122"
+      "SCOPE: proves directly (2A) exact bilinear decomposition of jointSwapDeltaS122, exact involution antisymmetry under A <-> B, and pure-kappa0 specialization (kappa0_a - kappa0_b)(N0_A - N0_B); (2B) exact pairwise Metropolis detailed balance exp(-(S_aa + S_bb)) * min(1, exp(-dS)) = exp(-(S_ab + S_ba)) * min(1, exp(dS)); and (2C) exact small-volume coupling-bridge barrier reduction factor V_min / V_0 < 1 and strict exp(-B) gain when crossing Delta kappa0 at 0 < V_min < V_0. HARD BOUNDARY: bare-action algebra, Metropolis DB, and Gaussian variance-scaling law; non-Gaussian 4D CDT vertex fluctuations and empirical top-slot phase diagnostics (which stayed in CROSSOVER/PHASE_C_DS with 0/30 Phase-A frames at kappa0 = 3.40 on V1 replay) are audited in EXP-LP-122 and its R2 correction"
     ],
     title := "PART 2 (MOD 122) — JOINT (V, κ_0, Δ, K_4, ε) MELTING-BRIDGE SWAP DB & SMALL-VOLUME BARRIER SCALING",
     paper := "Foundation/Rung2_Matter_3D/FourDBallisticDeoMeltingBridgeAndSettledLivingCdtLaw.lean (Module 122, Part 2)" }
