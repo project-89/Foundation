@@ -365,8 +365,8 @@ theorem convex_umbrella_barrier_erasure_flat_cancellation_and_nine_param_swap_db
       ∀ q h : ℝ, 0 < h →
         0 < discreteSecondDiff (fun x => F x + convexUmbrellaPotential α c lam x) q h) ∧
     (∀ P0 : ℝ, 0 < P0 → P0 * Real.exp (-Real.log P0) = 1) ∧
-    (∀ k0 K4 dl eps V N0 N41 N32 qt Bval : ℝ,
-      umbMucaCdtAction k0 K4 dl eps V 0 0 0 0 N0 N41 N32 qt Bval =
+    (∀ k0 K4 dl eps V c N0 N41 N32 qt Bval : ℝ,
+      umbMucaCdtAction k0 K4 dl eps V 0 c 0 0 N0 N41 N32 qt Bval =
         cdtTotalN4Action k0 K4 dl eps V N0 N41 N32) ∧
     (∀ k0a K4a dla epsa Va αa ca lama γa
        k0b K4b dlb epsb Vb αb cb lamb γb
@@ -404,7 +404,7 @@ theorem convex_umbrella_barrier_erasure_flat_cancellation_and_nine_param_swap_db
     nlinarith
   · intro P0 hP0
     rw [Real.exp_neg, Real.exp_log hP0, mul_inv_cancel₀ hP0.ne']
-  · intro k0 K4 dl eps V N0 N41 N32 qt Bval
+  · intro k0 K4 dl eps V c N0 N41 N32 qt Bval
     unfold umbMucaCdtAction convexUmbrellaPotential
     ring
   · intro k0a K4a dla epsa Va αa ca lama γa
@@ -535,10 +535,12 @@ projected conjuncts**: vacuum `CliffordCLR` equilibrium, `K_4D > 0`, `F_Bessel K
 downhill variance reduction, exact bi-scale invariance of `jointScaleInvariantQ`, exact
 `q̃_V ≤ 3/17 ↔ PR_t ≥ 17/20` threshold equivalence + joint spatial/sandwich uniformity rigidity,
 strictly convex quadratic-linear umbrella harmonic barrier erasure (`B / 2 < α ⇒ Δ²_h(F + U) > 0`),
-exact zero-bias slot-0 reduction (`α = λ = γ_B = 0`) + flat-histogram cancellation `P_0 exp(-log P_0) = 1`,
-exact 9-parameter `umbMucaCdtAction` swap Metropolis detailed balance, and strengthened
-`continuumPointQualified124` unflattened-sandwich disqualification + `livingJointClosure124`
-bare/spatial/flattening closure. -/
+exact zero-bias slot-0 reduction for arbitrary center `c` (`α = λ = γ_B = 0`) + flat-histogram
+cancellation `P_0 exp(-log P_0) = 1`, exact 9-parameter `umbMucaCdtAction` swap Metropolis detailed
+balance, and `continuumPointQualified124` disqualification via `top_pr_b < pr_b_min` +
+`livingJointClosure124` bare-separation, spatial-midpoint, `rt_min ≥ 2`, and `PR_t`/`PR_b` floor
+bounds. (Full `top_b1_max < top_b1` disqualification and `top_r1`/`top_b1` ceiling bounds are proved
+in Part 3.) -/
 theorem four_d_sandwich_teleport_scale_invariant_parseval_and_convex_umbrella_bridge
     (S : SubstrateSpec) (hr4 : S.r_4D = 5) :
     alignedCliffordCLR_U1 S.η 6 (5 / 6) S.K_4D = 0 ∧
@@ -563,8 +565,8 @@ theorem four_d_sandwich_teleport_scale_invariant_parseval_and_convex_umbrella_br
       B / 2 < α →
       ∀ q h : ℝ, 0 < h →
         0 < discreteSecondDiff (fun x => F x + convexUmbrellaPotential α c lam x) q h) ∧
-    ((∀ k0 K4 dl eps V N0 N41 N32 qt Bval : ℝ,
-        umbMucaCdtAction k0 K4 dl eps V 0 0 0 0 N0 N41 N32 qt Bval =
+    ((∀ k0 K4 dl eps V c N0 N41 N32 qt Bval : ℝ,
+        umbMucaCdtAction k0 K4 dl eps V 0 c 0 0 N0 N41 N32 qt Bval =
           cdtTotalN4Action k0 K4 dl eps V N0 N41 N32) ∧
       (∀ P0 : ℝ, 0 < P0 → P0 * Real.exp (-Real.log P0) = 1)) ∧
     (∀ k0a K4a dla epsa Va αa ca lama γa
@@ -631,10 +633,11 @@ the following 12 conjuncts: `r_4D = 5`, `r_5D = 7`, vacuum `CliffordCLR` equilib
 `F_Bessel K_4D > 0`, `γ_PPN = 1`, exact `T_strict(24 ⊕ 42)` slab-sandwich teleport downhill
 variance reduction, exact bi-scale invariance of `jointScaleInvariantQ`, exact
 `q̃_V ≤ 3/17 ↔ PR_t ≥ 17/20` threshold equivalence, strictly convex quadratic-linear umbrella
-harmonic barrier erasure (`B / 2 < α ⇒ Δ²_h(F + U) > 0`), exact zero-bias slot-0 reduction
-(`α = λ = γ_B = 0`), and strengthened `continuumPointQualified124` unflattened-sandwich
-disqualification. (Full 9-parameter swap DB, flat-histogram cancellation, and `livingJointClosure124`
-are proved in Parts 2–3 and projected in Part 4A.) -/
+harmonic barrier erasure (`B / 2 < α ⇒ Δ²_h(F + U) > 0`), exact zero-bias slot-0 reduction for
+arbitrary center `c` (`α = λ = γ_B = 0`), and `continuumPointQualified124` disqualification via
+`top_pr_b < pr_b_min`. (Full `top_b1_max < top_b1` disqualification, 9-parameter swap DB,
+flat-histogram cancellation, and `livingJointClosure124` are proved in Parts 2–3 and projected
+in Part 4A.) -/
 theorem four_d_sandwich_teleport_scale_invariant_parseval_and_convex_umbrella_witness :
     ∃ S : SubstrateSpec,
       S.r_4D = 5 ∧ S.r_5D = 7 ∧
@@ -655,8 +658,8 @@ theorem four_d_sandwich_teleport_scale_invariant_parseval_and_convex_umbrella_wi
         B / 2 < α →
         ∀ q h : ℝ, 0 < h →
           0 < discreteSecondDiff (fun x => F x + convexUmbrellaPotential α c lam x) q h) ∧
-      (∀ k0 K4 dl eps V N0 N41 N32 qt Bval : ℝ,
-        umbMucaCdtAction k0 K4 dl eps V 0 0 0 0 N0 N41 N32 qt Bval =
+      (∀ k0 K4 dl eps V c N0 N41 N32 qt Bval : ℝ,
+        umbMucaCdtAction k0 K4 dl eps V 0 c 0 0 N0 N41 N32 qt Bval =
           cdtTotalN4Action k0 K4 dl eps V N0 N41 N32) ∧
       (∀ T_blob T : ℝ, ∀ rt_min : ℕ,
         ∀ gap tol half_drift drift_tol
@@ -722,7 +725,7 @@ def node_four_d_sandwich_teleport_scale_invariant_parseval_and_convex_umbrella_b
     rung := 2, kind := .proven, root := .rooted,
     imports := [
       "ROOTED: Foundation.Rung2.FourDParsevalVarianceFlatteningDeoAndLivingGeometryClosureLaw.four_d_parseval_variance_flattening_deo_and_living_geometry_closure_bridge (Module 123 Part 4A)",
-      "SCOPE (eft_interface_bridged): constructive bridge instantiating SubstrateSpec (r_4D = 5) onto 12 explicitly projected conjuncts (vacuum CliffordCLR, K_4D > 0, F_Bessel > 0, gamma_PPN = 1, stabilized cohesive equilibrium, T_strict(24+42) slab-sandwich teleport downhill variance reduction, bi-scale invariance of jointScaleInvariantQ, q_tilde_V <= 3/17 iff PR_t >= 17/20 + joint spatial/sandwich uniformity rigidity, convex umbrella harmonic barrier erasure B/2 < alpha => Delta^2_h(F+U) > 0, zero-bias slot-0 reduction + flat-histogram cancellation, exact 9-parameter umbMucaCdtAction swap Metropolis DB, and continuumPointQualified124 unflattened-sandwich disqualification + livingJointClosure124 bare/spatial/flattening closure). Empirical 4D CDT bake-off, Living joint closure, and 4-volume UV scaling remain audited in EXP-LP-124"
+      "SCOPE (eft_interface_bridged): constructive bridge instantiating SubstrateSpec (r_4D = 5) onto 12 explicitly projected conjuncts (vacuum CliffordCLR, K_4D > 0, F_Bessel > 0, gamma_PPN = 1, stabilized cohesive equilibrium, T_strict(24+42) slab-sandwich teleport downhill variance reduction, bi-scale invariance of jointScaleInvariantQ, q_tilde_V <= 3/17 iff PR_t >= 17/20 + joint spatial/sandwich uniformity rigidity, convex umbrella harmonic barrier erasure B/2 < alpha => Delta^2_h(F+U) > 0, zero-bias slot-0 reduction for arbitrary c + flat-histogram cancellation, exact 9-parameter umbMucaCdtAction swap Metropolis DB, and continuumPointQualified124 top_pr_b < pr_b_min disqualification + livingJointClosure124 bare/spatial/rt_min/PR_t/PR_b floor bounds). Empirical 4D CDT bake-off, Living joint closure, and 4-volume UV scaling remain audited in EXP-LP-124"
     ],
     title := "PART 4A (MOD 124) — ROOTED SANDWICH TELEPORT, SCALE-INVARIANT q̃_joint & CONVEX UMBRELLA 4D CDT BRIDGE",
     paper := "Foundation/Rung2_Matter_3D/FourDSandwichTeleportScaleInvariantParsevalAndConvexUmbrellaLaw.lean (Module 124, Part 4A)" }
@@ -733,7 +736,7 @@ def node_four_d_sandwich_teleport_scale_invariant_parseval_and_convex_umbrella_w
     imports := [
       "ROOTED: Foundation.Rung2.UnifiedPhysicsInterface.canonicalSubstrate_exists",
       "ROOTED: four_d_sandwich_teleport_scale_invariant_parseval_and_convex_umbrella_bridge (Module 124 Part 4A)",
-      "SCOPE (eft_interface_bridged): non-vacuous constructive existence witness projecting r_4D = 5, r_5D = 7, vacuum CliffordCLR equilibrium, K_4D > 0, F_Bessel K_4D > 0, gamma_PPN = 1, T_strict(24+42) slab-sandwich teleport downhill variance reduction, bi-scale invariance of jointScaleInvariantQ, q_tilde_V <= 3/17 iff PR_t >= 17/20 threshold equivalence, convex umbrella harmonic barrier erasure B/2 < alpha => Delta^2_h(F+U) > 0, zero-bias slot-0 reduction, and continuumPointQualified124 unflattened-sandwich disqualification"
+      "SCOPE (eft_interface_bridged): non-vacuous constructive existence witness projecting r_4D = 5, r_5D = 7, vacuum CliffordCLR equilibrium, K_4D > 0, F_Bessel K_4D > 0, gamma_PPN = 1, T_strict(24+42) slab-sandwich teleport downhill variance reduction, bi-scale invariance of jointScaleInvariantQ, q_tilde_V <= 3/17 iff PR_t >= 17/20 threshold equivalence, convex umbrella harmonic barrier erasure B/2 < alpha => Delta^2_h(F+U) > 0, zero-bias slot-0 reduction for arbitrary c, and continuumPointQualified124 top_pr_b < pr_b_min disqualification"
     ],
     title := "PART 4B (MOD 124) — NON-VACUOUS SANDWICH TELEPORT, SCALE-INVARIANT q̃_joint & CONVEX UMBRELLA 4D CDT WITNESS",
     paper := "Foundation/Rung2_Matter_3D/FourDSandwichTeleportScaleInvariantParsevalAndConvexUmbrellaLaw.lean (Module 124, Part 4B)" }

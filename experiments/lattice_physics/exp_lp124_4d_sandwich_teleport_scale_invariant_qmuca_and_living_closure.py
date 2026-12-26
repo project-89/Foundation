@@ -29,9 +29,10 @@ Scientific Structure (Virgin Confirmatory Namespace 0x21B4; Disjoint Dev Namespa
              ST3: Independent raw-profile (`slice_v3[]` + `slab_b[]`) recomputation 9-parameter
                   `(k0, dl, K4, eps, V, alpha, center, lin_lam, gamma_B)` swap DB;
              ST4: Live unified 9-parameter DEO alternating-parity, half-trip rejection & `0.50` FSM check;
-             ST5: Direct microscopic amnesia probe on `5k (T=36)` (pure Warm vs pure Cold held at
-                  `lam=240`, `T_strict(28+82)` + `T_strict(24+42)`, verifying joint `V_3, B_t, N_0, O_max`
-                  top-endpoint erasure).
+             ST5: Top-endpoint spatial+sandwich profile flattening check on `5k (T=36)` (pure Warm vs
+                  pure Cold held at `lam=240`, `T_strict(28+82)` + `T_strict(24+42)`, gating `PR_t, PR_b >= 0.85`
+                  and `R_1, b_1 <= 0.12` while logging descriptive `N_0/N_4` and `O_max` telemetry);
+             ST6: Multi-thread worker-assignment & exact executed-move parity check across `n_threads in {1, 4, 7, 8}`.
   - Part 2:  Directive #0 Equal-Compute 3-Way Bake-Off on `5k (T=36)` at 100% IDENTICAL locked
              burn-in + production move budgets (`equal_compute_scope = locked_burn_plus_production_only`,
              with exact dynamically computed pre-production calibration budgets disclosed separately):
@@ -84,6 +85,8 @@ FIGURES_DIR = SCRIPT_PATH.parent / "figures"
 RESULTS_JSON = RESULTS_DIR / "exp_lp124_results.json"
 RESULTS_SHA = RESULTS_DIR / "exp_lp124_results.json.sha256"
 FIGURE_PNG = FIGURES_DIR / "fig151_exp_lp124_4d_sandwich_teleport_qmuca_and_living_closure.png"
+R2_RESULTS_JSON = RESULTS_DIR / "exp_lp124_r2_remediation_results.json"
+R2_RESULTS_SHA = RESULTS_DIR / "exp_lp124_r2_remediation_results.json.sha256"
 LEAN_MODULE_PATH = (
     REPO_ROOT / "Foundation/Rung2_Matter_3D/FourDSandwichTeleportScaleInvariantParsevalAndConvexUmbrellaLaw.lean"
 )
@@ -204,7 +207,7 @@ def build_exp124_c_source() -> str:
         "    int slab_b[CDT_MAX_T];\n"
         "    int64_t sum_slab_b_sq;\n"
         "    int enable_tele_b;\n"
-        "    int64_t tele_b_att, tele_b_acc;\n"
+        "    int64_t tele_b_att, tele_b_acc, total_steps_124;\n"
         "    double qt_alpha, qt_center, qt_lin_lam, qt_gamma, qt_w_b, qt_scale;\n"
         "    int qt_nbins;\n"
         "    double qt_B[257];"
@@ -217,7 +220,7 @@ def build_exp124_c_source() -> str:
         "    m->mu_qvar = 0.0;\n"
         "    memset(m->slab_b, 0, sizeof(m->slab_b));\n"
         "    m->sum_slab_b_sq = 0;\n"
-        "    m->enable_tele_b = 0; m->tele_b_att = 0; m->tele_b_acc = 0;\n"
+        "    m->enable_tele_b = 0; m->tele_b_att = 0; m->tele_b_acc = 0; m->total_steps_124 = 0;\n"
         "    m->qt_alpha = 0.0; m->qt_center = 0.0; m->qt_lin_lam = 0.0;\n"
         "    m->qt_gamma = 0.0; m->qt_w_b = 0.5; m->qt_scale = 3.2; m->qt_nbins = 0;\n"
         "    memset(m->qt_B, 0, sizeof(m->qt_B));"
@@ -409,6 +412,7 @@ static inline double cdt_delta_b_aux_pair(const CdtManifold *m, int tb_add, doub
         }"""
     new_step = """static int cdt_move_teleport_24_42(CdtManifold *m, double *out_db_err, int audit_mode);
 void cdt_step_n(CdtManifold *m, int n_steps) {
+    if (n_steps > 0) m->total_steps_124 += (int64_t)n_steps;
     for (int k = 0; k < n_steps; k++) {
         if (m->enable_teleport > 0 || m->enable_tele_b > 0) {
             int p_draw = (int)(xoro_next(m->rng_state) % 1000ULL);
@@ -536,6 +540,8 @@ void cdt_audit_tele_b_db(CdtManifold *m, int n_steps, double *out_max_db, int *o
 
 void cdt_set_tele_b(CdtManifold *m, int pm) { m->enable_tele_b = pm; }
 void cdt_get_tele_b_stats(const CdtManifold *m, int64_t *att, int64_t *acc) { *att = m->tele_b_att; *acc = m->tele_b_acc; }
+int64_t cdt_get_total_steps_124(const CdtManifold *m) { return m->total_steps_124; }
+void cdt_reset_total_steps_124(CdtManifold *m) { m->total_steps_124 = 0; }
 void cdt_get_slab_b(const CdtManifold *m, int *out_b) {
     for (int t = 0; t < m->T_slices; t++) out_b[t] = m->slab_b[t];
 }
@@ -630,6 +636,12 @@ int cdt_unified_qt_deo_run_block_124(
         reps[i]->lam_r1 = 0.0; reps[i]->muca_gamma = 0.0; reps[i]->mu_qvar = 0.0;
         cdt_set_qt_unified_124(reps[i], alp_arr[i], cen_arr[i], lam_arr[i], gam_arr[i], wb, scale, nbins, B_shared);
     }
+    int safe_tid[256];
+    int n_clamped = (M > 256) ? 256 : M;
+    for (int i = 0; i < n_clamped; i++) {
+        int t_raw = slot_tid[i];
+        safe_tid[i] = ((t_raw % n_threads) + n_threads) % n_threads;
+    }
     int any_steps = 0;
     for (int i = 0; i < M; i++) if (slot_steps[i] > 0) { any_steps = 1; break; }
     FurnacePool123 pool;
@@ -640,7 +652,7 @@ int cdt_unified_qt_deo_run_block_124(
         pthread_cond_init(&pool.cv_go, NULL);
         pthread_cond_init(&pool.cv_done, NULL);
         pool.n_threads = n_threads; pool.epoch = 0; pool.done_cnt = 0; pool.stop = 0;
-        pool.reps = reps; pool.M = M; pool.slot_steps = slot_steps; pool.slot_tid = slot_tid;
+        pool.reps = reps; pool.M = M; pool.slot_steps = slot_steps; pool.slot_tid = safe_tid;
         for (int t = 0; t < n_threads; t++) {
             wargs[t].pool = &pool; wargs[t].tid = t;
             pthread_create(&th[t], NULL, furnace_pool_worker_123, &wargs[t]);
@@ -754,6 +766,8 @@ def compile_exp124_lib(td: str) -> Tuple[ctypes.CDLL, Dict[str, Any]]:
     lib.cdt_set_teleport.argtypes = [ctypes.c_void_p, ctypes.c_int]
     lib.cdt_set_tele_b.argtypes = [ctypes.c_void_p, ctypes.c_int]
     lib.cdt_get_tele_b_stats.argtypes = [ctypes.c_void_p, ctypes.POINTER(ctypes.c_int64), ctypes.POINTER(ctypes.c_int64)]
+    lib.cdt_get_total_steps_124.argtypes = [ctypes.c_void_p]; lib.cdt_get_total_steps_124.restype = ctypes.c_int64
+    lib.cdt_reset_total_steps_124.argtypes = [ctypes.c_void_p]
     lib.cdt_get_slab_b.argtypes = [ctypes.c_void_p, ctypes.POINTER(ctypes.c_int)]
     lib.cdt_get_qtilde.argtypes = [ctypes.c_void_p]; lib.cdt_get_qtilde.restype = ctypes.c_double
     lib.cdt_set_qt_unified_124.argtypes = [
@@ -879,7 +893,12 @@ def run_g0_mpmath_gate() -> Dict[str, Any]:
         N4 = N41 + N32
         return -(k0 + 6 * dl) * N0 + K4 * N4 + dl * N41 + eps * (N4 - Vt) ** 2 + U_umb(alp, cen, lam, qt) + gam * Bv
 
-    a_p = (mp.mpf("2.2"), mp.mpf("0.916"), mp.mpf("0.6"), mp.mpf("2.8e-5"), mp.mpf("5000"), mp.mpf("0"), mp.mpf("0"), mp.mpf("0"), mp.mpf("0"))
+    # Zero-bias slot-0 reduction for arbitrary center c != 0 (Module 124 Part 2C)
+    zb_bare = -(mp.mpf("2.2") + 6 * mp.mpf("0.6")) * mp.mpf("1120") + mp.mpf("0.916") * mp.mpf("5020") + mp.mpf("0.6") * mp.mpf("2950") + mp.mpf("2.8e-5") * mp.mpf("20") ** 2
+    zb_act9 = act9(mp.mpf("2.2"), mp.mpf("0.916"), mp.mpf("0.6"), mp.mpf("2.8e-5"), mp.mpf("5000"), mp.mpf("0"), mp.mpf("1.2345"), mp.mpf("0"), mp.mpf("0"), mp.mpf("1120"), mp.mpf("2950"), mp.mpf("2070"), mp.mpf("1.34"), mp.mpf("11.2"))
+    errs["p2c_zero_bias_arb_center"] = float(abs(zb_act9 - zb_bare))
+
+    a_p = (mp.mpf("2.2"), mp.mpf("0.916"), mp.mpf("0.6"), mp.mpf("2.8e-5"), mp.mpf("5000"), mp.mpf("0"), mp.mpf("0.77"), mp.mpf("0"), mp.mpf("0"))
     b_p = (mp.mpf("2.2"), mp.mpf("0.914"), mp.mpf("0.6"), mp.mpf("2.8e-5"), mp.mpf("5000"), mp.mpf("14"), mp.mpf("0.35"), mp.mpf("95"), mp.mpf("0.75"))
     sA = (mp.mpf("1120"), mp.mpf("2950"), mp.mpf("2070"), mp.mpf("1.34"), mp.mpf("11.2"))
     sB = (mp.mpf("1145"), mp.mpf("2910"), mp.mpf("2085"), mp.mpf("0.12"), mp.mpf("2.7"))
@@ -897,11 +916,22 @@ def run_g0_mpmath_gate() -> Dict[str, Any]:
         return (tb < T and rt >= 2 and gap <= CLOSURE_TOL_R1 and drift <= DRIFT_TOL_R1
                 and prt_top >= TOP_PR_T_MIN and r1_top <= TOP_R1_MAX
                 and prb_top >= TOP_PR_B_MIN and b1_top <= TOP_B1_MAX)
+
+    def liv124(KA, KB, K1, delta, margin, r1A, r1B, drift, rt, prt_top, r1_top, prb_top, b1_top):
+        bare_sep = (max(KA, KB) + delta < K1 and 0.5 * (KA + KB) + margin <= K1)
+        spat_ok = (abs(r1A - r1B) <= CLOSURE_TOL_R1 and drift <= DRIFT_TOL_R1)
+        flat_ok = (rt >= 2 and prt_top >= TOP_PR_T_MIN and r1_top <= TOP_R1_MAX and prb_top >= TOP_PR_B_MIN and b1_top <= TOP_B1_MAX)
+        return bare_sep and spat_ok and flat_ok
+
     q124_pass_w = q124(9, 36, 5, 0.03, 0.04, 0.89, 0.07, 0.89, 0.07)
     q124_fail_prb_w = not q124(9, 36, 5, 0.03, 0.04, 0.89, 0.07, 0.84, 0.07)
     q124_fail_b1_w = not q124(9, 36, 5, 0.03, 0.04, 0.89, 0.07, 0.89, 0.14)
     q124_fail_rt_w = not q124(9, 36, 1, 0.03, 0.04, 0.89, 0.07, 0.89, 0.07)
-    part3_ok = bool(q124_pass_w and q124_fail_prb_w and q124_fail_b1_w and q124_fail_rt_w)
+    liv124_pass_w = liv124(1.34, 1.35, 1.47, 0.01, 0.08, 0.21, 0.23, 0.02, 10, 0.88, 0.08, 0.89, 0.08)
+    liv124_fail_flat_w = not liv124(1.34, 1.35, 1.47, 0.01, 0.08, 0.21, 0.23, 0.02, 10, 0.58, 0.33, 0.57, 0.35)
+    liv124_fail_sep_w = not liv124(1.48, 1.35, 1.47, 0.01, 0.08, 0.21, 0.23, 0.02, 10, 0.88, 0.08, 0.89, 0.08)
+    part3_ok = bool(q124_pass_w and q124_fail_prb_w and q124_fail_b1_w and q124_fail_rt_w
+                    and liv124_pass_w and liv124_fail_flat_w and liv124_fail_sep_w)
 
     max_err = max(errs.values())
     passed = bool(max_err < 1e-45 and downhill_ok and hidden_sandwich_ok and barrier_erased_ok and part3_ok)
@@ -1036,14 +1066,53 @@ def run_engine_self_tests(lib: ctypes.CDLL, ledger: m119.PhiloxStreamLedger, dev
         and st5_m50 == 0
     )
 
+    # ST6: Multi-thread worker-assignment & exact executed-move parity check across n_threads in {1, 4, 7, 8} (P1.2)
+    M_mt = 16
+    mt_steps = [150] * 3 + [30] * 10 + [150] * 3
+    mt_expected = int(2 * sum(mt_steps))
+    mt_parity: Dict[str, Any] = {}
+    mt_ok = True
+    reps_mt = (ctypes.c_void_p * M_mt)()
+    sds_mt = [ledger.derive("st6_mt", i) for i in range(M_mt)]
+    lib.cdt_vpt_parallel_grow_gen(
+        reps_mt, M_mt, 4, 24,
+        (ctypes.c_double * M_mt)(*([2.2] * M_mt)), (ctypes.c_double * M_mt)(*([0.6] * M_mt)),
+        (ctypes.c_double * M_mt)(*([0.915] * M_mt)), (ctypes.c_double * M_mt)(*([0.14 / 2000.0] * M_mt)),
+        (ctypes.c_double * M_mt)(*([2000.0] * M_mt)), (ctypes.c_uint64 * M_mt)(*sds_mt),
+        (ctypes.c_int * M_mt)(*([0] * M_mt)), 0, 480, 10000,
+    )
+    z_mt = (ctypes.c_double * M_mt)(*([0.0] * M_mt))
+    st_mt_c = (ctypes.c_int * M_mt)(*mt_steps)
+    sw_mt = ledger.derive("st6_sw", 0)
+    sw_mt_rng = (ctypes.c_uint64 * 2)(sw_mt, (sw_mt ^ 0x9E3779B97F4A7C15) | 1)
+    for nt in (1, 4, 7, 8):
+        for i in range(M_mt): lib.cdt_reset_total_steps_124(reps_mt[i])
+        tmap = _bipolar_thread_map_124(M_mt, nt)
+        tid_mt = (ctypes.c_int * M_mt)(*tmap)
+        wid_m = (ctypes.c_int * M_mt)(*range(M_mt)); ws_m = (ctypes.c_int * M_mt)(*[1 if i == 0 else 0 for i in range(M_mt)])
+        sa_m = (ctypes.c_int64 * (M_mt - 1))(*([0] * (M_mt - 1))); sc_m = (ctypes.c_int64 * (M_mt - 1))(*([0] * (M_mt - 1)))
+        pm_ = ctypes.c_int(0)
+        lib.cdt_unified_qt_deo_run_block_124(
+            reps_mt, (ctypes.c_double * M_mt)(*([2.2] * M_mt)), (ctypes.c_double * M_mt)(*([0.6] * M_mt)),
+            (ctypes.c_double * M_mt)(*([0.915] * M_mt)), (ctypes.c_double * M_mt)(*([0.14 / 2000.0] * M_mt)),
+            (ctypes.c_double * M_mt)(*([2000.0] * M_mt)), z_mt, z_mt, z_mt, z_mt,
+            WB_JOINT, QT_SCALE, 0, None, st_mt_c, tid_mt, M_mt, nt, 2, 1, 1, ctypes.byref(pm_),
+            sw_mt_rng, wid_m, ws_m, None, None, sa_m, sc_m,
+        )
+        executed = sum(int(lib.cdt_get_total_steps_124(reps_mt[i])) for i in range(M_mt))
+        mt_parity[f"threads_{nt}"] = {"expected": mt_expected, "executed": executed, "exact_match": bool(executed == mt_expected)}
+        if executed != mt_expected:
+            mt_ok = False
+    for i in range(M_mt): lib.cdt_destroy(reps_mt[i])
+
     passed = bool(
         pdb.value < 1e-11 and padr.value < 1e-11 and pirr.value == 0 and pm50.value == 0 and plerr.value == 0
         and int(ac7.min()) > 0
         and tv_db.value < 1e-11 and tv_m50.value == 0 and tv_acc.value > 100
-        and tb_db.value < 1e-11 and tb_m50.value == 0 and tb_acc.value > 200
+        and tb_db.value < 1e-12 and tb_m50.value == 0 and tb_acc.value > 200
         and sw_db.value < 1e-12 and st3_m50 == 0
         and rt_half == 0 and abs(fsm_rate - 0.50) < 0.03 and st4_m50 == 0
-        and amn_ok
+        and amn_ok and mt_ok
     )
     return {
         "ST1_pachner7_qt_db_err": float(pdb.value), "ST1_pachner7_qt_action_drift": float(padr.value),
@@ -1052,7 +1121,8 @@ def run_engine_self_tests(lib: ctypes.CDLL, ledger: m119.PhiloxStreamLedger, dev
         "ST2B_tele24_42_db_err": float(tb_db.value), "ST2B_tele24_42_acc_rate": float(tb_acc.value) / float(n_tb), "ST2B_tele24_42_acc": int(tb_acc.value), "ST2B_mod50_fail": int(tb_m50.value),
         "ST3_unified_9param_swap_db_err": float(sw_db.value), "ST3_mod50_fail": st3_m50,
         "ST4_half_trip_rt": rt_half, "ST4_deo_ballistic_rate": fsm_rate, "ST4_mod50_fail": st4_m50,
-        "ST5_amnesia_5k_moves": amn_moves, "ST5_amnesia_5k": amn_out, "ST5_amnesia_passed": amn_ok, "ST5_mod50_fail": st5_m50,
+        "ST5_top_profile_flattening_5k_moves": amn_moves, "ST5_amnesia_5k": amn_out, "ST5_amnesia_passed": amn_ok, "ST5_mod50_fail": st5_m50,
+        "ST6_multithread_bipolar_move_parity": mt_parity, "ST6_multithread_parity_passed": mt_ok,
         "passed": passed,
     }
 
@@ -1060,6 +1130,34 @@ def run_engine_self_tests(lib: ctypes.CDLL, ledger: m119.PhiloxStreamLedger, dev
 # ---------------------------------------------------------------------------
 # Unified Calibration & Locked Production Runners (Bipolar B_TI, Convex Umbrella, F2P MUCA)
 # ---------------------------------------------------------------------------
+def _bipolar_thread_map_124(M: int, n_threads: int) -> List[int]:
+    """Load-balanced worker assignment strictly within [0, nt - 1] for ALL supported thread counts (1 <= n_threads <= 8).
+    For M=16 and n_threads >= 8, preserves the exact 100%-balanced 8-thread bipolar map [0,1,2,3x5,4x5,5,6,7]."""
+    nt = max(1, min(M, n_threads))
+    if M == 16 and nt == 8:
+        return [0, 1, 2, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 5, 6, 7]
+    # Greedy LPT bin-packing using exact 5:1 reservoir-to-bridge step weights
+    weights = [5 if (k < 3 or k >= M - 3) else 1 for k in range(M)]
+    loads = [0] * nt
+    tmap = [0] * M
+    for k in sorted(range(M), key=lambda idx: (-weights[idx], idx)):
+        best_t = min(range(nt), key=lambda t: (loads[t], t))
+        tmap[k] = best_t
+        loads[best_t] += weights[k]
+    return tmap
+
+
+def _furnace_cal_moves_123(M: int, N4: float, furnace: bool, dev_mode: bool) -> int:
+    """Exact pre-production calibration move count (excluding growth) executed by m123.calibrate_qvar_ladder_123."""
+    n_s1 = 4 if dev_mode else 5
+    steps_s1 = int((80000 if dev_mode else 100000) * max(1.0, N4 / 5000.0))
+    cal_steps = ([1500] * 12 + [4500] * 4) if (furnace and M == 16) else ([1200] * M)
+    n_s2 = 5 if dev_mode else 7
+    n_sub = 3 if dev_mode else 4
+    rpb_c = 45 if dev_mode else 70
+    return int(n_s1 * M * steps_s1 + n_s2 * n_sub * rpb_c * sum(cal_steps))
+
+
 def _pool_stats_arrays(lib: ctypes.CDLL, reps: Any, M: int) -> Tuple[np.ndarray, np.ndarray]:
     o0 = np.zeros(M); o4 = np.zeros(M); o41 = np.zeros(M); or1 = np.zeros(M)
     lib.cdt_vpt_get_slot_stats(
@@ -1081,7 +1179,7 @@ def calibrate_bipolar_qjoint_124(
     """Calibrates Fixed-k0 Bipolar Reservoir B_TI(q_tilde_joint) (slots 0,1,2 exact unbiased gamma=0;
     slots 3..12 equi-rejection bridge; slots 13,14,15 top flattening gamma=1) WITH N4 > 7500 volume pre-settle."""
     eps0 = 0.14 / N4; eps_cal = 0.50 / N4
-    slot_tid = [0, 1, 2, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 5, 6, 7]
+    slot_tid = _bipolar_thread_map_124(M, n_threads)
     tid_c = (ctypes.c_int * M)(*slot_tid)
     cal_moves = 0
 
@@ -1517,8 +1615,7 @@ def run_part2_equal_compute_bakeoff(
         lib, T, N4, M, KAPPA0_CANON, DELTA_CANON, float(cfg["k4_init"]),
         float(cfg["mu_qvar_max"]), TELE_QVAR_123, True, n_threads, ledger, "p2_furn", dev_mode,
     )
-    # Dynamically compute Furnace calibration moves matching m123.calibrate_qvar_ladder_123
-    f_cal_moves = (4 if dev_mode else 6) * M * (60000 if dev_mode else 100000) + (4 if dev_mode else 6) * (2 if dev_mode else 3) * (40 if dev_mode else 80) * (12 * (800 if dev_mode else 1200) + 4 * (2400 if dev_mode else 3600))
+    f_cal_moves = _furnace_cal_moves_123(M, N4, True, dev_mode)
     rw_f = m123.run_locked_qvar_ensemble_123(lib, cal_f, T, N4, burn, prod, rpb_furn, steps_furn, False, n_threads, ledger, "p2_furn_w")
     rc_f = m123.run_locked_qvar_ensemble_123(lib, cal_f, T, N4, burn, prod, rpb_furn, steps_furn, True, n_threads, ledger, "p2_furn_c")
     del rw_f["_rep119"]; del rc_f["_rep119"]
@@ -2079,12 +2176,83 @@ def generate_figure(data: Dict[str, Any], out_png: Path) -> None:
     plt.close(fig)
 
 
+def run_r2_remediation() -> None:
+    """Preserves locked R1 receipt (`exp_lp124_results.json` + `.sha256` + `fig151`) byte-for-byte untouched
+    and issues a clean companion R2 remediation receipt closing Astra R1 P1.1, P1.2, and P2.1-P2.3:
+      - Verifies locked R1 SHA-256 (`f496aa9a...`) before reading;
+      - Corrects disclosed Furnace_Qvar_123 pre-production calibration budget (51,072,000 -> 78,560,000, P1.1);
+      - Runs upgraded G0 (with arbitrary-center zero-bias check + livingJointClosure124 witnesses, P2.2) and
+        upgraded live C99 ST1-ST6 (including ST2B < 1e-12, ST5 profile-flattening wording, and live ST6
+        multi-thread Bipolar executed-move parity across n_threads in {1, 4, 7, 8}, closing P1.2 & P2.3);
+      - Writes `exp_lp124_r2_remediation_results.json` and `.sha256` from clean HEAD (`r2_git_dirty == False`)."""
+    prov_start = _git_provenance_124()
+    expected_sha = RESULTS_SHA.read_text(encoding="utf-8").strip().split()[0]
+    actual_sha = hashlib.sha256(RESULTS_JSON.read_bytes()).hexdigest()
+    if actual_sha != expected_sha:
+        raise RuntimeError(f"Locked R1 SHA-256 mismatch: {actual_sha} != {expected_sha}")
+    r1_data = json.loads(RESULTS_JSON.read_text(encoding="utf-8"))
+    r2_data = json.loads(json.dumps(r1_data))
+
+    # P1.1: Correct Furnace_Qvar_123 pre-production calibration move count (excluding growth) to exact 78,560,000
+    exact_furn_cal = _furnace_cal_moves_123(16, 5000.0, True, False)
+    r2_data["part2_bakeoff"]["arms"]["Furnace_Qvar_123"]["cal_moves_excl_growth"] = exact_furn_cal
+    r2_data["part2_bakeoff"]["summary"]["preproduction_calibration_moves_excluding_growth"]["Furnace_Qvar_123"] = exact_furn_cal
+    r2_data["summary"] = adjudicate(r2_data)
+
+    # Upgraded G0 (P2.2) and upgraded ST1-ST6 (P1.2 + P2.3)
+    g0_r2 = run_g0_mpmath_gate()
+    ledger_r2 = m119.PhiloxStreamLedger(PHILOX_NAMESPACE_DEV)
+    with tempfile.TemporaryDirectory() as td:
+        lib, c_meta_r2 = compile_exp124_lib(td)
+        st_r2 = run_engine_self_tests(lib, ledger_r2, dev_mode=False)
+
+    prov_end = _git_provenance_124()
+    r2_data["remediation_r2"] = {
+        "status": "R2_COMPANION_REMEDIATION_OF_LOCKED_R1_RECEIPT",
+        "no_new_confirmatory_simulation_run": True,
+        "source_r1_receipt_relpath": str(RESULTS_JSON.relative_to(REPO_ROOT)),
+        "source_r1_receipt_sha256": actual_sha,
+        "fixes_applied": [
+            "P1.1: Corrected Part 2 Furnace_Qvar_123 disclosed pre-production calibration count (excluding growth) from 51,072,000 to exact 78,560,000 via _furnace_cal_moves_123 matching m123.calibrate_qvar_ladder_123.",
+            "P1.2: Replaced hardcoded 8-thread Bipolar slot_tid with load-balanced _bipolar_thread_map_124(M, n_threads) + C99 modulo clamp in cdt_unified_qt_deo_run_block_124, verified via live C99 ST6 executed-move parity across n_threads in {1, 4, 7, 8}.",
+            "P2.1: Generalized Module 124 zero-bias slot-0 theorem to arbitrary center c and aligned Part 4A/4B docstrings and NodeMeta SCOPE strings 1:1 with projected conjuncts.",
+            "P2.2: Added arbitrary-center zero-bias check and explicit livingJointClosure124 pass/fail witnesses to run_g0_mpmath_gate().",
+            "P2.3: Tightened ST2B assertion to < 1e-12 (matching docstring) and aligned ST5 wording accurately as top-endpoint spatial+sandwich profile flattening with descriptive N0/N4 and Omax telemetry.",
+        ],
+        "r2_git_head_sha_start": prov_start["git_head_sha"],
+        "r2_git_head_sha_end": prov_end["git_head_sha"],
+        "r2_git_dirty": bool(prov_start["git_dirty"] or prov_end["git_dirty"]),
+        "r2_script_sha256": prov_start["script_sha256"],
+        "r2_lean_module_sha256": prov_start["lean_module_sha256"],
+        "r2_c_source_sha256": c_meta_r2["c_source_sha256"],
+        "r2_upgraded_g0_mpmath": g0_r2,
+        "r2_upgraded_engine_self_tests_st1_to_st6": st_r2,
+    }
+    r2_data = m119._sanitize_json(r2_data)
+    payload = json.dumps(r2_data, indent=2, allow_nan=False)
+    if "/Users/" in payload:
+        raise RuntimeError("Local workstation path leak detected in EXP-LP-124 R2 remediation JSON!")
+    R2_RESULTS_JSON.write_text(payload + "\n", encoding="utf-8")
+    digest = hashlib.sha256(R2_RESULTS_JSON.read_bytes()).hexdigest()
+    R2_RESULTS_SHA.write_text(f"{digest}  {R2_RESULTS_JSON.name}\n", encoding="utf-8")
+    print("=== EXP-LP-124 R2 COMPANION REMEDIATION ===", flush=True)
+    print(f"  Verified locked R1 SHA-256: {actual_sha}", flush=True)
+    print(f"  Furnace cal moves corrected: {exact_furn_cal:,}", flush=True)
+    print(f"  Upgraded G0 passed={g0_r2['passed']} max_err={g0_r2['max_err']:.2e}", flush=True)
+    print(f"  Upgraded ST1-ST6 passed={st_r2['passed']} ST2B={st_r2['ST2B_tele24_42_db_err']:.2e} ST6={st_r2['ST6_multithread_parity_passed']}", flush=True)
+    print(f"  Wrote {R2_RESULTS_JSON.relative_to(REPO_ROOT)} (sha256={digest[:16]}...)", flush=True)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="EXP-LP-124: Sandwich Teleport T_strict(24+42), Scale-Invariant q_tilde_joint & Living Verified Closure")
     ap.add_argument("--mode", choices=["dev", "conf"], default="conf")
     ap.add_argument("--threads", type=int, default=8)
     ap.add_argument("--no-write-receipt", action="store_true")
+    ap.add_argument("--remediate-r2", action="store_true", help="Issue clean R2 companion receipt from locked R1 receipt")
     args = ap.parse_args()
+    if args.remediate_r2:
+        run_r2_remediation()
+        return
 
     t0 = time.time()
     prov_start = _git_provenance_124()
