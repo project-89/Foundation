@@ -42,16 +42,18 @@ Agents should start with [AGENTS.md](../AGENTS.md).
 
 ### 3.1 Key Reference Docs in `docs/`
 
-- [`LEAN_ATLAS_2026-11-07.md`](LEAN_ATLAS_2026-11-07.md) — Prose atlas of the Lean 4 library as of 2026-11-07 (non-authoritative; see §3.2 below for the Dec 2026 growth from `1,884` → `3,022` nodes).
+- [`LEAN_ATLAS_2026-11-07.md`](LEAN_ATLAS_2026-11-07.md) — Prose atlas of the Lean 4 library as of 2026-11-07 (non-authoritative; see §3.2 below for current totals and the 2026-12-05 historical snapshot of the growth from `1,884` to `3,919` current nodes).
 - [`CONTINUOUS_OPERATION_INVENTORY_2026-11-07.md`](CONTINUOUS_OPERATION_INVENTORY_2026-11-07.md) — Inventory of continuous-operation organism mechanisms and theorems.
 - [`LEAN_ORGANISM_CORRESPONDENCE_2026-10-15.md`](LEAN_ORGANISM_CORRESPONDENCE_2026-10-15.md), [`LEAN_TO_ORGANISM_EDGES_2026-10-15.md`](LEAN_TO_ORGANISM_EDGES_2026-10-15.md), [`LEAN_OUTSTANDING_2026-10-15.md`](LEAN_OUTSTANDING_2026-10-15.md) — Lean-to-organism correspondence maps and open formalization debt.
 - [`LT_MAP.md`](LT_MAP.md), [`LT_1_20_REVIEW.md`](LT_1_20_REVIEW.md), [`MIGRATION_PLAN.md`](MIGRATION_PLAN.md), [`MIGRATION_STRATEGY.md`](MIGRATION_STRATEGY.md), [`OPEN_DERIVATIONS.md`](OPEN_DERIVATIONS.md) — Legacy LT inventory (`honest_status`), migration order, and kind-A vs. kind-B derivation gaps.
 - [`ROOTING_STATUS_2026-10-14.md`](ROOTING_STATUS_2026-10-14.md), [`ROOTING_STATUS_2026-10-15.md`](ROOTING_STATUS_2026-10-15.md), `ROOTS_REPORT_CONFORMANCE_PREREG_V1_{0,1,2}.md`, `ROOT_{COUPLING,GAUGE,SETTLE}_2026-07-21.md`, `ROOTING_SWEEP_2026-07-21.md` — Root-flag taxonomy and conformance preregs.
 - [`UPSTREAM_QUATERNION_SU2_2026-07-21.md`](UPSTREAM_QUATERNION_SU2_2026-07-21.md), [`UPSTREAM_SPHERE_GRADIENT_2026-07-21.md`](UPSTREAM_SPHERE_GRADIENT_2026-07-21.md), `LEAN_PORT_2026-07-21.md`, `LEAN_QUEUE_2026-07-08.md`, `RETENTION_PLASTICITY_LEAN_2026-07-21.md`.
 
-### 3.2 Dec 2026 Lean 4 Library Snapshot (Supplement to `LEAN_ATLAS_2026-11-07.md`)
+### 3.2 Dec 2026 Lean 4 Library Snapshots (Current Totals & 2026-12-05 Detail)
 
-As of **2026-12-05**, [`../generated/registry.yaml`](../generated/registry.yaml) certifies **3,022 nodes** (**3,021 `proven`**, **1 `.assumed`** `K_BKT = 2/π`, **`0 sorry`**, **`0` custom axioms**) across **532 `.lean` files** (**388,310** lines), all transitively imported by [`../Foundation.lean`](../Foundation.lean):
+**Current registry totals (2026-12-26):** [`../generated/registry.yaml`](../generated/registry.yaml) lists **3,919 nodes** (**3,918 proven theorem nodes** plus **1 assumed definition** `K_BKT = 2/π`, **`0 sorry`**). The 626 `.lean` files under `Foundation/` include **555 node-bearing files**; Rung-2 has **367 nodes across 76 modules**, the bridge audit records **40 EFT-interface bridges** (**39 Rung-2 + 1 Rung-3**), and root flags include **241 `spine`** and **600 `rooted`** nodes (**62 Rung-2 rooted**). Registry counts and axiom-basis checks are static declaration provenance for this checkout, not human peer review.
+
+**Historical snapshot (2026-12-05; superseded by current totals above):** as of **2026-12-05**, [`../generated/registry.yaml`](../generated/registry.yaml) recorded **3,022 nodes** (**3,021 `proven`**, **1 `.assumed`** `K_BKT = 2/π`, **`0 sorry`**, **`0` custom axioms**) across **532 `.lean` files** (**388,310** lines), all transitively imported by [`../Foundation.lean`](../Foundation.lean). The module breakdown below is preserved from that snapshot:
 
 - **Core Spine & Substrate (`Foundation/Rung0_Substrate/`, 499 files / 2,836 nodes):**
   - *Mother Primitive, Spine, Capital, Bessel & CLR:* `Primitives`, `MotherPrimitive`, `MotherSpine`, `SpineOrganismBridge`, `Capital`, `CoherencePartition`, `LinearResponseCapital`, `CLR`, `CLRFixedPointRatio`, `Bessel*`, `JointCoherence*`, `Fiedler*`.
@@ -62,7 +64,7 @@ As of **2026-12-05**, [`../generated/registry.yaml`](../generated/registry.yaml)
   - *Resonant Organism Waves & Control:* `SoftCeilingBank`, `Pacemaker*`, `ConfidenceGate`, `NonreciprocalFlow`, `BoundedNonsettling`, and Wave 14–26 formalizations.
 - **Rung 1 — 2D EM (`Foundation/Rung1_EM_2D/`, 1 file / 2 nodes):** `Critical.lean` (`K_BKT = 2/π` `.assumed` + proven `pi_mul_K_BKT`).
 - **Rung 2 — 3D/4D Lattice Physics & Mother-Primitive Bridge Tower (`Foundation/Rung2_Matter_3D/`, 28 files / 184 nodes, `0 → 11` `.rooted` bridges):**
-  - Original 7 (`BravaisBound`, `CodimTwo`, `CoherenceSelection`, `Diamond`, `Dirac`, `DiracVelocity`, `Simplex`), geometric extensions (`MolecularFieldGeometry`, `DarbouxEnsembleGeometry`, `CoherenceResourceSelection`), plus the full Referee-`PASS` emergent-physics tower (**Modules `29B, 32–47`** paired with Rung-0 causal Minkowski **Modules `28, 29A`**: `InertialWaveMinkowskiAndCausalContinuity`, `MicroscopicInertialContinuity`), culminating in:
+  - Original 7 (`BravaisBound`, `CodimTwo`, `CoherenceSelection`, `Diamond`, `Dirac`, `DiracVelocity`, `Simplex`), geometric extensions (`MolecularFieldGeometry`, `DarbouxEnsembleGeometry`, `CoherenceResourceSelection`), plus the full automated model-audit `PASS` emergent-physics tower (not human peer review; **Modules `29B, 32–47`** paired with Rung-0 causal Minkowski **Modules `28, 29A`**: `InertialWaveMinkowskiAndCausalContinuity`, `MicroscopicInertialContinuity`), culminating in:
     - **Module 46 (`MotherPrimitivePhysicsBridges.lean`, 8 `.rooted` bridges):** wires Rung-2 Yang–Mills, dynamical-gauge OS reflection positivity, Zero-Kleinman emergent metric & Sakharov gravity, chair-hexagon holonomy, repulsive CLR gravity, Lieb–Robinson light cones, spin-1/2 / `SL(2,ℂ)` Lorentz covers, and Skyrmions directly onto Rung-0 `MotherPrimitive.motherEnergy`, `Spine.energy`, `Spine.clr`, and `SpineGauge.holonomy`.
     - **Module 47 (`SimplexProjectorAndLiquidCrystalGravity.lean`, 3 `.rooted` + 1 `.mathematics`, zero free parameters / zero `CGAT`):** proves the unique `r = 4/5` non-backtracking simplex-projector fermion (`-1024/125` chair-hex trace), single-shell 4D rank-6 graviton birefringence separation (`A_4/B_4/F_4` vs. 120-vertex `600-cell` `2I` exact 2/4/6-design), and conformal Planck breathing (`F_Bessel K = Foundation.Rung0.capital (R₀(K)) K`, parameter-free `Spine.clr` ordered equilibrium, $\partial \ln \alpha_{\text{eff}} / \partial K \equiv 0$).
 - **Upstream Mathlib Helpers (`Foundation/Upstream/`, 2 files):** `QuaternionSU2.lean`, `SphereGradient.lean`.
@@ -71,10 +73,10 @@ As of **2026-12-05**, [`../generated/registry.yaml`](../generated/registry.yaml)
 
 ## 4. Adversarial Audits, Errata & Reconciliations (43 top-level files)
 
-- **Nov–Dec 2026 Formal Module Audits (29 files):** `OPUS_ADVERSARIAL_REVIEW_*`, `OPUS_REVIEW_MODULE14/15_*`, `OPUS_AUDIT_WAVE14_*`, and `FABLE52_REVIEW_MODULE16..22_*` (multi-round R1/R2/R3 independent formal reviews).
-- **July 2026 Errata, Sweeps & Referee Reports (14 files):**
+- **Nov–Dec 2026 Formal Module Audits (29 files):** `OPUS_ADVERSARIAL_REVIEW_*`, `OPUS_REVIEW_MODULE14/15_*`, `OPUS_AUDIT_WAVE14_*`, and `FABLE52_REVIEW_MODULE16..22_*` (multi-round R1/R2/R3 internal/automated formal model audits, not human peer review).
+- **July 2026 Errata, Sweeps & Automated Model-Audit Reports (14 files):**
   - **Must-inherit errata:** [`ERRATA_2026-07-09.md`](ERRATA_2026-07-09.md) (E1–E11), [`SWEEP_RECONCILIATION_2026-07-09.md`](SWEEP_RECONCILIATION_2026-07-09.md), [`ARC_REVIEW_2026-07-09.md`](ARC_REVIEW_2026-07-09.md), [`ADVERSARIAL_AUDIT_2026-07-09.md`](ADVERSARIAL_AUDIT_2026-07-09.md).
-  - Targeted referee verdicts: `EP_RUNTIME_BRIDGE_REFEREE*_2026-07-11.md`, `FLUID_DYNAMICS_FRESH_FLUID_REFEREE*_2026-07-18.md`, `REFEREE_LM_HELLO*_2026-07-18.md`, `REFEREE_SUBSTRATE_PROBES_2026-07-17.md`, and `SWEEP_A{2,5,6}_*_2026-07-09.md`.
+  - Targeted automated model-audit verdicts (not human peer review): `EP_RUNTIME_BRIDGE_REFEREE*_2026-07-11.md`, `FLUID_DYNAMICS_FRESH_FLUID_REFEREE*_2026-07-18.md`, `REFEREE_LM_HELLO*_2026-07-18.md`, `REFEREE_SUBSTRATE_PROBES_2026-07-17.md`, and `SWEEP_A{2,5,6}_*_2026-07-09.md`.
 
 ---
 
@@ -96,6 +98,6 @@ All preserved intact from the June–September 2026 research arcs:
 | [`audits/`](audits/) | 9 | Wave 25 (`wave25_continuous_language_laws/`) and Wave 26 (`wave26_factual_oscillator_laws/`) formal/empirical audit packs. |
 | [`reviews/`](reviews/) | 22 | External & thematic reviews (`external_review_2026-09-22`, `mechanism_harvest_2026-09-26`, `memory_retention_canon_2026-09-26`, `nursery_reflection_2026-09-26`). |
 | [`living_mind_paper/`](living_mind_paper/) | 10 | Draft multi-section Living Mind monograph (`02_substrate_physics.md`–`11_roadmap.md`). |
-| [`referee_transcripts/`](referee_transcripts/) | 90 | Archived full referee transcripts across program packets and formal candidates. |
+| [`referee_transcripts/`](referee_transcripts/) | 90 | Archived full internal/automated referee transcripts (model audits, not human peer review) across program packets and formal candidates. |
 | [`intake/`](intake/) | 111 | Preserved historical research intake proposals (projected alongside `program/research_backlog/` by `./researchctl intake list`). |
 | `EP_RUNTIME_BRIDGE_SH01..SH05*` (9 directories) | 710 | Sept 2026 snapshot packs & integration bundles for the EP Runtime Bridge (`SH01` through `SH05` continual-memory waves). |

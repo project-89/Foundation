@@ -13,6 +13,10 @@ The YAML registry is a *report*, never a source (ARCHITECTURE.md §1).
   5. audit semantic root tiers, top-level conjunction piggybacking, and typed EFT bridge interfaces,
      emitting `generated/bridge_audit.json` and `generated/BRIDGE_AUDIT.md`.
   6. GATE: if any `proven` node has a sorry or an off-allowlist axiom → exit 1 (CI red).
+     This allowlist gate is intentionally scoped to `proven` theorem nodes: `AXIOM_ALLOWLIST.txt`
+     governs kernel axiom bases. Non-proven nodes are still scanned and emitted with their
+     `kind` in both `registry.yaml` and the audit (e.g. the Rung-1 `def Foundation.Rung1.K_BKT`
+     tagged `kind: assumed`); they are not custom Lean axioms and are not allowlist entries.
   7. GATES: rung-monotonicity (no cross-rung leaks) and root flags (every node flagged; `spine`/`rooted`
      claims reach a spine-rooted object).
 
@@ -920,6 +924,10 @@ unsafe def main : IO UInt32 := do
   IO.FS.writeFile "generated/bridge_audit.json" (renderBridgeAuditJson auditRows)
   IO.FS.writeFile "generated/BRIDGE_AUDIT.md" (renderBridgeAuditMd auditRows)
   let t3 ← IO.monoMsNow
+  -- The axiom-allowlist gate is intentionally `proven`-only: it enforces the kernel axiom basis
+  -- of theorem nodes. `assumed` rows (such as the Rung-1 `def Foundation.Rung1.K_BKT`) are
+  -- registry assumption tags rather than Lean `axiom`s, and are retained in `rows` and in the
+  -- emitted registry/audit with their kind — never silently dropped by this filter.
   let violations := rows.filter fun r => r.kind == "proven" && (r.hasSorry || r.offlist)
   for v in violations do
     IO.eprintln s!"GATE FAIL: proven node `{v.decl}` has a non-allowlisted basis \

@@ -7,11 +7,11 @@ propext
 Classical.choice
 Quot.sound
 #
-# --- spine axioms (the honest modeling assumptions of COHERENCE_FIRST_FOUNDATION.md) ---
-# Added when their nodes land, each tagged `kind := assumed`:
-#   Foundation.Substrate.A_H        -- coupling energy
-#   Foundation.Substrate.A_phi      -- phase flow
-#   Foundation.Substrate.A_a        -- amplitude reinforcement
-#   Foundation.Substrate.A_K        -- plastic coupling (CLR)
-#   Foundation.Substrate.A_bound    -- finite capacity
-#   Foundation.Substrate.G          -- self-interference / multiplicity
+# --- Foundation-specific axioms ---
+# Currently NONE. Foundation modeling assumptions are recorded as registry tags
+# (`kind := assumed`), not as Lean `axiom` declarations. For example, the sole assumed
+# node is the Rung-1 `def Foundation.Rung1.K_BKT := 2 / Real.pi`
+# (Foundation/Rung1_EM_2D/Critical.lean); it is tagged `assumed` in the registry but is
+# NOT an allowlisted axiom and is not in any proven theorem's kernel axiom basis.
+# If a future Foundation node declares an actual Lean `axiom`, it must be reviewed and
+# added here (with its node tagged `kind := assumed`).

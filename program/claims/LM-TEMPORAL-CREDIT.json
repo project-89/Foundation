@@ -22,5 +22,6 @@
     {"kind": "prereg", "path": "docs/ROLLING_EP_PREREG_2026-07-08.md", "status": "present"}
   ],
   "strongest_falsifier": "Local/BPTT gap grows with delay, or carry-reset/shuffled-time controls show that apparent learning was passive state persistence.",
-  "next_obligation": "Build a commit-slot vehicle where passive carry cannot solve the task, then compare EP, eligibility/SR, matched recurrent baselines and BPTT."
+  "next_obligation": "Promote only after the canonical TEMPORAL-2 gate is met: build a commit-slot vehicle where passive carry cannot solve the task and evaluate it at Δ ∈ {1, 4, 16, 64} (Δ=64 remains untested) against eligibility/SR, matched recurrent baselines, BPTT, and carry-reset/shuffled-time controls. The d411 v4 fresh-seed confirmatory study is complete (study-defined CONFIRMED) but tests only Δ=16/32 and does not close this canonical frontier ledger; target reward hacking remains unresolved.",
+  "notes": "Canonical ledger remains `frontier` (organ state `open-negative-prior`) with the TEMPORAL-2 promotion gate requiring Δ ∈ {1, 4, 16, 64}. Historical d411 v3 was FALSIFIED: the TEMPORAL-1 exactness-gate failures were at seed 627 (initialization) and trained seeds 622/626, not the secondary non-significant Δ=32 probe. The d411 v4 confirmatory study reports TEMPORAL-1/2/3 study-defined CONFIRMED on fresh seeds 641–660 (all three rungs) with an Opus R2 PASS sign-off (`reviews/opus55_r2_signoff.md`), but it was tested only through Δ=16/32; Δ=64 remains untested. Target reward hacking (unresolved) remains."
 }

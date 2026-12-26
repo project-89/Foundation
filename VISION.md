@@ -31,7 +31,7 @@ from the opposite direction:
 The Foundation repository exists to test that hypothesis without self-deception:
 mathematical claims go into a **machine-checked Lean 4 library**, and dynamical
 claims go into **preregistered, seed-disciplined experiments** with matched
-nulls and independent adversarial review.
+nulls and internal/automated adversarial model audits (not human peer review).
 
 ---
 
@@ -63,21 +63,24 @@ and key organism laws:
              └── twisted U(1) ↪ SU(2) gauge-covariant embedding & quaternion identity
 ```
 
-**Honest connectivity status (2026-12-05):** The library now holds **3,022
-registered nodes** across **532** `.lean` files (**3,021** kernel-proven, **1**
-`.assumed` definition `K_BKT = 2/π`, zero `sorry`, zero custom axioms), and
-Rung-2 Modules 46–47 (`MotherPrimitivePhysicsBridges.lean`,
-`SimplexProjectorAndLiquidCrystalGravity.lean`) landed the first **11 `.rooted`
-Rung-2 bridges** linking Yang–Mills, OS reflection positivity, emergent metrics,
-Sakharov/Regge gravity, spin-1/2 covers, Skyrmions, and zero-knob `CLR` +
-Coherence Capital directly onto Rung-0 Mother Primitives. Still, the library is
-**not** yet one single connected tree: in `generated/registry.yaml`, `1,959`
-nodes are tagged `mathematics` and `310` `unrooted` (`2,269` = `75.1%`), against
-`144` `spine` and `440` `rooted` (`584` = `19.3%`; plus `130` `controller` and
-`39` `scaffold`). Across the 530 content modules, **181** transitively import a
-`Primitives`/`Spine*`/`Mother*` module while **147** have zero internal
-`Foundation.*` imports. Consolidating load-bearing modules onto `MotherSpine`
-remains active open work ([`OPEN_PROBLEMS.md`](OPEN_PROBLEMS.md)).
+**Honest connectivity status (current registry, 2026-12-26):** The registry
+holds **3,919 registered nodes** across **626 `.lean` files** (**555
+node-bearing**): **3,918** kernel-checked theorem declarations plus **1**
+assumed definition `K_BKT = 2/π` (zero `sorry`, zero custom axioms). Rung-2
+contributes **367 nodes across 76 modules**; the bridge audit records **40
+EFT-interface bridges** (39 Rung-2 + 1 Rung-3). Root flags include **600
+`rooted`** nodes (**62** Rung-2 rooted) and **241 `spine`** nodes. The library
+is **not** yet one single connected tree: `2,909` nodes (`2,599` `mathematics`
++ `310` `unrooted`, `74.2%`) sit outside the `spine`/`rooted` classes, against
+`841` (`21.5%`) in `spine` or `rooted` (plus `130` `controller` and `39`
+`scaffold`). **[Historical snapshot — 2026-12-05, superseded:** `3,022` nodes
+across `532` `.lean` files; `2,269` `mathematics`/`unrooted` vs `584`
+`spine`/`rooted` (`144` `spine`, `440` `rooted`, including `11` `.rooted`
+Rung-2 bridges from Modules 46–47); across 530 content modules, `181`
+transitively imported a `Primitives`/`Spine*`/`Mother*` module and `147` had
+zero internal `Foundation.*` imports.**]** Consolidating load-bearing modules
+onto `MotherSpine` remains active open work
+([`OPEN_PROBLEMS.md`](OPEN_PROBLEMS.md)).
 
 ---
 
@@ -195,7 +198,8 @@ substrate's own physical laws.
 > physical hypothesis, **not** an earned result. Every Resonant Organism
 > experiment in `Foundation` to date uses abstract symbolic phase cues. (In
 > `program/`, `LM-EAR-SEMANTIC` and `LM-SEMANTIC-EAR-MOUTH` remain `FRONTIER` /
-> `built_referee_blocked`.)
+> `built_referee_blocked` — an internal/automated model-audit status label, not
+> human peer review.)
 
 Biological perception does not separate sights, sounds, smells, and touch into
 mutually foreign algebras before they meet in cortex—every sensory stream enters
