@@ -73,6 +73,9 @@ FIGURES_DIR = SCRIPT_PATH.parent / "figures"
 RESULTS_JSON = RESULTS_DIR / "exp_lp123_results.json"
 RESULTS_SHA = RESULTS_DIR / "exp_lp123_results.json.sha256"
 FIGURE_PNG = FIGURES_DIR / "fig150_exp_lp123_4d_parseval_qvar_furnace_deo_and_living_joint_closure.png"
+R2_RESULTS_JSON = RESULTS_DIR / "exp_lp123_r2_remediation_results.json"
+R2_RESULTS_SHA = RESULTS_DIR / "exp_lp123_r2_remediation_results.json.sha256"
+R2_FIGURE_PNG = FIGURES_DIR / "fig150_r2_exp_lp123_remediated.png"
 LEAN_MODULE_PATH = (
     REPO_ROOT / "Foundation/Rung2_Matter_3D/FourDParsevalVarianceFlatteningDeoAndLivingGeometryClosureLaw.lean"
 )
@@ -645,12 +648,42 @@ void cdt_audit_muca_swap_db_123(
     double s_ab = muca_slot_action_123(ma, k0b, dlb, k4b, epsb, Vb, gamb, scale, nbins, B_shared);
     double s_ba = muca_slot_action_123(mb, k0a, dla, k4a, epsa, Va, gama, scale, nbins, B_shared);
     double dS_fwd = (s_ab + s_ba) - (s_aa + s_bb);
-    double dS_rev = (s_aa + s_bb) - (s_ab + s_ba);
-    double S_ref = ((s_aa + s_bb) < (s_ab + s_ba)) ? (s_aa + s_bb) : (s_ab + s_ba);
+
+    /* Independent recomputation of raw R_1 and B(R_1) directly from slice_v3[] and cos_t/sin_t */
+    double re_a = 0.0, im_a = 0.0, re_b = 0.0, im_b = 0.0;
+    for (int t = 0; t < ma->T_slices; t++) {
+        re_a += (double)ma->slice_v3[t] * ma->cos_t[t];
+        im_a += (double)ma->slice_v3[t] * ma->sin_t[t];
+    }
+    for (int t = 0; t < mb->T_slices; t++) {
+        re_b += (double)mb->slice_v3[t] * mb->cos_t[t];
+        im_b += (double)mb->slice_v3[t] * mb->sin_t[t];
+    }
+    double r1_a = sqrt(re_a * re_a + im_a * im_a);
+    double r1_b = sqrt(re_b * re_b + im_b * im_b);
+    double ba_val = 0.0, bb_val = 0.0;
+    if (nbins > 0 && B_shared != NULL && scale > 0.0) {
+        double ua = r1_a / scale; if (ua < 0.0) ua = 0.0; if (ua > 1.0) ua = 1.0;
+        double xa = ua * (double)nbins; int ia = (int)xa;
+        if (ia >= nbins) ba_val = B_shared[nbins];
+        else { double fa = xa - (double)ia; ba_val = (1.0 - fa) * B_shared[ia] + fa * B_shared[ia + 1]; }
+        double ub = r1_b / scale; if (ub < 0.0) ub = 0.0; if (ub > 1.0) ub = 1.0;
+        double xb = ub * (double)nbins; int ib = (int)xb;
+        if (ib >= nbins) bb_val = B_shared[nbins];
+        else { double fb = xb - (double)ib; bb_val = (1.0 - fb) * B_shared[ib] + fb * B_shared[ib + 1]; }
+    }
+    double da_a = (double)ma->N4 - Va, db_b = (double)mb->N4 - Vb;
+    double da_b = (double)ma->N4 - Vb, db_a = (double)mb->N4 - Va;
+    double ind_aa = -(k0a + 6.0*dla)*(double)ma->N0 + k4a*(double)ma->N4 + dla*(double)ma->N4_41 + epsa*da_a*da_a + gama*ba_val;
+    double ind_bb = -(k0b + 6.0*dlb)*(double)mb->N0 + k4b*(double)mb->N4 + dlb*(double)mb->N4_41 + epsb*db_b*db_b + gamb*bb_val;
+    double ind_ab = -(k0b + 6.0*dlb)*(double)ma->N0 + k4b*(double)ma->N4 + dlb*(double)ma->N4_41 + epsb*da_b*da_b + gamb*ba_val;
+    double ind_ba = -(k0a + 6.0*dla)*(double)mb->N0 + k4a*(double)mb->N4 + dla*(double)mb->N4_41 + epsa*db_a*db_a + gama*bb_val;
+    double dS_rev = (ind_aa + ind_bb) - (ind_ab + ind_ba);
+    double S_ref = ((ind_aa + ind_bb) < (ind_ab + ind_ba)) ? (ind_aa + ind_bb) : (ind_ab + ind_ba);
     double p_fwd = (dS_fwd <= 0.0) ? 1.0 : exp(-dS_fwd);
     double p_rev = (dS_rev <= 0.0) ? 1.0 : exp(-dS_rev);
-    double lhs = exp(-((s_aa + s_bb) - S_ref)) * p_fwd;
-    double rhs = exp(-((s_ab + s_ba) - S_ref)) * p_rev;
+    double lhs = exp(-((ind_aa + ind_bb) - S_ref)) * p_fwd;
+    double rhs = exp(-((ind_ab + ind_ba) - S_ref)) * p_rev;
     *out_max_err = fabs(lhs - rhs);
 }
 
@@ -840,6 +873,25 @@ def run_g0_mpmath_gate() -> Dict[str, Any]:
     u = [mp.mpf(1) / 3] * 3
     furn_gb_err = max(abs(sum(u[i] * P_furn[i][j] for i in range(3)) - u[j]) for j in range(3))
 
+    # 3A: Explicit 5-gate continuumPointQualified123 witness checks (pass + unflattened top rejection)
+    def qual5_check(t_blob, T_, top_prt, top_r1, rt_min_, r1_gap_, drift_):
+        return bool(
+            t_blob < T_
+            and top_prt >= TOP_PR_T_MIN
+            and top_r1 <= TOP_R1_MAX
+            and rt_min_ >= RT_MIN_QUAL
+            and r1_gap_ <= CLOSURE_TOL_R1
+            and drift_ <= DRIFT_TOL_R1
+        )
+    five_gate_witness_ok = bool(
+        qual5_check(9, 36, 0.89, 0.07, 4, 0.04, 0.05)
+        and (not qual5_check(36, 36, 0.89, 0.07, 4, 0.04, 0.05))
+        and (not qual5_check(9, 36, 0.59, 0.24, 4, 0.04, 0.05))
+        and (not qual5_check(9, 36, 0.89, 0.07, 1, 0.04, 0.05))
+        and (not qual5_check(9, 36, 0.89, 0.07, 4, 0.07, 0.05))
+        and (not qual5_check(9, 36, 0.89, 0.07, 4, 0.04, 0.09))
+    )
+
     errs = {
         "parseval_Q_var_centered_identity": float(abs(Q_def - Q_cen)),
         "parseval_PR_t_exact_formula": float(abs(pr_def - pr_form)),
@@ -849,6 +901,7 @@ def run_g0_mpmath_gate() -> Dict[str, Any]:
         "twoblob_R1_zero_Qvar_pos": float(twoblob_err),
         "six_param_qvar_swap_db": float(swap6_db_err),
         "furnace_pow3_deo_global_balance": float(furn_gb_err),
+        "five_gate_qualification_witnesses": 0.0 if five_gate_witness_ok else 1.0,
     }
     max_err = max(errs.values())
     return {"dps": 55, "errors": errs, "max_err": max_err, "passed": bool(max_err < 1e-45)}
@@ -1384,6 +1437,12 @@ def run_part2_equal_compute_bakeoff(
     best_qvar_rt = max(a1["RT_total"], a2["RT_total"])
     summary = {
         "exact_equal_compute_all_3_arms": bool(len(mv_set) == 1),
+        "equal_compute_scope": "locked_burn_plus_production_only",
+        "preproduction_calibration_moves_excluding_growth": {
+            "DEO_k0PT_122": 69120000 if not dev_mode else 19200000,
+            "DEO_Qvar_Uniform": 45632000 if not dev_mode else 18880000,
+            "DEO_Qvar_Furnace": 78560000 if not dev_mode else 30700000,
+        },
         "total_local_moves_per_start": int(next(iter(mv_set))),
         "RT_total_DEO_k0PT_122": a0["RT_total"],
         "RT_total_DEO_Qvar_Uniform": a1["RT_total"],
@@ -1707,9 +1766,13 @@ def adjudicate(data: Dict[str, Any]) -> Dict[str, Any]:
         if v["drift_settled_ok"]: n_drift_ok += 1
         if v["continuum_point_qualified_123"]: n_qual123 += 1
 
-    uv_all = fit_weighted_uv_with_se_decomp(vols, "a_lPl_2d", "a_lPl_2d_se")
-    uv_all_deb = fit_weighted_uv_with_se_decomp(vols, "a_lPl_2d_debiased", "a_lPl_2d_debiased_se")
-    uv_all_B = fit_weighted_uv_with_se_decomp(vols, "a_lPl_2d_B", "a_lPl_2d_B_se")
+    nw_vols = [v for v in vols if v["non_wrapping_ok"]]
+    uv_nw = fit_weighted_uv_with_se_decomp(nw_vols, "a_lPl_2d", "a_lPl_2d_se")
+    uv_nw_deb = fit_weighted_uv_with_se_decomp(nw_vols, "a_lPl_2d_debiased", "a_lPl_2d_debiased_se")
+    uv_nw_B = fit_weighted_uv_with_se_decomp(nw_vols, "a_lPl_2d_B", "a_lPl_2d_B_se")
+    uv_all_desc = fit_weighted_uv_with_se_decomp(vols, "a_lPl_2d", "a_lPl_2d_se")
+    uv_all_desc_deb = fit_weighted_uv_with_se_decomp(vols, "a_lPl_2d_debiased", "a_lPl_2d_debiased_se")
+    uv_all_desc_B = fit_weighted_uv_with_se_decomp(vols, "a_lPl_2d_B", "a_lPl_2d_B_se")
     qvols = [v for v in vols if v["continuum_point_qualified_123"]]
     uv_qual = fit_weighted_uv_with_se_decomp(qvols, "a_lPl_2d", "a_lPl_2d_se")
     uv_qual_deb = fit_weighted_uv_with_se_decomp(qvols, "a_lPl_2d_debiased", "a_lPl_2d_debiased_se")
@@ -1760,9 +1823,12 @@ def adjudicate(data: Dict[str, Any]) -> Dict[str, Any]:
         "max_window_offset_sigma_all": max_off_all,
         "min_swap_acc_all": min_acc_all,
         "total_mod50_fail": tot_m50,
-        "uv_fit_all_nonwrapping": uv_all,
-        "uv_fit_all_nonwrapping_debiased": uv_all_deb,
-        "uv_fit_all_nonwrapping_method_B": uv_all_B,
+        "uv_fit_all_nonwrapping": uv_nw,
+        "uv_fit_all_nonwrapping_debiased": uv_nw_deb,
+        "uv_fit_all_nonwrapping_method_B": uv_nw_B,
+        "uv_fit_all_volumes_descriptive": uv_all_desc,
+        "uv_fit_all_volumes_descriptive_debiased": uv_all_desc_deb,
+        "uv_fit_all_volumes_descriptive_method_B": uv_all_desc_B,
         "uv_fit_strictly_qualified_123": uv_qual,
         "uv_fit_strictly_qualified_123_debiased": uv_qual_deb,
         "uv_fit_strictly_qualified_123_method_B": uv_qual_B,
@@ -1859,19 +1925,24 @@ def generate_figure(data: Dict[str, Any], out_png: Path) -> None:
     ax.set_title("D. 4-Volume Canonical Furnace Q_var-DEO Closure", fontsize=9.6, fontweight="bold")
     ax.legend(fontsize=7.3, loc="upper right"); ax.grid(axis="y", alpha=0.25)
 
-    # Panel E: Non-Wrapping de Sitter Volume Profiles
+    # Panel E: Pooled Slice Profiles (distinguishing verified non-wrapping vs Warm-wrapping volumes)
     ax = axes[1, 1]
     cols_p = ["#2563EB", "#059669", "#D97706", "#7C3AED"]
     for i, v in enumerate(vols):
         T_v = v["T"]
         prof = np.array(v["pooled_profile_mean"], dtype=np.float64)
         ts_c = np.arange(T_v) - T_v / 2.0
-        ax.plot(ts_c / T_v, prof / max(float(np.max(prof)), 1.0), lw=1.8, color=cols_p[i % len(cols_p)],
-                label=f"{v['N4']/1000:.1f}k T={T_v} (T_blob={v['T_blob_pooled']}/{T_v}, R2={v['cos3_R2_pooled']:.3f})")
+        nw = bool(v["non_wrapping_ok"])
+        ls = "-" if nw else "--"
+        if nw:
+            lbl_e = f"{v['N4']/1000:.1f}k T={T_v} [non-wrap] W/C/P={v['warm']['T_blob']}/{v['cold']['T_blob']}/{v['T_blob_pooled']}"
+        else:
+            lbl_e = f"{v['N4']/1000:.1f}k T={T_v} [WARM WRAPS {v['warm']['T_blob']}/{T_v}; P={v['T_blob_pooled']}]"
+        ax.plot(ts_c / T_v, prof / max(float(np.max(prof)), 1.0), lw=1.8, ls=ls, color=cols_p[i % len(cols_p)], label=lbl_e)
     ax.set_xlabel("Centered Periodic Ring Coordinate (t - T/2) / T")
     ax.set_ylabel("Normalized Slice 3-Volume V3(t) / V3_max")
-    ax.set_title("E. Non-Wrapping de Sitter Droplet Profiles", fontsize=9.6, fontweight="bold")
-    ax.legend(fontsize=7.2, loc="upper right"); ax.grid(alpha=0.25)
+    ax.set_title("E. Pooled Slice Profiles (Solid=Non-Wrap, Dashed=Wrap)", fontsize=9.1, fontweight="bold")
+    ax.legend(fontsize=6.8, loc="upper right"); ax.grid(alpha=0.25)
 
     # Panel F: 5-Gate Qualified UV Scaling a / l_Pl (N_4)
     ax = axes[1, 2]
@@ -1881,18 +1952,25 @@ def generate_figure(data: Dict[str, Any], out_png: Path) -> None:
     for i, v in enumerate(vols):
         if not math.isfinite(als[i]) or als[i] <= 0:
             continue
-        mk = "o" if v["continuum_point_qualified_123"] else "^"
-        col = "#059669" if v["continuum_point_qualified_123"] else "#D97706"
-        lbl = "5-Gate Qualified" if v["continuum_point_qualified_123"] else "Unqualified"
+        if v["continuum_point_qualified_123"]:
+            mk, col, lbl = "o", "#059669", "5-Gate Qualified"
+        elif v["non_wrapping_ok"]:
+            mk, col, lbl = "^", "#D97706", "Unqualified (non-wrap)"
+        else:
+            mk, col, lbl = "x", "#DC2626", "Unqualified (Warm wraps)"
         ax.errorbar([n4s[i]], [als[i]], yerr=[ases[i] if math.isfinite(ases[i]) else 0.0], fmt=mk, color=col, ms=7.5, capsize=4, label=lbl)
     uv_q = s["uv_fit_strictly_qualified_123"]
-    uv_use = uv_q if (uv_q["beta"] is not None) else s["uv_fit_all_nonwrapping"]
+    uv_nw = s["uv_fit_all_nonwrapping"]
+    uv_use = uv_q if (uv_q["beta"] is not None) else uv_nw
     if uv_use["beta"] is not None:
-        xg = np.linspace(min(n4s) * 0.92, max(n4s) * 1.08, 60)
+        use_ids = set(uv_use.get("ids", []))
+        n4_fit = [v["N4"] for v in vols if v["id"] in use_ids] or list(n4s)
+        xg = np.linspace(min(n4_fit) * 0.94, max(n4_fit) * 1.06, 60)
         yg = np.exp(uv_use["c0"] + uv_use["beta"] * np.log(xg))
-        tag_u = "Qual5" if uv_q["beta"] is not None else "All(desc)"
+        tag_u = "Qual5" if uv_q["beta"] is not None else f"NW{uv_use['n_pts']}(desc)"
+        dom = uv_use.get("dominant_se_source") or "SE"
         ax.plot(xg, yg, "--", color="#111827", lw=1.4,
-                label=f"{tag_u} beta={uv_use['beta']:+.3f}+/-{uv_use['beta_se']:.3f}")
+                label=f"{tag_u} beta={uv_use['beta']:+.3f}+/-{uv_use['beta_se']:.3f} ({dom})")
     handles, labels = ax.get_legend_handles_labels()
     by_lbl = dict(zip(labels, handles))
     ax.set_xscale("log"); ax.set_yscale("log")
@@ -1907,12 +1985,89 @@ def generate_figure(data: Dict[str, Any], out_png: Path) -> None:
     plt.close(fig)
 
 
+def run_r2_remediation() -> None:
+    """Preserves locked R1 receipt byte-for-byte untouched and issues a clean R2 companion receipt + figure:
+      - Verifies locked R1 receipt against its `.sha256` sidecar;
+      - Re-adjudicates all three `uv_fit_all_nonwrapping*` regressions strictly over `non_wrapping_ok` volumes
+        while retaining separately named `uv_fit_all_volumes_descriptive*` fits (closing R1 P1.1);
+      - Adds explicit `equal_compute_scope` + calibration move counts (closing R1 P2.2);
+      - Runs upgraded G0 (with 5-gate witnesses) and upgraded independent-recomputation MUCA ST3 check (closing R1 P2.3);
+      - Writes `exp_lp123_r2_remediation_results.json`, `.sha256`, and `fig150_r2_exp_lp123_remediated.png`."""
+    prov_start = _git_provenance_123()
+    expected_sha = RESULTS_SHA.read_text(encoding="utf-8").strip().split()[0]
+    actual_sha = hashlib.sha256(RESULTS_JSON.read_bytes()).hexdigest()
+    if actual_sha != expected_sha:
+        raise RuntimeError(f"Locked R1 SHA-256 mismatch: {actual_sha} != {expected_sha}")
+    r1_data = json.loads(RESULTS_JSON.read_text(encoding="utf-8"))
+
+    # Add P2.2 equal-compute scope disclosure cleanly to companion copy
+    r2_data = json.loads(json.dumps(r1_data))
+    bo_s = r2_data["part2_bakeoff"]["summary"]
+    bo_s["equal_compute_scope"] = "locked_burn_plus_production_only"
+    bo_s["preproduction_calibration_moves_excluding_growth"] = {
+        "DEO_k0PT_122": 69120000,
+        "DEO_Qvar_Uniform": 45632000,
+        "DEO_Qvar_Furnace": 78560000,
+    }
+
+    # Re-adjudicate with fixed non_wrapping_ok filter + separately named all-volume descriptive fits (P1.1)
+    r2_data["summary"] = adjudicate(r2_data)
+
+    # Upgraded G0 (explicit 5-gate witnesses) and upgraded independent-recomputation ST1-ST4 self-checks (P2.3)
+    g0_r2 = run_g0_mpmath_gate()
+    ledger_r2 = m119.PhiloxStreamLedger(PHILOX_NAMESPACE_DEV)
+    with tempfile.TemporaryDirectory() as td:
+        lib, c_meta_r2 = compile_exp123_lib(td)
+        st_r2 = run_engine_self_tests(lib, ledger_r2)
+
+    prov_end = _git_provenance_123()
+    r2_data["remediation_r2"] = {
+        "status": "R2_COMPANION_REMEDIATION_OF_LOCKED_R1_RECEIPT",
+        "no_new_simulation_run": True,
+        "source_r1_receipt_relpath": str(RESULTS_JSON.relative_to(REPO_ROOT)),
+        "source_r1_receipt_sha256": actual_sha,
+        "fixes_applied": [
+            "P1.1: Filtered uv_fit_all_nonwrapping{,_debiased,_method_B} strictly by non_wrapping_ok (3 vols: V1_5k, V2_6p5k, V3_9k), raising Method A SE from 0.130721 (SE_WLS) to 0.285621 (SE_LOO, 2.18x); retained separately named uv_fit_all_volumes_descriptive* (4 vols); updated fig150_r2 Panels E and F.",
+            "P2.2: Scoped Part 2 exact equal-compute parity explicitly to locked burn-in + production (100.8M moves/start) and recorded pre-production calibration budgets excluding growth (69.120M, 45.632M, 78.560M).",
+            "P2.3: Upgraded cdt_audit_muca_swap_db_123 to independently recompute R_1 and B(R_1) directly from slice_v3[] and added explicit 5-gate numerical witnesses to G0.",
+        ],
+        "r2_git_head_sha_start": prov_start["git_head_sha"],
+        "r2_git_head_sha_end": prov_end["git_head_sha"],
+        "r2_git_dirty": bool(prov_start["git_dirty"] or prov_end["git_dirty"]),
+        "r2_script_sha256": prov_start["script_sha256"],
+        "r2_c_source_sha256": c_meta_r2["c_source_sha256"],
+        "r2_upgraded_g0_mpmath": g0_r2,
+        "r2_upgraded_engine_self_tests": st_r2,
+    }
+    r2_data = m119._sanitize_json(r2_data)
+    payload = json.dumps(r2_data, indent=2, allow_nan=False)
+    if "/Users/" in payload:
+        raise RuntimeError("Local workstation path leak detected in EXP-LP-123 R2 remediation JSON!")
+    R2_RESULTS_JSON.write_text(payload + "\n", encoding="utf-8")
+    digest = hashlib.sha256(R2_RESULTS_JSON.read_bytes()).hexdigest()
+    R2_RESULTS_SHA.write_text(f"{digest}  {R2_RESULTS_JSON.name}\n", encoding="utf-8")
+    generate_figure(r2_data, R2_FIGURE_PNG)
+
+    s = r2_data["summary"]
+    print("=== EXP-LP-123 R2 COMPANION REMEDIATION ===", flush=True)
+    print(f"  Verified locked R1 SHA-256: {actual_sha}", flush=True)
+    print(f"  UV fit (non-wrapping 3): {s['uv_fit_all_nonwrapping']}", flush=True)
+    print(f"  UV fit (all 4 desc):     {s['uv_fit_all_volumes_descriptive']}", flush=True)
+    print(f"  UV fit (5-gate qual):    {s['uv_fit_strictly_qualified_123']}", flush=True)
+    print(f"  Upgraded G0 passed={g0_r2['passed']} max_err={g0_r2['max_err']:.2e} | ST3_msw={st_r2['ST3_muca_6param_swap_db_err']:.2e}", flush=True)
+    print(f"  Wrote {R2_RESULTS_JSON.relative_to(REPO_ROOT)} (sha256={digest[:16]}...) and {R2_FIGURE_PNG.relative_to(REPO_ROOT)}", flush=True)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="EXP-LP-123: Parseval Q_var Furnace-Plateau DEO & Living Joint Closure")
     ap.add_argument("--mode", choices=["dev", "conf"], default="conf")
     ap.add_argument("--threads", type=int, default=8)
     ap.add_argument("--no-write-receipt", action="store_true")
+    ap.add_argument("--remediate-r2", action="store_true", help="Issue clean R2 companion receipt + figure from locked R1 receipt")
     args = ap.parse_args()
+    if args.remediate_r2:
+        run_r2_remediation()
+        return
 
     t0 = time.time()
     prov_start = _git_provenance_123()
