@@ -15,10 +15,10 @@ lattices (`dK/dt ≠ 0`, zero neural networks, zero hardcoded target sizes or sp
      neck-wall bond pinned identically at `k_floor` for all discrete steps `t : ℕ`, while any
      opposing domain interface (`c ≤ 2/5`) strictly decays from `k_upper` toward `k_floor`.
    - Proves an exact 6-segment canonical `1H` vs `2H` chain separation: on a uniform frozen chain
-     (`K ≡ k_u > 0`), the `2H` pattern pays strictly higher alignment frustration (2 opposing
-     interfaces vs 1) at identical participation ratio `PR = 2`, whereas carving the two living
-     neck bonds to `k_floor < k_u` strictly improves alignment energy by `4 * (k_u - k_floor) > 0`
-     and strictly lowers exact `gwwProfile` maintenance cost.
+     (`K ≡ k_u > 0`), the `2H` pattern has strictly lower alignment energy (2 orthogonal neck
+     interfaces vs 1) at identical participation ratio `PR`, whereas carving the two living neck
+     bonds to `k_floor < k_u` preserves `2H` alignment energy identically while strictly lowering
+     exact `gwwProfile` maintenance cost (strictly raising free coherence capital `F_spec_free`).
 
 2. **`morphogenetic_intercalary_homeostasis_and_decoupling_theorem`** (`.mathematics`):
    - Proves for ANY strictly decreasing positive local tension law `σ : ℕ → ℝ` converging to `0`
