@@ -6,47 +6,49 @@ Extends `SpectralFreeCoherenceCapital.lean` and `CrystallizedL2WitnessLattice.le
 with three finite-dimensional, zero-sorry Rung-0 theorems governing living multicellular bioelectric
 lattices (`dK/dt ≠ 0`, zero neural networks, zero hardcoded target sizes or spatial blueprints):
 
-1. **`gww_bistable_wells_and_neck_wall_pinning_theorem`** (`.rooted`, `spine_law_strict`):
+1. **`gww_bistable_wells_and_neck_wall_pinning_theorem`** (`.mathematics`):
    - Proves exact bistable landmark separation for Foundation's `gwwProfile` at `r = 69 / 20`
      (`3.45`): `0 < 4/25 < k_saddle < 14/25 < k_upper < 3/2`, with exact roots
      `R_gww k_saddle = 2 * k_saddle / r` and `R_gww k_upper = 2 * k_upper / r`.
-   - Proves that EVERY bond in `(0, 21/50]` has strictly negative `gwwProfile` CLR drift for ALL
-     alignments `c ≤ 1`, so clipped living dynamics (`k_floor = 4/25 = 0.16`) keeps any carved
-     neck-wall bond pinned identically at `k_floor` for all discrete steps `t : ℕ`, while any
-     opposing domain interface (`c ≤ 2/5`) strictly decays from `k_upper` toward `k_floor`.
+   - Proves that clipped living dynamics (`k_floor = 4/25 = 0.16`, `k_max ≥ 4/25`, `h ≥ 0`) keeps
+     any carved neck-wall bond pinned identically at `k_floor` for all discrete steps `t : ℕ`
+     whenever `c ≤ 1` (since every bond in `(0, 21/50]` has strictly negative `gwwProfile` drift
+     for all `c ≤ 1`), while any opposing domain interface (`c ≤ 2/5`) has strictly negative
+     `gwwProfile` drift for all `k > 0`.
    - Proves an exact 6-segment canonical `1H` vs `2H` chain separation: on a uniform frozen chain
      (`K ≡ k_u > 0`), the `2H` pattern has strictly lower alignment energy (2 orthogonal neck
      interfaces vs 1) at identical participation ratio `PR`, whereas carving the two living neck
-     bonds to `k_floor < k_u` preserves `2H` alignment energy identically while strictly lowering
-     exact `gwwProfile` maintenance cost (strictly raising free coherence capital `F_spec_free`).
+     bonds to `0 < k_floor < k_u` preserves `2H` alignment energy identically while strictly
+     lowering exact `gwwProfile` maintenance cost (`∑ profileCost0`).
 
 2. **`morphogenetic_intercalary_homeostasis_and_decoupling_theorem`** (`.mathematics`):
-   - Proves for ANY strictly decreasing positive local tension law `σ : ℕ → ℝ` converging to `0`
-     (explicitly instantiated by the exact bioelectric cosine phase-drop tension
-     `σ_Θ(L) = 1 - cos (Θ / (L - 1))` for `Θ ∈ (0, π]`!) and any growth threshold
-     `0 < θ_grow < σ L₀` (no hardcoded target length!):
-     (i) **Self-stopping development:** intercalary division (`L ↦ L + 1` iff `σ L > θ_grow`)
-         reaches a unique finite adult target length `L*` in finite steps and halts permanently;
-     (ii) **Regenerative homeostasis:** after ANY amputation to `L' ∈ [2, L*)`, division restarts
-         automatically and converges back to the **exact same** target length `L*` and halts;
-     (iii) **Gap-junction decoupling (runaway proliferation):** whenever uncoupled misalignment
-         stays `> θ_grow` for all `L`, growth never halts (`L(t) = L₀ + t`);
-     (iv) **Zero-diversity arrest:** whenever `T_spec = 0` collapses tension to `0 ≤ θ_grow`,
-         growth arrests immediately at `L₀` (`L(t) = L₀`).
+   - Instantiated on the exact bioelectric cosine phase-drop tension
+     `σ_Θ(L) = 1 - cos (Θ / (L - 1))` (`L ≥ 2`, `2` for `L ≤ 1`) for `Θ ∈ (0, π]` and any growth
+     threshold `0 < θ_grow` (no hardcoded target length; with helper `intercalaryTraj_reaches_target`
+     covering general thresholded tension rules):
+     (i) **Self-stopping development & regenerative homeostasis:** there exists a finite adult
+         halting length `L* ≥ 2` such that for EVERY initial or post-amputation length
+         `2 ≤ L_init ≤ L*`, intercalary division (`L ↦ L + 1` iff `σ_Θ L > θ_grow`) reaches `L*`
+         within `L* - L_init` steps and halts permanently;
+     (ii) **Gap-junction decoupling (runaway proliferation):** whenever uncoupled tension `σ_dec L`
+          stays `> θ_grow` for all `L`, growth never halts (`L(t) = L₀ + t`);
+     (iii) **Zero-tension arrest:** whenever collapsed tension `σ ≡ 0 ≤ θ_grow` (`0 ≤ θ_grow`),
+           growth arrests immediately at `L₀` (`L(t) = L₀`).
 
-3. **`wave_driven_blastema_engram_transfer_and_persistence_theorem`** (`.rooted`, `spine_law_strict`):
+3. **`wave_driven_blastema_engram_transfer_and_persistence_theorem`** (`.mathematics`):
    - Proves on Foundation's exact clipped living `gwwProfile` dynamics (`r = 69/20`, `k_floor = 4/25`,
-     `k_init = 14/25`) that starting from exact lateral bond symmetry `K₊(0) = K₋(0) = 14/25`
-     (`head_dK(0) = 0`) inside a newly regenerated head:
-     (i) Under any trunk-conducted coherent wave giving paired alignment `c₊ ≥ 24/25` and sheared
-         unpaired alignment `c₋ ≤ 9/20`, a single positive step produces `K₊(1) > 14/25 > K₋(1)`
-         (strictly positive engram `K₊(1) - K₋(1) > 0` from exact zero asymmetry);
+     `k_init = 14/25`, `0 < h ≤ 1/2`) that starting from exact lateral bond symmetry
+     `K₊(0) = K₋(0) = 14/25` inside a newly regenerated head:
+     (i) For any ceiling `k_max ≥ 2` and any trunk-conducted coherent wave giving paired alignment
+         `c₊ ≥ 24/25` and sheared unpaired alignment `c₋ ≤ 9/20`, a single positive step produces
+         `K₋(1) < 14/25 < K₊(1)` (strictly positive engram `K₊(1) - K₋(1) > 0` from exact zero
+         asymmetry);
      (ii) **Non-volatile persistence after wave withdrawal (100% cellular-turnover memory):**
-         for ANY step size `0 < h ≤ 1/2`, once `K₊ ≥ 14/25` and `K₋ ≤ 21/50`, even after the wave
-         stops and all tracts settle to `c₊ = c₋ = 1`, the clipped living trajectory satisfies
-         `K₊(t) ≥ 14/25` and `K₋(t) ≤ 21/50` for ALL `t : ℕ`, preserving a strictly positive
-         engram gap `K₊(t) - K₋(t) ≥ 7/50 > 0` indefinitely without external retraining or original
-         posterior trunk cells.
+          for ANY ceiling `k_max ≥ 14/25` and step size `0 < h ≤ 1/2`, once `K₊ ≥ 14/25` and
+          `4/25 ≤ K₋ ≤ 21/50`, even after the wave stops and all tracts settle to `c₊ = c₋ = 1`,
+          the clipped living trajectory preserves a strictly positive engram gap
+          `K₊(t) - K₋(t) ≥ 7/50 > 0` for ALL `t : ℕ` indefinitely without external retraining or
+          original posterior trunk cells.
 
 HARD BOUNDARY (honest; zero overclaiming):
 - Proves exact finite-dimensional algebraic, variational, and discrete dynamical-system laws
@@ -222,7 +224,8 @@ def chain6State1H : Fin 6 → Fin 2 → ℝ
   | ⟨4, _⟩ => ![0, 1]
   | ⟨5, _⟩ => ![0, 1]
 
-/-- Canonical 6-segment `2H` configuration `[e₀, e₀, e₁, e₁, e₀, e₀]` (2 neck walls at `i=1, 3`, `PR` identical if balanced or orthogonal — let's use exact balanced antipodal `[e₀, e₀, -e₀, -e₀, e₀, e₀]`? Wait: `PR = 2` requires equal weight on `e₀` and `e₁` -> `[e₀, e₁, e₁, e₁, e₀, e₀]` has 3 `e₀` and 3 `e₁`, `PR = 2`, 2 walls at `i=0, 3`!). -/
+/-- Canonical 6-segment `2H` configuration `[e₀, e₁, e₁, e₁, e₀, e₀]` (3 sites on `e₀` and 3 on `e₁`,
+matching `chain6State1H`'s `PR = 2` via site permutation, with 2 orthogonal neck interfaces at `i = 0, 3`). -/
 def chain6State2H : Fin 6 → Fin 2 → ℝ
   | ⟨0, _⟩ => ![1, 0]
   | ⟨1, _⟩ => ![0, 1]
@@ -239,9 +242,10 @@ def chain6LivingNeckK (k_floor k_u : ℝ) : Fin 5 → ℝ
   | ⟨3, _⟩ => k_floor
   | ⟨4, _⟩ => k_u
 
-/-- **Theorem 1 (`gww_bistable_wells_and_neck_wall_pinning_theorem`, `.rooted`):**
+/-- **Theorem 1 (`gww_bistable_wells_and_neck_wall_pinning_theorem`, `.mathematics`):**
 Establishes the exact bistable `gwwProfile` wells at `r = 3.45`, lower-floor neck-wall pinning,
-active opposing-boundary carving, and exact uniform-frozen vs living-neck-wall `1H`/`2H` separation. -/
+active opposing-boundary negative drift, and exact uniform-frozen vs living-neck-wall `1H`/`2H`
+maintenance-cost separation. -/
 theorem gww_bistable_wells_and_neck_wall_pinning_theorem :
     -- (1) Exact bistable fixed-point landmarks: 0 < k_floor < k_saddle < k_init < k_upper < 3/2
     (∃ k_s k_u : ℝ,
@@ -495,9 +499,10 @@ lemma intercalaryTraj_reaches_target (σ : ℕ → ℝ) (θ_grow : ℝ) (L_star 
       exact ih (L + 1) (by omega) (by omega) t (by omega)
 
 /-- **Theorem 2 (`morphogenetic_intercalary_homeostasis_and_decoupling_theorem`, `.mathematics`):**
-Proves exact self-stopping intercalary growth from an embryo seed to a unique self-regulated
-adult length `L*`, exact regenerative return to `L*` after any amputation, runaway proliferation
-under permanent gap-junction decoupling, and developmental arrest under zero-diversity collapse. -/
+Proves exact self-stopping intercalary growth under `bioelectricTension Θ` (`Θ ∈ (0, π]`,
+`0 < θ_grow`) to a finite halting adult length `L* ≥ 2` reached permanently from every seed or
+amputated length `2 ≤ L_init ≤ L*`, runaway proliferation under persistent supra-threshold
+decoupled tension `σ_dec`, and immediate arrest under zero tension (`0 ≤ θ_grow`). -/
 theorem morphogenetic_intercalary_homeostasis_and_decoupling_theorem :
     -- (1) Exact bioelectric cosine tension drives a unique global adult length L* from any seed or amputation
     (∀ (Θ θ_grow : ℝ), 0 < Θ → Θ ≤ Real.pi → 0 < θ_grow →
@@ -615,11 +620,12 @@ lemma clippedGwwStep_preserves_lower_well {k_max h k : ℝ}
   · exact le_min hfl (le_max_left _ _)
   · exact (min_le_right _ _).trans (max_le (by norm_num) hnext_le)
 
-/-- **Theorem 3 (`wave_driven_blastema_engram_transfer_and_persistence_theorem`, `.rooted`):**
-Proves that a trunk-conducted coherent wave breaks exact lateral symmetry `K₊(0) = K₋(0) = 0.56`
-inside a freshly regenerated head in one step, and once separated across the saddle (`K₊ ≥ 0.56`,
-`K₋ ≤ 0.42`), the new head permanently retains its signed bond engram (`K₊(t) - K₋(t) ≥ 0.14 > 0`)
-at quiet rest (`c = 1`) for all `t : ℕ` even after the original posterior trunk is removed. -/
+/-- **Theorem 3 (`wave_driven_blastema_engram_transfer_and_persistence_theorem`, `.mathematics`):**
+Proves that a trunk-conducted coherent wave (`c₊ ≥ 24/25`, `c₋ ≤ 9/20`, `0 < h ≤ 1/2`, `k_max ≥ 2`)
+breaks exact lateral symmetry `K₊(0) = K₋(0) = 14/25` in one step, and once separated across the
+saddle (`K₊ ≥ 14/25`, `4/25 ≤ K₋ ≤ 21/50`, `k_max ≥ 14/25`, `0 < h ≤ 1/2`), clipped living
+`gwwProfile` dynamics permanently retains `K₊(t) - K₋(t) ≥ 7/50 > 0` at quiet rest (`c = 1`) for
+all `t : ℕ`. -/
 theorem wave_driven_blastema_engram_transfer_and_persistence_theorem :
     -- (1) Symmetry breaking from exact zero head engram K₊ = K₋ = 14/25 under coherent wave
     (∀ (k_max h c_pos c_neg : ℝ), (2 : ℝ) ≤ k_max → 0 < h → h ≤ 1 / 2 →
@@ -664,24 +670,24 @@ theorem wave_driven_blastema_engram_transfer_and_persistence_theorem :
 
 end BlastemaEngramTransfer
 
-/-! ## Section 4 — Registered Rung-0 `NodeMeta` Entries (3 Nodes: 2 `.rooted`, 1 `.mathematics`) -/
+/-! ## Section 4 — Registered Rung-0 `NodeMeta` Entries (3 Nodes: 3 `.mathematics`) -/
 
 def node_gww_bistable_wells_and_neck_wall_pinning_theorem : NodeMeta :=
   { decl := ``gww_bistable_wells_and_neck_wall_pinning_theorem,
-    rung := 0, kind := .proven, root := .rooted,
-    title := "GWW BISTABLE WELLS & LIVING NECK-WALL PINNING: proves exact landmark ordering 0 < 4/25 < k_saddle < 14/25 < k_upper < 3/2 for gwwProfile at r = 3.45, forever lower-floor pinning at k_floor = 0.16 for all c <= 1, active opposing-boundary carving for c <= 0.40, and exact 6-segment 1H vs 2H uniform-frozen penalty vs living neck-wall maintenance relief",
+    rung := 0, kind := .proven, root := .mathematics,
+    title := "GWW BISTABLE WELLS & LIVING NECK-WALL PINNING: proves exact landmark ordering 0 < 4/25 < k_saddle < 14/25 < k_upper < 3/2 for gwwProfile at r = 3.45, forever lower-floor pinning at k_floor = 0.16 for all c <= 1 (k_max >= 0.16, h >= 0), strictly negative opposing-boundary drift for c <= 0.40 and k > 0, and exact 6-segment 1H vs 2H uniform-frozen penalty vs living neck-wall maintenance relief",
     paper := "EXP-LEVIN-MORPH-01; EXP-LEVIN-MORPH-02; BioelectricMorphogenesisBasinLaws.lean" }
 
 def node_morphogenetic_intercalary_homeostasis_and_decoupling_theorem : NodeMeta :=
   { decl := ``morphogenetic_intercalary_homeostasis_and_decoupling_theorem,
     rung := 0, kind := .proven, root := .mathematics,
-    title := "INTERCALARY BIOELECTRIC MORPHOGENETIC HOMEOSTASIS & DECOUPLING: proves self-stopping growth from any embryo L_0 >= 2 to a unique finite target length L* under local cosine phase-drop tension 1 - cos(Theta/(L-1)) without any hardcoded size, exact regenerative return to L* after any amputation, runaway proliferation under gap-junction decoupling, and developmental arrest under T_spec = 0 collapse",
+    title := "INTERCALARY BIOELECTRIC MORPHOGENETIC HOMEOSTASIS & DECOUPLING: proves self-stopping growth and regenerative return to a finite halting length L* >= 2 from every seed or amputated length 2 <= L_init <= L* under local cosine phase-drop tension 1 - cos(Theta/(L-1)) (0 < Theta <= pi, 0 < theta_grow) without any hardcoded size, runaway proliferation L_0 + t under persistent supra-threshold decoupled tension, and immediate arrest L_0 under zero tension (0 <= theta_grow)",
     paper := "EXP-LEVIN-MORPH-02; BioelectricMorphogenesisBasinLaws.lean" }
 
 def node_wave_driven_blastema_engram_transfer_and_persistence_theorem : NodeMeta :=
   { decl := ``wave_driven_blastema_engram_transfer_and_persistence_theorem,
-    rung := 0, kind := .proven, root := .rooted,
-    title := "WAVE-DRIVEN BLASTEMA ENGRAM TRANSFER & NON-VOLATILE PERSISTENCE: proves coherent trunk-conducted waves break exact lateral symmetry K_+ = K_- = 0.56 inside freshly grown blastema tissue in one step, and once separated across the gwwProfile saddle (K_+ >= 0.56, K_- <= 0.42), clipped living dynamics preserves K_+(t) - K_-(t) >= 0.14 > 0 indefinitely at quiet rest (c = 1) even after original trunk removal",
+    rung := 0, kind := .proven, root := .mathematics,
+    title := "WAVE-DRIVEN BLASTEMA ENGRAM TRANSFER & NON-VOLATILE PERSISTENCE: proves coherent trunk-conducted waves (c_+ >= 24/25, c_- <= 9/20, 0 < h <= 1/2, k_max >= 2) break exact lateral symmetry K_+ = K_- = 14/25 in one step, and once separated across the gwwProfile saddle (K_+ >= 14/25, 4/25 <= K_- <= 21/50, k_max >= 14/25, 0 < h <= 1/2), clipped living dynamics preserves K_+(t) - K_-(t) >= 7/50 > 0 indefinitely at quiet rest (c = 1) for all t : Nat",
     paper := "EXP-LEVIN-MORPH-02; BioelectricMorphogenesisBasinLaws.lean" }
 
 end
