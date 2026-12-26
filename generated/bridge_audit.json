@@ -1,11 +1,11 @@
 {"totals_by_semantic_tier":
  {"unrooted": 310,
-  "standalone_mathematics": 2248,
+  "standalone_mathematics": 2251,
   "spine_law_strict": 436,
   "spine_conjunction_bundle": 140,
   "scaffold": 39,
   "primitive_mention_only": 49,
-  "eft_interface_bridged": 85,
+  "eft_interface_bridged": 87,
   "controller": 130},
  "summary_by_rung":
  [{"total": 2938,
@@ -30,16 +30,16 @@
     "primitive_mention_only": 0,
     "eft_interface_bridged": 0,
     "controller": 0}},
-  {"total": 497,
+  {"total": 502,
    "rung": 2,
    "by_semantic_tier":
    {"unrooted": 7,
-    "standalone_mathematics": 379,
+    "standalone_mathematics": 382,
     "spine_law_strict": 4,
     "spine_conjunction_bundle": 22,
     "scaffold": 0,
     "primitive_mention_only": 0,
-    "eft_interface_bridged": 85,
+    "eft_interface_bridged": 87,
     "controller": 0}}],
  "spine_conjunction_bundle_nodes":
  [{"total_conjuncts": 4,
@@ -1278,7 +1278,7 @@
    "Foundation.Rung2.ZeroParameterDiophantineSpectrumSu5QuantizationAndRadiativeResonance.clr_zero_parameter_reduction_master_bridge"}],
  "schema_version": 1,
  "rung2_breakdown":
- {"total": 497,
+ {"total": 502,
   "nodes":
   [{"uses_typed_bridge": true,
     "total_conjuncts": 21,
@@ -2744,6 +2744,66 @@
     "kind": "proven",
     "decl":
     "Foundation.Rung2.FourDRelaxedNonWrappingCdtAndAutonomousFluidActiveControlLaw.strict_interslice_teleport_centered_vpt_and_nonwrapping_ring_law"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 5,
+    "title":
+    "PART 2 (MOD 124) — CONVEX UMBRELLA BARRIER ERASURE, FLAT CANCELLATION & 9-PARAM SWAP DB",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.FourDSandwichTeleportScaleInvariantParsevalAndConvexUmbrellaLaw.convex_umbrella_barrier_erasure_flat_cancellation_and_nine_param_swap_db_law"},
+   {"uses_typed_bridge": true,
+    "total_conjuncts": 16,
+    "title":
+    "PART 4A (MOD 124) — ROOTED SANDWICH TELEPORT, SCALE-INVARIANT q̃_joint & CONVEX UMBRELLA 4D CDT BRIDGE",
+    "spine_conjuncts": 3,
+    "semantic_tier": "eft_interface_bridged",
+    "root": "rooted",
+    "reaches_spine_law": true,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.FourDSandwichTeleportScaleInvariantParsevalAndConvexUmbrellaLaw.four_d_sandwich_teleport_scale_invariant_parseval_and_convex_umbrella_bridge"},
+   {"uses_typed_bridge": true,
+    "total_conjuncts": 1,
+    "title":
+    "PART 4B (MOD 124) — NON-VACUOUS SANDWICH TELEPORT, SCALE-INVARIANT q̃_joint & CONVEX UMBRELLA 4D CDT WITNESS",
+    "spine_conjuncts": 1,
+    "semantic_tier": "eft_interface_bridged",
+    "root": "rooted",
+    "reaches_spine_law": true,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.FourDSandwichTeleportScaleInvariantParsevalAndConvexUmbrellaLaw.four_d_sandwich_teleport_scale_invariant_parseval_and_convex_umbrella_witness"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 3,
+    "title":
+    "PART 3 (MOD 124) — JOINT SPATIAL+SANDWICH CONTINUUM GATING & VERIFIED LIVING CLOSURE",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.FourDSandwichTeleportScaleInvariantParsevalAndConvexUmbrellaLaw.joint_spatial_sandwich_continuum_and_living_verified_closure_law"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 6,
+    "title":
+    "PART 1 (MOD 124) — ATOMIC SANDWICH TELEPORT T_strict(24+42) & SCALE-INVARIANT JOINT q̃_joint RIGIDITY",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.FourDSandwichTeleportScaleInvariantParsevalAndConvexUmbrellaLaw.sandwich_teleport_invariance_scale_invariant_joint_q_and_rigidity_law"},
    {"uses_typed_bridge": false,
     "total_conjuncts": 18,
     "title":
@@ -7139,12 +7199,12 @@
     "decl": "Foundation.Rung2.weighted_pairwise_sqDist3_reflection_invariant"}],
   "by_semantic_tier":
   {"unrooted": 7,
-   "standalone_mathematics": 379,
+   "standalone_mathematics": 382,
    "spine_law_strict": 4,
    "spine_conjunction_bundle": 22,
    "scaffold": 0,
    "primitive_mention_only": 0,
-   "eft_interface_bridged": 85,
+   "eft_interface_bridged": 87,
    "controller": 0}},
  "primitive_mention_only_nodes":
  [{"title":
@@ -7482,7 +7542,7 @@
    "root": "rooted",
    "kind": "proven",
    "decl": "Foundation.Rung0.bareCoupling_does_not_determine_topology"}],
- "node_count": 3437,
+ "node_count": 3442,
  "eft_interface_bridged_nodes":
  [{"total_conjuncts": 21,
    "title":
@@ -7718,6 +7778,24 @@
    "kind": "proven",
    "decl":
    "Foundation.Rung2.FourDRelaxedNonWrappingCdtAndAutonomousFluidActiveControlLaw.four_d_relaxed_nonwrapping_cdt_and_autonomous_fluid_active_control_witness"},
+  {"total_conjuncts": 16,
+   "title":
+   "PART 4A (MOD 124) — ROOTED SANDWICH TELEPORT, SCALE-INVARIANT q̃_joint & CONVEX UMBRELLA 4D CDT BRIDGE",
+   "spine_conjuncts": 3,
+   "rung": 2,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung2.FourDSandwichTeleportScaleInvariantParsevalAndConvexUmbrellaLaw.four_d_sandwich_teleport_scale_invariant_parseval_and_convex_umbrella_bridge"},
+  {"total_conjuncts": 1,
+   "title":
+   "PART 4B (MOD 124) — NON-VACUOUS SANDWICH TELEPORT, SCALE-INVARIANT q̃_joint & CONVEX UMBRELLA 4D CDT WITNESS",
+   "spine_conjuncts": 1,
+   "rung": 2,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung2.FourDSandwichTeleportScaleInvariantParsevalAndConvexUmbrellaLaw.four_d_sandwich_teleport_scale_invariant_parseval_and_convex_umbrella_witness"},
   {"total_conjuncts": 6,
    "title":
    "PART 4 (MOD 69) — STRICT ZERO-PIGGYBACKING TYPED `SubstrateSpec` BRIDGE FOR `1 < K_4D` `coherenceEinsteinPot < V0_plateau`, PLANCK-RIDGE METRIC UNITARITY CEILING & LOAD-BEARING `3 ≤ B.n_generations` MAJORANA SEESAW-PORTAL CORRIDOR (`.rooted`, `eft_interface_bridged`, 6/6 = 100% COVERAGE)",
