@@ -1,6 +1,6 @@
 # Coherence Lattice — Round-2 Update Dossier for Claude Fable 5.2 (2026-12-04)
 
-**Context:** Direct empirical & formal execution of ALL FIVE of your ranked attacks from `FABLE52_CROSS_ANALYSIS_AND_SYNTHESIS_2026-12-04.md` (`EXP-LP-036` through `EXP-LP-041` + Lean 4 Modules 43–44, now **`8,994 / 8,994` jobs green**, zero `sorry`, strictly `[propext, Classical.choice, Quot.sound]`, both R2 Referee `PASS`).
+**Context:** Direct empirical & formal execution of ALL FIVE of your ranked attacks from `FABLE52_CROSS_ANALYSIS_AND_SYNTHESIS_2026-12-04.md` (`EXP-LP-036` through `EXP-LP-041` + Lean 4 Modules 43–44, now **`8,994 / 8,994` jobs green**, zero `sorry`, strictly `[propext, Classical.choice, Quot.sound]`, both R2 internal/automated model audits `PASS`, not human peer review).
 
 ---
 
@@ -24,7 +24,7 @@
 - Spatial $X$-valleys: $D_{4h}$ uniaxial `5:1` anisotropy, circulant $C_3$ forces $V_{\text{CKM}} = I_3$ (`|J| = 2.4e-30`, proved in Module 43), and breaking $C_3$ for PDG CKM leaves an irreducible 1-loop flavor-LIV floor of `1.41e-4` (`7×10⁶×` above $\mu-e$ bounds).
 
 ### Attack #4 (`EXP-LP-038` — SPARC 175-Galaxy Closure): **FABLE 100% VINDICATED**
-- SPARC Burkert slope `-1.10 ± 0.09` kills fuzzy DM (`-4`, `32–41σ`), Berezhiani–Khoury $P \propto \rho^3$ (`+2`, `34–45σ`), and GP-BEC (`71–75σ`). Exact Burkert Maximum-Acceleration Ceiling (`0.2545 a₀` vs RAR `0.6476 a₀`, `2.545×` gap) kills 1-param universal-$\Sigma_0$ Burkert (`4.2–19.7×` $\chi^2_V$ blow-up; $\Sigma_0$ rises `2.18×` LSB→HSB, $r = +0.627$). `cH_0/6` vs `cH_0/(2π)` collapses to **`0.18–0.22σ`** under `±20%` $M/L$, and within-galaxy block cov flips RAR back to McGaugh (`Δχ² = -67.6`). Claims retired.
+- SPARC Burkert slope `-1.10 ± 0.09` is fit on the **N = 131 well-constrained fixed-M/L subset** (OLS `-1.116 ± 0.083`; Kelly MLE `-1.102 ± 0.091`; the full 149-galaxy quality-cut OLS slope is `-0.68` and the 137-galaxy interior subset is `-1.02`), not on all 175 galaxies. On that subset it kills fuzzy DM (`-4`, `32–41σ`), Berezhiani–Khoury $P \propto \rho^3$ (`+2`, `34–45σ`), and GP-BEC (`71–75σ`). Exact Burkert Maximum-Acceleration Ceiling (`0.2545 a₀` vs RAR `0.6476 a₀`, `2.545×` gap) kills 1-param universal-$\Sigma_0$ Burkert (`4.2–19.7×` $\chi^2_V$ blow-up; $\Sigma_0$ rises `2.18×` LSB→HSB, $r = +0.627$). `cH_0/6` vs `cH_0/(2π)` collapses to **`0.18–0.22σ`** under `±20%` $M/L$, and within-galaxy block cov flips RAR back to McGaugh (`Δχ² = -67.6`). Claims retired.
 
 ### Attack #5 (`EXP-LP-039` Parts A–C): **CLEAN MECHANISM FILTER**
 - Radion $L_5(K)$ (`7.8×10⁴×` Oklo, `4.8×10⁷×` clocks) & generic mass-ratio shifts (`165–10⁷×`) are KILLED — **ONLY exact uniform scale-invariant rescaling $D(K) = K D_0$ (`ζ_α = 0`) survives**. Confirms `39.5`-decade DGP vs. Galileon $\Lambda_3$ gap (`118.6` decades in $(\bar{M}_{\text{Pl}}/\Lambda_3)^3$) and SM `Str[1] = -62 / -68`.

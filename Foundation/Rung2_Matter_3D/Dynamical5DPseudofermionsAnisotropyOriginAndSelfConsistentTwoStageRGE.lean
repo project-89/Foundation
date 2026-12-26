@@ -102,31 +102,24 @@ Establishes first-principles mathematical foundations for Paper 07D constructive
      (an analytic non-vacuity benchmark combining Module 79's canonical unquenched living slab and
      Module 82's canonical Route-#2 CDT bridge).
 
-*Verified companion empirical results (`EXP-LP-083` & `EXP-LP-084`, 12/12 assert gates PASS):*
-- **`EXP-LP-083` (`7/7` PASS, `fig90`):** Exact 5D `SU(2)` `N_f = 6` (`L = 4, N_5 = 4`) HMC
-  (adjoint err `1.75e-15`, FD force err `4.54e-08`, `min_acc = 0.925`, `max|⟨e^{-ΔH}⟩ - 1| = 0.039`)
-  measures exact interacting `κ_c^int` rising from `0.2000` (free periodic) / `0.2107` (free open)
-  to `0.2148–0.2214` (within `2.4%–4.5%` of `κ_c^TI` in weak-to-anisotropic backgrounds) and
-  `0.3341` (rough `β=1.5`, where `κ_c^TI = 0.2390` lies `28.5%` below `κ_c^int`), and proves all-orders dynamical fermion
-  ordering amplifies leading `O(κ^4)` shifts by `η_NP = 1.82×` at `κ_f = 0.19` (`1.66–1.98×`,
-  mean `1.82×` at `κ_f = 0.24`, `≥8.0σ` combined SE). On the exact 4-Diamond `A_4 × N_5` living
-  `CliffordCLR` heatbath+OR engine, `SU(5)` `N_5 = 9` transitions sharply between `ξ = 5.8` (dead)
-  and `ξ = 7.0` (alive), surviving from BOTH Cold and Hot Haar starts at Route-#2 sub-Planckian
-  `ξ_geom = 9.61` (`P2`) and `13.41` (`P3`, debiased `17.66`, zero tuned knobs; Cold/Hot scan
-  tested at `ξ = 9.60, 13.39`) while `SO(10)` `N_5 = 7` and `SO(11)` `N_5 = 8` both collapse.
-  Honest negative controls confirm isotropic `ξ = 1` still collapses under exact HMC fermions and
-  3-gen `SU(5)` 1-loop Casimir (`N_B = 72 < N_F = 180`, `c_cas = +4.05e-5`) opposes large `ξ`.
-- **`EXP-LP-084` (`5/5` PASS, `fig91`):** Retires the archived Witness-B desert curve (`S0`,
-  `spread = 6.54e-11`, `rt_err = -2.49e-13%`) in favor of active Paper-07C spectra with zero tuned
-  scales: composite `(Q, D)` at `Λ_IR = 13.39 TeV` + 5D `SU(5)` `A_5` real adjoints at
-  `M_PQ = 7.292e11 GeV` (`S3b`) cuts pure-SM (`S1`) unification spread `5.1×` (`3.14 → 0.62`,
-  `μ_U = 2.24e16 GeV`, `α_U⁻¹ = 35.69`), placing flat `N_5 = 9` Pure-4D at `α_EM⁻¹(0) = 136.75 (-0.21%)`
-  (`κ=0`) / `140.21 (+2.32%)` (`κ=0.20`, `sin²θ_W = 0.23009`), bracketed by HMC Route-#2 `P2 (129.09)`
-  and `P3 (144.45)`. Adding walking complete-`SU(5)` `Sp(4)` `4×(5+5bar)` preons (`b_0 = +3.0 > 0`,
-  `S4`, `μ_U = 4.30e16 GeV`, `α_U⁻¹ = 22.39`, `spread = 0.75`) enables Paper 07C's direct warped
-  `N_5^self = 6` single-wall `B4` crystal to avoid a QCD Landau pole and land at
-  `α_EM⁻¹(0) = 129.37 (-5.59%)`. Honest theory systematic floor remains `10.48%` (flat `N_5 = 9`) /
-  `2.72%` (warped `N_5 = 6`) vs. PDG `0.0070%`, keeping `α_EM⁻¹(0)` honestly `INSIDE_SYSTEMATICS`.
+*Companion empirical results — historical 07A-era record and Paper 07D supersession:*
+- **Historical 07A-era companions (`EXP-LP-083`, `7/7` PASS, `fig90`; `EXP-LP-084`, `5/5` PASS, `fig91`):**
+  These were reported at the time with the then-current Witness-B baseline `S0` and historical
+  headline values (`ξ = 9.60 / 13.39`, `α_EM⁻¹(0) = 129.37`, and a `10.48%` flat-`N_5 = 9`
+  systematic floor). Those headline numbers are **superseded by Paper 07D** and must not be
+  quoted as current. The 07A-era exact 5D `SU(2)` `N_f = 6` HMC, `A_4 × N_5` living
+  `CliffordCLR` scan, and `EXP-LP-083`/`EXP-LP-084` assert-gate receipts remain part of the
+  historical audit record.
+- **Current Paper 07D closure (supersedes the 07A-era numbers above):** Witness-B is retired to
+  baseline `S0`. The zero-Witness-B flat `N_5 = 9` range is `α_EM⁻¹(0) = 125.37–143.38`
+  (`-8.51%` to `+4.63%`, `ξ ∈ [11.50, 17.66]`), with `10.83%` uniform-CODATA UV-inclusive
+  systematics at `ξ = 17.66` (`10.54%` local; `10.23%` slab-level; up to `12.33%` TI / `12.38%`
+  1L at `ξ = 13.39`), keeping `α_EM⁻¹(0)` honestly `INSIDE_SYSTEMATICS`. Exact `N_f = 6` 5D HMC
+  on `SU(2)` and native open-wall `L = 3` `A_4 SU(5)`, plus `48–256`-epoch `A_4 × N_5` slab
+  Monte Carlo, were performed; full multi-epoch coupled HMC remains open. `Pure4D` peels to a QCD
+  Landau pole, `Full5D`/`Coord5D` select Cold `SU(5)`, and `5.80` is a benchmark `ρ4 = a_4/ℓ_Pl`
+  input rather than a derived Voronoi ratio. See Paper 07D and its edition notices for the
+  current closure and `EXP-LP-090` post-audit systematics rows.
 -/
 
 import Mathlib
@@ -1159,7 +1152,7 @@ def node_dynamical_fermion_positivity_tadpole_kappa_and_subplanckian_anisotropy_
     imports := [
       "IMPORTED: (pure Mathlib linear algebra & real analysis — zero Foundation theorem imports)",
       "MODEL: two-flavor Wilson-Dirac fermion determinant twoFlavorDet D = (D† D).det, tadpole-improved critical hopping tadpoleKappaC κ_free u0 = κ_free / u0, microscopic UV geometric aspect ratio geomUVAnisotropy aGUT a5 = aGUT / a5, and induced 4D Voronoi blocking volume factor voronoiBlockFactor aGUT a5 = (aGUT / a5)^4",
-      "SCOPE: proves exact N_f = 2 Wilson-Dirac determinant positivity (D† D).det = ‖D.det‖^2 (im = 0, re >= 0, strict > 0 off zero modes), exact tadpole-improved critical hopping uplift κ_free < κ_c^TI and strict antitonicity in link smoothness u_0, exact sub-Planckian Route-#2 geometric UV anisotropy and Voronoi blocking amplification (a_5_sub < a_5_pl -> ξ_pl < ξ_sub), exact living-threshold crossing biconditional ξ_c < geomUVAnisotropy aGUT a5 <-> a5 < aGUT / ξ_c, and certified EXP-LP-072 x EXP-LP-078 rational brackets (> 9.6 at P2, > 13.3 at P3, b_Vor > 8400). HARD BOUNDARY: certifies finite-dimensional determinant positivity, tadpole scaling algebra, and exact geometric scale-ratio bounds; EXP-LP-083 (7/7 PASS) empirically verifies N_f = 6 L = 4 exact HMC (adj err 1.75e-15, FD force err 4.54e-08, min_acc 0.925, eta_NP = 1.82x at k = 0.19 and 1.66-1.98x [>=8.0 sigma combined SE] at k = 0.24), interacting κ_c^int within 2.4-4.5% of κ_c^TI (weak-to-anisotropic; 0.3341 at rough β=1.5), A_4 x N_5 living SU(5) survival at Route-#2 ξ_geom = 9.61-13.41 (Cold/Hot scan tested at ξ = 9.60, 13.39) with SO(10) N_5=7 & SO(11) N_5=8 collapse, and honest negative controls (isotropic ξ = 1 collapses; 3-gen SU(5) Casimir +4.05e-5 * ξ^4 opposes large ξ)"
+      "SCOPE: proves exact N_f = 2 Wilson-Dirac determinant positivity (D† D).det = ‖D.det‖^2 (im = 0, re >= 0, strict > 0 off zero modes), exact tadpole-improved critical hopping uplift κ_free < κ_c^TI and strict antitonicity in link smoothness u_0, exact sub-Planckian Route-#2 geometric UV anisotropy and Voronoi blocking amplification (a_5_sub < a_5_pl -> ξ_pl < ξ_sub), exact living-threshold crossing biconditional ξ_c < geomUVAnisotropy aGUT a5 <-> a5 < aGUT / ξ_c, and certified EXP-LP-072 x EXP-LP-078 rational brackets (> 9.6 at P2, > 13.3 at P3, b_Vor > 8400). HARD BOUNDARY: certifies finite-dimensional determinant positivity, tadpole scaling algebra, and exact geometric scale-ratio bounds. Companion 07A-era empirical results (EXP-LP-083/084, historical assert gates PASS) are superseded by Paper 07D's zero-Witness-B closure: flat N_5=9 α_EM^-1(0) range 125.37-143.38, 10.83% UV-inclusive systematics at ξ=17.66 (up to 12.33% TI / 12.38% 1L at ξ=13.39), INSIDE_SYSTEMATICS."
     ],
     title := "PART 1 (MOD 84) — EXACT 5D `N_f = 2` WILSON–DIRAC DETERMINANT POSITIVITY, TADPOLE `κ_c` & SUB-PLANCKIAN ROUTE-#2 UV ANISOTROPY LAW",
     paper := "Foundation/Rung2_Matter_3D/Dynamical5DPseudofermionsAnisotropyOriginAndSelfConsistentTwoStageRGE.lean (Module 84, Part 1)" }
@@ -1170,7 +1163,7 @@ def node_two_stage_complete_su5_differential_invariance_and_warped_rge_law : Nod
     imports := [
       "IMPORTED: (pure Mathlib real analysis — zero Foundation theorem imports)",
       "MODEL: 1-loop active two-stage + warped-5D-bulk gauge coupling evolution twoStageInvAlpha αUInv bSM ΔbTC b5D L_low L_mid L_warped, differential unification ratio weinbergDiffRatio b1 b2 b3 = (b1 - b2) / (b2 - b3), GUT-normalized electromagnetic inverse coupling alphaEMInvFromGauge α1Inv α2Inv = (5/3) α1Inv + α2Inv, and Weinberg angle sin2ThetaWFromGauge α1Inv α2Inv = α2Inv / alphaEMInvFromGauge α1Inv α2Inv",
-      "SCOPE: proves exact invariance of (b1 - b2), (b2 - b3), weinbergDiffRatio, and IR differential coupling splitting α1^-1(M_Z) - α2^-1(M_Z) under any complete-SU(5) Stage-2 hypermatter shift ΔbTC; proves exact (8/3)(ΔbTC / 2π) L_mid active-matter α_EM^-1 shift and strict positivity; proves exact SU(5) Weinberg value 3/8, strict universal-shift uplift toward 3/8, and strict concavity / diminishing-return shift theorem for sin2ThetaWFromGauge; and proves the exact warped 5D bulk-logarithmic α_EM^-1 shift identity. HARD BOUNDARY: certifies exact 1-loop active two-stage algebraic invariants and non-linear Weinberg-angle concavity; EXP-LP-084 (5/5 PASS) empirically retires Witness-B (S0) via active composite (Q,D) + 5D A_5 adjoints (S3b: spread 3.14 -> 0.62, μ_U = 2.24e16 GeV, flat N_5=9 α_EM^-1 = 136.75-140.21) and walking Sp(4) 4x(5+5bar) (S4: b_0 = +3.0, α_U^-1 = 22.39, warped N_5^self=6 α_EM^-1 = 129.37), while honestly keeping α_EM^-1(0) INSIDE_SYSTEMATICS (10.48% flat / 2.72% warped theory floor vs 0.0070% PDG)"
+      "SCOPE: proves exact invariance of (b1 - b2), (b2 - b3), weinbergDiffRatio, and IR differential coupling splitting α1^-1(M_Z) - α2^-1(M_Z) under any complete-SU(5) Stage-2 hypermatter shift ΔbTC; proves exact (8/3)(ΔbTC / 2π) L_mid active-matter α_EM^-1 shift and strict positivity; proves exact SU(5) Weinberg value 3/8, strict universal-shift uplift toward 3/8, and strict concavity / diminishing-return shift theorem for sin2ThetaWFromGauge; and proves the exact warped 5D bulk-logarithmic α_EM^-1 shift identity. HARD BOUNDARY: certifies exact 1-loop active two-stage algebraic invariants and non-linear Weinberg-angle concavity. Companion 07A-era empirical results (EXP-LP-084/083) are historical and superseded by Paper 07D's zero-Witness-B closure: flat N_5=9 α_EM^-1(0) range 125.37-143.38, 10.83% UV-inclusive systematics at ξ=17.66 (10.54% local; up to 12.33% TI / 12.38% 1L at ξ=13.39), INSIDE_SYSTEMATICS."
     ],
     title := "PART 2 (MOD 84) — EXACT TWO-STAGE COMPLETE-`SU(5)` DIFFERENTIAL INVARIANCE, CONCAVE WEINBERG-ANGLE RESPONSE & WARPED 5D BULK RGE LAW",
     paper := "Foundation/Rung2_Matter_3D/Dynamical5DPseudofermionsAnisotropyOriginAndSelfConsistentTwoStageRGE.lean (Module 84, Part 2)" }

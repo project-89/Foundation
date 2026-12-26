@@ -17,12 +17,23 @@ open Lean
 
 namespace Foundation.Meta
 
-/-- The rigor kind of a node. CI enforces the distinction (see ARCHITECTURE.md §2). -/
+/-- The rigor kind of a node. CI enforces the distinction (see ARCHITECTURE.md §2).
+
+`NodeKind` is a registry/epistemic tag, NOT itself a Lean `axiom` declaration:
+- `.proven` is the only kind whose kernel axiom basis (`collectAxioms`) is gated against
+  `AXIOM_ALLOWLIST.txt` (and which may not use `sorryAx`);
+- `.assumed` marks an imported modeling assumption or external value. It is usually a `def`
+  or hypothesis, not a Lean `axiom`, and therefore is not an `AXIOM_ALLOWLIST.txt` entry
+  (the sole current example is the Rung-1 `def K_BKT : ℝ := 2 / Real.pi`, tagged `.assumed`
+  in `Rung1_EM_2D/Critical.lean`);
+- `.empirical` / `.numeric` mark external-script or interval-cert backed values, which an
+  external gate reruns (Gate 5 / Gate 4);
+- `.frontier` is honestly open and the only kind permitted to carry `sorry`. -/
 inductive NodeKind where
   | proven      -- a real `theorem`; collectAxioms basis ⊆ allowlist, no sorryAx
-  | assumed     -- an honest `axiom` on AXIOM_ALLOWLIST.txt
-  | empirical   -- an `axiom` validated by an external script (Gate 5 reruns it)
-  | numeric     -- an `axiom` for a constant, backed by an interval cert (Gate 4 reruns it)
+  | assumed     -- imported assumption (typically a `def`, e.g. K_BKT); registry tag, not a Lean `axiom` or allowlist entry
+  | empirical   -- externally validated value/assumption (Gate 5 reruns the script)
+  | numeric     -- a constant backed by an interval cert (Gate 4 reruns it)
   | frontier    -- honestly open; the ONLY kind permitted to carry `sorry`
   deriving Repr, DecidableEq, Inhabited
 

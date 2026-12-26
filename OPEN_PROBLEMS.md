@@ -202,15 +202,22 @@ so you know the exact baselines and controls.
 ## 2. Lean 4 Derivation Spine Consolidation
 
 1. **Connect Remaining Modules and Islands to `MotherSpine`.**
-   In `generated/registry.yaml` (2026-12-05), `2,269` of `3,022` nodes (`75.1%`)
-   sit in `mathematics` (`1,959`) or `unrooted` (`310`), vs `584` (`19.3%`) in
-   `spine` (`144`) and `rooted` (`440`; including `11` `.rooted` Rung-2 bridges
-   landed via Modules 46–47, plus `130` `controller` and `39` `scaffold`).
-   Across `530` content modules, **181** transitively reach a
-   `Primitives`/`Spine*`/`Mother*` module while **147** have zero internal
-   `Foundation.*` imports. Audit which remaining modules carry load-bearing
+   In `generated/registry.yaml` (current registry, 2026-12-26), `2,909` of
+   `3,919` nodes (`74.2%`) sit in `mathematics` (`2,599`) or `unrooted` (`310`),
+   vs `841` (`21.5%`) in `spine` (`241`) and `rooted` (`600`; including `62`
+   Rung-2 rooted and `40` EFT-interface bridges: `39` Rung-2 + `1` Rung-3). The
+   `626` `.lean` files include `555` node-bearing files, and Rung-2 has `367`
+   nodes across `76` modules. Audit which remaining modules carry load-bearing
    organism, acoustic, GoC/BCI, or physics theorems and bridge them cleanly
    into `MotherSpine`.
+
+   *Historical snapshot (2026-12-05; superseded):* `2,269` of `3,022` nodes
+   (`75.1%`) sat in `mathematics` (`1,959`) or `unrooted` (`310`), vs `584`
+   (`19.3%`) in `spine` (`144`) and `rooted` (`440`; including `11` `.rooted`
+   Rung-2 bridges landed via Modules 46–47, plus `130` `controller` and `39`
+   `scaffold`). Across `530` content modules, **181** transitively reached a
+   `Primitives`/`Spine*`/`Mother*` module while **147** had zero internal
+   `Foundation.*` imports.
 
 2. **Runtime Refinement Bridges (`FND-LEAN-MIND-BRIDGES` & Organism Refinement).**
    - *Rust engine (`FND-LEAN-MIND-BRIDGES`, `proposed` in `program/`):* Tier-2

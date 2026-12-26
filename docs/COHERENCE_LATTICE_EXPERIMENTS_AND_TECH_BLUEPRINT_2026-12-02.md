@@ -5,6 +5,8 @@
 **Companion Physics Ledger:** [`DIAMOND_MINKOWSKI_TRAPPED_PHOTON_TORUS_REPORT_2026-12-01.md`](./DIAMOND_MINKOWSKI_TRAPPED_PHOTON_TORUS_REPORT_2026-12-01.md)  
 **Experiments Directory:** [`../experiments/lattice_physics/README.md`](../experiments/lattice_physics/README.md)
 
+> **Audit terminology.** References below to “Adversarial Referee”, “Referee `PASS`”, “referee”, or “adversarial review” denote internal/automated model audits, not human peer review.
+
 > [!IMPORTANT]
 > **Core Epistemic Rule.** Mathematical elegance is not physical proof. Over December 1–2, 2026, our formal Lean 4 stack (Modules 28, 29A, 29B, 32, and 33) and deterministic 3D diamond lattice simulations (`EXP-LP-001` through `EXP-LP-019`) proved that a deterministic bipartite $z = 4$ lattice of coupled phase oscillators analytically generates an emergent Minkowski light cone, exact local conservation laws, $SU(2)$ mobile baryons, electromagnetic Lorentz forces, and linearized spin-2 Einstein gravity ($\gamma_{\text{PPN}} = +1$, $2\times$ photon lensing, live quadrupole GW inspiral).
 >
@@ -273,6 +275,12 @@ To preserve scientific credibility, we explicitly record what our own mathematic
 ---
 
 ## 6. Execution Roadmap
+
+> **Receipt qualifications for table rows below (source receipts dated 2026-12-01/04):**
+>
+> - **SPARC (`EXP-LP-030` / `EXP-LP-038`):** The SPARC catalog contains 175 galaxies; the standard quality cut used by `EXP-LP-030` is 149 galaxies / 2,700 points. The `EXP-LP-038` Burkert scaling slope **−1.10 ± 0.09** is fit to the **N = 131 well-constrained fixed-M/L subset** (OLS −1.116 ± 0.083; Kelly MLE −1.102 ± 0.091), not to all 175 galaxies; the full 149-galaxy quality-cut OLS slope is −0.68. The soliton EOS and `cH_0/6` claims in `EXP-LP-030` are explicitly retired by `EXP-LP-038`.
+> - **LIGO (`EXP-LP-032`):** The ≈37.5% QNM share is GW250114's `(37.7/61.6)^2` share of the **16-event** stacked QNM SNR², not a 14-event share and not 61.6 treated as SNR². No stored numerator supports a ≈40% 14-event single-mode share; that clause is not claimed here. The optimized-delay stack global `p = 0.030` (1.88σ) is descriptive, while Kerr–Planck target-delay scans remain null (`p = 0.684–0.836`).
+> - **KZ scaling (`kz_pilot_2026-12-01`):** The raw Kibble–Zurek pilot receipt stores `alpha_neg_slope = -0.04536`, `r2 = 0.954` for the frozen control, opposite in sign to the end-of-ramp fit (`+0.05139`, `r2 = 0.672`). No prose power-law claim is asserted in this blueprint without that sign qualification.
 
 | Phase | Deliverable | Budget | Status |
 |---|---|---|---|
