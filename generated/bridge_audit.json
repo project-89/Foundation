@@ -1,11 +1,11 @@
 {"totals_by_semantic_tier":
  {"unrooted": 310,
-  "standalone_mathematics": 2251,
+  "standalone_mathematics": 2254,
   "spine_law_strict": 436,
   "spine_conjunction_bundle": 140,
   "scaffold": 39,
   "primitive_mention_only": 49,
-  "eft_interface_bridged": 87,
+  "eft_interface_bridged": 89,
   "controller": 130},
  "summary_by_rung":
  [{"total": 2938,
@@ -30,16 +30,16 @@
     "primitive_mention_only": 0,
     "eft_interface_bridged": 0,
     "controller": 0}},
-  {"total": 502,
+  {"total": 507,
    "rung": 2,
    "by_semantic_tier":
    {"unrooted": 7,
-    "standalone_mathematics": 382,
+    "standalone_mathematics": 385,
     "spine_law_strict": 4,
     "spine_conjunction_bundle": 22,
     "scaffold": 0,
     "primitive_mention_only": 0,
-    "eft_interface_bridged": 87,
+    "eft_interface_bridged": 89,
     "controller": 0}}],
  "spine_conjunction_bundle_nodes":
  [{"total_conjuncts": 4,
@@ -1278,7 +1278,7 @@
    "Foundation.Rung2.ZeroParameterDiophantineSpectrumSu5QuantizationAndRadiativeResonance.clr_zero_parameter_reduction_master_bridge"}],
  "schema_version": 1,
  "rung2_breakdown":
- {"total": 502,
+ {"total": 507,
   "nodes":
   [{"uses_typed_bridge": true,
     "total_conjuncts": 21,
@@ -2504,6 +2504,66 @@
     "kind": "proven",
     "decl":
     "Foundation.Rung2.FourDCanonicalHremdRelaxationAndLivingEquilibriumLaw.s1_dipole_invariance_and_shared_k4_hremd_detailed_balance_law"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 6,
+    "title":
+    "PART 1 (MOD 125) — EXACT Z_T CYCLIC TIME-SLICE SYMMETRY & FIRST-HARMONIC PHASE CANCELLATION",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.FourDCyclicTimeSymmetryModeSelectiveBipolarAndTwoSidedClosureLaw.cyclic_time_shift_invariance_first_harmonic_rotation_and_phase_cancellation_law"},
+   {"uses_typed_bridge": true,
+    "total_conjuncts": 17,
+    "title":
+    "PART 4A (MOD 125) — ROOTED Z_T SYMMETRY, MODE-SELECTIVE BIPOLAR & TWO-SIDED 4D CDT BRIDGE",
+    "spine_conjuncts": 3,
+    "semantic_tier": "eft_interface_bridged",
+    "root": "rooted",
+    "reaches_spine_law": true,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.FourDCyclicTimeSymmetryModeSelectiveBipolarAndTwoSidedClosureLaw.four_d_cyclic_time_symmetry_mode_selective_bipolar_and_two_sided_closure_bridge"},
+   {"uses_typed_bridge": true,
+    "total_conjuncts": 1,
+    "title":
+    "PART 4B (MOD 125) — NON-VACUOUS Z_T SYMMETRY, MODE-SELECTIVE BIPOLAR & TWO-SIDED 4D CDT WITNESS",
+    "spine_conjuncts": 1,
+    "semantic_tier": "eft_interface_bridged",
+    "root": "rooted",
+    "reaches_spine_law": true,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.FourDCyclicTimeSymmetryModeSelectiveBipolarAndTwoSidedClosureLaw.four_d_cyclic_time_symmetry_mode_selective_bipolar_and_two_sided_closure_witness"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 6,
+    "title":
+    "PART 2 (MOD 125) — MODE-SELECTIVE 10-PARAM BIPOLAR ACTION, m=1 VS m=2 & Z_T-SHIFTED DEO BALANCE",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.FourDCyclicTimeSymmetryModeSelectiveBipolarAndTwoSidedClosureLaw.mode_selective_ten_param_bipolar_swap_db_and_zt_shifted_deo_stationarity_law"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 5,
+    "title":
+    "PART 3 (MOD 125) — TWO-SIDED INTERIOR-PHYSICAL GATING, CROSSING & VERIFIED LIVING CLOSURE",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.FourDCyclicTimeSymmetryModeSelectiveBipolarAndTwoSidedClosureLaw.two_sided_interior_physical_qualification_crossing_and_living_closure_law"},
    {"uses_typed_bridge": false,
     "total_conjuncts": 3,
     "title":
@@ -7199,12 +7259,12 @@
     "decl": "Foundation.Rung2.weighted_pairwise_sqDist3_reflection_invariant"}],
   "by_semantic_tier":
   {"unrooted": 7,
-   "standalone_mathematics": 382,
+   "standalone_mathematics": 385,
    "spine_law_strict": 4,
    "spine_conjunction_bundle": 22,
    "scaffold": 0,
    "primitive_mention_only": 0,
-   "eft_interface_bridged": 87,
+   "eft_interface_bridged": 89,
    "controller": 0}},
  "primitive_mention_only_nodes":
  [{"title":
@@ -7542,7 +7602,7 @@
    "root": "rooted",
    "kind": "proven",
    "decl": "Foundation.Rung0.bareCoupling_does_not_determine_topology"}],
- "node_count": 3442,
+ "node_count": 3447,
  "eft_interface_bridged_nodes":
  [{"total_conjuncts": 21,
    "title":
@@ -7706,6 +7766,24 @@
    "kind": "proven",
    "decl":
    "Foundation.Rung2.FourDCanonicalHremdRelaxationAndLivingEquilibriumLaw.canonical_4d_hremd_relaxation_and_living_equilibrium_witness"},
+  {"total_conjuncts": 17,
+   "title":
+   "PART 4A (MOD 125) — ROOTED Z_T SYMMETRY, MODE-SELECTIVE BIPOLAR & TWO-SIDED 4D CDT BRIDGE",
+   "spine_conjuncts": 3,
+   "rung": 2,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung2.FourDCyclicTimeSymmetryModeSelectiveBipolarAndTwoSidedClosureLaw.four_d_cyclic_time_symmetry_mode_selective_bipolar_and_two_sided_closure_bridge"},
+  {"total_conjuncts": 1,
+   "title":
+   "PART 4B (MOD 125) — NON-VACUOUS Z_T SYMMETRY, MODE-SELECTIVE BIPOLAR & TWO-SIDED 4D CDT WITNESS",
+   "spine_conjuncts": 1,
+   "rung": 2,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung2.FourDCyclicTimeSymmetryModeSelectiveBipolarAndTwoSidedClosureLaw.four_d_cyclic_time_symmetry_mode_selective_bipolar_and_two_sided_closure_witness"},
   {"total_conjuncts": 1,
    "title":
    "PART 4A (MOD 119) — ROOTED NON-LOCAL TELEPORT, STRICTLY-CONVEX `V-PT` & LIVING STATIONARY BRIDGE",
