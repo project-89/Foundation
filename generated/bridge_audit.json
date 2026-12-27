@@ -1,11 +1,11 @@
 {"totals_by_semantic_tier":
  {"unrooted": 310,
-  "standalone_mathematics": 2254,
+  "standalone_mathematics": 2257,
   "spine_law_strict": 436,
   "spine_conjunction_bundle": 140,
   "scaffold": 39,
   "primitive_mention_only": 49,
-  "eft_interface_bridged": 89,
+  "eft_interface_bridged": 91,
   "controller": 130},
  "summary_by_rung":
  [{"total": 2938,
@@ -30,16 +30,16 @@
     "primitive_mention_only": 0,
     "eft_interface_bridged": 0,
     "controller": 0}},
-  {"total": 507,
+  {"total": 512,
    "rung": 2,
    "by_semantic_tier":
    {"unrooted": 7,
-    "standalone_mathematics": 385,
+    "standalone_mathematics": 388,
     "spine_law_strict": 4,
     "spine_conjunction_bundle": 22,
     "scaffold": 0,
     "primitive_mention_only": 0,
-    "eft_interface_bridged": 89,
+    "eft_interface_bridged": 91,
     "controller": 0}}],
  "spine_conjunction_bundle_nodes":
  [{"total_conjuncts": 4,
@@ -1278,7 +1278,7 @@
    "Foundation.Rung2.ZeroParameterDiophantineSpectrumSu5QuantizationAndRadiativeResonance.clr_zero_parameter_reduction_master_bridge"}],
  "schema_version": 1,
  "rung2_breakdown":
- {"total": 507,
+ {"total": 512,
   "nodes":
   [{"uses_typed_bridge": true,
     "total_conjuncts": 21,
@@ -2864,6 +2864,66 @@
     "kind": "proven",
     "decl":
     "Foundation.Rung2.FourDSandwichTeleportScaleInvariantParsevalAndConvexUmbrellaLaw.sandwich_teleport_invariance_scale_invariant_joint_q_and_rigidity_law"},
+   {"uses_typed_bridge": true,
+    "total_conjuncts": 17,
+    "title":
+    "PART 4A (MOD 126) — ROOTED SYED-OPTIMAL B_TI, SCALE-MATCHED RING & TELEPORT 4D CDT BRIDGE",
+    "spine_conjuncts": 3,
+    "semantic_tier": "eft_interface_bridged",
+    "root": "rooted",
+    "reaches_spine_law": true,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.FourDSyedOptimalBtiScaleMatchedRingAndTeleportClosureLaw.four_d_syed_optimal_bti_scale_matched_ring_and_teleport_closure_bridge"},
+   {"uses_typed_bridge": true,
+    "total_conjuncts": 1,
+    "title":
+    "PART 4B (MOD 126) — NON-VACUOUS SYED-OPTIMAL B_TI, SCALE-MATCHED RING & TELEPORT 4D CDT WITNESS",
+    "spine_conjuncts": 1,
+    "semantic_tier": "eft_interface_bridged",
+    "root": "rooted",
+    "reaches_spine_law": true,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.FourDSyedOptimalBtiScaleMatchedRingAndTeleportClosureLaw.four_d_syed_optimal_bti_scale_matched_ring_and_teleport_closure_witness"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 3,
+    "title":
+    "PART 3 (MOD 126) — LOO-CERTIFIED, PACHNER-POSITIVE & ZERO-BIAS CONTINUUM & LIVING CLOSURE",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.FourDSyedOptimalBtiScaleMatchedRingAndTeleportClosureLaw.loo_certified_pachner_positive_continuum_and_living_closure_law"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 8,
+    "title":
+    "PART 2 (MOD 126) — SLOPE-CAPPED MONOTONE B_TI LIPSCHITZ & SCALE-MATCHED RING NON-WRAPPING",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.FourDSyedOptimalBtiScaleMatchedRingAndTeleportClosureLaw.slope_capped_bti_scale_matched_ring_and_blob_contrast_law"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 9,
+    "title":
+    "PART 1 (MOD 126) — SYED COMPUTE-OPTIMAL REPLICA COUNT, TELEPORT MIXTURE DB & ITERATED DEO",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.FourDSyedOptimalBtiScaleMatchedRingAndTeleportClosureLaw.syed_compute_optimal_replica_count_teleport_mixture_and_iterated_deo_law"},
    {"uses_typed_bridge": false,
     "total_conjuncts": 18,
     "title":
@@ -7259,12 +7319,12 @@
     "decl": "Foundation.Rung2.weighted_pairwise_sqDist3_reflection_invariant"}],
   "by_semantic_tier":
   {"unrooted": 7,
-   "standalone_mathematics": 385,
+   "standalone_mathematics": 388,
    "spine_law_strict": 4,
    "spine_conjunction_bundle": 22,
    "scaffold": 0,
    "primitive_mention_only": 0,
-   "eft_interface_bridged": 89,
+   "eft_interface_bridged": 91,
    "controller": 0}},
  "primitive_mention_only_nodes":
  [{"title":
@@ -7602,7 +7662,7 @@
    "root": "rooted",
    "kind": "proven",
    "decl": "Foundation.Rung0.bareCoupling_does_not_determine_topology"}],
- "node_count": 3447,
+ "node_count": 3452,
  "eft_interface_bridged_nodes":
  [{"total_conjuncts": 21,
    "title":
@@ -7874,6 +7934,24 @@
    "kind": "proven",
    "decl":
    "Foundation.Rung2.FourDSandwichTeleportScaleInvariantParsevalAndConvexUmbrellaLaw.four_d_sandwich_teleport_scale_invariant_parseval_and_convex_umbrella_witness"},
+  {"total_conjuncts": 17,
+   "title":
+   "PART 4A (MOD 126) — ROOTED SYED-OPTIMAL B_TI, SCALE-MATCHED RING & TELEPORT 4D CDT BRIDGE",
+   "spine_conjuncts": 3,
+   "rung": 2,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung2.FourDSyedOptimalBtiScaleMatchedRingAndTeleportClosureLaw.four_d_syed_optimal_bti_scale_matched_ring_and_teleport_closure_bridge"},
+  {"total_conjuncts": 1,
+   "title":
+   "PART 4B (MOD 126) — NON-VACUOUS SYED-OPTIMAL B_TI, SCALE-MATCHED RING & TELEPORT 4D CDT WITNESS",
+   "spine_conjuncts": 1,
+   "rung": 2,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung2.FourDSyedOptimalBtiScaleMatchedRingAndTeleportClosureLaw.four_d_syed_optimal_bti_scale_matched_ring_and_teleport_closure_witness"},
   {"total_conjuncts": 6,
    "title":
    "PART 4 (MOD 69) — STRICT ZERO-PIGGYBACKING TYPED `SubstrateSpec` BRIDGE FOR `1 < K_4D` `coherenceEinsteinPot < V0_plateau`, PLANCK-RIDGE METRIC UNITARITY CEILING & LOAD-BEARING `3 ≤ B.n_generations` MAJORANA SEESAW-PORTAL CORRIDOR (`.rooted`, `eft_interface_bridged`, 6/6 = 100% COVERAGE)",
