@@ -752,10 +752,16 @@ end Family6GaussTheoremaEgregium
 section Family7CausalDemarcationAndObstructions
 
 /-- **Theorem N1-L (`strictly_lower_triangular_nilpotent_extinction`):**
-Any strictly lower-triangular coupling matrix `A : Matrix (Fin d) (Fin d) ℝ` (`A i j = 0` whenever
-`i ≤ j`, representing any feedforward / DAG / teacher-forced transformer coupling graph) is nilpotent
-of index at most `d` (`A ^ d = 0`). Consequently, every real eigenvalue of `A` is `0` (`ρ(A) = 0`),
-so late post-feedforward autonomous responses extinguish identically for all `t ≥ d`. -/
+In the explicit finite-dimensional, discrete-time algebraic setting, let `A : Matrix (Fin d) (Fin d) ℝ`
+be a strictly lower-triangular coupling matrix (`A i j = 0` whenever `i.val ≤ j.val`, i.e. the
+adjacency/coupling matrix of a finite acyclic construction in the chosen vertex ordering). Then `A`
+is nilpotent of index at most `d` (`A ^ d = 0`). Consequently every real eigenvalue of `A` is `0`
+(`ρ(A) = 0`) and the discrete-time autonomous response `A ^ t v` vanishes for all `t ≥ d`.
+
+Scope note: this is a finite-DAG / finite-matrix algebraic statement only. It does not prove
+extinction or nilpotence for arbitrary feedforward or teacher-forced transformer architectures,
+for continuous-time dynamics, or for infinite-dimensional operators; an application must exhibit
+a finite strictly-lower-triangular coupling matrix. -/
 theorem strictly_lower_triangular_nilpotent_extinction
     {d : ℕ} (A : Matrix (Fin d) (Fin d) ℝ)
     (hlt : ∀ i j : Fin d, i.val ≤ j.val → A i j = 0) :

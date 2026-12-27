@@ -450,7 +450,7 @@ Numerical consistency checks in \texttt{EXP-LP-050} (Fig.~\ref{fig:page_curve}) 
 \subsubsection{Absorbing 3D Horizon Core and Real-Data GWOSC O1--O4 LIGO Ringdown/Echo Audit}
 Finally, we confront the Coherence Core against real public gravitational-wave strain data from LIGO's O1--O4 observing runs (Tier~B). We explicitly disclose the \emph{post-hoc refinement sequence} in this channel (and therefore do not describe the final Boltzmann-template comparison as a blind pre-registered test): in \texttt{EXP-LP-024}, an initial audit of GW150914~\cite{LIGO2016GW150914} ruled out a lossless mirror core ($A_{\mathrm{echo,1}}/A_{\mathrm{merger}} < 25.8\%$ at $90\%$ CL vs.\ $75\%$ for a lossless wall in \texttt{EXP-LP-022}). Subsequent 3D wavepacket scattering (\texttt{EXP-LP-027A}), backed by Module~39 (\leanid{HorizonEchoScatteringBoltzmannAndLiebRobinson}: \leanid{horizon_echo_transfer_unitarity_and_redshift_dos_trapping}, \leanid{boltzmann_hawking_reflectivity_kms_and_kerr_bounds}, \leanid{coupled_oscillator_lieb_robinson_light_cone_bound}), found that redshifted 3D density-of-states trapping absorbs $98.61\%$ of infalling wavepacket energy into internal modes, leaving $1.39\%$ reflected energy---corresponding to an amplitude reflectivity $|R_{\mathrm{coh}}| = \sqrt{0.0139} = 11.8\%$.
 
-In \texttt{EXP-LP-032}, we analyzed public 4096~Hz GWOSC HDF5 strain across O1--O4a/b/c (including the high-SNR O4b event GW250114 at catalog SNR $78.6$, which carries $\approx 44\%$ of the 14-event ringdown stack's $\mathrm{SNR}^2$) using Cholesky time-domain covariance QNM spectroscopy and both frequency-flat and Oshita--Wang--Afshordi Boltzmann thermal echo combs~\cite{OshitaWangAfshordi2020} calibrated against 500 real off-source LIGO noise trials (Table~\ref{tab:ligo_o4_audit}):
+In \texttt{EXP-LP-032}, we analyzed public 4096~Hz GWOSC HDF5 strain across O1--O4a/b/c (including the high-SNR O4b event GW250114 at catalog SNR $78.6$, which carries $\approx 43.6\%$ of the 16-event catalog ringdown stack's $\mathrm{SNR}^2$ [$119.06^2$] and $\approx 93.6\%$ of the 14-event combined stack's $\mathrm{SNR}^2$ [$81.23^2$]) using Cholesky time-domain covariance QNM spectroscopy and both frequency-flat and Oshita--Wang--Afshordi Boltzmann thermal echo combs~\cite{OshitaWangAfshordi2020} calibrated against 500 real off-source LIGO noise trials (Table~\ref{tab:ligo_o4_audit}):
 \begin{itemize}
   \item \textbf{14-Event Flagship BBH Ringdown Spectroscopy (Non-Discriminating):} At start time $t_0 = 10\,M_f$, the 14-event O1--O4 hierarchical stack (IMR-marginalized) yields
   \begin{equation}
@@ -467,7 +467,7 @@ In \texttt{EXP-LP-032}, we analyzed public 4096~Hz GWOSC HDF5 strain across O1--
 
 \begin{table}[htbp]
 \centering
-\caption{Real-data GWOSC O1--O4 LIGO black-hole ringdown QNM spectroscopy and dual-IFO echo-stack bounds (\texttt{EXP-LP-032}, 500 real off-source noise trials; GW250114 carries $\approx 44\%$ of ringdown $\mathrm{SNR}^2$) compared against the 3D absorbing Coherence Core wavepacket estimate (\texttt{EXP-LP-027A}, Modules~39 and~52).}
+\caption{Real-data GWOSC O1--O4 LIGO black-hole ringdown QNM spectroscopy and dual-IFO echo-stack bounds (\texttt{EXP-LP-032}, 500 real off-source noise trials; GW250114 carries $\approx 43.6\%$ of the 16-event catalog ringdown $\mathrm{SNR}^2$) compared against the 3D absorbing Coherence Core wavepacket estimate (\texttt{EXP-LP-027A}, Modules~39 and~52).}
 \label{tab:ligo_o4_audit}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
