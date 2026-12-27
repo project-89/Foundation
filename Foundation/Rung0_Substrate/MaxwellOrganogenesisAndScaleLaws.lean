@@ -4,7 +4,7 @@ LIVING-SHEET SPONTANEOUS ORGANOGENESIS, EXACT PERMUTATION & SUBSPACE-TRAPPING NO
 K_N BIFURCATION THRESHOLD, PERSISTENT-YET-REVISABLE CARVED NEIGHBORHOODS,
 LIVING VS. FROZEN CONDITIONAL & FINITE-TIME SHOCK QUARANTINE,
 O(D)-INVARIANT OPERATOR-COMMUTANT MULTI-SENSE AFFINITY,
-EXACT COARSE-SCALE META-OSCILLATOR REDUCTION, AND EMERGENT 4-TIER TIMESCALE SEPARATION.
+EXACT COARSE-SCALE META-OSCILLATOR REDUCTION, AND CONDITIONAL 4-TIER TIMESCALE SEPARATION.
 
 Phase 4 formalization of `docs/MAXWELL_PHASE4_ORGANOGENESIS.md` (5 Rung-0 nodes):
   1. `undifferentiated_sheet_symmetry_invariance_and_bifurcation_threshold` (`.rooted`, `spine_law_strict`)
@@ -1050,12 +1050,15 @@ zero planted partitions), rooted directly in `s2SpectralFreeCap`, `specFreeField
 1. **Exact `S_N` Permutation Equivariance & Undifferentiated Manifold Invariance (No-Go 1):**
    (a) For every `σ : Equiv.Perm (Fin N)` and equal site parameters `(γ, α)`, `specFreeField`,
        `llgRHS`, and `s2SpectralFreeCap` on `completeGraph N` are strictly `σ`-equivariant/invariant;
-   (b) On the undifferentiated uniform diagonal `x ≡ u₀, k ≡ k(t), h ≡ 0` with `k̇ = Spine.clr η r⁻¹ 0 k`,
-       ALL spin velocities vanish identically (`llgRHS γ α u₀ (specFreeField ...) = 0`), ALL bond drifts
-       stay identical across every edge (`vecProfileClr = Spine.clr`), and `PR = 1`, `S₂ = 0` forever;
-   (c) **Planar / Rank-Limited Seed Trapping No-Go (`γ = 0`):** If all spins and drives lie in the 2D
-       plane `x_i 2 = h_i 2 = 0`, then `llgRHS 0 α (x i) (specFreeField ... i) 2 = 0` for every `i`,
-       proving rank-deficient planar seeds stay trapped in 2D (no universal `D = 3` saturation).
+   (b) On the undifferentiated uniform diagonal `x ≡ u₀, k ≡ k₀, h ≡ 0`, ALL spin velocities vanish
+       identically (`llgRHS γ α u₀ (specFreeField ...) = 0`), ALL bond drifts collapse identically
+       across every edge (`vecProfileClr = Spine.clr η r⁻¹ 0 k₀`), and `PR = 1`, `S₂ = 0` (full
+       diagonal ODE trajectory invariance follows under ODE flow uniqueness; uniform nonzero drive
+       `h ≡ h₀ ≠ 0` preserves identical site dynamics when `α, γ` are equal);
+   (c) **Planar / Rank-Limited Zero-Normal-Velocity Trapping (`D = 3, γ = 0`):** If all spins and
+       drives lie in the 2D plane `x_i 2 = h_i 2 = 0`, then `llgRHS 0 α (x i) (specFreeField ... i) 2 = 0`
+       for every `i` (full-trajectory planar confinement `PR ≤ 2 < 3` and general proper-subspace
+       `W ⊂ ℝ^D` confinement follow under ODE flow uniqueness).
 2. **Exact `K_N` Linear Bifurcation Threshold `T_crit = N² k_* / 4` (Spontaneous Perturbation Growth):**
    At the uniform supercritical equilibrium `(u₀, k_*)` (`r > 4`, `Spine.clr 1 r⁻¹ 0 k_* = 0`), along the
    exact spherical curve `sphCurve u₀ (v i) ε` for ANY mean-zero transverse perturbation `v`
@@ -2294,34 +2297,43 @@ private lemma spineAligned_revisability {η r c : ℝ} (hη : 0 < η) (hr : 0 < 
 On an undifferentiated complete living sheet `completeGraph (K * M)` (`K ∈ {2, 3}`, `M ≥ 2`, `r > 4`,
 `Spine.clr 1 r⁻¹ 0 k_* = 0`), separates living carved neighborhoods (`k_intra = k_*`, `k_inter = 0`)
 from frozen-`K` controls (`k_intra = k_inter ≡ k_*`), separates forced (`β > 0`) vs. neutral
-(`T_spec = 0, β = 0`) vs. Regime II persistent (`0 < T_spec < (K M)² k_* / (4 K)`) vs. Regime III
-saturated (`K = 3`, all `T_spec > 0`) stability, proves conditional ideal-wall AND finite-time
-residual-wall `180°` shock quarantine, and proves smooth `Spine.clr` revisability from any nonzero
-recruitment seed (honestly contrasting against the absorbing `k = 0` rest point):
+(`T_spec = 0, β = 0`) vs. Regime II directional (`0 < T_spec < (K M)² k_* / (4 K)`) vs. Regime III
+saturated (`K = 3`, all `T_spec > 0`) stability along tested mode families (`K ∈ {2, 3}`, `D = 3`,
+fixed `k`, `h = 0`, modulo global rotations), proves conditional ideal-wall (`h = 0`) AND uniform
+finite-time residual-wall `180°` shock quarantine, separates persistent-wiring vs. memoryless
+member-swap expression, and proves continuous fixed-`c = 0` cooling, instantaneous positive drift,
+and fixed-alignment discrete `ℕ`-iteration `Spine.clr` revisability (honestly contrasting against
+the absorbing `k = 0` rest point):
 1. **Ideal Carved Living Equilibrium vs. Frozen-`K` Failure (`K ∈ {2, 3}`, `M ≥ 2`, `T_spec ≥ 0`, `β ≥ 0`):**
    - Ideal living (`k_inter = 0`): zero `Spine.clr` drift on every edge, zero `specFreeField` tangent force
      on every site (including `T_spec = 0, β = 0` neutral persistence AND `β > 0` forced specialization),
-     `PR = K`, `S₂ = log K`, Stationary Ignorance wall decay on `|c| ≤ 4/r`, and exact exponential cooling
-     `k₀ exp(-2 η t / r) → 0` at `c = 0`;
+     `PR = K`, `S₂ = log K`, Maxwell Node 7 Stationary Ignorance wall decay on `|c| ≤ 4/r`, and exact
+     continuous exponential cooling `k₀ exp(-2 η t / r) → 0` at fixed `c = 0`;
    - Frozen-`K` control (`k_inter = k_*`): NOT an equilibrium (`‖P^⊥ H_frozen‖² = (K - 1) M² k_*² > 0`)
      and strictly lower `s2SpectralFreeCap` by exact wasted maintenance
      `((K * (K - 1) / 2) * M²) * profileCost0 r0Profile r k_* > 0`.
-2. **Exact Second-Derivative & Linearized-Velocity Stability Dichotomy:**
+2. **Exact Second-Derivative & Linearized-Velocity Directional Stability (Tested Mode Families, Fixed `k`, `h = 0`):**
    - Angle squeezing (`K ∈ {2, 3}`): `F''(0) = -(16 T_spec / K)`, velocity eigenvalue `-(8 α T_spec / (K M))`
      (strictly restoring for `T_spec > 0`, neutral `= 0` at `T_spec = 0`);
    - Unused-axis intra-organ split (`K = 2`, `e₂`): `F''(0) = (4 T_spec / (2 M) - M k_*) ∑ w_r²`
-     (strictly `< 0` in Regime II `T_spec < M² k_* / 2`, proving bistable post-drive persistence at `h = 0`!);
+     (strictly `< 0` in the window `T_spec < M² k_* / 2 = N² k_* / (4 K)` for this tested split family;
+     full coupled nonlinear local stability and basin selection remain open bridges);
    - Saturated intra-organ split (`K = D = 3`, `e₁`): exact spectral cancellation `S₂'' = 0` yielding
-     `F''(0) = -(M k_*) ∑ w_r² < 0` for EVERY `T_spec ≥ 0`!
-3. **TRUE Functional Prediction — Conditional Ideal-Wall & Finite-Time Residual-Wall `180°` Shock Quarantine:**
-   Under Organ-0 flip `e₀ ↦ -e₀`, for every unshocked site `j` (`blockOf j ≠ 0`):
-   - Ideal carved walls (`k_inter = 0`): exact `0` total bond + spectral field change (`ΔH_eff = 0`);
-   - Finite-time walls (`0 ≤ k_wall`): exact jump `‖ΔH_eff(j)‖² = 4 M² k_wall²` (vanishing exponentially
-     as `k_wall(T) = k₀ e^{-2 η T / r} → 0`), vs. Frozen-`K` permanent shock jump `4 M² k_*² > 0`!
-4. **Revisability vs. Absorbing Zero Wall on `Spine.clr`:**
+     `F''(0) = -(M k_*) ∑ w_r² < 0` for EVERY `T_spec ≥ 0` along this tested split family.
+3. **TRUE Functional Prediction — Conditional Ideal-Wall (`h = 0`) & Uniform Finite-Time Wall `180°` Shock Quarantine + Swap Expression:**
+   Under Organ-0 flip `e₀ ↦ -e₀` at `h = 0`, for every unshocked site `j` (`blockOf j ≠ 0`):
+   - Ideal carved walls (`k_inter = 0`): exact `0` `s2SpectralFreeCap` change and exact `0` total bond +
+     spectral field change (`ΔH_eff = 0`);
+   - Uniform finite-time walls (`k_inter ≡ k_wall ≥ 0`): exact jump `‖ΔH_eff(j)‖² = 4 M² k_wall²` (vanishing
+     exponentially when `c = 0` is maintained), vs. Frozen-uniform (`k_inter ≡ k_*`) permanent jump `4 M² k_*² > 0`;
+   - Member-swap expression: persistent `blockK hMpos k_* 0` gives exact restoring tangent pull
+     `((M - 1) k_*) • e₀` and strict `s2SpectralFreeCap` drop, whereas memoryless `memlessK k_* x_swap`
+     makes `x_swap` an exact full-sheet stationary fixed point (`∀ i, tangentProjVec = 0`).
+4. **Fixed-Alignment Discrete `Spine.clr` Revisability vs. Absorbing Zero Wall:**
    `Spine.clr η r⁻¹ (arccos c) 0 = 0` (exact `0` absorbing), while for every `c ∈ (4/r, 1]` and
-   `0 < η ≤ r/2`, there is a unique `k_bridge > 0` such that EVERY finite-time residual or recruitment
-   seed `0 < k_seed < k_bridge` strictly grows monotonically to `k_bridge`! -/
+   `0 < η ≤ r/2`, there is a unique `k_br > 0` such that EVERY `0 < k_seed < k_br` has strictly positive
+   instantaneous drift `Spine.clr η r⁻¹ (arccos c) k_seed > 0` and strictly monotone discrete `ℕ`-iteration
+   `spineAlignedTraj η r c T k_seed → k_br` (continuous coupled spin-bond rewriting remains an open bridge). -/
 theorem living_sheet_carved_neighborhoods_shock_quarantine_and_revisability :
     (∀ {K M : ℕ} (hK2 : 2 ≤ K) (hK : K ≤ 3) (hM : 2 ≤ M)
       (r T_spec β η k_star : ℝ),
@@ -3566,8 +3578,9 @@ def liftedBlockK {K M : ℕ} (hM : 0 < M) (k_intra : ℝ)
       (mkStrictPair (blockOf hM ((completeGraph (K * M)).src e))
         (blockOf hM ((completeGraph (K * M)).dst e)) h))
 
-/-- Macro-scale effective field `∇_{u_c} F_macro(u)` for `K` locked equal-size (`M`) meta-oscillators
-with extensive interface `M² k_macro`, coherent drive `M h_c`, and exact macro spectral repulsion. -/
+/-- Explicit macro-scale effective-field definition `H_macro(u)_c` for `K` locked equal-size (`M`)
+meta-oscillators with extensive interface `M² k_macro`, coherent drive `M h_c`, and exact macro spectral
+repulsion (used in the tangent-projected coarse-graining identity; not a separately proved gradient theorem). -/
 def macroMetaGradF {K : ℕ} (M : ℕ) (T_spec : ℝ) (h : Fin K → Fin 3 → ℝ)
     (u : Fin K → Fin 3 → ℝ) (k_macro : Fin (strictPairs K).card → ℝ) (c : Fin K) : Fin 3 → ℝ :=
   siteField (completeGraph K) (fun e => ((M : ℝ) ^ 2) * k_macro e) u c +
@@ -3643,19 +3656,22 @@ scale (`N = K * M → K` meta-oscillators) AND emergent memory timescales with z
    - Exact `s2SpectralFreeCap` macro reduction with extensive alignment `M² k_macro`, **`M²`-replicated
      intensive maintenance** `-M² profileCost0 r0Profile r k_macro` (NOT a single cost on `M² k`),
      coherent macro drive `M h_c`, and intra-block locked surplus `K * (M * (M - 1) / 2) * (k_intra - U_r(k_intra))`;
-   - **Exact rescaled macro spin mobility `α / M`:** For every micro-site `i ∈ B_c`,
+   - **Exact rescaled macro spin mobility `α / M` (and gyro rate `γ / M` on `S²`):** For every micro-site `i ∈ B_c`,
+     `specFreeField` equals `(M - 1) k_intra • u c + (1 / M) • macroMetaGradF M T_spec h u k_macro c`;
+     projecting with `tangentProjVec` drops the radial intra-block term `(M - 1) k_intra • u c`, giving
      `tangentProjVec (x_lift i) (specFreeField (completeGraph (K * M)) T_spec h_lift x_lift k_lift i) =
-      (1 / M) • tangentProjVec (u c) (macroMetaGradF M T_spec h u k_macro c)`;
+      (1 / M) • tangentProjVec (u c) (macroMetaGradF M T_spec h u k_macro c)` (where `macroMetaGradF` is
+     the explicit macro effective-field definition, not a separately proved gradient identity);
    - **Exact intensive `Spine.clr` bond law on every inter-block edge** (`vecProfileClr = Spine.clr` on
      `k_macro`), with orthogonal macro interface cooling `K_macro(t) = M² k₀ exp(-2 η t / r)` obeying
      `d/dt K_macro = M² * Spine.clr η r⁻¹ (π/2) (K_macro / M²)`.
-2. **Emergent 4-Tier Memory Timescale Separation (Zero Extra Knobs, Rung-0 Bessel Concavity):**
+2. **Conditional 4-Tier Memory Timescale Ordering (Bessel-Derived `λ_bond < λ_wall` + Explicit Premises):**
    At any supercritical `r > 4` and `k_* > 0` with `Spine.clr 1 r⁻¹ 0 k_* = 0`:
    - Exact `HasDerivAt (fun k => Spine.clr η r⁻¹ 0 k) (-(η * (2 / r - (1 - R0 k_* ^ 2 - R0 k_* / k_*)))) k_*`;
-   - Strict bond-vs-wall separation `0 < λ_bond < λ_wall = 2 η / r` (locked intra-organ memory relaxes
-     strictly slower than cross-organ wall carving at the exact same `(η, r)`!);
-   - Under the explicit strict inequalities `0 < T_spec`, `12 * T_spec / (K * M) < M * k_*`, and
-     `2 * η / r < 8 * α * T_spec / (K * M)`, proves the complete 4-tier hierarchy:
+   - Bessel-derived strict bond-vs-wall separation `0 < λ_bond < λ_wall = 2 η / r` (locked intra-organ
+     memory relaxes strictly slower than fixed-`c = 0` cross-organ wall carving at the same `(η, r)`);
+   - Under the explicit premises `0 < T_spec`, `12 * T_spec / (K * M) < M * k_*`, and
+     `2 * η / r < 8 * α * T_spec / (K * M)`, yields the conditional 4-tier ordering:
      `0 < λ_bond < λ_wall < λ_angle < λ_intra_unused < λ_intra_sat`. -/
 theorem coarse_scale_meta_oscillator_reduction_and_timescale_hierarchy :
     (∀ {K M : ℕ} (hK : 0 < K) (hM : 0 < M) (r T_spec η k_intra : ℝ)
@@ -4190,7 +4206,7 @@ theorem coarse_scale_meta_oscillator_reduction_and_timescale_hierarchy :
 
 end Node4CoarseGrainingAndTimescales
 
-/-! ## Section 5 — Node 5: Concrete `r = 8, K_6` Core-Engineer Witness & Boundary Preservation (`Nodes 7, 9, 12, 13`) -/
+/-! ## Section 5 — Node 5: Concrete `r = 8, K_6` Core-Engineer Witness & Boundary Preservation (`Nodes 12–13`; `Nodes 7 & 9` in Nodes 2–3) -/
 
 section Node5ConcreteWitnessAndBoundaries
 
@@ -4198,7 +4214,8 @@ section Node5ConcreteWitnessAndBoundaries
 Certifies the universal supercritical `k_*` analytic bracket, the concrete `r = 8, K_6 (D = 3)` &
 `K = 2, M = 3` numerical/analytic witnesses for core engineers (including `[Hypatia]`'s exact
 `12 T_spec / N < M k_*` timescale sharpness contrast), and explicit preservation of Maxwell
-`Nodes 7, 9, 12, 13` epistemic/provenance/reafferent boundaries:
+`Nodes 12 & 13` epistemic/provenance/reafferent boundaries (while `Node 7` Stationary Ignorance is
+invoked in Node 2 and `Node 9` cap disjointness is bridged in Node 3):
 1. **Universal Supercritical Analytic Bracket (`r > 4`):**
    `Spine.clr 1 r⁻¹ 0 k_* = 0` (`k_* > 0`) implies `(r / 2) * √(1 - 4 / r) < k_* < r / 2`.
 2. **Concrete `r = 8` Core-Engineer Witness (`K_6, D = 3` & `K = 2, M = 3`):**
@@ -4314,31 +4331,31 @@ end Node5ConcreteWitnessAndBoundaries
 def node_undifferentiated_sheet_symmetry_invariance_and_bifurcation_threshold : NodeMeta :=
   { decl := ``undifferentiated_sheet_symmetry_invariance_and_bifurcation_threshold,
     rung := 0, kind := .proven, root := .rooted,
-    title := "UNDIFFERENTIATED LIVING-SHEET SYMMETRY NO-GO, PLANAR TRAPPING & EXACT K_N BIFURCATION THRESHOLD: proves exact S_N equivariance of specFreeField/llgRHS/s2SpectralFreeCap on completeGraph N (equal α,γ), undifferentiated diagonal ODE invariance (PR = 1, S₂ = 0), γ = 0 planar-seed trapping no-go, exact F''(0) = (4 T_spec/N - N k_*) ∑‖v_i‖² and full-γ linearized llgRHS derivative at uniform supercritical Spine.clr equilibrium, and sharp bifurcation sign dichotomy at T_crit = N² k_*/4",
+    title := "UNDIFFERENTIATED LIVING-SHEET SYMMETRY NO-GO, PLANAR ZERO-NORMAL-VELOCITY TRAPPING & EXACT K_N BIFURCATION THRESHOLD: proves exact S_N equivariance of specFreeField/llgRHS/s2SpectralFreeCap on completeGraph N (equal α,γ), h = 0 uniform diagonal velocity collapse (PR = 1, S₂ = 0), D = 3 γ = 0 planar zero-normal-velocity trapping (x_i 2 = h_i 2 = 0), exact F''(0) = (4 T_spec/N - N k_*) ∑‖v_i‖² and full-γ linearized llgRHS derivative at uniform supercritical Spine.clr equilibrium, and sharp bifurcation sign dichotomy at T_crit = N² k_*/4",
     paper := "docs/MAXWELL_PHASE4_ORGANOGENESIS.md (§2.1–2.2); SpectralFreeCoherenceCapital.lean; MaxwellMetriplecticCore.lean" }
 
 def node_living_sheet_carved_neighborhoods_shock_quarantine_and_revisability : NodeMeta :=
   { decl := ``living_sheet_carved_neighborhoods_shock_quarantine_and_revisability,
     rung := 0, kind := .proven, root := .rooted,
-    title := "LIVING CARVED NEIGHBORHOODS, STABILITY REGIMES, SHOCK QUARANTINE, SWAP-EXPRESSION SEPARATION & REVISABILITY: separates ideal living carved neighborhoods (k_intra = k_*, k_inter = 0; exact equilibrium for all T_spec ≥ 0, β ≥ 0 including neutral T_spec = 0 and forced β > 0) from frozen-K controls (non-equilibrium tangent pull (K-1) M² k_*² > 0 and wasted maintenance); proves exact angle-squeezing, Regime II unused-axis, and K=3 saturated second-derivative stability; proves conditional ideal-wall s2SpectralFreeCap invariance and finite-time 4 M² k_wall² bound under 180° Organ-0 flip vs frozen 4 M² k_*²; proves member-swap expression separation (persistent wiring pulls displaced member back by ((M-1)k_*)e₀ with strict s2SpectralFreeCap drop vs memoryless k_* max(c,0) exact stationary lock-in); and proves smooth Spine.clr rewriting/revisability from any nonzero seed vs absorbing k = 0",
+    title := "LIVING CARVED NEIGHBORHOODS, DIRECTIONAL STABILITY, SHOCK QUARANTINE, SWAP-EXPRESSION SEPARATION & FIXED-ALIGNMENT REVISABILITY: separates ideal living carved neighborhoods (k_intra = k_*, k_inter = 0; exact equilibrium for all T_spec ≥ 0, β ≥ 0 including neutral T_spec = 0 and forced β > 0; continuous fixed-c=0 cooling k₀ e^{-2ηt/r}) from frozen-K controls (non-equilibrium tangent pull (K-1) M² k_*² > 0 and wasted maintenance); proves exact second-derivative and velocity directional stability on tested angle-squeezing and within-block split modes (K ∈ {2,3}, D = 3, fixed k, h = 0); proves conditional ideal-wall (h = 0) s2SpectralFreeCap invariance and uniform finite-time 4 M² k_wall² jump under 180° Organ-0 flip vs frozen 4 M² k_*²; proves member-swap expression separation (persistent wiring pulls displaced member back by ((M-1)k_*)e₀ with strict s2SpectralFreeCap drop vs memoryless k_* max(c,0) exact stationary fixed point); and proves absorbing k = 0 vs positive drift and fixed-alignment discrete ℕ-iteration spineAlignedTraj convergence on 4/r < c ≤ 1, 0 < η ≤ r/2, 0 < k_seed < k_br",
     paper := "docs/MAXWELL_PHASE4_ORGANOGENESIS.md (§2.3–2.4); SpectralFreeCoherenceCapital.lean; MaxwellMetriplecticDissipation.lean" }
 
 def node_operator_commutant_affinity_and_multi_sense_subspace_quarantine_math : NodeMeta :=
   { decl := ``operator_commutant_affinity_and_multi_sense_subspace_quarantine_math,
     rung := 0, kind := .proven, root := .mathematics,
-    title := "O(D)-INVARIANT OPERATOR-COMMUTANT AFFINITY & ARBITRARY-D MULTI-SENSE SUBSPACE SHOCK QUARANTINE: proves EXP-NEXT-19/20 affinity ‖[R₁,R₂]‖_F² + ‖(R₁-I)(R₂-I)‖_F² is nonnegative, O(D)-invariant (with det = -1 witness), symmetric on O(D), and vanishes across orthogonal subspaces P₁P₂ = 0 even under isotropic covariance (zero PCA spread); proves activityOp PSD/covariance/kernel; proves arbitrary-D O(V₀) shock quarantine (exact zero leakage at ideal k_inter = 0, exact k_wall linear change, frozen contagion); and bridges orthogonal anchors to Maxwell Node 9 cap disjointness",
+    title := "O(D)-INVARIANT OPERATOR-COMMUTANT AFFINITY & ARBITRARY-D MULTI-SENSE SUBSPACE SHOCK QUARANTINE: proves EXP-NEXT-19/20 affinity ‖[R₁,R₂]‖_F² + ‖(R₁-I)(R₂-I)‖_F² is nonnegative, O(D)-invariant (with det = -1 witness), symmetric on O(D), and vanishes across orthogonal subspaces P₁P₂ = 0 even under isotropic covariance (zero PCA spread); proves activityOp PSD/covariance/kernel; proves arbitrary-D O(V₀) shock quarantine (exact zero leakage at ideal k_inter = 0, exact uniform k_wall linear change, frozen contagion); and bridges orthogonal anchors to Maxwell Node 9 cap disjointness",
     paper := "docs/MAXWELL_PHASE4_ORGANOGENESIS.md (§2.5); EXP-NEXT-19/20; MaxwellMetriplecticDissipation.lean" }
 
 def node_coarse_scale_meta_oscillator_reduction_and_timescale_hierarchy : NodeMeta :=
   { decl := ``coarse_scale_meta_oscillator_reduction_and_timescale_hierarchy,
     rung := 0, kind := .proven, root := .rooted,
-    title := "COARSE-SCALE BLOCK-LOCKED META-OSCILLATOR REDUCTION & EMERGENT 4-TIER TIMESCALE HIERARCHY: proves equal-block N = KM → K locking preserves gramDensity purity, PR, and S₂ identically, reduces s2SpectralFreeCap to M² extensive alignment with M²-replicated intensive maintenance, M-amplified drive, rescaled macro spin mobility α/M, and form-invariant intensive Spine.clr; and proves via Rung-0 Bessel concavity exact Spine.clr linearization 0 < λ_bond < λ_wall = 2η/r and the full 4-tier ordering 0 < λ_bond < λ_wall < λ_angle < λ_intra_unused < λ_intra_sat under 12 T_spec/(KM) < M k_*",
+    title := "COARSE-SCALE BLOCK-LOCKED META-OSCILLATOR REDUCTION & CONDITIONAL 4-TIER TIMESCALE ORDERING: proves equal-block N = KM → K locking preserves gramDensity purity, PR, and S₂ identically, reduces s2SpectralFreeCap to M² extensive alignment with M²-replicated intensive maintenance, M-amplified drive, tangent-projected macro field scaling 1/M (rescaled spin mobility α/M, explicit macroMetaGradF), and form-invariant intensive Spine.clr; and proves via Rung-0 Bessel concavity exact Spine.clr linearization 0 < λ_bond < λ_wall = 2η/r and the conditional 4-tier ordering 0 < λ_bond < λ_wall < λ_angle < λ_intra_unused < λ_intra_sat under T_spec > 0, 12 T_spec/(KM) < M k_*, and 2η/r < 8α T_spec/(KM)",
     paper := "docs/MAXWELL_PHASE4_ORGANOGENESIS.md (§2.5); SpectralFreeCoherenceCapital.lean; BesselTuran.lean" }
 
 def node_organogenesis_boundary_preservation_and_concrete_witness_math : NodeMeta :=
   { decl := ``organogenesis_boundary_preservation_and_concrete_witness_math,
     rung := 0, kind := .proven, root := .mathematics,
-    title := "PHASE 4 CONCRETE r = 8 WITNESS, UNIVERSAL k_* BRACKET & BOUNDARY PRESERVATION (NODES 7, 9, 12, 13): proves universal (r/2)√(1-4/r) < k_* < r/2 for r > 4, concrete r = 8 K_6/K=2,M=3 bounds (14/5 < k_* < 4, 126/5 < T_crit < 36, sub/supercritical T_spec = 25/37, sharp 12 T_spec/N < M k_* contrast at T_spec = k_* vs 2 k_*, frozen 180° jump > 56/5), and explicit preservation of Node 13 ReafferentCut self-echo latching vs invariance and Node 12 C² block-diagonal causal isolation",
+    title := "PHASE 4 CONCRETE r = 8 WITNESS, UNIVERSAL k_* BRACKET & BOUNDARY PRESERVATION (NODES 12–13; NODES 7 & 9 IN NODES 2–3): proves universal (r/2)√(1-4/r) < k_* < r/2 for r > 4, concrete r = 8 K_6/K=2,M=3 bounds (14/5 < k_* < 4, 126/5 < T_crit < 36, sub/supercritical T_spec = 25/37, sharp 12 T_spec/N < M k_* contrast at T_spec = k_* vs 2 k_*, frozen 180° jump > 56/5), and explicit preservation of Node 13 ReafferentCut self-echo latching vs invariance and Node 12 C² block-diagonal causal isolation",
     paper := "docs/MAXWELL_PHASE4_ORGANOGENESIS.md (§3–4); MaxwellMetriplecticUnification.lean" }
 
 end
