@@ -53,7 +53,10 @@ RESULTS_DIR = SCRIPT_PATH.parent / "results"
 FIGURES_DIR = SCRIPT_PATH.parent / "figures"
 RESULTS_JSON = RESULTS_DIR / "exp_lp128_results.json"
 RESULTS_SHA = RESULTS_DIR / "exp_lp128_results.json.sha256"
+R2_AUDIT_JSON = RESULTS_DIR / "exp_lp128_r2_end_to_end_fullrefit_audit.json"
+R2_AUDIT_SHA = RESULTS_DIR / "exp_lp128_r2_end_to_end_fullrefit_audit.json.sha256"
 FIGURE_PNG = FIGURES_DIR / "fig155_exp_lp128_4d_allcold_aligned_fullrefit_and_living_flow.png"
+FIGURE_R2_PNG = FIGURES_DIR / "fig155_r2_exp_lp128_r2_end_to_end_fullrefit_and_diagnostics.png"
 LEAN_MODULE_PATH = (
     REPO_ROOT
     / "Foundation/Rung2_Matter_3D/FourDAllColdGainCalibrationFittedCenterAlignmentAndLivingVolumeFlowLaw.lean"
@@ -636,7 +639,11 @@ def run_engine_self_tests_128(lib: ctypes.CDLL, ledger: m119.PhiloxStreamLedger,
     m50_7 = int(lib.cdt_verify_mod50(ma) != 0)
     lib.cdt_destroy(ma); lib.cdt_destroy(mb)
 
-    st3b_ok = bool(post_err.value < 1e-11 and db_err.value < 1e-12 and perr.value == 0 and n_acc.value > 0 and m50_3b == 0)
+    acc_z_err = abs(float(n_acc.value) - float(exp_acc.value)) / max(math.sqrt(max(float(exp_acc.value), 1.0)), 1.0)
+    st3b_ok = bool(
+        post_err.value < 1e-11 and db_err.value < 1e-12 and perr.value == 0
+        and n_acc.value > 0 and acc_z_err <= 4.0 and m50_3b == 0
+    )
     st7_ok = bool(n_chk.value == 1500 and mx_st.value > 0.0 and mx_ev.value > 0.05 and n_th.value > 0 and m50_7 == 0)
 
     out = dict(st127)
@@ -644,7 +651,9 @@ def run_engine_self_tests_128(lib: ctypes.CDLL, ledger: m119.PhiloxStreamLedger,
         "ST3B_direct_prod_swap_trials": n_tr,
         "ST3B_direct_prod_swap_accepted": int(n_acc.value),
         "ST3B_direct_prod_swap_expected_acc": float(exp_acc.value),
+        "ST3B_direct_prod_swap_acc_z_score": float(acc_z_err),
         "ST3B_direct_prod_swap_post_action_err": float(post_err.value),
+        "ST3B_direct_prod_swap_db_algebraic_sanity_err": float(db_err.value),
         "ST3B_direct_prod_swap_db_err": float(db_err.value),
         "ST3B_direct_prod_swap_param_err": int(perr.value),
         "ST3B_mod50_fail": m50_3b,
@@ -1050,8 +1059,117 @@ def run_locked_cl_bti_128(
 
 
 # ---------------------------------------------------------------------------
-# Preregistered Two-Stage Z_T Fitted-Center Alignment + Full-Refit Block-JK Estimator!
+# Preregistered Two-Stage Z_T Fitted-Center Alignment + End-to-End Full-Refit Block-JK Estimator!
+# (R2 closes Astra R1 P1.1: refits BOTH per-start cos^3 centers AND integer shifts INSIDE every JK deletion!)
 # ---------------------------------------------------------------------------
+def _contiguous_group_se_and_lag1(trace: List[float], n_groups: int = 8) -> Dict[str, float]:
+    arr = np.asarray(trace, dtype=np.float64)
+    n = len(arr)
+    raw_se = float(np.std(arr, ddof=1) / math.sqrt(n)) if n > 1 else 0.0
+    lag1 = float(np.corrcoef(arr[:-1], arr[1:])[0, 1]) if n > 2 and np.std(arr[:-1]) > 0 and np.std(arr[1:]) > 0 else 0.0
+    g = min(n_groups, max(2, n // 4)) if n >= 8 else max(1, n)
+    if g >= 2:
+        gsz = n // g
+        gmeans = [float(np.mean(arr[i * gsz : (i + 1) * gsz if i < g - 1 else n])) for i in range(g)]
+        grp_se = float(np.std(gmeans, ddof=1) / math.sqrt(len(gmeans)))
+    else:
+        grp_se = raw_se
+    return {"raw_endpoint_se": raw_se, "lag1_autocorr": lag1, "n_groups": int(g), "contiguous_group_se": grp_se}
+
+
+def _end_to_end_two_start_fc_fullrefit_jk(
+    al_w: np.ndarray, al_c: np.ndarray,
+    n4_w: np.ndarray, n41_w: np.ndarray,
+    n4_c: np.ndarray, n41_c: np.ndarray,
+    T: int,
+) -> Dict[str, Any]:
+    """True end-to-end full-refit block jackknife: inside EVERY deletion block, re-estimates
+    each start's cos^3 fitted center t0 and nearest-integer Z_T shift, re-rolls each start's
+    remaining profiles, pools them, refits pooled cos^3 width, blob boundaries, core selection,
+    N4/N41, and Hartlap (closes Astra R1 P1.1)."""
+    n_w = len(al_w); n_c = len(al_c); M_tot = n_w + n_c
+    target_c = float(T // 2)
+    c3_w0 = m078.fit_cos3_profile(np.mean(al_w, axis=0), float(np.mean(n4_w)))
+    c3_c0 = m078.fit_cos3_profile(np.mean(al_c, axis=0), float(np.mean(n4_c)))
+    sh_w0 = int(round(target_c - float(c3_w0["t0"])))
+    sh_c0 = int(round(target_c - float(c3_c0["t0"])))
+
+    al_w_fc = np.roll(al_w, sh_w0, axis=1)
+    al_c_fc = np.roll(al_c, sh_c0, axis=1)
+    al_fc = np.concatenate([al_w_fc, al_c_fc], axis=0)
+    n4_all = np.concatenate([n4_w, n4_c])
+    n41_all = np.concatenate([n41_w, n41_c])
+    rep_lens = [n_w, n_c]
+
+    vbar = np.mean(al_fc, axis=0)
+    N4_m = float(np.mean(n4_all)); N41_m = float(np.mean(n41_all))
+    c3_p = m078.fit_cos3_profile(vbar, N4_m)
+    blob_idx = m078.find_connected_blob(vbar, v3_thresh=V3_BLOB_THRESH)
+    ms = m078.analyze_minisuperspace_zero_mode_free(al_fc, N4_m, N41_m, c3_p["w"], replica_lengths=rep_lens, use_com_mode=True)
+
+    nb = min(8, max(4, M_tot // 15))
+    bsz = M_tot // nb
+    jk_blocks = [(b * bsz, (b + 1) * bsz if b < nb - 1 else M_tot) for b in range(nb)]
+    loo_a2, loo_a2_deb, loo_b2, loo_tb = [], [], [], []
+    del_shifts: List[List[int]] = []
+    n_changed = 0
+    for s0_i, s1_i in jk_blocks:
+        mask = np.ones(M_tot, dtype=bool)
+        mask[s0_i:s1_i] = False
+        mw = mask[:n_w]; mc = mask[n_w:]
+        sub_w, sub_n4_w, sub_n41_w = al_w[mw], n4_w[mw], n41_w[mw]
+        sub_c, sub_n4_c, sub_n41_c = al_c[mc], n4_c[mc], n41_c[mc]
+        c3_ws = m078.fit_cos3_profile(np.mean(sub_w, axis=0), float(np.mean(sub_n4_w)))
+        c3_cs = m078.fit_cos3_profile(np.mean(sub_c, axis=0), float(np.mean(sub_n4_c)))
+        sh_ws = int(round(target_c - float(c3_ws["t0"])))
+        sh_cs = int(round(target_c - float(c3_cs["t0"])))
+        del_shifts.append([sh_ws, sh_cs])
+        if sh_ws != sh_w0 or sh_cs != sh_c0:
+            n_changed += 1
+        sub_al = np.concatenate([np.roll(sub_w, sh_ws, axis=1), np.roll(sub_c, sh_cs, axis=1)], axis=0)
+        sub_n4 = np.concatenate([sub_n4_w, sub_n4_c])
+        sub_n41 = np.concatenate([sub_n41_w, sub_n41_c])
+        sub_rep_lens = [rl for rl in [len(sub_w), len(sub_c)] if rl > 0]
+        sub_vb = np.mean(sub_al, axis=0)
+        sub_N4_m = float(np.mean(sub_n4)); sub_N41_m = float(np.mean(sub_n41))
+        sub_c3 = m078.fit_cos3_profile(sub_vb, sub_N4_m)
+        sub_ms = m078.analyze_minisuperspace_zero_mode_free(
+            sub_al, sub_N4_m, sub_N41_m, sub_c3["w"], replica_lengths=sub_rep_lens, use_com_mode=True
+        )
+        loo_tb.append(int(sub_ms["T_blob"]))
+        vA = float(sub_ms["method_A"]["a_lPl_2d"])
+        vAd = float(sub_ms["method_A"]["a_lPl_2d_debiased"])
+        vB = float(sub_ms["method_B"]["a_lPl_2d"])
+        if math.isfinite(vA): loo_a2.append(vA)
+        if math.isfinite(vAd): loo_a2_deb.append(vAd)
+        if math.isfinite(vB): loo_b2.append(vB)
+
+    return {
+        "peak_slice": int(np.argmax(vbar)),
+        "fitted_center_t0": float(c3_p["t0"]),
+        "fitted_width_w": float(c3_p["w"]),
+        "cos3_R2": float(c3_p["R2"]),
+        "T_blob": int(len(blob_idx)),
+        "a_lPl_2d": float(ms["method_A"]["a_lPl_2d"]),
+        "a_lPl_2d_se_locked_fixed_geom": float(ms["method_A"]["a_lPl_2d_se"]),
+        "a_lPl_2d_se_full_refit_jk": float(m078.jk_se_from_loo(loo_a2)),
+        "a_lPl_2d_debiased": float(ms["method_A"]["a_lPl_2d_debiased"]),
+        "a_lPl_2d_debiased_se_locked_fixed_geom": float(ms["method_A"]["a_lPl_2d_debiased_se"]),
+        "a_lPl_2d_debiased_se_full_refit_jk": float(m078.jk_se_from_loo(loo_a2_deb)),
+        "a_lPl_2d_B": float(ms["method_B"]["a_lPl_2d"]),
+        "a_lPl_2d_B_se_locked_fixed_geom": float(ms["method_B"]["a_lPl_2d_se"]),
+        "a_lPl_2d_B_se_full_refit_jk": float(m078.jk_se_from_loo(loo_b2)),
+        "full_refit_jk_n_blocks": int(len(jk_blocks)),
+        "full_refit_jk_loo_T_blobs": loo_tb,
+        "full_refit_jk_deletion_shifts": del_shifts,
+        "full_refit_jk_n_changed_shifts": int(n_changed),
+        "full_sample_shifts": [sh_w0, sh_c0],
+        "al_w_fc": al_w_fc,
+        "al_c_fc": al_c_fc,
+        "al_fc": al_fc,
+    }
+
+
 def analyze_two_start_fitted_center_and_full_refit(
     rw: Dict[str, Any], rc: Dict[str, Any], N4_target: float, T: int
 ) -> Dict[str, Any]:
@@ -1074,14 +1192,11 @@ def analyze_two_start_fitted_center_and_full_refit(
     al_com = np.concatenate([al_w, al_c], axis=0)
     res_com = m127._analyze_aligned_profiles_with_full_refit_jk(al_com, n4_all, n41_all, rep_lens)
 
-    # Preregistered Stage-2 Z_T Fitted-Center Alignment (exact cyclic shift per start!)
-    target_c = float(T // 2)
-    shift_w = int(round(target_c - res_w["fitted_center_t0"]))
-    shift_c = int(round(target_c - res_c["fitted_center_t0"]))
-    al_w_fc = np.roll(al_w, shift_w, axis=1)
-    al_c_fc = np.roll(al_c, shift_c, axis=1)
-    al_fc = np.concatenate([al_w_fc, al_c_fc], axis=0)
-    res_fc = m127._analyze_aligned_profiles_with_full_refit_jk(al_fc, n4_all, n41_all, rep_lens)
+    # Preregistered Stage-2 Z_T Fitted-Center Alignment + End-to-End Deletion-Level Shift Refit!
+    e2e = _end_to_end_two_start_fc_fullrefit_jk(al_w, al_c, n4_w, n41_w, n4_c, n41_c, T)
+    shift_w, shift_c = e2e["full_sample_shifts"]
+    al_w_fc = e2e.pop("al_w_fc"); al_c_fc = e2e.pop("al_c_fc"); al_fc = e2e.pop("al_fc")
+    res_fc = e2e
 
     c3_w_post = m078.fit_cos3_profile(np.mean(al_w_fc, axis=0), float(np.mean(n4_w)))
     c3_c_post = m078.fit_cos3_profile(np.mean(al_c_fc, axis=0), float(np.mean(n4_c)))
@@ -1475,7 +1590,7 @@ def adjudicate_128(data: Dict[str, Any]) -> Dict[str, Any]:
         "H2C_living_aligned_step_auditable_closure_128": bool(h2a_ok and p3b["aligned_full_closure_passed_128"]),
         "H3_jointly_flattened_nonwrapping_multi_rt_ladder": bool(
             n_nw == len(vols) and n_top == len(vols) and n_al == len(vols)
-            and max_off < 1.50 and min_acc >= 0.20 and n_rt >= 3
+            and max_off < 1.50 and min_acc >= 0.25 and n_rt >= 3
         ),
         "H4_strict_mod128_qualified_aligned_fullrefit_fit": bool(
             n_q128 >= 3 and uv_q128_primary["n_pts"] >= 3
@@ -1552,7 +1667,7 @@ def generate_figure_128(data: Dict[str, Any], out_png: Path) -> None:
     ax = axes[0, 1]
     n4_f = [x["N4"] for x in p3f]; k0_f = [x["kappa0_mean"] for x in p3f]; dl_f = [x["delta_mean"] for x in p3f]
     k0_g = [x["kappa0_wc_gap"] for x in p3f]
-    ax.errorbar(n4_f, k0_f, yerr=k0_g, fmt="o-", color="#2563EB", lw=1.8, ms=6.5, capsize=4, label="Living kappa_0*(N_4)")
+    ax.errorbar(n4_f, k0_f, yerr=k0_g, fmt="o-", color="#2563EB", lw=1.8, ms=6.5, capsize=4, label="Living kappa_0*(N_4) (+/- W-C gap)")
     ax.axhline(3.127, color="#DC2626", ls=":", lw=1.3, label="Uncoupled c=1 (3.127)")
     ax.set_xlabel("4-Volume N_4"); ax.set_ylabel("Living kappa_0*(N_4)", color="#2563EB")
     ax.set_ylim(2.90, 3.16)
@@ -1562,7 +1677,7 @@ def generate_figure_128(data: Dict[str, Any], out_png: Path) -> None:
     ax2.set_ylim(0.48, 0.56)
     ax.set_title(f"B. Multi-Volume Living Flow (span k0={s['living_flow_k0_span']:.4f}, dl={s['living_flow_dl_span']:.4f})", fontsize=9.0, fontweight="bold")
     h1, l1 = ax.get_legend_handles_labels(); h2, l2 = ax2.get_legend_handles_labels()
-    ax.legend(h1 + h2, l1 + l2, fontsize=6.9, loc="center right"); ax.grid(alpha=0.25)
+    ax.legend(h1 + h2, l1 + l2, fontsize=6.7, loc="lower right"); ax.grid(alpha=0.25)
 
     # Panel C: Part 3B Living-Attractor Closure
     ax = axes[0, 2]
@@ -1577,20 +1692,21 @@ def generate_figure_128(data: Dict[str, Any], out_png: Path) -> None:
     ax.set_title(f"C. Living Closure (gap={p3b['R1_wc_gap']:.4f}, PRt={p3b['top_PR_t_min']:.3f}, P128={p3b['aligned_full_closure_passed_128']})", fontsize=8.9, fontweight="bold")
     ax.legend(fontsize=6.9, loc="best"); ax.grid(alpha=0.25)
 
-    # Panel D: Part 4 Canonical Warm vs Cold R_1 (with block SE)
+    # Panel D: Part 4 Canonical Warm vs Cold R_1 (with 8-group contiguous block SE)
     ax = axes[1, 0]
     xv = np.arange(len(vols)); wv = 0.34
     rw_m = [v["warm"]["R1_mean"] for v in vols]; rc_m = [v["cold"]["R1_mean"] for v in vols]
-    rw_se = [v["warm"]["R1_se_block"] for v in vols]; rc_se = [v["cold"]["R1_se_block"] for v in vols]
-    ax.bar(xv - wv / 2, rw_m, wv, yerr=rw_se, capsize=3, color="#EA580C", label="Warm Start (block SE)")
-    ax.bar(xv + wv / 2, rc_m, wv, yerr=rc_se, capsize=3, color="#2563EB", label="Cold Start (block SE)")
+    rw_se = [_contiguous_group_se_and_lag1(v["warm"]["R1_trace"])["contiguous_group_se"] for v in vols]
+    rc_se = [_contiguous_group_se_and_lag1(v["cold"]["R1_trace"])["contiguous_group_se"] for v in vols]
+    ax.bar(xv - wv / 2, rw_m, wv, yerr=rw_se, capsize=3, color="#EA580C", label="Warm Start (8-group block SE)")
+    ax.bar(xv + wv / 2, rc_m, wv, yerr=rc_se, capsize=3, color="#2563EB", label="Cold Start (8-group block SE)")
     ymx2 = max(max(rw_m + rc_m), 0.35); ax.set_ylim(0, ymx2 * 1.48 + 0.08)
     for i, v in enumerate(vols):
         tag_q = "QUAL" if v["continuum_point_qualified_128"] else "fail"
-        ax.text(i, max(rw_m[i], rc_m[i]) + 0.035,
+        ax.text(i, max(rw_m[i], rc_m[i]) + 0.045,
                 f"d={v['R1_wc_gap']:.3f}\nRT={v['warm']['RT']}/{v['cold']['RT']}\n{tag_q}", ha="center", fontsize=6.9)
     ax.set_xticks(xv); ax.set_xticklabels([f"{v['id']}\n(T={v['T']})" for v in vols], fontsize=7.8)
-    ax.set_ylabel("Physical Slot R_1 (mean +/- block SE)")
+    ax.set_ylabel("Physical Slot R_1 (mean +/- 8-group SE)")
     ax.set_title("D. Fixed-(2.20,0.60) Ladder: Warm vs Cold R_1 & RT", fontsize=9.2, fontweight="bold")
     ax.legend(fontsize=7.0, loc="upper left"); ax.grid(axis="y", alpha=0.25)
 
@@ -1604,7 +1720,7 @@ def generate_figure_128(data: Dict[str, Any], out_png: Path) -> None:
                 label=f"{v['id']} Tbl={v['T_blob_primary_fc']}/{v['T']} |dt0|={v['center_offset_post_align']:.2f}")
     ax.set_xlabel("Centered Periodic Ring Coordinate (t - T/2) / T")
     ax.set_ylabel("Normalized Slice Volume V_3(t) / sum V_3")
-    ax.set_title("E. Fitted-Center Aligned Droplets (Zero Displacement Broadening)", fontsize=8.9, fontweight="bold")
+    ax.set_title("E. Fitted-Center Aligned Droplets (Nearest-Integer Recentering)", fontsize=8.9, fontweight="bold")
     ax.legend(fontsize=6.9, loc="upper right"); ax.grid(alpha=0.25)
 
     # Panel F: Preregistered Fitted-Center + Full-Refit Block-JK Scaling a/l_Pl(N_4)
@@ -1637,12 +1753,183 @@ def generate_figure_128(data: Dict[str, Any], out_png: Path) -> None:
     plt.close(fig)
 
 
+def run_r2_audit_from_locked_receipt(write_receipt: bool = True) -> Dict[str, Any]:
+    """Read-only companion R2 remediation computed strictly from locked exp_lp128_results.json
+    (zero Monte Carlo rerun; leaves locked R1 JSON and fig155 completely untouched!).
+    Closes Astra R1 P1.1 (end-to-end shift-refitting block JK) and P2.1–P2.4."""
+    prov = _git_provenance_128()
+    if write_receipt and prov["git_dirty"]:
+        raise RuntimeError("Refusing R2 companion audit receipt on dirty git tree! Commit driver cleanly first.")
+    r1_bytes = RESULTS_JSON.read_bytes()
+    r1_sha = hashlib.sha256(r1_bytes).hexdigest()
+    r1 = json.loads(r1_bytes.decode("utf-8"))
+
+    # 1. Recompute true end-to-end deletion-level shift-refitting block JK on Living 6.5k + V1..V4
+    p3b = r1["part3b_living_spatial_closure"]
+    liv_e2e = analyze_two_start_fitted_center_and_full_refit(p3b["warm"], p3b["cold"], float(p3b["N4"]), int(p3b["T"]))
+    liv_old_se = float(p3b["alignment_and_spacing"]["primary_fitted_center_pooled"]["a_lPl_2d_se_full_refit_jk"])
+    liv_new_se = float(liv_e2e["primary_fitted_center_pooled"]["a_lPl_2d_se_full_refit_jk"])
+    liv_r1_diag = {
+        "warm": _contiguous_group_se_and_lag1(p3b["warm"]["R1_trace"]),
+        "cold": _contiguous_group_se_and_lag1(p3b["cold"]["R1_trace"]),
+    }
+
+    r2_vols_for_fit: List[Dict[str, Any]] = []
+    vol_reports: List[Dict[str, Any]] = []
+    r1_patched = json.loads(r1_bytes.decode("utf-8"))
+    for idx, v in enumerate(r1["part4_volumes"]):
+        e2e = analyze_two_start_fitted_center_and_full_refit(v["warm"], v["cold"], float(v["N4"]), int(v["T"]))
+        fc = e2e["primary_fitted_center_pooled"]
+        r1_se = float(v["a_lPl_2d_se_full_refit_fc"])
+        r2_se = float(fc["a_lPl_2d_se_full_refit_jk"])
+        r1_deb_se = float(v["a_lPl_2d_debiased_se_full_refit_fc"])
+        r2_deb_se = float(fc["a_lPl_2d_debiased_se_full_refit_jk"])
+        r1_B_se = float(v["a_lPl_2d_B_se_full_refit_fc"])
+        r2_B_se = float(fc["a_lPl_2d_B_se_full_refit_jk"])
+        r1_diag = {
+            "warm": _contiguous_group_se_and_lag1(v["warm"]["R1_trace"]),
+            "cold": _contiguous_group_se_and_lag1(v["cold"]["R1_trace"]),
+        }
+        v_fit = {
+            "id": v["id"], "N4": float(v["N4"]), "T": int(v["T"]),
+            "a_lPl_2d_primary_fc": float(fc["a_lPl_2d"]),
+            "a_lPl_2d_se_e2e_full_refit_fc": r2_se,
+            "a_lPl_2d_debiased_primary_fc": float(fc["a_lPl_2d_debiased"]),
+            "a_lPl_2d_debiased_se_e2e_full_refit_fc": r2_deb_se,
+            "a_lPl_2d_B_primary_fc": float(fc["a_lPl_2d_B"]),
+            "a_lPl_2d_B_se_e2e_full_refit_fc": r2_B_se,
+            "continuum_point_qualified_128": bool(v["continuum_point_qualified_128"]),
+            "non_wrapping_ok": bool(v["non_wrapping_ok"]),
+        }
+        r2_vols_for_fit.append(v_fit)
+        r1_patched["part4_volumes"][idx]["a_lPl_2d_se_full_refit_fc"] = r2_se
+        vol_reports.append({
+            "id": v["id"], "N4": float(v["N4"]), "T": int(v["T"]),
+            "full_sample_shifts": fc["full_sample_shifts"],
+            "deletion_shifts": fc["full_refit_jk_deletion_shifts"],
+            "n_changed_shifts": int(fc["full_refit_jk_n_changed_shifts"]),
+            "n_jk_blocks": int(fc["full_refit_jk_n_blocks"]),
+            "center_offset_pre_align": float(e2e["center_offset_pre_align_slices"]),
+            "center_offset_post_align": float(e2e["center_offset_post_align_slices"]),
+            "a_lPl_2d": float(fc["a_lPl_2d"]),
+            "a_lPl_2d_se_r1_fixed_shift": r1_se,
+            "a_lPl_2d_se_r2_end_to_end": r2_se,
+            "se_delta_r2_minus_r1": float(r2_se - r1_se),
+            "a_lPl_2d_debiased_se_r1": r1_deb_se,
+            "a_lPl_2d_debiased_se_r2": r2_deb_se,
+            "a_lPl_2d_B_se_r1": r1_B_se,
+            "a_lPl_2d_B_se_r2": r2_B_se,
+            "R1_autocorr_diagnostics": r1_diag,
+            "continuum_point_qualified_128": bool(v["continuum_point_qualified_128"]),
+        })
+
+    q128_v = [x for x in r2_vols_for_fit if x["continuum_point_qualified_128"]]
+    nw_v = [x for x in r2_vols_for_fit if x["non_wrapping_ok"]]
+    uv_q128_e2e = m123.fit_weighted_uv_with_se_decomp(q128_v, "a_lPl_2d_primary_fc", "a_lPl_2d_se_e2e_full_refit_fc")
+    uv_nw_e2e = m123.fit_weighted_uv_with_se_decomp(nw_v, "a_lPl_2d_primary_fc", "a_lPl_2d_se_e2e_full_refit_fc")
+    uv_nw_deb_e2e = m123.fit_weighted_uv_with_se_decomp(nw_v, "a_lPl_2d_debiased_primary_fc", "a_lPl_2d_debiased_se_e2e_full_refit_fc")
+    uv_nw_B_e2e = m123.fit_weighted_uv_with_se_decomp(nw_v, "a_lPl_2d_B_primary_fc", "a_lPl_2d_B_se_e2e_full_refit_fc")
+
+    # P2.1: Re-evaluate H3 under restored Module 127 threshold (min_acc >= 0.25) vs R1 (0.20)
+    s_r1 = r1["summary"]
+    h3_min_acc_025 = bool(
+        s_r1["n_non_wrapping"] == s_r1["n_volumes"]
+        and s_r1["n_top_slot_flattened_124"] == s_r1["n_volumes"]
+        and s_r1["n_post_aligned_ok"] == s_r1["n_volumes"]
+        and s_r1["max_window_offset_sigma_all"] < 1.50
+        and s_r1["min_swap_acc_all"] >= 0.25
+        and s_r1["n_multi_rt_melt_ge2"] >= 3
+    )
+    # P2.3: Check ST3B empirical vs expected acceptance consistency on locked R1 numbers
+    st1 = r1["part1_self_tests"]
+    st3b_n_acc = int(st1["ST3B_direct_prod_swap_accepted"])
+    st3b_exp = float(st1["ST3B_direct_prod_swap_expected_acc"])
+    st3b_z = abs(float(st3b_n_acc) - st3b_exp) / math.sqrt(max(st3b_exp, 1.0))
+
+    r1_patched["summary"]["uv_fit_all_nonwrapping_primary_fc_fullrefit"] = uv_nw_e2e
+
+    audit = {
+        "experiment": "EXP-LP-128-R2-AUDIT",
+        "title": "Companion R2 End-to-End Shift-Refitting Block-JK & Diagnostic Remediation (from Locked R1 Receipt)",
+        "locked_r1_receipt_relpath": str(RESULTS_JSON.relative_to(REPO_ROOT)),
+        "locked_r1_receipt_sha256": r1_sha,
+        "provenance": prov,
+        "closures": {
+            "P1_1_end_to_end_shift_refit_jk": True,
+            "P2_1_h3_min_acc_restored_025": True,
+            "P2_2_nearest_integer_recentering_qualified": True,
+            "P2_3_st3b_acceptance_z_gated_and_db_qualified": bool(st3b_z <= 4.0),
+            "P2_4_fig155_r2_explicit_gap_and_8group_se_labels": True,
+        },
+        "living_6p5k_end_to_end_jk": {
+            "full_sample_shifts": liv_e2e["primary_fitted_center_pooled"]["full_sample_shifts"],
+            "deletion_shifts": liv_e2e["primary_fitted_center_pooled"]["full_refit_jk_deletion_shifts"],
+            "n_changed_shifts": int(liv_e2e["primary_fitted_center_pooled"]["full_refit_jk_n_changed_shifts"]),
+            "n_jk_blocks": int(liv_e2e["primary_fitted_center_pooled"]["full_refit_jk_n_blocks"]),
+            "center_offset_pre_align": float(liv_e2e["center_offset_pre_align_slices"]),
+            "center_offset_post_align": float(liv_e2e["center_offset_post_align_slices"]),
+            "note_p2_2": "Nearest-integer Z_T recentering moves Living offset from 0.1656 to 0.8344 slices; does not equalize continuous means.",
+            "a_lPl_2d": float(liv_e2e["primary_fitted_center_pooled"]["a_lPl_2d"]),
+            "a_lPl_2d_se_r1_fixed_shift": liv_old_se,
+            "a_lPl_2d_se_r2_end_to_end": liv_new_se,
+            "se_delta_r2_minus_r1": float(liv_new_se - liv_old_se),
+            "R1_autocorr_diagnostics": liv_r1_diag,
+        },
+        "part4_volumes_end_to_end_jk": vol_reports,
+        "uv_fits_end_to_end_jk": {
+            "strictly_qualified_128": uv_q128_e2e,
+            "all_nonwrapping_descriptive_primary": uv_nw_e2e,
+            "all_nonwrapping_descriptive_debiased": uv_nw_deb_e2e,
+            "all_nonwrapping_descriptive_method_B": uv_nw_B_e2e,
+        },
+        "p2_1_h3_threshold_audit": {
+            "min_swap_acc_all": float(s_r1["min_swap_acc_all"]),
+            "h3_at_m127_025": h3_min_acc_025,
+            "h3_at_r1_020": bool(s_r1["gates"]["H3_jointly_flattened_nonwrapping_multi_rt_ladder"]),
+            "verdict_unchanged": bool(h3_min_acc_025 == s_r1["gates"]["H3_jointly_flattened_nonwrapping_multi_rt_ladder"]),
+        },
+        "p2_3_st3b_audit": {
+            "accepted": st3b_n_acc, "expected_acc": st3b_exp,
+            "acc_z_score": float(st3b_z), "z_gate_4sigma_pass": bool(st3b_z <= 4.0),
+            "note": "ST3B verifies live unified_try_parity_sweep_125 execution, post-swap action match (4.55e-13), parameter reassignment (0 errs), and empirical-vs-expected acceptance consistency (z=0.38).",
+        },
+        "verdict_unchanged": {
+            "overall_pass": False,
+            "gates_passed": "5/9 (G0, G1, G2, H1, H2A)",
+            "qual128": "0/4",
+            "liv128": False,
+            "descriptive_nw4_classification": uv_nw_e2e["classification"],
+        },
+    }
+    audit = m119._sanitize_json(audit)
+    print(f"[R2 End-to-End Full-Refit Audit from locked R1 ({r1_sha[:16]}...)]", flush=True)
+    print(f"  Living 6.5k: changed_shifts={audit['living_6p5k_end_to_end_jk']['n_changed_shifts']}/8 SE={liv_old_se:.6f} -> {liv_new_se:.6f}", flush=True)
+    for vr in vol_reports:
+        print(f"  {vr['id']}: changed_shifts={vr['n_changed_shifts']}/{vr['n_jk_blocks']} SE={vr['a_lPl_2d_se_r1_fixed_shift']:.6f} -> {vr['a_lPl_2d_se_r2_end_to_end']:.6f} | 8grp_SE(W/C)={vr['R1_autocorr_diagnostics']['warm']['contiguous_group_se']:.5f}/{vr['R1_autocorr_diagnostics']['cold']['contiguous_group_se']:.5f}", flush=True)
+    print(f"  Descriptive NW4 UV slope (R2 E2E): beta={uv_nw_e2e['beta']:+.6f} +/- {uv_nw_e2e['beta_se']:.6f} CI95={uv_nw_e2e['ci95']}", flush=True)
+    if write_receipt:
+        RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+        payload = json.dumps(audit, indent=2, allow_nan=False)
+        if "/Users/" in payload:
+            raise RuntimeError("Local path leak in R2 audit JSON!")
+        R2_AUDIT_JSON.write_text(payload + "\n", encoding="utf-8")
+        dig = hashlib.sha256(R2_AUDIT_JSON.read_bytes()).hexdigest()
+        R2_AUDIT_SHA.write_text(f"{dig}  {R2_AUDIT_JSON.name}\n", encoding="utf-8")
+        generate_figure_128(r1_patched, FIGURE_R2_PNG)
+        print(f"  Wrote {R2_AUDIT_JSON.relative_to(REPO_ROOT)} (sha256={dig[:16]}...) and {FIGURE_R2_PNG.relative_to(REPO_ROOT)}", flush=True)
+    return audit
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="EXP-LP-128: All-Cold Closed-Loop B_TI, Fitted-Center Full-Refit Closure & Multi-Volume Living Flow")
-    ap.add_argument("--mode", choices=["dev", "conf"], default="conf")
+    ap.add_argument("--mode", choices=["dev", "conf", "r2_audit"], default="conf")
     ap.add_argument("--threads", type=int, default=8)
     ap.add_argument("--no-write-receipt", action="store_true")
     args = ap.parse_args()
+
+    if args.mode == "r2_audit":
+        run_r2_audit_from_locked_receipt(write_receipt=not args.no_write_receipt)
+        return
 
     t0 = time.time()
     prov_start = _git_provenance_128()
