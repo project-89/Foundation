@@ -141,19 +141,15 @@ def make_fig01(data: dict[str, dict]) -> Path:
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.8, 4.45))
     fig.subplots_adjust(wspace=0.26)
 
-    # Panel (a): Total melt round trips, with final 12-vol bar explicitly split by arm!
-    bar_cols = [C_SLATE, C_BLUE, C_BLUE, C_AMBER, C_AMBER, C_PURPLE, C_TEAL, C_TEAL]
-    ax1.bar(x[:-1], rts[:-1], color=bar_cols, edgecolor="#222222", lw=0.7, width=0.64)
-    # Plot final 12-volume run as three clearly separated stacked segments (Arm A + B + C)
+    # Panel (a): Total melt round trips — clean solid bar on final 12-vol run (avoids log-axis stacking illusion!)
+    bar_cols = [C_SLATE, C_BLUE, C_BLUE, C_AMBER, C_AMBER, C_PURPLE, C_TEAL, C_TEAL, C_GREEN]
+    ax1.bar(x, rts, color=bar_cols, edgecolor="#222222", lw=0.7, width=0.64)
     rt_a = arm_s["ArmA_Fixed_2p20_0p60"]["total_RT"]
     rt_b = arm_s["ArmB_Route2_RG_Flow"]["total_RT"]
     rt_c = arm_s["ArmC_Living_CliffordCLR"]["total_RT"]
-    ax1.bar([8], [rt_a], color=C_BLUE, edgecolor="#222222", lw=0.7, width=0.64, label=f"Final Arm A Fixed ({rt_a})")
-    ax1.bar([8], [rt_b], bottom=[rt_a], color=C_AMBER, edgecolor="#222222", lw=0.7, width=0.64, label=f"Final Arm B Path ({rt_b})")
-    ax1.bar([8], [rt_c], bottom=[rt_a + rt_b], color=C_TEAL, edgecolor="#222222", lw=0.7, width=0.64, label=f"Final Arm C Living ({rt_c})")
 
     ax1.set_yscale("log")
-    ax1.set_ylim(1, 15000)
+    ax1.set_ylim(1, 24000)
     ax1.set_xticks(x)
     ax1.set_xticklabels(short_x, fontsize=8.0)
     ax1.set_ylabel("Total melt round trips (log scale)")
@@ -161,9 +157,15 @@ def make_fig01(data: dict[str, dict]) -> Path:
     for xi, val in zip(x, rts):
         ax1.text(xi, val * 1.22, f"{val:,}", ha="center", va="bottom", fontsize=7.8, fontweight="bold")
     ax1.axvline(7.5, color="#888888", ls=":", lw=1.0)
-    ax1.text(5.45, 5200, "Single-arm ladders\n(4 volumes each)", ha="center", va="center", fontsize=7.4, color="#444444",
+    ax1.text(1.85, 5800, "Single-arm ladders\n(4 volumes each)", ha="center", va="center", fontsize=7.3, color="#444444",
              bbox=dict(boxstyle="round,pad=0.24", fc="#F7F7F7", ec="#CCCCCC", lw=0.7))
-    ax1.legend(loc="upper left", fontsize=7.2)
+    ax1.annotate(
+        f"12-vol three-arm split:\nArm A Fixed: {rt_a}\nArm B Path: {rt_b}\nArm C Thermostat: {rt_c}",
+        xy=(7.72, rts[-1] * 0.92), xytext=(3.85, 5800),
+        fontsize=7.0, ha="left", va="center",
+        bbox=dict(boxstyle="round,pad=0.26", fc="#EEF8F5", ec=C_GREEN, lw=0.85),
+        arrowprops=dict(arrowstyle="->", color=C_GREEN, lw=0.95),
+    )
 
     # Panel (b): Multi-gate pass heatmap (120A RT>=2 strictly 0/4!)
     mat = np.array([nw_fracs, tf_fracs, rt2_fracs, cl_fracs, qual_fracs])
@@ -220,7 +222,8 @@ def make_fig02(data: dict[str, dict]) -> Path:
     ax1.errorbar(xv + 0.17, aln_a, yerr=aln_se, fmt="D", color=C_TEAL, capsize=3, ms=6.0, label="Fitted-center aligned pool")
 
     ax1.annotate(
-        f"4.34-slice offset blurs width\n(w: {v4_w_aln:.2f} → {v4_w_raw:.2f}), dragging\na/ℓ_Pl to {raw_a[3]:.2f} < Cold ({cold_a[3]:.2f})",
+        f"4.34-slice offset blurs width\n($w$: {v4_w_aln:.2f} → {v4_w_raw:.2f}), dragging\n"
+        + r"$a/\ell_{\mathrm{Pl}}$" + f" to {raw_a[3]:.2f} < Cold ({cold_a[3]:.2f})",
         xy=(3.06, raw_a[3]), xytext=(1.32, 0.90),
         fontsize=7.3, bbox=dict(boxstyle="round,pad=0.26", fc="#FDF2F2", ec=C_RED, lw=0.85),
         arrowprops=dict(arrowstyle="->", color=C_RED, lw=0.95, connectionstyle="arc3,rad=0.14"),
@@ -297,7 +300,7 @@ def make_fig03(data: dict[str, dict]) -> Path:
     specs = [
         (a4, C_BLUE, "o", f"Arm A Fixed (min {a4['min_acc']:.3f})"),
         (b4, C_AMBER, "^", f"Arm B Path (min {b4['min_acc']:.3f})"),
-        (c4, C_TEAL, "D", f"Arm C Living-traj. (min {c4['min_acc']:.3f})"),
+        (c4, C_TEAL, "D", f"Arm C Thermostat (min {c4['min_acc']:.3f})"),
     ]
     arm_handles = []
     for v, col, mk, lbl in specs:
@@ -328,7 +331,7 @@ def make_fig03(data: dict[str, dict]) -> Path:
     for v, col, lbl in [
         (a4, C_BLUE, rf"Arm A Fixed ($T_{{\mathrm{{blob}}}}={a4['T_blob_primary_fc']}$, $a/\ell_{{\mathrm{{Pl}}}}={a4['a_lPl_2d_primary_fc']:.2f}$)"),
         (b4, C_AMBER, rf"Arm B Path ($T_{{\mathrm{{blob}}}}={b4['T_blob_primary_fc']}$, $a/\ell_{{\mathrm{{Pl}}}}={b4['a_lPl_2d_primary_fc']:.2f}$)"),
-        (c4, C_TEAL, rf"Arm C Living-traj. ($T_{{\mathrm{{blob}}}}={c4['T_blob_primary_fc']}$, $a/\ell_{{\mathrm{{Pl}}}}={c4['a_lPl_2d_primary_fc']:.2f}$)"),
+        (c4, C_TEAL, rf"Arm C Thermostat ($T_{{\mathrm{{blob}}}}={c4['T_blob_primary_fc']}$, $a/\ell_{{\mathrm{{Pl}}}}={c4['a_lPl_2d_primary_fc']:.2f}$)"),
     ]:
         prof = np.array(v["pooled_profile_mean_fitted_aligned"], dtype=float)
         pk = int(np.argmax(prof))
@@ -356,7 +359,7 @@ def make_fig04(data: dict[str, dict]) -> Path:
     short_t = ["Base", "1", "2", "3", "4", "5", "6", "7", "8"]
     x = np.arange(len(tags))
 
-    ksl_liv, ksl_unc, k0_liv, k0_unc, wc_gaps = [], [], [], [], []
+    ksl_liv, ksl_liv_max, ksl_unc, ksl_unc_min, k0_liv, k0_unc, wc_gaps = [], [], [], [], [], [], []
     for t in tags:
         d = data[t]
         lk = next(k for k in ("part2_living_3arm", "part3_living_3arm", "part3a_living_3arm",
@@ -366,7 +369,9 @@ def make_fig04(data: dict[str, dict]) -> Path:
             lv = lv["primary_6p5k_3arm"]
         sm = lv["summary"]
         ksl_liv.append(sm["K_SL_living_mean"])
+        ksl_liv_max.append(sm["K_SL_living_max"])
         ksl_unc.append(sm["K_SL_uncoupled_mean"])
+        ksl_unc_min.append(sm["K_SL_uncoupled_min"])
         k0_liv.append(sm["kappa0_living_mean"])
         k0_unc.append(sm["kappa0_uncoupled_mean"])
         wc_gaps.append(sm["kappa0_living_wc_gap"])
@@ -384,7 +389,8 @@ def make_fig04(data: dict[str, dict]) -> Path:
     ax_a.axvspan(-0.45, 0.45, color="#F3F3F3", alpha=0.9, zorder=0)
     ax_a.plot(x, ksl_unc, marker="s", color=C_RED, lw=1.7, ms=5.5, label=r"Uncoupled thermostat ($c \equiv 1$)")
     ax_a.plot(x, ksl_liv, marker="o", color=C_TEAL, lw=2.0, ms=6.0, label=r"Living feedback ($\dot{K}_e \neq 0$, live $c_e$)")
-    ax_a.fill_between(x[1:], ksl_liv[1:], ksl_unc[1:], color="#D8F3DC", alpha=0.42, label="Worst-case separation (≥ 0.127)")
+    ax_a.fill_between(x[1:], ksl_liv_max[1:], ksl_unc_min[1:], color="#D8F3DC", alpha=0.45,
+                      label="Worst-case gap (min Unc. − max Liv. ≥ 0.127)")
     ax_a.text(0.0, 1.385, "Pre-settle\nbaseline", ha="center", va="bottom", fontsize=7.0, color="#666666")
     ax_a.annotate("8/8 independent runs:\n1.3437–1.3455", xy=(3.0, ksl_liv[3]), xytext=(0.95, 1.388),
                   fontsize=7.4, bbox=dict(boxstyle="round,pad=0.25", fc="#EEF8F5", ec=C_TEAL, lw=0.8),
@@ -458,10 +464,10 @@ def make_fig04(data: dict[str, dict]) -> Path:
     ax_d2.set_xlabel(r"Lattice volume $N_4$")
     ax_d2.set_xticks(n4s)
     ax_d2.set_xticklabels(["5k", "6.5k", "9k", "12.5k"])
-    ax_d2.set_ylim(2.3765, 2.3935)
-    ax_d2.legend(loc="upper right", fontsize=7.1)
-    ax_d2.text(9.0, 2.3822, r"At 12.5k: $K_{\mathrm{TL}}^* = " + f"{f128[3]['K_TL_mean']:.6f}$ vs. ${f129[3]['K_TL_mean']:.6f}$",
-               fontsize=7.0, ha="center", bbox=dict(boxstyle="round,pad=0.20", fc="white", ec="#BBBBBB", lw=0.7))
+    ax_d2.set_ylim(2.3755, 2.3935)
+    ax_d2.legend(loc="upper right", fontsize=7.0)
+    ax_d2.text(5.1, 2.3778, r"At 12.5k: $K_{\mathrm{TL}}^* = " + f"{f128[3]['K_TL_mean']:.6f}$ vs. ${f129[3]['K_TL_mean']:.6f}$",
+               fontsize=6.8, ha="left", va="center", bbox=dict(boxstyle="round,pad=0.20", fc="white", ec="#BBBBBB", lw=0.7))
 
     return save_rgb_png(fig, "fig04_living_thermostat_and_4vol_flow.png")
 
@@ -486,7 +492,7 @@ def make_fig05(data: dict[str, dict]) -> Path:
         ("ArmB_Route2_RG_Flow", C_AMBER, "^", 0.0, "Arm B: Prescribed path"),
         ("ArmC_Living_CliffordCLR", C_TEAL, "D", +0.025, "Arm C: Thermostat-selected"),
     ]
-    star_tags = {"B1_5k": ("B1", -0.06, 0.09), "B2_6p5k": ("B2", -0.09, -0.10), "C1_5k": ("C1", 0.07, -0.04)}
+    star_tags = {"B1_5k": ("B1", -0.06, 0.09), "B2_6p5k": ("B2", +0.075, -0.085), "C1_5k": ("C1", 0.075, -0.04)}
     for ak, col, mk, x_jit, lbl in arm_cfg:
         vols = arms[ak]
         ns = np.array([v["N4"] for v in vols])
@@ -523,8 +529,8 @@ def make_fig05(data: dict[str, dict]) -> Path:
     labels_b = [
         "Arm A Fixed\n(all 4 vols)",
         "Arm B Path\n(all 4 vols)",
-        "Arm C Living-traj.\n(all 4 vols)",
-        "Arm B qualified\n(2 points only;\nunqualified fit)",
+        "Arm C Thermostat\n(all 4 vols)",
+        "Arm B equilibrated\n(2 points only;\ntoo few to fit)",
     ]
     fits_b = [
         arm_s["ArmA_Fixed_2p20_0p60"]["uv_fit_nw_primary"],
@@ -577,7 +583,11 @@ def make_fig05(data: dict[str, dict]) -> Path:
     ax3.axvline(2.0, color=C_GREEN, ls="--", lw=1.15, label=r"$+2\sigma$ reference")
     ax3.barh(yc, z_vals, color=c_cols, height=0.56, edgecolor="#222222", lw=0.7)
     for y_pos, zv in zip(yc, z_vals):
-        ax3.text(zv + 0.09, y_pos, f"{zv:+.2f}σ", va="center", ha="left", fontsize=7.8, fontweight="bold")
+        if 1.6 < zv < 2.15:
+            # Place +1.85 sigma cleanly inside the bar so it never touches the dashed 2-sigma line!
+            ax3.text(zv - 0.12, y_pos, f"{zv:+.2f}σ", va="center", ha="right", fontsize=7.8, fontweight="bold", color="white")
+        else:
+            ax3.text(zv + 0.09, y_pos, f"{zv:+.2f}σ", va="center", ha="left", fontsize=7.8, fontweight="bold")
     ax3.set_yticks(yc); ax3.set_yticklabels(pair_labels, fontsize=7.4)
     ax3.set_xlim(-0.35, 3.95)
     ax3.set_xlabel(r"Exploratory contrast $z$ ($>0$: 2nd arm finer)")
@@ -594,18 +604,18 @@ def make_fig06(data: dict[str, dict]) -> Path:
     # NOTE: Uses remediated 123 R2 (-1.124 +/- 0.286, 3 NW) and shows BOTH 128 R2 primary & debiased!
     entries = [
         ("Baseline (4 vols, fixed-geom)", data["120A"]["summary"]["uv_fit_all_nonwrapping"], C_RED),
-        ("Directed exchange (4 vols)", data["122"]["summary"]["uv_fit_all_nonwrapping"], C_RED),
-        ("Flattening R2 (3 non-wrapping)", data["123_r2"]["summary"]["uv_fit_all_nonwrapping"], C_RED),
-        ("Sandwich R2 (3 non-wrapping)", data["124_r2"]["summary"]["uv_fit_all_nonwrapping"], C_ORANGE),
-        ("Two-sided (2 non-wrapping)", data["125"]["summary"]["uv_fit_all_nonwrapping"], C_ORANGE),
-        ("Compact ladder (4 vols)", data["126"]["summary"]["uv_fit_all_nonwrapping"], C_RED),
-        ("Closed-loop (unaligned COM)", data["127"]["summary"]["uv_fit_all_nonwrapping"], C_PURPLE),
-        ("Follow-up audit (aligned, fixed-geom wt)", data["127_r2"]["sensitivity_uv_fits_exploratory_non_confirmatory"]["uniform_fitted_center_aligned_method_A"], C_PURPLE),
-        ("Step-audit R2 (e2e refit, primary)", data["128_r2"]["uv_fits_end_to_end_jk"]["all_nonwrapping_descriptive_primary"], C_NAVY),
-        ("Step-audit R2 (e2e refit, Hartlap deb.)", data["128_r2"]["uv_fits_end_to_end_jk"]["all_nonwrapping_descriptive_debiased"], "#3A5A78"),
-        ("Final Arm A: Fixed (e2e refit)", data["129"]["summary"]["arm_summaries"]["ArmA_Fixed_2p20_0p60"]["uv_fit_nw_primary"], C_BLUE),
-        ("Final Arm B: Path (e2e refit)", data["129"]["summary"]["arm_summaries"]["ArmB_Route2_RG_Flow"]["uv_fit_nw_primary"], C_AMBER),
-        ("Final Arm C: Living-traj. (e2e refit)", data["129"]["summary"]["arm_summaries"]["ArmC_Living_CliffordCLR"]["uv_fit_nw_primary"], C_TEAL),
+        ("Act I-a: Directed exchange (4 vols)", data["122"]["summary"]["uv_fit_all_nonwrapping"], C_RED),
+        ("Act I-b: Flattening (3 non-wrapping)", data["123_r2"]["summary"]["uv_fit_all_nonwrapping"], C_RED),
+        ("Act II-a: Sandwich (3 non-wrapping)", data["124_r2"]["summary"]["uv_fit_all_nonwrapping"], C_ORANGE),
+        ("Act II-b: Two-sided (2 non-wrapping)", data["125"]["summary"]["uv_fit_all_nonwrapping"], C_ORANGE),
+        ("Act III-a: Compact ladder (4 vols)", data["126"]["summary"]["uv_fit_all_nonwrapping"], C_RED),
+        ("Act III-b: Closed-loop (unaligned)", data["127"]["summary"]["uv_fit_all_nonwrapping"], C_PURPLE),
+        ("Act III-b: Audit (aligned, fixed wt)", data["127_r2"]["sensitivity_uv_fits_exploratory_non_confirmatory"]["uniform_fitted_center_aligned_method_A"], C_PURPLE),
+        ("Act IV: Step-audit (refit primary)", data["128_r2"]["uv_fits_end_to_end_jk"]["all_nonwrapping_descriptive_primary"], C_NAVY),
+        ("Act IV: Step-audit (refit debiased)", data["128_r2"]["uv_fits_end_to_end_jk"]["all_nonwrapping_descriptive_debiased"], "#3A5A78"),
+        ("Act V Arm A: Fixed (refit)", data["129"]["summary"]["arm_summaries"]["ArmA_Fixed_2p20_0p60"]["uv_fit_nw_primary"], C_BLUE),
+        ("Act V Arm B: Path (refit)", data["129"]["summary"]["arm_summaries"]["ArmB_Route2_RG_Flow"]["uv_fit_nw_primary"], C_AMBER),
+        ("Act V Arm C: Thermostat (refit)", data["129"]["summary"]["arm_summaries"]["ArmC_Living_CliffordCLR"]["uv_fit_nw_primary"], C_TEAL),
     ]
     y_idx = np.arange(len(entries))[::-1]
     ax.axvline(0.0, color="#222222", ls="--", lw=1.25)
@@ -630,7 +640,7 @@ def make_fig06(data: dict[str, dict]) -> Path:
             bbox=dict(boxstyle="round,pad=0.18", fc="white", ec="none", alpha=0.9))
     ax.text(-1.98, 5.5, "Alignment audit:\nreverses slope\nto +0.33", fontsize=7.3, color=C_PURPLE, fontweight="bold", va="center",
             bbox=dict(boxstyle="round,pad=0.20", fc="white", ec=C_PURPLE, lw=0.65, alpha=0.92))
-    ax.text(-1.98, 1.9, "End-to-end refit\n(final 3 arms):\nwide CIs span 0\n(inconclusive)", fontsize=7.4, color="#1B4332", fontweight="bold", va="center",
+    ax.text(-1.98, 1.9, "Better circulation +\nrefit uncertainty:\nwide CIs span 0\n(inconclusive)", fontsize=7.4, color="#1B4332", fontweight="bold", va="center",
             bbox=dict(boxstyle="round,pad=0.22", fc="white", ec=C_TEAL, lw=0.7, alpha=0.92))
 
     return save_rgb_png(fig, "fig06_false_slope_evaporation.png")
