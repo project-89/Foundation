@@ -77,6 +77,8 @@ RESULTS_DIR = SCRIPT_PATH.parent / "results"
 FIGURES_DIR = SCRIPT_PATH.parent / "figures"
 RESULTS_JSON = RESULTS_DIR / "exp_lp127_results.json"
 RESULTS_SHA = RESULTS_DIR / "exp_lp127_results.json.sha256"
+R2_AUDIT_JSON = RESULTS_DIR / "exp_lp127_r2_remediation_and_alignment_audit.json"
+R2_AUDIT_SHA = RESULTS_DIR / "exp_lp127_r2_remediation_and_alignment_audit.json.sha256"
 FIGURE_PNG = FIGURES_DIR / "fig154_exp_lp127_4d_closed_loop_bti_cubic_umbrella_and_closure.png"
 LEAN_MODULE_PATH = (
     REPO_ROOT
@@ -245,13 +247,48 @@ def run_g0_mpmath_gate() -> Dict[str, Any]:
         and cl_upd(mp.mpf("1.05"), q_of_pr(mp.mpf("0.92")), q_of_pr(mp.mpf("0.88")), mp.mpf("0.32")) < mp.mpf("1.05")
     )
 
-    # Part 2B: Quadratic-tail B_TI evaluator continuity & strict lower-slope monotonicity beyond Q_max=3.2
+    # Part 2B: Exact inherited C99 `cdt_eval_muca_B_raw` zero-linear-term quadratic tail
+    # (`B(q) = B_end + 400*(q/3.2 - 1)^2 = B_end + (625/16)*(q - 3.2)^2`, s_end=0, c_quad=625/16; closes Astra R1 P1.1)
     def b_tail(B_end, s_end, c_q, Qm, q):
         return B_end + s_end * (q - Qm) + c_q * ((q - Qm) ** 2)
-    errs["p2b_tail_cont"] = float(abs(b_tail(mp.mpf("68.5"), mp.mpf("10.0"), mp.mpf("2.5"), mp.mpf("3.2"), mp.mpf("3.2")) - mp.mpf("68.5")))
+
+    def c99_b_tail(B_end, Qm, q):
+        return B_end + mp.mpf(400) * ((q / Qm - 1) ** 2)
+
+    B_end_t = mp.mpf("68.5")
+    Qm_t = mp.mpf(16) / mp.mpf(5)
+    c_quad_c99 = mp.mpf(625) / mp.mpf(16)
+    errs["p2b_c99_tail_cont"] = float(abs(c99_b_tail(B_end_t, Qm_t, Qm_t) - B_end_t))
     q1_t, q2_t = mp.mpf("3.3"), mp.mpf("3.9")
-    diff_t = b_tail(mp.mpf("68.5"), mp.mpf("10.0"), mp.mpf("2.5"), mp.mpf("3.2"), q2_t) - b_tail(mp.mpf("68.5"), mp.mpf("10.0"), mp.mpf("2.5"), mp.mpf("3.2"), q1_t)
-    p2b_tail_ok = bool(diff_t >= mp.mpf("10.0") * (q2_t - q1_t) and diff_t > 0)
+    errs["p2b_c99_eq_zero_lin_q1"] = float(abs(c99_b_tail(B_end_t, Qm_t, q1_t) - b_tail(B_end_t, mp.mpf(0), c_quad_c99, Qm_t, q1_t)))
+    errs["p2b_c99_eq_zero_lin_q2"] = float(abs(c99_b_tail(B_end_t, Qm_t, q2_t) - b_tail(B_end_t, mp.mpf(0), c_quad_c99, Qm_t, q2_t)))
+    diff_c99 = c99_b_tail(B_end_t, Qm_t, q2_t) - c99_b_tail(B_end_t, Qm_t, q1_t)
+    delta_t = q1_t - Qm_t  # 0.1 > 0
+    # Away from Q_max by delta_t, secant slope >= 2 * c_quad * delta_t
+    away_slope_ok = bool(diff_c99 > 0 and diff_c99 >= (2 * c_quad_c99 * delta_t) * (q2_t - q1_t))
+    # Exact witness that s_end=0 admits NO uniform positive lower slope starting at Q_max (m = 1.0)
+    m_test = mp.mpf("1.0")
+    q_wit = Qm_t + m_test / (2 * c_quad_c99)
+    no_unif_slope_ok = bool(q_wit > Qm_t and (c99_b_tail(B_end_t, Qm_t, q_wit) - B_end_t) < m_test * (q_wit - Qm_t))
+    # Also verify exact strict monotonicity starting right at boundary q1 = Q_max < q2 = 3.21
+    q_eps = Qm_t + mp.mpf("0.01")
+    bdry_mono_ok = bool(c99_b_tail(B_end_t, Qm_t, Qm_t) < c99_b_tail(B_end_t, Qm_t, q_eps))
+    p2b_tail_ok = bool(away_slope_ok and no_unif_slope_ok and bdry_mono_ok)
+
+    # Part 2C: Exact finite-sum Law of Total Variance for displaced two-start pooling (Module 127 R2, P1.2)
+    xs_p = [mp.mpf(i) for i in range(6)]
+    p1_w = [mp.mpf("0.05"), mp.mpf("0.20"), mp.mpf("0.50"), mp.mpf("0.20"), mp.mpf("0.05"), mp.mpf("0.00")]
+    p2_c = [mp.mpf("0.00"), mp.mpf("0.05"), mp.mpf("0.20"), mp.mpf("0.50"), mp.mpf("0.20"), mp.mpf("0.05")]
+    p_pool = [(p1_w[i] + p2_c[i]) / 2 for i in range(6)]
+    mu1 = mp.fsum(xs_p[i] * p1_w[i] for i in range(6))
+    mu2 = mp.fsum(xs_p[i] * p2_c[i] for i in range(6))
+    mup = mp.fsum(xs_p[i] * p_pool[i] for i in range(6))
+    v1 = mp.fsum(((xs_p[i] - mu1) ** 2) * p1_w[i] for i in range(6))
+    v2 = mp.fsum(((xs_p[i] - mu2) ** 2) * p2_c[i] for i in range(6))
+    vp = mp.fsum(((xs_p[i] - mup) ** 2) * p_pool[i] for i in range(6))
+    errs["p2c_pool_mean"] = float(abs(mup - (mu1 + mu2) / 2))
+    errs["p2c_pool_var_inflation"] = float(abs(vp - ((v1 + v2) / 2 + ((mu1 - mu2) / 2) ** 2)))
+    p2c_pool_ok = bool(mu1 != mu2 and vp > (v1 + v2) / 2)
 
     # Part 3: Exact 1:1 mirror of Module 122 `livingSettledSeparated` (closing Astra P2.1!) + Module 127 qualification
     def liv_sep_mod122(KA, KB, K1, delta, margin):
@@ -291,13 +328,15 @@ def run_g0_mpmath_gate() -> Dict[str, Any]:
     )
 
     max_err = max(errs.values())
-    passed = bool(max_err < 1e-45 and p1a_nonneg and p1b_shoulder_ok and p2a_ctrl_ok and p2b_tail_ok and p3_ok)
+    passed = bool(max_err < 1e-45 and p1a_nonneg and p1b_shoulder_ok and p2a_ctrl_ok and p2b_tail_ok and p2c_pool_ok and p3_ok)
     return {
         "dps": 55, "errors": errs, "max_err": max_err,
         "p1a_true_nonneg_markov_ok": p1a_nonneg,
         "p1b_cubic_umbrella_shoulder_ok": p1b_shoulder_ok,
         "p2a_closed_loop_controller_ok": p2a_ctrl_ok,
-        "p2b_bti_quad_tail_ok": p2b_tail_ok,
+        "p2b_c99_zero_lin_quad_tail_ok": p2b_tail_ok,
+        "p2b_c99_no_uniform_bdry_slope_verified": no_unif_slope_ok,
+        "p2c_displaced_pooling_var_inflation_ok": p2c_pool_ok,
         "p3_mod127_and_exact_mod122_witnesses_ok": p3_ok,
         "passed": passed,
     }
@@ -767,6 +806,7 @@ def run_locked_cl_bti_127(
         "max_qtilde_observed_phys": float(max_qt_phys),
         "max_qtilde_observed_top": float(max_qt_top),
         "max_qtilde_observed_any": float(max_qt_any),
+        "max_qtilde_sampling_scope": "block_endpoints_only_not_intermediate_mc_steps",
         "all_sampled_qtilde_inside_table_domain": bool(max_qt_any <= QT_SCALE),
         "syed_theory": m122.syed_theoretical_rates(accs),
         "max_window_offset_sigma": max_off,
@@ -1247,12 +1287,282 @@ def generate_figure(data: Dict[str, Any], out_png: Path) -> None:
     plt.close(fig)
 
 
+def _analyze_aligned_profiles_with_full_refit_jk(
+    aligned: np.ndarray, n4_s: np.ndarray, n41_s: np.ndarray, rep_lens: List[int]
+) -> Dict[str, Any]:
+    """Run exact m078 zero-mode-free Method A/B PLUS full-refit block jackknife
+    (refitting cos^3 width, blob boundaries, core selection, N4/N41, and Hartlap per deletion; P2.1)."""
+    M_tot, T = aligned.shape
+    vbar = np.mean(aligned, axis=0)
+    N4_m = float(np.mean(n4_s))
+    N41_m = float(np.mean(n41_s))
+    c3 = m078.fit_cos3_profile(vbar, N4_m)
+    blob_idx = m078.find_connected_blob(vbar, v3_thresh=V3_BLOB_THRESH)
+    ms = m078.analyze_minisuperspace_zero_mode_free(aligned, N4_m, N41_m, c3["w"], replica_lengths=rep_lens, use_com_mode=True)
+
+    # Full-refit block jackknife using the exact same block partition as m078 (n_rep < 3)
+    nb = min(8, max(4, M_tot // 15))
+    bsz = M_tot // nb
+    jk_blocks = [(b * bsz, (b + 1) * bsz if b < nb - 1 else M_tot) for b in range(nb)]
+    loo_a2, loo_a2_deb, loo_b2, loo_tb = [], [], [], []
+    for s0_i, s1_i in jk_blocks:
+        mask = np.ones(M_tot, dtype=bool)
+        mask[s0_i:s1_i] = False
+        sub_al = aligned[mask]
+        sub_n4 = n4_s[mask]
+        sub_n41 = n41_s[mask]
+        sub_vb = np.mean(sub_al, axis=0)
+        sub_N4_m = float(np.mean(sub_n4))
+        sub_N41_m = float(np.mean(sub_n41))
+        sub_c3 = m078.fit_cos3_profile(sub_vb, sub_N4_m)
+        # Split replica lengths proportionally for remaining mask
+        sub_rep_lens: List[int] = []
+        off = 0
+        for rl in rep_lens:
+            cnt = int(np.sum(mask[off:off + rl]))
+            if cnt > 0:
+                sub_rep_lens.append(cnt)
+            off += rl
+        sub_ms = m078.analyze_minisuperspace_zero_mode_free(
+            sub_al, sub_N4_m, sub_N41_m, sub_c3["w"], replica_lengths=sub_rep_lens, use_com_mode=True
+        )
+        loo_tb.append(int(sub_ms["T_blob"]))
+        vA = float(sub_ms["method_A"]["a_lPl_2d"])
+        vAd = float(sub_ms["method_A"]["a_lPl_2d_debiased"])
+        vB = float(sub_ms["method_B"]["a_lPl_2d"])
+        if math.isfinite(vA): loo_a2.append(vA)
+        if math.isfinite(vAd): loo_a2_deb.append(vAd)
+        if math.isfinite(vB): loo_b2.append(vB)
+
+    return {
+        "peak_slice": int(np.argmax(vbar)),
+        "fitted_center_t0": float(c3["t0"]),
+        "fitted_width_w": float(c3["w"]),
+        "cos3_R2": float(c3["R2"]),
+        "T_blob": int(len(blob_idx)),
+        "a_lPl_2d": float(ms["method_A"]["a_lPl_2d"]),
+        "a_lPl_2d_se_locked_fixed_geom": float(ms["method_A"]["a_lPl_2d_se"]),
+        "a_lPl_2d_se_full_refit_jk": float(m078.jk_se_from_loo(loo_a2)),
+        "a_lPl_2d_debiased": float(ms["method_A"]["a_lPl_2d_debiased"]),
+        "a_lPl_2d_debiased_se_locked_fixed_geom": float(ms["method_A"]["a_lPl_2d_debiased_se"]),
+        "a_lPl_2d_debiased_se_full_refit_jk": float(m078.jk_se_from_loo(loo_a2_deb)),
+        "a_lPl_2d_B": float(ms["method_B"]["a_lPl_2d"]),
+        "a_lPl_2d_B_se_locked_fixed_geom": float(ms["method_B"]["a_lPl_2d_se"]),
+        "a_lPl_2d_B_se_full_refit_jk": float(m078.jk_se_from_loo(loo_b2)),
+        "full_refit_jk_n_blocks": int(len(jk_blocks)),
+        "full_refit_jk_loo_T_blobs": loo_tb,
+    }
+
+
+def run_r2_remediation_and_alignment_audit() -> None:
+    """R2 Scoped Remediation & Alignment-Sensitivity Verification Audit (closes Astra R1 P1.1 & P1.2
+    while preserving the locked confirmatory receipt `exp_lp127_results.json` and `fig154` byte-for-byte)."""
+    t0 = time.time()
+    prov = _git_provenance_127()
+    if not RESULTS_JSON.exists() or not RESULTS_SHA.exists() or not FIGURE_PNG.exists():
+        raise RuntimeError("Locked EXP-LP-127 confirmatory receipt/sidecar/figure missing!")
+
+    locked_bytes = RESULTS_JSON.read_bytes()
+    locked_sha = hashlib.sha256(locked_bytes).hexdigest()
+    expected_sha = RESULTS_SHA.read_text(encoding="utf-8").strip().split()[0]
+    if locked_sha != expected_sha:
+        raise RuntimeError(f"Locked receipt SHA-256 mismatch: {locked_sha} != {expected_sha}")
+    fig_sha = hashlib.sha256(FIGURE_PNG.read_bytes()).hexdigest()
+
+    locked = json.loads(locked_bytes.decode("utf-8"))
+    g0_r2 = run_g0_mpmath_gate()
+    print(f"[R2 G0 55-dps Actual C99 Tail + Pooling Var] passed={g0_r2['passed']} max_err={g0_r2['max_err']:.2e}", flush=True)
+
+    per_vol: List[Dict[str, Any]] = []
+    rows_locked: List[Dict[str, Any]] = []
+    rows_full_refit: List[Dict[str, Any]] = []
+    rows_warm: List[Dict[str, Any]] = []
+    rows_cold: List[Dict[str, Any]] = []
+    rows_aligned_center: List[Dict[str, Any]] = []
+    max_locked_repro_err = 0.0
+
+    for v in locked["part4_volumes"]:
+        vid = str(v["id"]); N4_t = float(v["N4"]); T = int(v["T"])
+        pw = np.array(v["warm"]["raw_profs"], dtype=np.float64)
+        pc = np.array(v["cold"]["raw_profs"], dtype=np.float64)
+        bw = np.array(v["warm"]["raw_slab_b"], dtype=np.float64)
+        bc = np.array(v["cold"]["raw_slab_b"], dtype=np.float64)
+        n41_w = 2.0 * pw.sum(axis=1); n32_w = bw.sum(axis=1); n4_w = n41_w + n32_w
+        n41_c = 2.0 * pc.sum(axis=1); n32_c = bc.sum(axis=1); n4_c = n41_c + n32_c
+
+        al_w = m078.com_align_profiles(pw)
+        al_c = m078.com_align_profiles(pc)
+        al_pool = np.concatenate([al_w, al_c], axis=0)
+        n4_all = np.concatenate([n4_w, n4_c])
+        n41_all = np.concatenate([n41_w, n41_c])
+
+        res_pool = _analyze_aligned_profiles_with_full_refit_jk(al_pool, n4_all, n41_all, [len(pw), len(pc)])
+        res_w = _analyze_aligned_profiles_with_full_refit_jk(al_w, n4_w, n41_w, [len(pw)])
+        res_c = _analyze_aligned_profiles_with_full_refit_jk(al_c, n4_c, n41_c, [len(pc)])
+
+        repro_err = max(
+            abs(res_pool["a_lPl_2d"] - float(v["a_lPl_2d"])),
+            abs(res_pool["a_lPl_2d_se_locked_fixed_geom"] - float(v["a_lPl_2d_se"])),
+            abs(res_pool["a_lPl_2d_debiased"] - float(v["a_lPl_2d_debiased"])),
+            abs(res_pool["a_lPl_2d_B"] - float(v["a_lPl_2d_B"])),
+        )
+        max_locked_repro_err = max(max_locked_repro_err, repro_err)
+
+        # Uniform fitted-center alignment sensitivity applied identically to EVERY volume
+        target_c = float(T // 2)
+        shift_w = int(round(target_c - res_w["fitted_center_t0"]))
+        shift_c = int(round(target_c - res_c["fitted_center_t0"]))
+        al_w_fc = np.roll(al_w, shift_w, axis=1)
+        al_c_fc = np.roll(al_c, shift_c, axis=1)
+        al_pool_fc = np.concatenate([al_w_fc, al_c_fc], axis=0)
+        res_pool_fc = _analyze_aligned_profiles_with_full_refit_jk(al_pool_fc, n4_all, n41_all, [len(pw), len(pc)])
+
+        # Exact finite-sum Law of Total Variance verification on the normalized mean profiles (Module 127 R2 Part 2C)
+        x_idx = np.arange(T, dtype=np.float64)
+        p1_norm = np.mean(al_w, axis=0); p1_norm = p1_norm / np.sum(p1_norm)
+        p2_norm = np.mean(al_c, axis=0); p2_norm = p2_norm / np.sum(p2_norm)
+        pp_norm = 0.5 * (p1_norm + p2_norm)
+        mu1 = float(np.sum(x_idx * p1_norm)); mu2 = float(np.sum(x_idx * p2_norm)); mup = float(np.sum(x_idx * pp_norm))
+        var1 = float(np.sum(((x_idx - mu1) ** 2) * p1_norm))
+        var2 = float(np.sum(((x_idx - mu2) ** 2) * p2_norm))
+        varp = float(np.sum(((x_idx - mup) ** 2) * pp_norm))
+        var_pen = float(((mu1 - mu2) / 2.0) ** 2)
+        var_decomp_err = float(abs(varp - (0.5 * (var1 + var2) + var_pen)))
+
+        per_vol.append({
+            "id": vid, "N4": N4_t, "T": T,
+            "locked_repro_max_err": float(repro_err),
+            "warm_only": res_w, "cold_only": res_c, "locked_pooled": res_pool,
+            "fitted_center_alignment_sensitivity": {
+                "shift_warm_slices": shift_w,
+                "shift_cold_slices": shift_c,
+                "center_offset_cold_minus_warm_slices": float(res_c["fitted_center_t0"] - res_w["fitted_center_t0"]),
+                "pooled_after_fitted_center_alignment": res_pool_fc,
+            },
+            "exact_mod127_r2_pooling_var_decomp": {
+                "mu_warm": mu1, "mu_cold": mu2, "mu_pooled": mup,
+                "var_warm": var1, "var_cold": var2,
+                "mean_individual_var": 0.5 * (var1 + var2),
+                "displacement_penalty_sq": var_pen,
+                "var_pooled": varp,
+                "identity_residual": var_decomp_err,
+            },
+        })
+        rows_locked.append({"id": vid, "N4": N4_t, "a": res_pool["a_lPl_2d"], "se": res_pool["a_lPl_2d_se_locked_fixed_geom"]})
+        rows_full_refit.append({"id": vid, "N4": N4_t, "a": res_pool["a_lPl_2d"], "se": res_pool["a_lPl_2d_se_full_refit_jk"]})
+        rows_warm.append({"id": vid, "N4": N4_t, "a": res_w["a_lPl_2d"], "se": res_w["a_lPl_2d_se_locked_fixed_geom"]})
+        rows_cold.append({"id": vid, "N4": N4_t, "a": res_c["a_lPl_2d"], "se": res_c["a_lPl_2d_se_locked_fixed_geom"]})
+        rows_aligned_center.append({"id": vid, "N4": N4_t, "a": res_pool_fc["a_lPl_2d"], "se": res_pool_fc["a_lPl_2d_se_locked_fixed_geom"]})
+
+    # Recompute exact locked UV fit + all exploratory sensitivity fits (non-confirmatory!)
+    fit_locked = m123.fit_weighted_uv_with_se_decomp(rows_locked, "a", "se")
+    fit_full_refit = m123.fit_weighted_uv_with_se_decomp(rows_full_refit, "a", "se")
+    fit_warm = m123.fit_weighted_uv_with_se_decomp(rows_warm, "a", "se")
+    fit_cold = m123.fit_weighted_uv_with_se_decomp(rows_cold, "a", "se")
+    fit_fc_aligned = m123.fit_weighted_uv_with_se_decomp(rows_aligned_center, "a", "se")
+    fit_omit_v4 = m123.fit_weighted_uv_with_se_decomp(rows_locked[:3], "a", "se")
+
+    # Verify V3 Warm blk 30 endpoint qtilde audit (P1.1 scope)
+    v3_w_max_qt = float(locked["part4_volumes"][2]["warm"]["max_qtilde_observed_any"])
+
+    r2_data: Dict[str, Any] = {
+        "experiment": "EXP-LP-127-R2-REMEDIATION",
+        "title": "Rung 2.30 R2 Scoped Remediation: Exact C99 Zero-Linear-Term B_TI Tail Correspondence (P1.1), Displaced-Start Pooling Alignment-Sensitivity & Full-Refit Block-JK Audit (P1.2, P2.1-P2.3)",
+        "provenance": {
+            "r2_git_head_sha": prov["git_head_sha"],
+            "r2_git_branch": prov["git_branch"],
+            "r2_git_dirty": prov["git_dirty"],
+            "r2_script_relpath": prov["script_relpath"],
+            "r2_script_sha256": prov["script_sha256"],
+            "r2_lean_module_relpath": prov["lean_module_relpath"],
+            "r2_lean_module_sha256": prov["lean_module_sha256"],
+            "locked_confirmatory_receipt_relpath": str(RESULTS_JSON.relative_to(REPO_ROOT)),
+            "locked_confirmatory_receipt_sha256": locked_sha,
+            "locked_confirmatory_receipt_preserved_untouched": True,
+            "locked_confirmatory_figure_relpath": str(FIGURE_PNG.relative_to(REPO_ROOT)),
+            "locked_confirmatory_figure_sha256": fig_sha,
+            "locked_confirmatory_git_head": locked["provenance"]["git_head_sha"],
+            "locked_confirmatory_verdict": {
+                "overall_pass": bool(locked["summary"]["overall_pass"]),
+                "gates_passed": int(sum(1 for x in locked["summary"]["gates"].values() if x)),
+                "gates_total": int(len(locked["summary"]["gates"])),
+                "gates": locked["summary"]["gates"],
+            },
+        },
+        "r2_g0_mpmath_actual_c99_tail_and_pooling_var": g0_r2,
+        "locked_reconstruction_max_abs_err": float(max_locked_repro_err),
+        "per_volume_alignment_and_full_refit_audit": per_vol,
+        "sensitivity_uv_fits_exploratory_non_confirmatory": {
+            "note": "All 4 volumes fail strict Module 127 qualification (0/4 qualified). These regressions are strictly descriptive/sensitivity diagnostics with ZERO confirmatory credit.",
+            "locked_pooled_method_A": fit_locked,
+            "full_refit_block_jk_method_A": fit_full_refit,
+            "warm_starts_separately_method_A": fit_warm,
+            "cold_starts_separately_method_A": fit_cold,
+            "uniform_fitted_center_aligned_method_A": fit_fc_aligned,
+            "omit_V4_method_A": fit_omit_v4,
+        },
+        "r2_epistemic_disposition": {
+            "p1_1_c99_quad_tail_closed": bool(g0_r2["passed"] and g0_r2["p2b_c99_zero_lin_quad_tail_ok"] and g0_r2["p2b_c99_no_uniform_bdry_slope_verified"]),
+            "p1_1_endpoint_max_qtilde_scope": (
+                f"Recorded max_qtilde_observed values (max across all volumes = {v3_w_max_qt:.8f} at V3 Warm) "
+                "cover sampled block endpoints only and do NOT certify that intermediate MC moves never crossed Q_max = 3.2. "
+                "Module 127 R2 and R2 G0 now prove C^0 continuity, strict monotonicity, away-from-boundary slope, and "
+                "non-existence of a uniform positive boundary slope for the actual inherited C99 tail B_end + 400*(q/3.2 - 1)^2."
+            ),
+            "p1_2_plateau_claim_withdrawn_status": "WITHDRAWN_AND_UNESTABLISHED",
+            "p1_2_pooling_alignment_finding": (
+                "At V4_12p5k, Warm (fitted center t0=25.342, width=4.509, blob=10, a/l_Pl=2.2012) and Cold "
+                "(t0=29.687, width=4.838, blob=10, a/l_Pl=1.8242) are displaced by 4.345 slices after per-snapshot "
+                "circular first-harmonic COM alignment, inflating pooled width to 6.971 (blob=14) and depressing "
+                "pooled a/l_Pl to 1.3728. Applying the uniform fitted-center alignment rule shifts only V4 (+3/-2), "
+                "restoring width=4.710, blob=10, a/l_Pl=1.9809 and shifting descriptive beta from -0.1204 to +0.3330 "
+                "(Warm alone +0.3908, Cold alone +0.2130, omit V4 +0.3667). Neither UV contraction nor an affirmative "
+                "constant Planck-scale plateau is established; future confirmatory runs must require two-start agreement "
+                "and a preregistered alignment-sensitivity check before physical scaling interpretation."
+            ),
+            "p2_1_full_refit_jk_note": (
+                "Locked m078 block-JK holds fitted width, blob boundaries, core selection, N4/N41, and Hartlap fixed per deletion; "
+                "full-refit block-JK widens V1/V2/V4 SEs (0.1419/0.0829/0.0520/0.1119) and shifts descriptive beta to "
+                f"{fit_full_refit['beta']:+.5f} +/- {fit_full_refit['beta_se']:.5f} (still inconclusive; normal CIs on 4 points are descriptive)."
+            ),
+            "p2_2_st3_residual_note": (
+                "ST3 reverse-difference residual is algebraically self-confirming by construction; actual verification rests on "
+                "the independent raw-vs-local energy audit (4.55e-13) and inspected production swap code. Future suites should "
+                "exercise the production swap routine directly in ST3."
+            ),
+            "p2_3_retention_and_compute_scope_note": (
+                "Raw physical profiles are retained for Furnace bake-off and all Part 4 volumes; Part 2 BTI bake-off arms retain "
+                "full top traces without raw physical profiles; Part 3A retains chain summaries and subsampled trajectories. "
+                "Part 2 equal-compute parity (100.8M moves/start) holds strictly for locked burn-in + production, while "
+                "pre-production calibration budgets excluding growth differ (78.56M / 36.48M / 90.672M)."
+            ),
+        },
+        "elapsed_sec": float(time.time() - t0),
+    }
+    r2_data = m119._sanitize_json(r2_data)
+    payload = json.dumps(r2_data, indent=2, allow_nan=False)
+    if "/Users/" in payload:
+        raise RuntimeError("Local workstation path leak detected in EXP-LP-127 R2 audit JSON!")
+    R2_AUDIT_JSON.write_text(payload + "\n", encoding="utf-8")
+    r2_sha = hashlib.sha256(R2_AUDIT_JSON.read_bytes()).hexdigest()
+    R2_AUDIT_SHA.write_text(f"{r2_sha}  {R2_AUDIT_JSON.name}\n", encoding="utf-8")
+    print(f"[EXP-LP-127 R2 Audit] locked_repro_err={max_locked_repro_err:.2e} | beta_locked={fit_locked['beta']:+.5f} | "
+          f"beta_warm={fit_warm['beta']:+.5f} | beta_cold={fit_cold['beta']:+.5f} | "
+          f"beta_fc_aligned={fit_fc_aligned['beta']:+.5f} | beta_full_refit={fit_full_refit['beta']:+.5f}+/-{fit_full_refit['beta_se']:.5f}", flush=True)
+    print(f"  Wrote {R2_AUDIT_JSON.relative_to(REPO_ROOT)} (sha256={r2_sha[:16]}...)", flush=True)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="EXP-LP-127: Cold-Anchored Closed-Loop B_TI + Cubic Umbrella & Trace-Auditable Living/UV Closure")
     ap.add_argument("--mode", choices=["dev", "conf"], default="conf")
     ap.add_argument("--threads", type=int, default=8)
     ap.add_argument("--no-write-receipt", action="store_true")
+    ap.add_argument("--r2-audit", action="store_true", help="Run R2 scoped remediation & alignment-sensitivity audit on locked receipt without modifying it.")
     args = ap.parse_args()
+
+    if args.r2_audit:
+        run_r2_remediation_and_alignment_audit()
+        return
 
     t0 = time.time()
     prov_start = _git_provenance_127()

@@ -44,16 +44,25 @@ Structure of Module 127 (5 registered nodes: 3 `.mathematics` + 2 `.rooted` `eft
      bound `≤ α_mid`, strict shoulder suppression `< α_mid * sin²(π u)` whenever `sin(π u) < 1`,
      and exact slot-0 unbiased action reduction + pairwise swap detailed balance for any frozen
      post-calibration scalar gain `g_max > 0`.
-2. **Part 2 (`.mathematics` — Closed-Loop Multiplicative Top-`PR` Gain Controller Monotonicity &
-   Quadratic-Tail `B_TI` Evaluator Continuity/Monotonicity):**
+2. **Part 2 (`.mathematics` — Closed-Loop Multiplicative Top-`PR` Gain Controller Monotonicity,
+   Actual Zero-Linear-Term C99 `B_tab` Quadratic Tail, & Displaced-Start Pooling Variance Inflation):**
    - **(2A)** Exact `PR ↔ q̃` target duality `qTargetOfPR pr = 1 / pr - 1`, concrete golden-window
      strict margin `qTargetOfPR (88/100) = 3/22 < 3/17 = qTargetOfPR (85/100)`, exact fixed point
      of `closedLoopGainUpdate g_max q_obs q_tgt step_g = g_max * (q_obs / q_tgt) ^ step_g` at
      `q_obs = q_tgt`, strict negative-feedback monotonicity (`pr_obs < pr_tgt → g_max < g_next` and
      `pr_tgt < pr_obs → g_next < g_max`), and exact bounded-clamp invariance `g_lo ≤ clamp ≤ g_hi`;
-   - **(2B)** Exact `C⁰` boundary continuity, strict monotonicity, and global lower slope bound
-     `s_end * (q₂ - q₁) ≤ B_tail(q₂) - B_tail(q₁)` for the inherited C99 `B_tab` quadratic tail
-     continuation `btiEvalWithQuadTail B_end s_end c_quad Q_max q` above `Q_max` (`c_quad ≥ 0, s_end > 0`).
+   - **(2B)** Exact correspondence with the inherited C99 `cdt_eval_muca_B_raw` continuation tail
+     `c99BtiQuadTail B_end Q_max q = B_end + 400 * (q / Q_max - 1)^2`, proving
+     `c99BtiQuadTail B_end (16/5) q = btiEvalWithQuadTail B_end 0 (625/16) (16/5) q` (`s_end = 0`,
+     `c_quad = 625/16`, closing Astra R1 `P1.1`), exact `C⁰` boundary continuity, strict
+     monotonicity for ALL `0 ≤ s_end` and `0 < c_quad` (including `s_end = 0`), exact away-from-
+     boundary lower slope `(s_end + 2 * c_quad * δ) * (q₂ - q₁)` for `Q_max + δ ≤ q₁ < q₂`, AND
+     exact proof that the actual `s_end = 0` tail admits NO uniform positive lower slope starting
+     at `Q_max` (`∀ m > 0, ∃ q > Q_max, B_tail(q) - B_end < m * (q - Q_max)`);
+   - **(2C)** Exact finite-sum Law of Total Variance for equal-weight two-start profile pooling
+     (`pooledProfile`, `profileMean`, `profileVar`): pooling two unit-mass profiles with distinct
+     centers `μ₁ ≠ μ₂` strictly inflates pooled variance by `((μ₁ - μ₂) / 2)^2 > 0`, formalizing
+     the residual center-displacement broadening mechanism identified in Astra R1 `P1.2`.
 3. **Part 3 (`.mathematics` — Strengthened `continuumPointQualified127` & `livingJointClosure127`
    with Bounded Frozen Post-Calibration Gain & Full Top-Slot Trace Auditability):**
    - Extends Module 126's `continuumPointQualified126` & `livingJointClosure126` with explicit
@@ -285,10 +294,29 @@ def closedLoopGainUpdate (g_max q_obs q_tgt step_g : ℝ) : ℝ :=
 def clampGain (g_lo g_hi x : ℝ) : ℝ :=
   min g_hi (max g_lo x)
 
-/-- Quadratic continuation tail used by the inherited C99 `B_tab` table evaluator beyond
-`Q_max` (`q ≥ Q_max`): `B_tail(q) = B_end + s_end · (q - Q_max) + c_quad · (q - Q_max)²`. -/
+/-- Quadratic continuation tail family beyond `Q_max` (`q ≥ Q_max`):
+`B_tail(q) = B_end + s_end · (q - Q_max) + c_quad · (q - Q_max)²`. -/
 def btiEvalWithQuadTail (B_end s_end c_quad Q_max q : ℝ) : ℝ :=
   B_end + s_end * (q - Q_max) + c_quad * (q - Q_max) ^ 2
+
+/-- Exact inherited C99 `cdt_eval_muca_B_raw` (`exp_lp119`, lines 281–293) continuation tail
+for `q ≥ Q_max` (`u = q / Q_max ≥ 1`): `B(q) = B_end + 400 · (q / Q_max - 1)²`.
+At `Q_max = 16/5 = 3.2`, this specializes to `btiEvalWithQuadTail` with `s_end = 0` and
+`c_quad = 625/16`. -/
+def c99BtiQuadTail (B_end Q_max q : ℝ) : ℝ :=
+  B_end + 400 * (q / Q_max - 1) ^ 2
+
+/-- Equal-weight pooled profile of two independent starts `p₁, p₂ : Fin T → ℝ`. -/
+def pooledProfile {T : ℕ} (p₁ p₂ : Fin T → ℝ) (i : Fin T) : ℝ :=
+  (p₁ i + p₂ i) / 2
+
+/-- Coordinate mean `∑ i, x i * p i` of a finite profile `p : Fin T → ℝ`. -/
+def profileMean {T : ℕ} (x p : Fin T → ℝ) : ℝ :=
+  ∑ i : Fin T, x i * p i
+
+/-- Coordinate variance `∑ i, (x i - μ)^2 * p i` of a finite profile `p : Fin T → ℝ`. -/
+def profileVar {T : ℕ} (x p : Fin T → ℝ) : ℝ :=
+  ∑ i : Fin T, (x i - profileMean x p) ^ 2 * p i
 
 private lemma qTargetOfPR_antitone (pr₁ pr₂ : ℝ) (h1 : 0 < pr₁) (h12 : pr₁ < pr₂) :
     qTargetOfPR pr₂ < qTargetOfPR pr₁ := by
@@ -341,34 +369,156 @@ private lemma btiEvalWithQuadTail_boundary (B_end s_end c_quad Q_max : ℝ) :
   unfold btiEvalWithQuadTail
   ring
 
-private lemma btiEvalWithQuadTail_mono_and_lower_slope
+private lemma c99BtiQuadTail_eq_zero_linear_at_3p2 (B_end q : ℝ) :
+    c99BtiQuadTail B_end (16 / 5 : ℝ) q =
+      btiEvalWithQuadTail B_end 0 (625 / 16) (16 / 5) q := by
+  unfold c99BtiQuadTail btiEvalWithQuadTail
+  ring
+
+private lemma c99BtiQuadTail_boundary (B_end Q_max : ℝ) (hQ : Q_max ≠ 0) :
+    c99BtiQuadTail B_end Q_max Q_max = B_end := by
+  unfold c99BtiQuadTail
+  rw [div_self hQ]
+  ring
+
+private lemma btiEvalWithQuadTail_strictMono_and_away_slope
     (B_end s_end c_quad Q_max q₁ q₂ : ℝ)
-    (hs : 0 < s_end) (hc : 0 ≤ c_quad) (hQ : Q_max ≤ q₁) (h12 : q₁ < q₂) :
-    s_end * (q₂ - q₁) ≤
-      btiEvalWithQuadTail B_end s_end c_quad Q_max q₂ -
-      btiEvalWithQuadTail B_end s_end c_quad Q_max q₁ ∧
+    (hs : 0 ≤ s_end) (hc : 0 < c_quad) (hQ : Q_max ≤ q₁) (h12 : q₁ < q₂) :
+    btiEvalWithQuadTail B_end s_end c_quad Q_max q₂ -
+      btiEvalWithQuadTail B_end s_end c_quad Q_max q₁ =
+      (s_end + c_quad * ((q₁ - Q_max) + (q₂ - Q_max))) * (q₂ - q₁) ∧
     btiEvalWithQuadTail B_end s_end c_quad Q_max q₁ <
       btiEvalWithQuadTail B_end s_end c_quad Q_max q₂ := by
   unfold btiEvalWithQuadTail
   have hdiff :
       (B_end + s_end * (q₂ - Q_max) + c_quad * (q₂ - Q_max) ^ 2) -
       (B_end + s_end * (q₁ - Q_max) + c_quad * (q₁ - Q_max) ^ 2) =
-      s_end * (q₂ - q₁) + c_quad * ((q₂ - Q_max) + (q₁ - Q_max)) * (q₂ - q₁) := by ring
-  have hsum_nn : 0 ≤ (q₂ - Q_max) + (q₁ - Q_max) := by linarith
+      (s_end + c_quad * ((q₁ - Q_max) + (q₂ - Q_max))) * (q₂ - q₁) := by ring
+  have hsum_pos : 0 < (q₁ - Q_max) + (q₂ - Q_max) := by linarith
   have hq_pos : 0 < q₂ - q₁ := by linarith
-  have hquad_nn : 0 ≤ c_quad * ((q₂ - Q_max) + (q₁ - Q_max)) * (q₂ - q₁) :=
-    mul_nonneg (mul_nonneg hc hsum_nn) (le_of_lt hq_pos)
-  have hlin_pos : 0 < s_end * (q₂ - q₁) := mul_pos hs hq_pos
-  constructor
-  · linarith
-  · linarith
+  have hslope_pos : 0 < s_end + c_quad * ((q₁ - Q_max) + (q₂ - Q_max)) := by
+    have hcq : 0 < c_quad * ((q₁ - Q_max) + (q₂ - Q_max)) := mul_pos hc hsum_pos
+    linarith
+  have hprod_pos : 0 < (s_end + c_quad * ((q₁ - Q_max) + (q₂ - Q_max))) * (q₂ - q₁) :=
+    mul_pos hslope_pos hq_pos
+  exact ⟨hdiff, by linarith⟩
+
+private lemma btiEvalWithQuadTail_away_lower_slope
+    (B_end s_end c_quad Q_max δ q₁ q₂ : ℝ)
+    (hc : 0 < c_quad) (hδ : 0 < δ) (hQδ : Q_max + δ ≤ q₁) (h12 : q₁ < q₂) :
+    (s_end + 2 * c_quad * δ) * (q₂ - q₁) ≤
+      btiEvalWithQuadTail B_end s_end c_quad Q_max q₂ -
+      btiEvalWithQuadTail B_end s_end c_quad Q_max q₁ := by
+  unfold btiEvalWithQuadTail
+  have hdiff :
+      (B_end + s_end * (q₂ - Q_max) + c_quad * (q₂ - Q_max) ^ 2) -
+      (B_end + s_end * (q₁ - Q_max) + c_quad * (q₁ - Q_max) ^ 2) =
+      (s_end + c_quad * ((q₁ - Q_max) + (q₂ - Q_max))) * (q₂ - q₁) := by ring
+  have hsum_ge : 2 * δ ≤ (q₁ - Q_max) + (q₂ - Q_max) := by linarith
+  have hq_pos : 0 < q₂ - q₁ := by linarith
+  have hcq : 2 * c_quad * δ ≤ c_quad * ((q₁ - Q_max) + (q₂ - Q_max)) := by nlinarith
+  rw [hdiff]
+  nlinarith
+
+private lemma btiEvalWithQuadTail_no_uniform_pos_slope_at_zero_linear
+    (B_end c_quad Q_max m : ℝ) (hc : 0 < c_quad) (hm : 0 < m) :
+    ∃ q : ℝ, Q_max < q ∧
+      btiEvalWithQuadTail B_end 0 c_quad Q_max q - B_end < m * (q - Q_max) := by
+  refine ⟨Q_max + m / (2 * c_quad), ?_, ?_⟩
+  · have hpos : 0 < m / (2 * c_quad) := div_pos hm (by linarith)
+    linarith
+  · unfold btiEvalWithQuadTail
+    have hc_ne : c_quad ≠ 0 := ne_of_gt hc
+    have hcalc :
+        (B_end + 0 * (Q_max + m / (2 * c_quad) - Q_max) +
+          c_quad * (Q_max + m / (2 * c_quad) - Q_max) ^ 2) - B_end =
+        m ^ 2 / (4 * c_quad) := by
+      field_simp [hc_ne]
+      ring
+    have hrhs : m * (Q_max + m / (2 * c_quad) - Q_max) = m ^ 2 / (2 * c_quad) := by
+      field_simp [hc_ne]
+      ring
+    rw [hcalc, hrhs]
+    have hm2_pos : 0 < m ^ 2 / (4 * c_quad) := div_pos (sq_pos_of_pos hm) (by linarith)
+    have hdouble : m ^ 2 / (2 * c_quad) = 2 * (m ^ 2 / (4 * c_quad)) := by
+      field_simp [hc_ne]
+      ring
+    linarith
+
+private lemma profileVar_shift {T : ℕ} (x p : Fin T → ℝ) (a : ℝ)
+    (hp : ∑ i : Fin T, p i = 1) :
+    ∑ i : Fin T, (x i - a) ^ 2 * p i =
+      profileVar x p + (profileMean x p - a) ^ 2 := by
+  unfold profileVar profileMean
+  set μ := ∑ i : Fin T, x i * p i
+  have hrew : ∀ i : Fin T,
+      (x i - a) ^ 2 * p i =
+        (x i - μ) ^ 2 * p i + 2 * (μ - a) * (x i * p i - μ * p i) + (μ - a) ^ 2 * p i := by
+    intro i; ring
+  calc
+    ∑ i : Fin T, (x i - a) ^ 2 * p i
+        = ∑ i : Fin T, ((x i - μ) ^ 2 * p i + 2 * (μ - a) * (x i * p i - μ * p i) + (μ - a) ^ 2 * p i) :=
+          Finset.sum_congr rfl (fun i _ => hrew i)
+    _ = (∑ i : Fin T, (x i - μ) ^ 2 * p i) +
+          2 * (μ - a) * ((∑ i : Fin T, x i * p i) - μ * (∑ i : Fin T, p i)) +
+          (μ - a) ^ 2 * (∑ i : Fin T, p i) := by
+          simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum]
+    _ = (∑ i : Fin T, (x i - μ) ^ 2 * p i) + (μ - a) ^ 2 := by
+          rw [hp]
+          ring
+
+private lemma pooledProfile_variance_inflation {T : ℕ} (x p₁ p₂ : Fin T → ℝ)
+    (h1 : ∑ i : Fin T, p₁ i = 1) (h2 : ∑ i : Fin T, p₂ i = 1) :
+    (∑ i : Fin T, pooledProfile p₁ p₂ i = 1) ∧
+    (profileMean x (pooledProfile p₁ p₂) = (profileMean x p₁ + profileMean x p₂) / 2) ∧
+    (profileVar x (pooledProfile p₁ p₂) =
+      (profileVar x p₁ + profileVar x p₂) / 2 + ((profileMean x p₁ - profileMean x p₂) / 2) ^ 2) := by
+  have hsum : ∑ i : Fin T, pooledProfile p₁ p₂ i = 1 := by
+    unfold pooledProfile
+    simp only [div_eq_mul_inv, ← Finset.sum_mul, Finset.sum_add_distrib, h1, h2]
+    norm_num
+  have hmean : profileMean x (pooledProfile p₁ p₂) = (profileMean x p₁ + profileMean x p₂) / 2 := by
+    unfold profileMean pooledProfile
+    have hterm : ∀ i : Fin T, x i * ((p₁ i + p₂ i) / 2) = (x i * p₁ i + x i * p₂ i) / 2 := by
+      intro i; ring
+    calc
+      ∑ i : Fin T, x i * ((p₁ i + p₂ i) / 2)
+          = ∑ i : Fin T, (x i * p₁ i + x i * p₂ i) / 2 := Finset.sum_congr rfl (fun i _ => hterm i)
+      _ = ((∑ i : Fin T, x i * p₁ i) + (∑ i : Fin T, x i * p₂ i)) / 2 := by
+          simp only [div_eq_mul_inv, ← Finset.sum_mul, Finset.sum_add_distrib]
+  refine ⟨hsum, hmean, ?_⟩
+  unfold profileVar
+  rw [hmean]
+  set μp := (profileMean x p₁ + profileMean x p₂) / 2
+  have hsplit :
+      ∑ i : Fin T, (x i - μp) ^ 2 * pooledProfile p₁ p₂ i =
+        ((∑ i : Fin T, (x i - μp) ^ 2 * p₁ i) + (∑ i : Fin T, (x i - μp) ^ 2 * p₂ i)) / 2 := by
+    unfold pooledProfile
+    have hterm : ∀ i : Fin T,
+        (x i - μp) ^ 2 * ((p₁ i + p₂ i) / 2) =
+          ((x i - μp) ^ 2 * p₁ i + (x i - μp) ^ 2 * p₂ i) / 2 := by
+      intro i; ring
+    calc
+      ∑ i : Fin T, (x i - μp) ^ 2 * ((p₁ i + p₂ i) / 2)
+          = ∑ i : Fin T, ((x i - μp) ^ 2 * p₁ i + (x i - μp) ^ 2 * p₂ i) / 2 :=
+            Finset.sum_congr rfl (fun i _ => hterm i)
+      _ = ((∑ i : Fin T, (x i - μp) ^ 2 * p₁ i) + (∑ i : Fin T, (x i - μp) ^ 2 * p₂ i)) / 2 := by
+          simp only [div_eq_mul_inv, ← Finset.sum_mul, Finset.sum_add_distrib]
+  rw [hsplit, profileVar_shift x p₁ μp h1, profileVar_shift x p₂ μp h2]
+  dsimp only [μp]
+  unfold profileVar
+  ring
 
 /-- **Part 2 Headline Theorem (`.mathematics`):**
 Exact negative-feedback monotonicity and fixed-point contraction of the pre-production
 closed-loop top-`PR` gain controller (`qTargetOfPR`, `closedLoopGainUpdate`, `clampGain`),
-concrete golden-window target margin (`qTargetOfPR (88/100) = 3/22 < 3/17`), plus exact `C⁰`
-boundary continuity, strict monotonicity, and global lower-slope bound of the inherited C99
-`B_tab` quadratic tail continuation beyond `Q_max`. -/
+concrete golden-window target margin (`qTargetOfPR (88/100) = 3/22 < 3/17`), exact
+correspondence with the inherited C99 `cdt_eval_muca_B_raw` zero-linear-term quadratic tail
+(`c99BtiQuadTail B_end (16/5) q = btiEvalWithQuadTail B_end 0 (625/16) (16/5) q`: `C⁰`
+boundary continuity, strict monotonicity for all `0 ≤ s_end, 0 < c_quad`, positive away-from-
+boundary slope, and exact proof of NO uniform positive lower slope starting at `Q_max` when
+`s_end = 0`), plus the exact finite-sum Law of Total Variance proving strict variance inflation
+`+((μ₁ - μ₂)/2)² > 0` whenever two displaced starts are pooled. -/
 theorem closed_loop_top_pr_controller_and_bti_quad_tail_law :
     (∀ pr₁ pr₂ : ℝ, 0 < pr₁ → pr₁ < pr₂ → qTargetOfPR pr₂ < qTargetOfPR pr₁) ∧
     (qTargetOfPR (88 / 100 : ℝ) = 3 / 22 ∧
@@ -384,17 +534,35 @@ theorem closed_loop_top_pr_controller_and_bti_quad_tail_law :
       closedLoopGainUpdate g_max (qTargetOfPR pr_obs) (qTargetOfPR pr_tgt) step_g < g_max) ∧
     (∀ g_lo g_hi x : ℝ, g_lo ≤ g_hi →
       g_lo ≤ clampGain g_lo g_hi x ∧ clampGain g_lo g_hi x ≤ g_hi) ∧
-    (∀ B_end s_end c_quad Q_max : ℝ,
-      btiEvalWithQuadTail B_end s_end c_quad Q_max Q_max = B_end) ∧
+    (∀ B_end q : ℝ,
+      c99BtiQuadTail B_end (16 / 5 : ℝ) q =
+        btiEvalWithQuadTail B_end 0 (625 / 16) (16 / 5) q) ∧
+    (∀ B_end Q_max : ℝ, Q_max ≠ 0 → c99BtiQuadTail B_end Q_max Q_max = B_end) ∧
     (∀ B_end s_end c_quad Q_max q₁ q₂ : ℝ,
-      0 < s_end → 0 ≤ c_quad → Q_max ≤ q₁ → q₁ < q₂ →
-      s_end * (q₂ - q₁) ≤
-        btiEvalWithQuadTail B_end s_end c_quad Q_max q₂ -
-        btiEvalWithQuadTail B_end s_end c_quad Q_max q₁ ∧
+      0 ≤ s_end → 0 < c_quad → Q_max ≤ q₁ → q₁ < q₂ →
+      btiEvalWithQuadTail B_end s_end c_quad Q_max q₂ -
+        btiEvalWithQuadTail B_end s_end c_quad Q_max q₁ =
+        (s_end + c_quad * ((q₁ - Q_max) + (q₂ - Q_max))) * (q₂ - q₁) ∧
       btiEvalWithQuadTail B_end s_end c_quad Q_max q₁ <
-        btiEvalWithQuadTail B_end s_end c_quad Q_max q₂) := by
+        btiEvalWithQuadTail B_end s_end c_quad Q_max q₂) ∧
+    (∀ B_end s_end c_quad Q_max δ q₁ q₂ : ℝ,
+      0 < c_quad → 0 < δ → Q_max + δ ≤ q₁ → q₁ < q₂ →
+      (s_end + 2 * c_quad * δ) * (q₂ - q₁) ≤
+        btiEvalWithQuadTail B_end s_end c_quad Q_max q₂ -
+        btiEvalWithQuadTail B_end s_end c_quad Q_max q₁) ∧
+    (∀ B_end c_quad Q_max m : ℝ, 0 < c_quad → 0 < m →
+      ∃ q : ℝ, Q_max < q ∧
+        btiEvalWithQuadTail B_end 0 c_quad Q_max q - B_end < m * (q - Q_max)) ∧
+    (∀ {T : ℕ} (x p₁ p₂ : Fin T → ℝ),
+      (∑ i : Fin T, p₁ i = 1) → (∑ i : Fin T, p₂ i = 1) →
+      (∑ i : Fin T, pooledProfile p₁ p₂ i = 1) ∧
+      (profileMean x (pooledProfile p₁ p₂) = (profileMean x p₁ + profileMean x p₂) / 2) ∧
+      (profileVar x (pooledProfile p₁ p₂) =
+        (profileVar x p₁ + profileVar x p₂) / 2 + ((profileMean x p₁ - profileMean x p₂) / 2) ^ 2)) := by
   refine ⟨qTargetOfPR_antitone, qTargetOfPR_golden_witness, closedLoopGainUpdate_fixed,
-          ?_, ?_, clampGain_bounds, btiEvalWithQuadTail_boundary, btiEvalWithQuadTail_mono_and_lower_slope⟩
+          ?_, ?_, clampGain_bounds, c99BtiQuadTail_eq_zero_linear_at_3p2, c99BtiQuadTail_boundary,
+          btiEvalWithQuadTail_strictMono_and_away_slope, btiEvalWithQuadTail_away_lower_slope,
+          btiEvalWithQuadTail_no_uniform_pos_slope_at_zero_linear, ?_⟩
   · intro g_max pr_obs pr_tgt step_g hg hobs hlt h1 hs
     have hqt_pos : 0 < qTargetOfPR pr_tgt := by
       unfold qTargetOfPR
@@ -415,6 +583,8 @@ theorem closed_loop_top_pr_controller_and_bti_quad_tail_law :
       qTargetOfPR_antitone pr_tgt pr_obs htgt hlt
     exact closedLoopGainUpdate_decreases_when_overflat g_max (qTargetOfPR pr_obs) (qTargetOfPR pr_tgt) step_g
       hg hqo_pos hq_lt hs
+  · intro T x p₁ p₂ h1 h2
+    exact pooledProfile_variance_inflation x p₁ p₂ h1 h2
 
 end Part2ClosedLoopTopPRControllerAndQuadTail
 
@@ -563,11 +733,17 @@ theorem four_d_closed_loop_gain_controlled_bti_cubic_umbrella_and_nonneg_markov_
     (∀ g_max pr_obs pr_tgt step_g : ℝ,
       0 < g_max → 0 < pr_obs → pr_obs < pr_tgt → pr_tgt < 1 → 0 < step_g →
       g_max < closedLoopGainUpdate g_max (qTargetOfPR pr_obs) (qTargetOfPR pr_tgt) step_g) ∧
-    (∀ B_end s_end c_quad Q_max q₁ q₂ : ℝ,
-      0 < s_end → 0 ≤ c_quad → Q_max ≤ q₁ → q₁ < q₂ →
-      btiEvalWithQuadTail B_end s_end c_quad Q_max Q_max = B_end ∧
-      btiEvalWithQuadTail B_end s_end c_quad Q_max q₁ <
-        btiEvalWithQuadTail B_end s_end c_quad Q_max q₂) ∧
+    (∀ B_end q₁ q₂ : ℝ,
+      (16 / 5 : ℝ) ≤ q₁ → q₁ < q₂ →
+      c99BtiQuadTail B_end (16 / 5) (16 / 5) = B_end ∧
+      c99BtiQuadTail B_end (16 / 5) q₁ < c99BtiQuadTail B_end (16 / 5) q₂) ∧
+    (∀ B_end m : ℝ, 0 < m →
+      ∃ q : ℝ, (16 / 5 : ℝ) < q ∧
+        c99BtiQuadTail B_end (16 / 5) q - B_end < m * (q - 16 / 5)) ∧
+    (∀ {T : ℕ} (x p₁ p₂ : Fin T → ℝ),
+      (∑ i : Fin T, p₁ i = 1) → (∑ i : Fin T, p₂ i = 1) →
+      profileVar x (pooledProfile p₁ p₂) =
+        (profileVar x p₁ + profileVar x p₂) / 2 + ((profileMean x p₁ - profileMean x p₂) / 2) ^ 2) ∧
     (continuumPointQualified127 9 9 36 12 (4 / 1000) (6 / 100) (3 / 100) (8 / 100)
       (88 / 100) (85 / 100) (7 / 100) (12 / 100) (89 / 100) (85 / 100) (8 / 100) (12 / 100)
       (76 / 100) 0 0 0 0 (82 / 100) (100 / 100) (138 / 100) 160 160) ∧
@@ -579,21 +755,34 @@ theorem four_d_closed_loop_gain_controlled_bti_cubic_umbrella_and_nonneg_markov_
   have h1 := true_nonneg_markov_closure_and_cubic_umbrella_law
   have h2 := closed_loop_top_pr_controller_and_bti_quad_tail_law
   have h3 := trace_auditable_bounded_gain_continuum_and_living_closure_law
+  obtain ⟨_, ⟨hq88, _, hqlt⟩, _, hinc, _, _, hrew3p2, hcont3p2, hmono, _, hnoslope, hpool⟩ := h2
   refine ⟨h126.1, h126.2.1, h126.2.2.1, h126.2.2.2.1, h1.1, h1.2.1, ?_,
-          ⟨h2.2.1.1, h2.2.1.2.2⟩, h2.2.2.2.1, ?_, h3.2.2.2.1, h3.2.2.2.2⟩
+          ⟨hq88, hqlt⟩, hinc, ?_, ?_, ?_, h3.2.2.2.1, h3.2.2.2.2⟩
   · intro α_mid u hα hu0 hu1 hlt
     exact ⟨(h1.2.2.2.1 α_mid).1, (h1.2.2.2.1 α_mid).2.1, h1.2.2.2.2.2.1 α_mid u hα hu0 hu1 hlt⟩
-  · intro B_end s_end c_quad Q_max q₁ q₂ hs hc hQ h12
-    exact ⟨h2.2.2.2.2.2.2.1 B_end s_end c_quad Q_max,
-           (h2.2.2.2.2.2.2.2 B_end s_end c_quad Q_max q₁ q₂ hs hc hQ h12).2⟩
+  · intro B_end q₁ q₂ hQ h12
+    have hcont := hcont3p2 B_end (16 / 5 : ℝ) (by norm_num)
+    have hrew1 := hrew3p2 B_end q₁
+    have hrew2 := hrew3p2 B_end q₂
+    have hm := (hmono B_end 0 (625 / 16) (16 / 5) q₁ q₂ (le_refl 0) (by norm_num) hQ h12).2
+    rw [← hrew1, ← hrew2] at hm
+    exact ⟨hcont, hm⟩
+  · intro B_end m hm
+    obtain ⟨q, hq_gt, hq_lt⟩ := hnoslope B_end (625 / 16) (16 / 5) m (by norm_num) hm
+    refine ⟨q, hq_gt, ?_⟩
+    rw [hrew3p2 B_end q]
+    exact hq_lt
+  · intro T x p₁ p₂ h1p h2p
+    exact (hpool x p₁ p₂ h1p h2p).2.2
 
 /-- **Part 4B Non-Vacuous Witness (`root := .rooted`, `eft_interface_bridged`):**
 Constructive non-vacuous existence witness on `canonicalSubstrate_exists` projecting
 `r_4D = 5`, `r_5D = 7`, vacuum `CliffordCLR`, `K_4D > 0`, `F_Bessel K_4D > 0`, `gammaPPN = 1`,
 true nonnegative Markov teleport-mixture closure, cubic-vanishing umbrella shoulder suppression,
 golden-window target margin `3/22 < 3/17`, negative-feedback gain increase when under-flattened,
-quadratic-tail strict monotonicity, and concrete positive witnesses for `continuumPointQualified127`
-and `livingJointClosure127`. -/
+strict monotonicity & no-uniform-boundary-slope of the exact C99 zero-linear-term quadratic tail
+`c99BtiQuadTail B_end (16/5) q`, exact two-start displaced pooling variance inflation, and
+concrete positive witnesses for `continuumPointQualified127` and `livingJointClosure127`. -/
 theorem four_d_closed_loop_gain_controlled_bti_cubic_umbrella_and_nonneg_markov_witness :
     ∃ S : SubstrateSpec,
       S.r_4D = 5 ∧ S.r_5D = 7 ∧
@@ -613,10 +802,16 @@ theorem four_d_closed_loop_gain_controlled_bti_cubic_umbrella_and_nonneg_markov_
       (∀ g_max pr_obs pr_tgt step_g : ℝ,
         0 < g_max → 0 < pr_obs → pr_obs < pr_tgt → pr_tgt < 1 → 0 < step_g →
         g_max < closedLoopGainUpdate g_max (qTargetOfPR pr_obs) (qTargetOfPR pr_tgt) step_g) ∧
-      (∀ B_end s_end c_quad Q_max q₁ q₂ : ℝ,
-        0 < s_end → 0 ≤ c_quad → Q_max ≤ q₁ → q₁ < q₂ →
-        btiEvalWithQuadTail B_end s_end c_quad Q_max q₁ <
-          btiEvalWithQuadTail B_end s_end c_quad Q_max q₂) ∧
+      (∀ B_end q₁ q₂ : ℝ,
+        (16 / 5 : ℝ) ≤ q₁ → q₁ < q₂ →
+        c99BtiQuadTail B_end (16 / 5) q₁ < c99BtiQuadTail B_end (16 / 5) q₂) ∧
+      (∀ B_end m : ℝ, 0 < m →
+        ∃ q : ℝ, (16 / 5 : ℝ) < q ∧
+          c99BtiQuadTail B_end (16 / 5) q - B_end < m * (q - 16 / 5)) ∧
+      (∀ {T : ℕ} (x p₁ p₂ : Fin T → ℝ),
+        (∑ i : Fin T, p₁ i = 1) → (∑ i : Fin T, p₂ i = 1) →
+        profileVar x (pooledProfile p₁ p₂) =
+          (profileVar x p₁ + profileVar x p₂) / 2 + ((profileMean x p₁ - profileMean x p₂) / 2) ^ 2) ∧
       (continuumPointQualified127 9 9 36 12 (4 / 1000) (6 / 100) (3 / 100) (8 / 100)
         (88 / 100) (85 / 100) (7 / 100) (12 / 100) (89 / 100) (85 / 100) (8 / 100) (12 / 100)
         (76 / 100) 0 0 0 0 (82 / 100) (100 / 100) (138 / 100) 160 160) ∧
@@ -626,10 +821,10 @@ theorem four_d_closed_loop_gain_controlled_bti_cubic_umbrella_and_nonneg_markov_
         (76 / 100) 0 0 0 0 (82 / 100) (102 / 100) (138 / 100) 120 120) := by
   obtain ⟨S, hr4, hr5, _, _⟩ := canonicalSubstrate_exists
   have hbr := four_d_closed_loop_gain_controlled_bti_cubic_umbrella_and_nonneg_markov_bridge S hr4
-  obtain ⟨hvac, hKpos, hFpos, hgam1, hmix, _, hcub, ⟨_, hqlt⟩, hctrl, htail, hq127, hl127⟩ := hbr
-  refine ⟨S, hr4, hr5, hvac, hKpos, hFpos, hgam1, hmix, hcub, hqlt, hctrl, ?_, hq127, hl127⟩
-  intro B_end s_end c_quad Q_max q₁ q₂ hs hc hQ h12
-  exact (htail B_end s_end c_quad Q_max q₁ q₂ hs hc hQ h12).2
+  obtain ⟨hvac, hKpos, hFpos, hgam1, hmix, _, hcub, ⟨_, hqlt⟩, hctrl, htail, hnoslope, hpool, hq127, hl127⟩ := hbr
+  refine ⟨S, hr4, hr5, hvac, hKpos, hFpos, hgam1, hmix, hcub, hqlt, hctrl, ?_, hnoslope, hpool, hq127, hl127⟩
+  intro B_end q₁ q₂ hQ h12
+  exact (htail B_end q₁ q₂ hQ h12).2
 
 end Part4RootedBridgeAndWitness
 
@@ -657,12 +852,12 @@ def node_closed_loop_top_pr_controller_and_bti_quad_tail_law : NodeMeta :=
   { decl := ``closed_loop_top_pr_controller_and_bti_quad_tail_law,
     rung := 2, kind := .proven, root := .mathematics,
     imports := [
-      "IMPORTED: Mathlib.{one_div_lt_one_div_of_lt, Real.one_lt_rpow, Real.rpow_lt_one, Real.one_rpow, nlinarith, norm_num}",
-      "MODEL: qTargetOfPR pr = 1 / pr - 1, closedLoopGainUpdate g_max q_obs q_tgt step_g = g_max * (q_obs / q_tgt)^step_g, clampGain g_lo g_hi x, and quadratic continuation tail btiEvalWithQuadTail B_end s_end c_quad Q_max q",
-      "SCOPE: proves directly (2A) exact antitone PR <-> q_tilde target duality, concrete golden-window margin 3/22 < 3/17, exact fixed point at q_obs = q_tgt, strict negative-feedback monotonicity (under-flattened -> gain increases; over-flattened -> gain decreases), and bounded clamp invariance; and (2B) exact C^0 boundary continuity, strict monotonicity, and global lower slope bound s_end * (q2 - q1) <= B_tail(q2) - B_tail(q1) of the inherited C99 B_tab quadratic continuation beyond Q_max. HARD BOUNDARY: deterministic real-analytic controller & evaluator properties; empirical Cold-anchored calibration convergence is audited in EXP-LP-127"
+      "IMPORTED: Mathlib.{one_div_lt_one_div_of_lt, Real.one_lt_rpow, Real.rpow_lt_one, Real.one_rpow, Finset.sum_congr, Finset.sum_add_distrib, Finset.mul_sum, nlinarith, field_simp, norm_num}",
+      "MODEL: qTargetOfPR pr = 1 / pr - 1, closedLoopGainUpdate g_max q_obs q_tgt step_g = g_max * (q_obs / q_tgt)^step_g, clampGain g_lo g_hi x, actual C99 tail c99BtiQuadTail B_end Q_max q = B_end + 400 * (q / Q_max - 1)^2 specializing btiEvalWithQuadTail at s_end = 0, c_quad = 625/16, Q_max = 16/5, and two-start pooledProfile / profileMean / profileVar",
+      "SCOPE: proves directly (2A) exact antitone PR <-> q_tilde target duality, concrete golden-window margin 3/22 < 3/17, exact fixed point at q_obs = q_tgt, strict negative-feedback monotonicity, and bounded clamp invariance; (2B) exact correspondence with the inherited C99 cdt_eval_muca_B_raw zero-linear-term quadratic tail (C^0 boundary continuity, strict monotonicity for all 0 <= s_end, 0 < c_quad, away-from-boundary lower slope s_end + 2 c_quad delta, and exact proof that s_end = 0 admits NO uniform positive lower slope starting at Q_max); and (2C) exact finite-sum Law of Total Variance proving strict variance inflation +((mu1 - mu2)/2)^2 when pooling displaced starts. HARD BOUNDARY: deterministic real-analytic controller, evaluator, and finite-profile pooling identities; empirical calibration convergence and alignment-sensitivity diagnostics are audited in EXP-LP-127 R1/R2"
     ],
-    title := "PART 2 (MOD 127) — CLOSED-LOOP TOP-PR GAIN CONTROLLER & QUADRATIC-TAIL B_TI EVALUATOR",
-    paper := "Foundation/Rung2_Matter_3D/FourDClosedLoopGainControlledBtiCubicUmbrellaAndNonnegMarkovClosureLaw.lean (Module 127, Part 2)" }
+    title := "PART 2 (MOD 127 R2) — CLOSED-LOOP TOP-PR CONTROLLER, ACTUAL C99 B_TI TAIL & POOLING VARIANCE",
+    paper := "Foundation/Rung2_Matter_3D/FourDClosedLoopGainControlledBtiCubicUmbrellaAndNonnegMarkovClosureLaw.lean (Module 127 R2, Part 2)" }
 
 def node_trace_auditable_bounded_gain_continuum_and_living_closure_law : NodeMeta :=
   { decl := ``trace_auditable_bounded_gain_continuum_and_living_closure_law,
@@ -681,21 +876,21 @@ def node_four_d_closed_loop_gain_controlled_bti_cubic_umbrella_and_nonneg_markov
     rung := 2, kind := .proven, root := .rooted,
     imports := [
       "ROOTED: Foundation.Rung2.FourDSyedOptimalBtiScaleMatchedRingAndTeleportClosureLaw.four_d_syed_optimal_bti_scale_matched_ring_and_teleport_closure_bridge (Module 126 Part 4A)",
-      "SCOPE (eft_interface_bridged): constructive bridge instantiating SubstrateSpec (r_4D = 5) onto 12 explicitly projected conjuncts (vacuum CliffordCLR, K_4D > 0, F_Bessel > 0, gamma_PPN = 1, entrywise-nonnegative teleport-mixture & n-step markovPow closure, cubic-vanishing interior umbrella endpoint vanishing and strict shoulder suppression, golden-window 3/22 < 3/17 target margin, negative-feedback closed-loop gain increase when under-flattened, quadratic-tail B_TI boundary continuity and strict monotonicity, and concrete positive witnesses for continuumPointQualified127 and livingJointClosure127). Empirical 4D CDT bake-off, Living H2C closure, and 4-volume UV scaling remain audited in EXP-LP-127"
+      "SCOPE (eft_interface_bridged): constructive bridge instantiating SubstrateSpec (r_4D = 5) onto 14 explicitly projected conjuncts (vacuum CliffordCLR, K_4D > 0, F_Bessel > 0, gamma_PPN = 1, entrywise-nonnegative teleport-mixture & n-step markovPow closure, cubic-vanishing interior umbrella endpoint vanishing and strict shoulder suppression, golden-window 3/22 < 3/17 target margin, negative-feedback closed-loop gain increase when under-flattened, exact C99 zero-linear-term c99BtiQuadTail continuity & strict monotonicity + no uniform positive boundary slope, exact two-start displaced pooling variance inflation, and concrete positive witnesses for continuumPointQualified127 and livingJointClosure127). Empirical 4D CDT bake-off, Living H2C closure, and 4-volume alignment/UV scaling remain audited in EXP-LP-127 R1/R2"
     ],
-    title := "PART 4A (MOD 127) — ROOTED CLOSED-LOOP B_TI, CUBIC UMBRELLA & NONNEG MARKOV 4D CDT BRIDGE",
-    paper := "Foundation/Rung2_Matter_3D/FourDClosedLoopGainControlledBtiCubicUmbrellaAndNonnegMarkovClosureLaw.lean (Module 127, Part 4A)" }
+    title := "PART 4A (MOD 127 R2) — ROOTED CLOSED-LOOP B_TI, CUBIC UMBRELLA & NONNEG MARKOV 4D CDT BRIDGE",
+    paper := "Foundation/Rung2_Matter_3D/FourDClosedLoopGainControlledBtiCubicUmbrellaAndNonnegMarkovClosureLaw.lean (Module 127 R2, Part 4A)" }
 
 def node_four_d_closed_loop_gain_controlled_bti_cubic_umbrella_and_nonneg_markov_witness : NodeMeta :=
   { decl := ``four_d_closed_loop_gain_controlled_bti_cubic_umbrella_and_nonneg_markov_witness,
     rung := 2, kind := .proven, root := .rooted,
     imports := [
       "ROOTED: Foundation.Rung2.UnifiedPhysicsInterface.canonicalSubstrate_exists",
-      "ROOTED: four_d_closed_loop_gain_controlled_bti_cubic_umbrella_and_nonneg_markov_bridge (Module 127 Part 4A)",
-      "SCOPE (eft_interface_bridged): non-vacuous constructive existence witness projecting r_4D = 5, r_5D = 7, vacuum CliffordCLR, K_4D > 0, F_Bessel > 0, gamma_PPN = 1, true nonnegative teleport-mixture Markov closure, cubic-vanishing umbrella shoulder suppression, golden-window target margin 3/22 < 3/17, closed-loop negative-feedback gain increase, quadratic-tail strict monotonicity, and concrete positive witnesses for continuumPointQualified127 and livingJointClosure127"
+      "ROOTED: four_d_closed_loop_gain_controlled_bti_cubic_umbrella_and_nonneg_markov_bridge (Module 127 R2 Part 4A)",
+      "SCOPE (eft_interface_bridged): non-vacuous constructive existence witness projecting r_4D = 5, r_5D = 7, vacuum CliffordCLR, K_4D > 0, F_Bessel > 0, gamma_PPN = 1, true nonnegative teleport-mixture Markov closure, cubic-vanishing umbrella shoulder suppression, golden-window target margin 3/22 < 3/17, closed-loop negative-feedback gain increase, exact C99 zero-linear-term quadratic-tail strict monotonicity & no uniform boundary slope, exact two-start displaced pooling variance inflation, and concrete positive witnesses for continuumPointQualified127 and livingJointClosure127"
     ],
-    title := "PART 4B (MOD 127) — NON-VACUOUS CLOSED-LOOP B_TI, CUBIC UMBRELLA & NONNEG MARKOV 4D CDT WITNESS",
-    paper := "Foundation/Rung2_Matter_3D/FourDClosedLoopGainControlledBtiCubicUmbrellaAndNonnegMarkovClosureLaw.lean (Module 127, Part 4B)" }
+    title := "PART 4B (MOD 127 R2) — NON-VACUOUS CLOSED-LOOP B_TI, CUBIC UMBRELLA & NONNEG MARKOV 4D CDT WITNESS",
+    paper := "Foundation/Rung2_Matter_3D/FourDClosedLoopGainControlledBtiCubicUmbrellaAndNonnegMarkovClosureLaw.lean (Module 127 R2, Part 4B)" }
 
 end RegisteredNodes
 
