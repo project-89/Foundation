@@ -27,18 +27,15 @@
   linkcolor=linkblue,
   citecolor=citeblue,
   urlcolor=urlslate,
-  pdftitle={The Self-Regulating Spacetime Lattice: Global Equilibration, Living-Coupling Interior Stabilization, and a Three-Arm Continuum-Scaling Test in Four-Dimensional Simplicial Gravity},
+  pdftitle={The Self-Regulating Spacetime Lattice: Equilibration, Feedback, and Continuum Scaling in Four-Dimensional Simplicial Gravity},
   pdfauthor={Michael Sharpe}
 ]{hyperref}
 
 \makeatletter
-\g@addto@macro\UrlBreaks{\do\_\do\.\do\/\do\-%
-  \do\A\do\B\do\C\do\D\do\E\do\F\do\G\do\H\do\I\do\J\do\K\do\L\do\M%
-  \do\N\do\O\do\P\do\Q\do\R\do\S\do\T\do\U\do\V\do\W\do\X\do\Y\do\Z%
-  \do\0\do\1\do\2\do\3\do\4\do\5\do\6\do\7\do\8\do\9}
+\g@addto@macro\UrlBreaks{\do\_\do\.\do\/\do\-}
 \makeatother
 \DeclareRobustCommand{\codeid}[1]{{\footnotesize\normalfont\ttfamily\def\_{\textunderscore\allowbreak}#1}}
-\newcommand{\leanpath}[1]{{\footnotesize\normalfont\ttfamily\nolinkurl{#1}}}
+\newcommand{\leanpath}[1]{{\footnotesize\normalfont\ttfamily#1}}
 
 \DeclareMathOperator{\Tr}{Tr}
 \DeclareMathOperator{\Var}{Var}
@@ -60,10 +57,10 @@
 \setcounter{bottomnumber}{2}
 \setcounter{totalnumber}{5}
 
-\renewcommand{\bibfont}{\footnotesize}
+\renewcommand{\bibfont}{\footnotesize\linespread{0.93}\selectfont}
 \setlength{\bibsep}{0pt}
 
-\title{\vspace{-1.4em}\textbf{The Self-Regulating Spacetime Lattice: Global Equilibration, Living-Coupling Interior Stabilization, and a Three-Arm Continuum-Scaling Test in Four-Dimensional Simplicial Gravity}}
+\title{\vspace{-1.4em}\textbf{The Self-Regulating Spacetime Lattice: Equilibration, Feedback, and Continuum Scaling in Four-Dimensional Simplicial Gravity}}
 
 \author{
   Michael Sharpe\\[0.35em]
@@ -77,59 +74,50 @@
 \maketitle
 
 \begin{abstract}
-Can a four-dimensional discrete universe built from simplicial building blocks regulate its own couplings into a smooth geometric bubble---and can we tell reliably whether its microscopic grain shrinks toward a continuum limit? In Causal Dynamical Triangulations (CDT), testing whether the Planck-unit lattice spacing $a/\ell_{\mathrm{Pl}}$ vanishes with volume is vulnerable to hidden sampling traps: local Monte Carlo moves freeze inside metastable droplets, offset peaks create an artificial drop in inferred spacing when pooled, and fixed-geometry jackknife bars understate true uncertainty. Pairing eight machine-checked Lean~4 modules (40 theorems, zero unproven steps) with nine independently audited deterministic suites, we build five generations of global-mixing algorithms culminating in minimax dual-branch equirejection. Barrier-crossing circulation rises over a thousandfold ($2$ to $2{,}554$ melt round trips) with zero out-of-domain excursions across $8.92$ billion step checks, yielding the first three strictly qualified non-wrapping volumes. Meanwhile, our self-adjusting ``living'' ($\dot{K}_e \neq 0$) lattice acts as a geometric thermostat: across eight virgin seeds and two four-volume flows, opposite extreme starting phases converge to one sharp interior equilibrium well separated from uncoupled and frozen controls, replicating timelike coupling drift to four decimal places. In a three-arm continuum test ($N_4 = 5\mathrm{k}\text{--}12.5\mathrm{k}$), the living lattice circulates nearly twice as fast and attains a finer spacing than fixed couplings ($2.7\text{--}2.9\sigma$), yet all three four-volume slopes span zero---exposing earlier steep negative slopes as alignment illusions and leaving the continuum limit open.
+Can a discrete model of spacetime tune its own couplings, and can we tell whether its building blocks shrink toward a continuum? We study both questions in four-dimensional Causal Dynamical Triangulations, where spacetime is assembled from identical simplices. Simulations easily get stuck, and stuck runs can mislead: early runs of our own suggested, at nominal $4\text{--}13\sigma$ across two to four volumes, that the Planck-unit spacing $a/\ell_{\mathrm{Pl}}$ shrinks with volume even though opposite starts disagreed. We build a non-reversible replica-exchange engine that repeatedly melts and re-forms the universe, raising completed melt cycles from $2$ (four baseline volumes) to $2{,}554$ (twelve final volumes) with zero out-of-domain excursions across $8.92$ billion production checks, yielding our first three fully equilibrated volumes. We identify two sources of false confidence: pooling offset universes widens the averaged droplet and biases $a/\ell_{\mathrm{Pl}}$ low, while holding the fitted shape fixed during jackknife resampling understates errors by $1.2\text{--}5.2\times$. We then test geometric feedback adjusting couplings to local curvature fluctuations. Across eight replications, opposite bare-coupling starts settle reproducibly to a shifted interior range distinct from the uncoupled control and hold it across a $2.5$-fold volume increase. Comparing fixed couplings, a prescribed path toward the phase boundary, and a quenched trajectory at those thermostat-selected couplings ($5\mathrm{k}\text{--}12.5\mathrm{k}$ simplices), we find no resolved volume dependence: all three $95\%$ intervals include zero yet remain wide. The thermostat-selected trajectory shows smaller average spacing than the fixed reference ($2.3\text{--}2.9\sigma$), an exploratory lead awaiting full equilibration. The continuum limit stays open; key identities are checked in Lean~4.
 \end{abstract}
-
-\setcounter{tocdepth}{1}
-{\small\setlength{\parskip}{0pt}\renewcommand{\baselinestretch}{0.85}\selectfont\tableofcontents}
-\clearpage
 
 % ==============================================================================
 \section{Introduction: A Universe That Tunes Itself---and Why Measuring It Is Hard}
 \label{sec:intro}
 % ==============================================================================
 
-Imagine building a model universe out of thousands of tiny, identical four-dimensional pyramids---simplices---snapped together layer by layer in time. This is the core idea behind Causal Dynamical Triangulations (CDT), one of the most concrete non-perturbative approaches to discrete quantum gravity~\cite{Regge1961,AmbjornJurkiewiczLoll2004,AmbjornGorlichJurkiewiczLoll2008,Loll2020Review}. Remarkably, when you let these building blocks shuffle randomly according to a simple discrete version of Einstein's gravitational action, they do not always turn into chaotic dust or a collapsed spike. Inside a specific ``Goldilocks'' window of coupling parameters, the blocks spontaneously assemble into a smooth, four-dimensional de~Sitter droplet: a miniature expanding-and-contracting universe whose average spatial volume rises and falls like a bell curve ($\cos^3$) along Euclidean time.
+Imagine building a model universe out of thousands of tiny, identical four-dimensional pyramids---simplices---snapped together layer by layer in time. This is the core idea behind Causal Dynamical Triangulations (CDT), a non-perturbative approach to discrete quantum gravity~\cite{Regge1961,AmbjornJurkiewiczLoll2004,AmbjornGorlichJurkiewiczLoll2008,Loll2020Review}. When these building blocks shuffle randomly under a discrete version of Einstein's gravitational action, they do not inevitably dissolve into chaotic dust or collapse into a spike. Inside a specific window of bare couplings, they assemble into an extended four-dimensional de~Sitter droplet: a miniature expanding-and-contracting universe whose average spatial volume rises and falls like a bell curve ($\cos^3$) along Euclidean time.
 
-Yet two deep, stubborn questions have haunted this picture for two decades. The first is a question of \emph{naturalness}: in standard CDT, a researcher must tune the bare couplings $(\kappa_0, \Delta)$ by hand to land inside the smooth de~Sitter phase rather than a crumpled ball (Phase~B) or a fragmented chain of decoupled slices (Phase~A). What if the lattice itself were ``alive''? In the Coherence Lattice framework~\cite{Sharpe2026Archive,Sharpe2026Paper07A,Sharpe2026Paper07B,Sharpe2026Paper07C,Sharpe2026Paper07D,Sharpe2026Paper07E,Sharpe2026Paper07F}, the microscopic bond strengths $K_e$ are not frozen constants ($\dot{K}_e = 0$); instead, they continuously self-adjust ($\dot{K}_e \neq 0$) in response to local geometric alignment through a zero-free-parameter feedback law (\codeid{CliffordCLR}). Just as a thermostat reads room temperature and dials a heater up or down without a human touching the knob, a living spacetime lattice can read its own curvature roughness and steer its effective gravitational couplings dynamically.
+Two stubborn questions sit at the heart of this picture. The first concerns \emph{tuning}: in standard CDT, a researcher selects the bare couplings $(\kappa_0, \Delta)$ by hand to land inside the smooth de~Sitter phase rather than a crumpled ball (Phase~B) or a fragmented chain of decoupled slices (Phase~A). What if the lattice could tune itself? In the Coherence Lattice framework~\cite{Sharpe2026Archive,Sharpe2026Paper07A,Sharpe2026Paper07B,Sharpe2026Paper07C,Sharpe2026Paper07D,Sharpe2026Paper07E,Sharpe2026Paper07F}, the microscopic bond strengths $K_e$ are not frozen constants ($\dot{K}_e = 0$); instead, they continuously self-adjust ($\dot{K}_e \neq 0$) in response to local geometric alignment. Think of a thermostat reading the roughness of a room rather than following a fixed schedule: when local curvature becomes jagged, feedback softens the couplings; when geometry smooths out, the couplings stiffen back toward equilibrium.
 
-The second question is even harder---and it is the ultimate test of any discrete theory of gravity. In a real continuum theory of spacetime, the microscopic triangles are only scaffolding: as we add more building blocks ($N_4 \to \infty$), the physical size of each individual block measured in Planck lengths, $a/\ell_{\mathrm{Pl}}$, must shrink smoothly toward zero ($a/\ell_{\mathrm{Pl}} \propto N_4^{\beta}$ with $\beta < 0$). If $a/\ell_{\mathrm{Pl}}$ instead flattens out at an $O(1)$ constant, the discrete mesh has hit a finite Planckian grain size rather than reaching a true continuum limit~\cite{AmbjornJordanJurkiewiczLoll2011,AmbjornGorlichJurkiewiczKreienbuehlLoll2014,AmbjornGizbertStudnicki2019UV,AmbjornGizbertStudnickiGorlichNemeth2024}.
+The second question is the decisive test of any discrete theory of gravity. In a genuine continuum theory of spacetime, the microscopic simplices are only scaffolding: as we add more building blocks ($N_4 \to \infty$) along a trajectory of constant physics, the physical size of a single block in Planck units, $a/\ell_{\mathrm{Pl}}$, must shrink smoothly toward zero ($a/\ell_{\mathrm{Pl}} \propto N_4^{\beta}$ with $\beta < 0$). If $a/\ell_{\mathrm{Pl}}$ stalls at an $O(1)$ constant, the lattice has hit a finite Planckian grain size rather than reaching a continuum limit~\cite{AmbjornJordanJurkiewiczLoll2011,AmbjornGorlichJurkiewiczKreienbuehlLoll2014,AmbjornGizbertStudnicki2019UV,AmbjornGizbertStudnickiGorlichNemeth2024}.
 
-\paragraph{The hidden trap we uncovered.}
-On paper, measuring $a/\ell_{\mathrm{Pl}}$ across four lattice volumes sounds straightforward: run a simulation at $N_4 = 5{,}000$, $6{,}500$, $9{,}000$, and $12{,}500$, measure how tightly the droplet's volume fluctuates around its bell-curve average, extract $a/\ell_{\mathrm{Pl}}$, and fit a line on a log--log plot. In practice, our investigation revealed a dramatic methodological trap that can fool even careful computational physicists.
+\paragraph{The trap inside our own data.}
+Measuring $a/\ell_{\mathrm{Pl}}$ across four volumes ($5{,}000$ to $12{,}500$ simplices) sounds routine: run simulations at each size, extract the spacing from droplet volume fluctuations, and fit a line on a log--log plot. Our own data showed how easily that routine can mislead. Beginning from our earlier baseline audit~\cite{Sharpe2026Paper07F}, early runs repeatedly returned steep negative scaling slopes---from $-0.60$ down to $-1.50$, sitting $4\sigma$ to $13\sigma$ below zero in the four-volume runs. Yet none of those ensembles passed our full equilibration checks: simulations started from opposite geometric extremes (a stretched-out ``Warm'' start and a concentrated ``Cold'' start) had not agreed, and chains crossed the melting barrier only rarely.
 
-Early in our campaign (beginning from the baseline audit reported in Paper~07F~\cite{Sharpe2026Paper07F}), straightforward fits across non-wrapping droplets repeatedly produced steep, seductive negative slopes---$\beta = -0.95$, $-0.78$, $-1.14$, and even $-1.50$, sitting $6\sigma$ to $13\sigma$ below zero! Taken at face value, those numbers looked like a roaring signal of continuum shrinkage. Yet every single one of those early runs had failed our strict internal equilibration checks: two independent simulations started from opposite sides of the landscape (one ``Warm,'' stretched out; one ``Cold,'' tightly lumped) did not fully converge, and our Markov chains barely completed a handful of full round trips across the free-energy barrier.
+What happened when we stopped trusting those slopes and built a better-equilibrated sampling and analysis pipeline? \emph{The confidence disappeared.} One follow-up audit showed how pooling two universes whose peaks sit offset along the periodic time ring blurs their combined profile wider, biasing the inferred lattice spacing below either individual start. More generally, jackknife error bars that held the fitted droplet shape fixed had been $1.2\times$ to $5.2\times$ too narrow. With those problems addressed, our final scaling slopes are compatible with zero, but also wide enough to allow a substantial decrease. We had not proved a flat line; we had discovered how little our earlier straight lines meant.
 
-What happened when we refused to trust those seductive slopes and spent eight full experimental rungs building a provably clean, globally mixing simulation engine? \emph{The steep negative slopes completely vanished.} We caught the culprit red-handed in a forensic audit: when Warm and Cold droplets sit slightly offset along the periodic time ring---by as little as $4.34$ time slices out of $56$---pooling them without exact peak alignment injects artificial variance between the two starts, inflating the measured volume covariance and crashing the inferred $a/\ell_{\mathrm{Pl}}$ \emph{below both individual starts}. Worse still, estimating statistical uncertainty while holding the droplet's center and width fixed artificially shrinks error bars by factors of $1.2\times$ to $5.2\times$. Once we removed the alignment mirage, eliminated swap bottlenecks across all replica ladders, and recomputed errors with end-to-end shift-refitting jackknife resampling, every single four-volume slope settled calmly around zero.
-
-\paragraph{What this paper establishes---and what stays honestly open.}
-Rather than burying this story inside raw logs, this paper presents the complete eight-rung scientific arc (Rungs~2.25--2.32, pairing Lean~4 Modules~122--129 with deterministic suites \codeid{EXP-LP-122} through \codeid{EXP-LP-129}, anchored to the \codeid{EXP-LP-120A} baseline from Paper~07F) as a self-contained narrative with three concrete results:
-\begin{enumerate}
-  \item \textbf{Breaking the global-mixing barrier (Section~\ref{sec:five_acts}):} Through five well-motivated algorithmic innovations culminating in \emph{Minimax Dual-Branch Syed Equirejection}, total barrier-crossing circulation rose from $2$ to $2{,}554$ melt round trips, worst-gap swap acceptance cleared $0.307$ everywhere (eliminating the historic pair-$(0,1)$ pinch), continuous step-level monitoring recorded exactly $0$ out-of-domain excursions across $8{,}921{,}200{,}000$ checks, and three volumes crossed every single strict qualification gate for the first time in this program.
-  \item \textbf{A replicated, self-regulating living thermostat (Section~\ref{sec:thermostat}):} Across eight consecutive independent virgin seeds at $N_4 = 6.5\mathrm{k}$ (32 trajectories starting from opposite Phase~A and Phase~B extremes) and two independent virgin-seed four-volume flows ($5\mathrm{k}\text{--}12.5\mathrm{k}$), the alignment-coupled living lattice autonomously stabilizes at a single sharp interior point $(\kappa_0^*, \Delta^*) \approx (2.99, 0.52)$, separated cleanly by an unbroken margin ($\ge 0.127$ in spacelike coupling) from uncoupled ($c \equiv 1$) and frozen ($\dot{K}_e = 0$) controls, reproducing its subtle volume-dependent timelike drift to four decimal places.
-  \item \textbf{A decisive three-arm continuum comparison with honest negative custody (Section~\ref{sec:three_arm}):} Placing fixed bare couplings (Arm~A), a prescribed renormalization-group trajectory (Arm~B), and the autonomous living lattice (Arm~C) side by side on the exact same engine reveals two genuine living-lattice advantages---nearly double the global circulation ($1{,}211$ vs.\ $651$ and $692$ round trips) and a finer Planck-unit lattice spacing than fixed couplings ($z = +2.72\sigma$ at $12.5\mathrm{k}$; $+2.87\sigma$ inverse-variance weighted across all four volumes)---while establishing transparently that all three four-volume scaling slopes span $\beta = 0$ ($\beta_A = -0.194 \pm 0.441$, $\beta_B = -0.129 \pm 0.317$, $\beta_C = -0.079 \pm 0.270$). Consequently, our non-perturbative continuum frontier (Target~3C-2) remains \textbf{strictly open}, and all nine suites carry \codeid{overall\_pass = False} verbatim.
-\end{enumerate}
-
-To keep the main text readable for both specialists and curious general readers, Table~\ref{tab:glossary} translates our recurring physics and algorithmic terms into plain English, while all full gate scorecards, Lean module digests, and SHA-256 checksums are collected cleanly in Appendix~\ref{app:provenance}. Throughout, we use zero neural networks and zero learned surrogates: every claim rests on deterministic physics, explicit mathematics, machine-checked Lean~4 proofs~\cite{MouraUllrich2021,MathlibCommunity2020}, and independently audited C99/Python simulations.
+\paragraph{Roadmap of the paper.}
+This study reports the complete eight-stage investigation built on top of our baseline audit~\cite{Sharpe2026Paper07F}: first how we broke the global-equilibration barrier across five algorithmic generations (Section~\ref{sec:five_acts}), next what the self-adjusting geometric thermostat reproducibly accomplishes and where its limits lie (Section~\ref{sec:thermostat}), and finally what a controlled three-way comparison at $5\mathrm{k}\text{--}12.5\mathrm{k}$ simplices reveals---and leaves open---about continuum scaling (Section~\ref{sec:three_arm}). Section~\ref{sec:lean} summarizes the accompanying machine-checked Lean~4 theorems~\cite{MouraUllrich2021,MathlibCommunity2020} and their exact formal scope, and Section~\ref{sec:discussion} consolidates the open problems and next steps. To keep the main narrative free of laboratory shorthand, Table~\ref{tab:glossary} defines our recurring physics and simulation terms in plain language, while Appendix~\ref{app:provenance} maps every named stage in the text to its repository experiment code, gate ledger, Lean module, and SHA-256 checksum. Throughout, the physics simulations, estimators, and proofs use zero neural networks or learned surrogates; independent verification of the locked datasets was assisted by an AI-assisted internal audit alongside deterministic code replay (Appendix~\ref{app:provenance}).
 
 \begin{table}[htbp]
 \centering
-\caption{Plain-language guide to the core physical and algorithmic ideas in Paper~07G.}
+\caption{Plain-language glossary of the physical and simulation concepts used in this paper.}
 \label{tab:glossary}
-\scriptsize
-\begin{tabularx}{\textwidth}{@{}p{3.2cm}p{2.3cm}X@{}}
+\small
+\begin{tabularx}{\textwidth}{@{}p{3.4cm}p{2.2cm}X@{}}
 \toprule
-\textbf{Concept} & \textbf{Symbol / Tag} & \textbf{Everyday physical meaning} \\
+\multicolumn{3}{@{}l}{\textbf{Physics concepts}} \\
 \midrule
-4D simplicial universe & $N_4$, $T$, $N_3(t)$ & A discrete spacetime made of $N_4$ four-dimensional building blocks arranged in $T$ circular time slices; $N_3(t)$ is the spatial volume of slice $t$. \\
-Emergent de~Sitter droplet & $T_{\mathrm{blob}}$, $\cos^3$ profile & A localized ``bubble'' of smooth 4D space spanning $T_{\mathrm{blob}}$ slices, connected around the periodic time ring by a thin minimal stalk (non-wrapping when $T_{\mathrm{blob}} < T - 4$). \\
-Living lattice & $\dot{K}_e \neq 0$, \codeid{CliffordCLR} & Microscopic spacelike/timelike bond strengths $(K_{\mathrm{SL}}, K_{\mathrm{TL}})$ that self-adjust continuously in response to local geometric alignment $c_e$, versus frozen ($\dot{K}_e = 0$) or uncoupled ($c \equiv 1$) controls. \\
-Effective Planck spacing & $a/\ell_{\mathrm{Pl}}$ & Size of one microscopic building block in Planck units, inferred from the droplet's volume fluctuations; a continuum limit requires $a/\ell_{\mathrm{Pl}} \propto N_4^{\beta} \to 0$ ($\beta < 0$). \\
-Metastability \& round trips & $\mathrm{RT}$ & A droplet gets trapped in one shape under local moves. Parallel tempering couples $M$ replicas across a ``melting bridge''; one round trip ($\mathrm{RT}$) tracks a walker from the physical droplet all the way to the melted state and safely back. \\
-Two-start closure & Warm vs.\ Cold & Running identical simulations from two opposite extremes---a spread-out Warm state and a lumped Cold state---to verify that both forget their starting history and agree on the same final droplet shape ($R_1$ gap $\le 0.06$, half-drift $\le 0.08$). \\
-Alignment mirage & $\Delta t_0$ offset & Pooling Warm and Cold droplets whose peaks sit on different time slices injects fake variance, making $a/\ell_{\mathrm{Pl}}$ look artificially small; fixed by nearest-integer $\mathbb{Z}_T$ fitted-center alignment. \\
-End-to-end refit jackknife & $\mathrm{SE}_{\mathrm{e2e}}$ & Re-fitting droplet center, width, alignment shift, and covariance inside every delete-one block so error bars capture genuine geometric uncertainty rather than freezing the peak in place. \\
-Strict qualification & \codeid{Qual129} & A single volume earns continuum credit only if it passes \emph{all} gates simultaneously: non-wrapping, top-slot flattened, $\mathrm{RT} \ge 2$ on both starts, worst swap acceptance $\ge 0.25$, two-start closed, drift-settled, post-aligned, zero out-of-domain hits, and zero topological errors. \\
+4D simplicial universe & $N_4$, $T$, $N_3(t)$ & A discrete spacetime of $N_4 = N_{41} + N_{32}$ four-simplices arranged in $T$ circular time slices; $N_3(t) = N_{41}(t)/2$ is the spatial volume of slice $t$. \\
+Emergent droplet & $T_{\mathrm{blob}}$, $w$ & A localized 4D de~Sitter bubble of fitted width $w$ spanning $T_{\mathrm{blob}}$ active time slices, joined around the periodic ring by a thinner stalk ($T_{\mathrm{blob}} < T$ when non-wrapping). \\
+Living feedback & $\dot{K}_e \neq 0$, $c_e$ & Dynamic spacelike and timelike bond couplings $(K_{\mathrm{SL}}, K_{\mathrm{TL}})$ that adapt to local dihedral alignment $c_e$, tested against uncoupled ($c_e \equiv 1$) and frozen ($\dot{K}_e = 0$) controls. \\
+Planck-unit spacing & $a/\ell_{\mathrm{Pl}}$ & Size of one simplex relative to the Planck length, inferred from droplet shape $w$ and volume-fluctuation stiffness $k_1$; continuum scaling requires $a/\ell_{\mathrm{Pl}} \propto N_4^{\beta} \to 0$ ($\beta < 0$). \\
+Three scaling arms & Arms A, B, C & Fixed reference couplings (Arm~A), a prescribed path toward the phase boundary (Arm~B), and quenched runs at the couplings selected by the living thermostat (Arm~C). \\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Simulation and analysis concepts}} \\
+\midrule
+Melt round trip & $\mathrm{RT}$ & One complete replica-exchange excursion from the physical droplet up to a flattened ``melted'' replica and safely back down. \\
+Lumpiness \& bias map & $\tilde{q}$, $B_{\mathrm{TI}}$, $Q_{\max}$ & $\tilde{q} \ge 0$ measures profile lumpiness ($0$ for a flat ring); $B_{\mathrm{TI}}(\tilde{q})$ is a pre-mapped counterweight flattening the barrier up to ceiling $Q_{\max}$. Exceeding $Q_{\max}$ is a ``tail hit.'' \\
+Two-start convergence & Warm vs.\ Cold & Running opposite stretched (Warm) and lumped (Cold) initial states to verify agreement in the single-lump circular harmonic $R_1 \in [0,1]$ and low drift between production halves. \\
+Refit block jackknife & $\mathrm{SE}_{\mathrm{refit}}$ & Re-fitting droplet center, width, discrete shift, and covariance inside every delete-one block so error bars reflect geometric uncertainty rather than nailing the peak in place. \\
+Fully equilibrated & All gates passed & A volume that simultaneously passes non-wrapping, top-slot flattening, both-start circulation, two-start agreement, low drift, alignment, zero tail hits, and zero topological errors. \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -139,252 +127,248 @@ Strict qualification & \codeid{Qual129} & A single volume earns continuum credit
 \label{sec:substrate}
 % ==============================================================================
 
-\subsection{From Self-Adjusting Oscillators to Four-Dimensional Simplicial Gravity}
+\subsection{From Self-Adjusting Couplings to Four-Dimensional Simplicial Gravity}
 
-Every experiment in this series descends from a single microscopic substrate defined in our earlier foundational papers~\cite{Sharpe2026Archive,Sharpe2026Paper07B}: a coupled-oscillator network (\codeid{CliffordMotherPrimitive}) whose bond strengths $K_e$ evolve under alignment-coupled Coherence-Lattice Relaxation (\codeid{CliffordCLR}),
+Our microscopic starting point comes from earlier foundational work in this series~\cite{Sharpe2026Archive,Sharpe2026Paper07B}: a coupled-oscillator lattice whose spacelike and timelike bond couplings evolve under alignment-coupled relaxation,
 \begin{equation}
   \dot{K}_e = \eta \left[ c_e \, R_G(K_e) - \frac{2 K_e}{r_e} \right],
   \label{eq:clr}
 \end{equation}
-where $R_G(K) = I_1(K)/I_0(K)$ is the modified Bessel ratio governing local phase alignment~\cite{Amos1974}, $r_e$ is the effective coordination number of the link type, and $c_e \in (0, 1]$ measures live local geometric alignment derived from Regge dihedral deficit fluctuations across simplicial hinges ($c_{\mathrm{epq}} = \exp(-\Var(\varepsilon/q)/2)$). When $c_e$ drops because local geometry becomes jagged or crumpled, the right-hand side of Eq.~\eqref{eq:clr} turns negative, automatically softening the bond strength $K_e$; when geometry smooths out, $c_e$ rises toward unity and the coupling stiffens back toward its equilibrium bracket. Crucially, Eq.~\eqref{eq:clr} introduces \emph{zero free tuning knobs} once the topological substrate coordinations $(r_{\mathrm{SL}}, r_{\mathrm{TL}}) = (5, 7)$ are fixed.
+where $R_G(K) = I_1(K)/I_0(K)$ is the modified Bessel ratio measuring local oscillator alignment~\cite{Amos1974}, $\eta$ sets the relaxation rate, $r_e$ is the substrate coordination number, and $c_e \in (0, 1]$ is a live geometric alignment factor built from Regge dihedral deficit fluctuations across simplicial hinges ($c_{\mathrm{epq}} = \exp(-\Var(\varepsilon/q)/2)$). Once the substrate coordinations $(r_{\mathrm{SL}}, r_{\mathrm{TL}}) = (5, 7)$ are chosen, Eq.~\eqref{eq:clr} has no extra coupling-shape parameters beyond the discrete update step size $\eta$ (in our compiled implementation, the two coupling classes update from aggregated lattice censuses using adaptation and production step sizes $1.60$ and $0.65$, respectively, alongside numerical tuning of the cosmological constant $K_4$). Notice an immediate structural property of Eq.~\eqref{eq:clr}: whenever geometric roughness lowers $c_e < 1$, the drift decreases and turns negative whenever $c_e R_G(K_e) < 2 K_e / r_e$, pulling the equilibrium coupling strictly below its uncoupled ($c_e \equiv 1$) value. The empirical question is therefore not whether $c_e < 1$ shifts the equilibrium downward---that sign is built into the equation---but how large, sharp, and reproducible that shift is on a live four-dimensional triangulation.
 
-In four-dimensional Causal Dynamical Triangulations, a triangulated spacetime with $N_0$ vertices and $N_4 = N_{41} + N_{32}$ four-simplices (split into $(4,1)$ and $(3,2)$ causal orientations) is weighted by the Wick-rotated discrete Einstein--Hilbert (Görlich) action~\cite{AmbjornGorlichJurkiewiczLoll2008}:
+In four-dimensional CDT, each triangulated spacetime has $N_0$ vertices and $N_4 = N_{41} + N_{32}$ four-simplices, split into $(4,1)$ simplices (four vertices on one time slice and one on the next) and $(3,2)$ simplices (three vertices on one slice and two on the next). Configurations are weighted by the Wick-rotated discrete Einstein--Hilbert (Görlich) action~\cite{AmbjornGorlichJurkiewiczLoll2008,Loll2020Review}:
 \begin{equation}
-  S_{\mathrm{CDT}} = -(\kappa_0 + 6\Delta) N_0 + (\kappa_4 + \Delta) N_{41} + (\kappa_4 + 2\Delta) N_{32},
+  S_{\mathrm{CDT}} = -(\kappa_0 + 6\Delta) N_0 + K_4 (N_{41} + N_{32}) + \Delta N_{41} + \epsilon (N_4 - \bar{N}_4)^2,
+  \qquad K_4 = \kappa_4 + \Delta,
   \label{eq:cdt_action}
 \end{equation}
-supplemented by a soft quadratic volume-fixing potential $\epsilon (N_{41} - \bar{N}_{41})^2$ that holds the total lattice size near its target volume $N_4$. As formally bridged in Paper~07B~\cite{Sharpe2026Paper07B}, integrating out the microscopic oscillator bonds on $(5, 7)$ maps $(K_{\mathrm{SL}}, K_{\mathrm{TL}})$ directly onto effective gravitational couplings $(\kappa_{0,\mathrm{eff}}, \Delta_{\mathrm{eff}})$. In the uncoupled static limit ($c_e \equiv 1$), this zero-parameter map sits at $(\kappa_0, \Delta) \approx (3.127, 0.648)$, already inside the extended de~Sitter phase ($C_{\mathrm{dS}}$). Turning on live geometric feedback ($c_e < 1$, $\dot{K}_e \neq 0$) turns the couplings into dynamical fields that co-evolve with the triangulation itself.
+so that $N_{41}$ carries bare coefficient $\kappa_4 + 2\Delta$, $N_{32}$ carries $\kappa_4 + \Delta$, and the quadratic term holds the total four-volume $N_4$ near its target $\bar{N}_4$. Mapping the oscillator bonds on $(5, 7)$ onto Eq.~\eqref{eq:cdt_action}~\cite{Sharpe2026Paper07B} translates $(K_{\mathrm{SL}}, K_{\mathrm{TL}})$ directly into effective gravitational couplings $(\kappa_{0,\mathrm{eff}}, \Delta_{\mathrm{eff}})$. With geometric feedback turned off ($c_e \equiv 1$), the settled map lands at $(\kappa_0, \Delta) \approx (3.127, 0.648)$, inside the extended de~Sitter phase ($C_{\mathrm{dS}}$).
 
-\subsection{How We Measure the Microscopic Grain Size $a/\ell_{\mathrm{Pl}}$}
+\subsection{Extracting the Microscopic Grain Size \texorpdfstring{$a/\ell_{\mathrm{Pl}}$}{a/l\_Pl}}
 
-Inside the de~Sitter phase, the discrete universe forms a localized droplet whose mean spatial slice volume follows the semiclassical Euclidean de~Sitter profile
+Inside the de~Sitter phase, the mean spatial volume $N_3(t) = N_{41}(t)/2$ across time slices approximates the semiclassical Euclidean de~Sitter envelope
 \begin{equation}
-  \langle N_3(t) \rangle \approx \frac{3}{4} \frac{N_{41}}{2 \omega_0 N_{41}^{1/4}} \cos^3\!\left(\frac{t - t_0}{w}\right) \quad \text{for } |t - t_0| < \frac{\pi w}{2},
+  \langle N_3(t) \rangle \approx \frac{3}{4}\,\frac{N_{41}}{2\,\omega_0 N_{41}^{1/4}} \cos^3\!\left(\frac{t - t_0}{w}\right),
+  \qquad w = \omega_0 N_{41}^{1/4}, \qquad |t - t_0| < \frac{\pi w}{2},
   \label{eq:cos3}
 \end{equation}
-resting atop a thin stalk of near-minimal spatial slices around the periodic time ring of length $T$. The droplet's average shape alone does not reveal the size of a single simplex relative to the Planck length $\ell_{\mathrm{Pl}}$; that scale lives in the \emph{fluctuations} around the average profile~\cite{AmbjornGorlichJurkiewiczLoll2008}. Writing $\delta N_3(t) = N_3(t) - \langle N_3(t) \rangle$ on the active blob slices ($T_{\mathrm{blob}}$ slices around the peak), the discrete minisuperspace effective action predicts that the inverse covariance matrix $C^{-1}$ of slice-volume fluctuations is governed by a discrete kinetic term proportional to $(G_N / a^2)^{-1}$ plus a potential curvature term. Extracting the kinetic coefficient $k_1$ via Wishart-corrected generalized least squares (Method~A, applying the Hartlap inverse-covariance debiasing check~\cite{HartlapSimonSchneider2007}) and cross-checking against a conditional core-subspace estimator (Method~B, projecting out the zero modes of fixed volume and center-of-mass translation) yields the Planck-unit lattice spacing $a/\ell_{\mathrm{Pl}} = 1/\sqrt{G_N/a^2}$.
+sitting on a thin stalk around the periodic ring of length $T$. In finite-volume practice, we fit amplitude, width $w$, center $t_0$, and stalk baseline independently to each ensemble's aligned profile.
 
-To test whether a family of simulations approaches a continuum limit as $N_4$ grows, we fit the power law
+Much like watching a soap bubble shimmer reveals its surface tension, the slice-by-slice fluctuations $\delta N_3(t) = N_3(t) - \langle N_3(t) \rangle$ across the $T_{\mathrm{blob}}$ active droplet slices measure the kinetic stiffness $k_1^{(V_3)}$ of the discrete minisuperspace effective action (via its inverse covariance matrix $C^{-1}$). Writing $k_1^{(41)} = k_1^{(V_3)} / 2$ and the dimensionless scaled width $\tilde{s}_0 = w / N_{41}^{1/4}$, the implemented estimator~\cite{AmbjornGorlichJurkiewiczLoll2008,Sharpe2026Paper07B} converts fitted stiffness and width into Newton's constant and the Planck-unit lattice spacing via
 \begin{equation}
-  \ln\!\left(\frac{a}{\ell_{\mathrm{Pl}}}\right) = c_0 + \beta \ln N_4.
+  \frac{G_N}{a^2} = \frac{\sqrt{\tilde{C}_4}\,\tilde{s}_0^2}{3\sqrt{6}\,k_1^{(41)}},
+  \qquad
+  \frac{a}{\ell_{\mathrm{Pl}}} = \frac{1}{\sqrt{G_N/a^2}} = \frac{\sqrt{3\sqrt{6}\,k_1^{(41)}}}{\tilde{C}_4^{1/4}\,\tilde{s}_0},
+  \label{eq:a_lpl}
+\end{equation}
+where $\tilde{C}_4$ is the known simplex volume factor. Notice the two competing ingredients in Eq.~\eqref{eq:a_lpl}: at fixed geometry, $a/\ell_{\mathrm{Pl}}$ scales directly as $\sqrt{k_1^{(41)}}$ (stiffer fluctuations mean larger $a/\ell_{\mathrm{Pl}}$), while scaling \emph{inversely} with the droplet's scaled width $\tilde{s}_0$ (a wider droplet means smaller $a/\ell_{\mathrm{Pl}}$). That inverse width dependence will prove decisive when we diagnose the alignment mirage in Section~\ref{sec:five_acts}.
+
+Our primary estimator extracts $k_1^{(V_3)}$ via Wishart-corrected generalized least squares (Method~A) using the raw empirical precision matrix; we cross-check every scaling regression against two sensitivity estimators---a separate Hartlap-debiased precision matrix~\cite{HartlapSimonSchneider2007} using effective sample size (subject to its standard Gaussian and independence caveats) and a conditional core-subspace estimator (Method~B) that projects out the fixed-volume and translation zero modes. To test volume scaling across an arm, we fit
+\begin{equation}
+  \ln\!\left(\frac{a}{\ell_{\mathrm{Pl}}}\right) = c_0 + \beta \ln N_4
   \label{eq:uv_power}
 \end{equation}
-True continuum contraction requires $\beta < 0$ with the upper edge of its $95\%$ confidence interval strictly below zero across at least three independently qualified volumes, whereas $\beta \approx 0$ indicates a constant finite-cutoff lattice spacing.
+using inverse-variance log-space weights (with a $0.015$ relative-error floor), setting the slope uncertainty to the larger of the weighted least-squares error and the leave-one-volume jackknife error, and reporting nominal $\pm 1.96\,\mathrm{SE}$ Wald intervals. A genuine continuum limit requires a trajectory of constant physics~\cite{AmbjornGorlichJurkiewiczKreienbuehlLoll2014} with $\beta < 0$ certified across at least three fully equilibrated volumes.
 
-\subsection{Why Standard Local Moves Hit a Wall: The \codeid{EXP-LP-120A} Baseline}
+\subsection{Why Local Updates Freeze: The Baseline Trap}
 
-In four dimensions, triangulations evolve via ergodic local Pachner moves~\cite{Pachner1991} verified in our compiled C99 engine to obey detailed balance to machine precision ($\le 10^{-15}$) with zero manifold-link violations (\codeid{mod50 = 0}). Yet local Pachner moves change only a handful of simplices at a time. Reshaping a macroscopic de~Sitter droplet---or tunneling between a flat, stretched-out geometry and a concentrated lump---requires crossing an entropic free-energy barrier that grows rapidly with $N_4$.
+Four-dimensional causal triangulations are updated by local Pachner-type topological moves~\cite{Pachner1991} (note that Pachner's general theorem establishes piecewise-linear equivalence rather than proving ergodicity for the restricted foliated move set). In our compiled C99 engine, local move detailed balance is verified in self-tests to $4.43\text{--}4.51 \times 10^{-13}$ (strict inter-slice teleportation to $\le 2.22 \times 10^{-16}$), and inspection-point manifold checks verify incidence identities, Euler counts, slice minima, and candidate-list consistency (formalized in Lean Module~50, logged as zero failures across every run).
 
-Our earlier audit in Paper~07F (\codeid{EXP-LP-120A}, serving as the opening baseline of this study) demonstrated just how severe that barrier is. Even after adding volume-profile parallel tempering and strict inter-slice teleportation, \codeid{EXP-LP-120A} completed only \textbf{$2$ total round trips} across four volumes ($N_4 = 5\mathrm{k}\text{--}12.5\mathrm{k}$), suffered a severe swap bottleneck ($\min \text{acc} = 0.082$), closed two-start convergence on only $2/4$ volumes, and qualified \textbf{$0/4$} volumes under strict joint gates. Yet its naive four-volume descriptive fit reported $\beta = -0.946 \pm 0.121$ ($95\%$ CI $[-1.184, -0.708]$)---a seemingly decisive $7.8\sigma$ signal of continuum contraction! Refusing to accept a $7.8\sigma$ slope built on $2$ round trips triggered the eight-rung investigation that follows.
+Because each local move modifies only a handful of simplices, reshaping a macroscopic de~Sitter droplet requires crossing a steep free-energy barrier. Our opening baseline study~\cite{Sharpe2026Paper07F} illustrated the danger starkly. Even with volume-profile parallel tempering and strict inter-slice teleportation (an exact detailed-balance shortcut that snips a minimal simplex cluster from a crowded slice and inserts a matching cluster into a distant slice without altering causal topology), the baseline completed only \textbf{$2$ total round trips} across four volumes ($5\mathrm{k}\text{--}12.5\mathrm{k}$, $5.29\text{B}$ moves; round-trip pairs $(1,1)$, $(0,0)$, $(0,0)$, $(0,0)$, so $0/4$ volumes reached two round trips per start), hit a swap bottleneck of $0.082$ at gap $8\text{--}9$, closed two-start convergence on only $2/4$ volumes, and fully equilibrated \textbf{$0/4$} volumes. Yet its four-volume fit reported $\beta = -0.946 \pm 0.121$ (a nominal $7.8\sigma$ downward slope). Refusing to accept a $7.8\sigma$ claim built on two round trips launched the five-act investigation below.
 
 % ==============================================================================
 \section{Five Acts of Breaking the Equilibration Barrier}
 \label{sec:five_acts}
 % ==============================================================================
 
-How do you get a four-dimensional simulated universe to forget where it started, cross its free-energy barriers hundreds of times, stay strictly inside its mathematical domain on every single move, and report honest error bars? Over eight consecutive rungs (\codeid{EXP-LP-122} through \codeid{EXP-LP-129}, summarized visually in Figure~\ref{fig:arc} and benchmarked in equal-compute bake-offs in Figure~\ref{fig:illusion}(b)), our campaign unfolded in five distinct acts---each driven by a concrete physical diagnosis of why the previous generation stalled.
+Over eight successive experiments (mapped to repository codes in Appendix Table~\ref{tab:app_suites}), we attacked the equilibration barrier step by step. The progress was not a smooth climb: several promising ideas created new bottlenecks or lost short equal-compute bake-offs (documented transparently in Appendix Figure~\ref{fig:app_diag}). What steadily improved was our physical understanding of why chains stalled---and our statistical honesty about what the ensembles actually proved. Figure~\ref{fig:arc} summarizes the arc from the baseline through the final three-way comparison.
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=\textwidth]{figures/fig01_five_act_relaxation_arc.png}
-  \caption{\textbf{Breaking the global-mixing barrier across nine consecutive simulation suites (\codeid{EXP-LP-120A} and \codeid{122}--\codeid{129}).}
-  \textbf{(a)}~Total melt round trips climb more than $1{,}000\times$ from $2$ (\codeid{120A}) to $2{,}554$ across the three arms of \codeid{129} (Arm~A: $651$; Arm~B: $692$; Arm~C: $1{,}211$).
-  \textbf{(b)}~Worst swap-gap acceptance across all ladders: early generations suffered repeated pair-$(0,1)$ bottlenecks down to $0.05\text{--}0.08$, whereas Minimax Dual-Branch Syed Equirejection (\codeid{129}) lifts every single arm cleanly above the $0.25$ floor ($0.307$, $0.392$, and $0.458$).
-  \textbf{(c)}~Gate pass fractions across all nine suites: after eight straight suites at $0/4$ strict qualification, \codeid{129} breaks the wall with $12/12$ non-wrapping, $12/12$ $\mathrm{RT} \ge 2$, and the first $3/12$ strictly qualified volumes.
-  \textbf{(d)}~Continuous step-level domain auditing catches $3$ invisible tail crossings in \codeid{128} ($\tilde{q}_{\max} = 3.319 > 3.20$); raising the safe ceiling to $Q_{\max} = 4.20$ in \codeid{129} achieves exactly $0$ tail hits across $8.9212 \times 10^9$ individual step evaluations ($\tilde{q}_{\max} = 4.166$).}
+  \includegraphics[width=\textwidth]{figures/fig01_circulation_and_qualification.png}
+  \caption{\textbf{Global melt circulation and reliability pass rates across the nine-experiment campaign.}
+  \textbf{(a)}~Total completed melt round trips across the baseline and Acts~I--V. The first eight bars sum across single four-volume ladders ($4$ volumes each), whereas the final bar (Act~V) stacks all three four-volume arms ($12$ volumes total: Arm~A Fixed $651$, Arm~B Path $692$, Arm~C Thermostat-selected $1{,}211$; $2{,}554$ total, $\sim 757\times$ higher per production move than the baseline).
+  \textbf{(b)}~Reliability and full-equilibration pass fractions across the same sequence (matching exact driver gates: the baseline had $0/4$ volumes with $\mathrm{RT} \ge 2$ per start; Act~II-b recorded $66$ melt round trips but $0$ full-span round trips). After eight straight runs at $0/4$ fully equilibrated volumes, Act~V achieves $12/12$ non-wrapping, $12/12$ both-start circulation ($\mathrm{RT} \ge 2$), and the first $3/12$ fully equilibrated volumes.}
   \label{fig:arc}
 \end{figure}
 
-\subsection{Act I: Ballistic Exchange and Spectral Flattening (\codeid{122}--\codeid{123})}
+\subsection{Act I: Keep Walkers Moving, Then Melt the Lump}
 
-Standard parallel tempering (exchange Monte Carlo~\cite{HukushimaNemoto1996,FukunishiWatanabeTakada2002}) picks replica pairs at random, causing each configuration to execute a slow diffusive random walk across the $M$-replica ladder whose round-trip time scales quadratically as $O(M^2)$. Following Syed et~al.~\cite{SyedBouchardCoteDeligiannidisDoucet2022}, \codeid{EXP-LP-122} replaced stochastic even--odd swaps with \emph{deterministic even--odd (DEO)} non-reversible exchange along a fixed-$N_4$ $\kappa_0$-melting bridge. In an exact equal-compute bake-off ($216\text{M}$ local moves/start), DEO $\kappa_0$-PT outperformed both volume-only tempering ($0$ round trips) and stochastic exchange ($8$ vs.\ $9$ round trips) while lifting ladder circulation from $2$ to $36$ total round trips with high minimum acceptance ($0.469$).
+Standard parallel tempering~\cite{HukushimaNemoto1996,FukunishiWatanabeTakada2002} proposes replica swaps in random order, forcing each configuration to execute a slow diffusive walk whose round-trip time grows quadratically with ladder depth $M$. Following Syed et~al.~\cite{SyedBouchardCoteDeligiannidisDoucet2022}, our \emph{directed-exchange} stage (Act~I-a) replaced random swaps with deterministic even--odd (DEO) non-reversible sweeps along a fixed-$N_4$ $\kappa_0$-melting bridge. In a matched-compute bake-off ($216\text{M}$ local moves/start), DEO beat volume-only tempering ($9$ vs.\ $0$ round trips) and edged past stochastic exchange on the same bridge ($9$ vs.\ $8$), raising four-volume ladder circulation from $2$ to $36$ round trips ($\min\text{acc} = 0.469$).
 
-Yet a forensic R2 audit of \codeid{122} uncovered an instructive catch: raising $\kappa_0$ alone did not actually melt the droplet into a uniform state at the top of the ladder (its top-slot participation ratio stayed low, $\mathrm{PR}_t \approx 0.59$). Because the lump never dissolved at the top replica, Warm and Cold chains could still carry distinct droplet memories back down. \codeid{EXP-LP-123} solved this directly using Parseval's identity: adding a quadratic variance penalty $Q_{\mathrm{var}}$ on spatial slice volumes explicitly penalizes non-uniform lumps, lifting top-slot temporal flatness from $0.592$ to $0.887$, multiplying equal-compute bake-off round trips more than fivefold ($4 \to 22$), and raising total ladder round trips to $70$.
+\emph{The surprise:} a follow-up check revealed that raising $\kappa_0$ alone did not actually dissolve the droplet at the top of the ladder. When replayed as the control in the next bake-off, its top-slot temporal participation ratio sat at only $\mathrm{PR}_t = 0.592$ (where $1.0$ means volume is spread evenly across all $T$ slices). Walkers were commuting back and forth while still carrying a lump!
 
-\subsection{Act II: Dissolving Internal Pinch Points and Respecting Periodic Symmetry (\codeid{124}--\codeid{125})}
+Our \emph{flattening} stage (Act~I-b) fixed this with a simple physical picture: like tilting a tray until a mound of sand spreads out, Parseval's identity states that removing every Fourier ripple and minimizing slice-volume variance $Q_{\mathrm{var}} = \sum_t (N_3(t) - \bar{N}_3)^2$ are the exact same thing. Penalizing $Q_{\mathrm{var}}$ catches both single lumps (measured by the first circular Fourier mode $R_1 = |\sum_t N_3(t)e^{2\pi i t/T}|/\sum_t N_3(t) \in [0,1]$) and double lumps that cancel in $R_1$. In the matched $100.8\text{M}$-move bake-off, Uniform variance flattening raised top-slot flatness to $0.883$ and boosted round trips from $4$ to $22$, while the Furnace variant reached $0.887$ flatness and $19$ round trips (note that pre-production calibration budgets differed across bake-off arms; Appendix Figure~\ref{fig:app_diag}). Across the four-volume ladder, every top slot flattened ($4/4$) and round trips climbed to $70$, though zero volumes reached $\mathrm{RT} \ge 2$ on both starts.
 
-Flatness along time slices alone turned out to hide a second geometric bottleneck: a droplet can look flat in $N_3(t)$ while still retaining dense spatial-connectivity ``sandwiches'' inside individual slices. \codeid{EXP-LP-124} added scale-invariant joint temporal-and-spatial flattening ($\tilde{q}_{\mathrm{joint}}$), strict $(2,4)+(4,2)$ sandwich teleportation moves, and a convex umbrella potential~\cite{TorrieValleau1977} across the melting bridge. Every top slot flattened cleanly ($4/4$), yet one-sided biasing created a sharp swap pinch ($\min \text{acc} = 0.083$) and failed to relax Cold and Warm starts symmetrically.
+\subsection{Act II: Flat Is Not the Same as Melted}
 
-\codeid{EXP-LP-125} diagnosed why: a one-sided ladder only melts the lump in one direction while breaking the exact $\mathbb{Z}_T$ cyclic translation symmetry of the periodic time ring. Introducing a mode-selective 10-parameter bipolar action that preserves exact $\mathbb{Z}_T$ symmetry and seats the unbiased physical slot ($k_{\mathrm{phys}}$) cleanly in the interior of a two-sided ladder lifted equal-compute bake-off round trips sevenfold over \codeid{124} ($2 \to 14$), raised worst swap acceptance back above $0.40$ ($0.406$), and pushed total round trips back to $66$---while revealing that our ring lengths $T$ were too short for two-sided exploration (dropping non-wrapping to $2/4$).
+Spreading volume evenly across time slices revealed a second hidden memory: a universe can look flat in $N_3(t)$ while retaining dense internal connectivity ``sandwiches'' inside individual slices. Our \emph{sandwich-teleportation} stage (Act~II-a) introduced a scale-invariant joint lumpiness coordinate $\tilde{q}$ combining temporal and spatial-slab harmonics, paired with exact $(2,4)+(4,2)$ sandwich teleportation moves. In its bake-off, however, the new convex-umbrella variant achieved only $3$ round trips against $12$ for the Act~I Furnace predecessor (while the Bipolar calibration arm used in production recorded $0$ bake-off trips), and the production ladder suffered a sharp swap pinch ($\min\text{acc} = 0.083$ at gap $3\text{--}4$).
 
-\subsection{Act III: Syed-Optimal Ladders and Uncovering the Alignment Mirage (\codeid{126}--\codeid{127 R2})}
+Our \emph{two-sided ladder} stage (Act~II-b) addressed one-sided trapping by seating the unbiased physical slot inside a mode-selective 10-parameter bipolar ladder while preserving exact $\mathbb{Z}_T$ cyclic shift symmetry (already satisfied by Act~II-a's joint coordinate). In the bake-off, the two-sided ladder lifted round trips from $2$ (Act~II-a convex) to $14$ (versus $26$ for Furnace), lifted worst acceptance back to $0.406$, and recorded $66$ melt round trips in production---though \emph{zero} full-span round trips across both wings, and shorter rings dropped non-wrapping to $2/4$.
 
-\codeid{EXP-LP-126} restored scale-matched non-wrapping rings ($4/4$ non-wrapping) and compressed the replica ladder to Syed's compute-optimal count ($M = 8$) using a slope-capped thermodynamic-integration bias table $B_{\mathrm{TI}}(\tilde{q})$ inspired by multicanonical and Wang--Landau flat-histogram sampling~\cite{BergNeuhaus1992,WangLandau2001}. In equal-compute bake-offs, $M=8$ beat the 24-replica \codeid{125} ladder nearly threefold ($14$ vs.\ $5$ round trips), yet open-loop $B_{\mathrm{TI}}$ still left a swap pinch at $0.180$ and yielded an alarming descriptive slope of $\beta = -1.500 \pm 0.149$.
+\subsection{Act III: The Run That Fooled Us}
 
-\codeid{EXP-LP-127} replaced open-loop tables with a closed-loop gain-controlled $B_{\mathrm{TI}}$ controller paired with a smooth cubic umbrella ($\sin^3(\pi u)$). Global circulation exploded by more than $30\times$ to \textbf{$668$ round trips} ($4/4$ volumes with $\mathrm{RT} \ge 2$, $4/4$ non-wrapping)---and for the first time, the raw descriptive slope suddenly flattened to $\beta = -0.120 \pm 0.433$!
+Restoring scale-matched rings in our \emph{compact-ladder} stage (Act~III-a) recovered $4/4$ non-wrapping and compressed the ladder to $M = 8$ replicas (motivated by Syed's idealized $2\Lambda$ replica scaling at barrier $\Lambda = 3.5$, though empirical barriers in production spanned $2.51\text{--}3.20$) using an open-loop thermodynamic-integration counterweight table $B_{\mathrm{TI}}(\tilde{q})$~\cite{TorrieValleau1977,BergNeuhaus1992,WangLandau2001}. Think of $\tilde{q} \ge 0$ as a lumpiness meter and $B_{\mathrm{TI}}(\tilde{q})$ as a pre-mapped counterweight curve flattening the free-energy hill up to a ceiling $Q_{\max}$. Although $M=8$ beat the 24-replica predecessor in bake-off round trips ($14$ vs.\ $5$), its bake-off arm missed joint flattening (failing its bake-off gate), its production ladder pinched to $0.180$, and its four-volume slope plunged to an alarming $\beta = -1.500 \pm 0.149$.
 
-That abrupt jump from $-1.50$ to $-0.12$ triggered an independent adversarial audit (\codeid{EXP-LP-127 R2}) that delivered the single most illuminating methodological discovery of the entire campaign, shown in Figure~\ref{fig:mirage}(a). Looking closely at the largest volume ($V_4$, $N_4 = 12.5\mathrm{k}$), the audit found a paradox:
+Switching to a \emph{closed-loop feedback-tuned} counterweight table with a smooth cubic umbrella (Act~III-b) gave a mixed short bake-off ($8$ vs.\ $11$ round trips for the open-loop control, because closed-loop gain adaptation spends extra calibration moves before locking), yet in full production circulation surged to \textbf{$668$ round trips} ($4/4$ volumes with $\mathrm{RT} \ge 2$ on both starts, $4/4$ non-wrapping)---and the descriptive slope abruptly jumped from $-1.50$ to $-0.120 \pm 0.433$.
+
+That jump triggered our most revealing diagnostic audit (the \emph{follow-up audit} of Act~III-b), summarized in Figure~\ref{fig:mirage}(a). Picture taking two identical photographs of a mountain, shifting one sideways, and overlaying them: the composite silhouette is \emph{broader} than either individual mountain. On the $12.5\mathrm{k}$ volume ($V_4$), the Warm and Cold droplets sat displaced by $|\Delta t_0| = 4.344$ slices---roughly a third of a droplet width. Because Eq.~\eqref{eq:a_lpl} scales \emph{inversely} with droplet width ($a/\ell_{\mathrm{Pl}} \propto \sqrt{k_1^{(41)}} / \tilde{s}_0$), pooling those misaligned profiles blurred the fitted width $w$ from $4.710$ out to $6.971$ (while $k_1^{(V_3)}$ moved only slightly, from $0.0714$ to $0.0751$). The artificial width broadening dominated completely:
 \begin{itemize}
-  \item The Warm start alone gave $a/\ell_{\mathrm{Pl}} = 2.201 \pm 0.261$.
-  \item The Cold start alone gave $a/\ell_{\mathrm{Pl}} = 1.824 \pm 0.092$.
-  \item Yet the locked naive circular-center-of-mass pooled estimate gave $a/\ell_{\mathrm{Pl}} = 1.373 \pm 0.046$---\emph{far below both individual starts!}
+  \item Warm start alone measured $a/\ell_{\mathrm{Pl}} = 2.201 \pm 0.261$ (geometry-refit SE).
+  \item Cold start alone measured $a/\ell_{\mathrm{Pl}} = 1.824 \pm 0.092$.
+  \item Naive unaligned center-of-mass pooling dragged the inferred spacing down to $1.373 \pm 0.112$ (fixed-geometry SE $0.046$)---\emph{below both individual starts}.
 \end{itemize}
-Why? By elementary probability (the law of total variance, formalized in Lean Module~127~R2), when two starts settle into droplets whose peaks sit displaced along the periodic time ring---here by $|\Delta t_0| = 4.344$ slices out of $56$---averaging them directly adds a large \emph{between-start variance} term to the pooled covariance matrix $C$. Because $a/\ell_{\mathrm{Pl}} \propto 1/\sqrt{k_1}$ scales inversely with the precision matrix $C^{-1}$ (and thus inversely with the effective stiffness inferred from fluctuations), that artificial alignment variance makes the universe look artificially ``floppier'' and pushes $a/\ell_{\mathrm{Pl}}$ sharply downward! Simply applying nearest-integer $\mathbb{Z}_T$ fitted-center shifts ($+3$ slices on Warm, $-2$ on Cold) instantly moved $V_4$'s pooled spacing back to $1.981 \pm 0.161$---squarely between Cold and Warm---and flipped \codeid{127}'s four-volume descriptive slope from $-0.120$ all the way to $+0.333 \pm 0.063$. A seemingly flat or shrinking curve had been an \emph{alignment mirage}.
+Applying nearest-integer $\mathbb{Z}_T$ fitted-center shifts ($+3$ slices Warm, $-2$ slices Cold) snapped $V_4$'s width back to $4.710$ and restored $a/\ell_{\mathrm{Pl}} = 1.981 \pm 0.161$, cleanly between Cold and Warm. Remarkably, removing this mirage did not reveal a flat zero slope: with fixed-geometry weights it moved the four-volume slope from $-0.120 \pm 0.433$ to $+0.333 \pm 0.063$ (and with consistent geometry-refit weights, from $+0.091 \pm 0.342$ unaligned to $+0.359 \pm 0.110$ aligned). Misaligned pooling had manufactured a downward pull where the aligned data actually tilted upward.
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\textwidth]{figures/fig02_alignment_mirage_and_refit_jk.png}
-  \caption{\textbf{Two hidden statistical traps uncovered and closed during the audit.}
-  \textbf{(a)}~The alignment mirage in \codeid{EXP-LP-127 R2}: at $V_4$ ($12.5\mathrm{k}$), Warm and Cold droplets sit offset by $4.34$ slices; pooling them via naive circular center-of-mass (red $\times$) injects huge inter-start variance and drags inferred spacing to $1.37$---\emph{below both} Cold ($1.82$) and Warm ($2.20$). Nearest-integer fitted-center alignment (teal diamond) restores $a/\ell_{\mathrm{Pl}} = 1.98 \pm 0.16$ cleanly between the two starts.
-  \textbf{(b)}~Ratio of true end-to-end shift-refitting jackknife standard error ($\mathrm{SE}_{\mathrm{e2e}}$) to naive fixed-geometry standard error ($\mathrm{SE}_{\mathrm{fixed}}$) across all 12 volumes of \codeid{EXP-LP-129}: holding droplet peak, width, and alignment fixed inside resampling underestimates uncertainty by $1.2\times$ to $5.2\times$.}
+  \caption{\textbf{Two sources of false statistical confidence diagnosed and repaired.}
+  \textbf{(a)}~The alignment mirage in the Act~III-b follow-up audit, plotted with consistent geometry-refit standard errors across all four series (the naive locked unaligned error bar was even smaller, $0.046$). At $V_4$ ($12.5\mathrm{k}$), a $4.34$-slice Warm/Cold offset blurs the pooled droplet width from $4.71$ to $6.97$ (inset sketch), pulling $a/\ell_{\mathrm{Pl}}$ down to $1.37$---below both Cold ($1.82$) and Warm ($2.20$). Fitted-center alignment restores $1.98 \pm 0.16$.
+  \textbf{(b)}~Ratio of full end-to-end refit block-jackknife error ($\mathrm{SE}_{\mathrm{refit}}$) to naive fixed-geometry error ($\mathrm{SE}_{\mathrm{fixed}}$) across all 12 volumes of the final three-way comparison ($A_1\text{--}C_4$, Section~\ref{sec:three_arm}). Nailing the droplet geometry in place understates uncertainty by factors of $1.2\times$ to $5.2\times$.}
   \label{fig:mirage}
 \end{figure}
 
-\subsection{Act IV: Continuous Step-Level Auditing and End-to-End Uncertainty (\codeid{128}--\codeid{128 R2})}
+\subsection{Act IV: Watch Every Step, Question Every Error Bar}
 
-Two subtle blind spots remained after \codeid{127 R2}. First, \codeid{127} checked whether the flattening coordinate $\tilde{q}$ stayed inside the bias-table ceiling ($Q_{\max} = 3.2$) only at saved block endpoints---never during the millions of intermediate Monte Carlo moves inside each block. \codeid{EXP-LP-128} wired continuous step-level $\tilde{q}$ monitoring directly into the inner C99 Pachner kernel, immediately catching \textbf{$3$ real tail crossings} on $V_4$ ($\tilde{q}_{\max} = 3.319 > 3.2$) that endpoint sampling would have missed!
+The follow-up audit exposed two remaining blind spots that our \emph{step-audit} stage (Act~IV) closed. First, earlier runs checked whether $\tilde{q}$ stayed below the bias ceiling ($Q_{\max} = 3.2$) only at saved block endpoints. Wiring continuous step-level tracking into the inner C99 kernel caught \textbf{$3$ tail-evaluation excursions} on $V_4$ Cold (endpoint max $3.082$, evaluation max $3.268$, post-step max $3.319 > 3.2$) that endpoint checks had missed completely.
 
-Second, \codeid{EXP-LP-128} implemented two-stage fitted-center alignment and asymmetric All-Cold closed-loop calibration, bringing two-start closure up to $3/4$ and non-wrapping and top-flattening to $4/4$---while an independent R2 audit (\codeid{EXP-LP-128 R2}) proved that block jackknife resampling~\cite{Efron1982Jackknife} must recompute the discrete $\mathbb{Z}_T$ alignment shifts \emph{inside every delete-one block} (changing integer shifts on $2/8$ deletion blocks at $V_4$ and $3/8$ on the living $6.5\mathrm{k}$ run). As Figure~\ref{fig:mirage}(b) confirms on \codeid{129}'s full 12-volume dataset, naive fixed-geometry error bars understate true end-to-end uncertainty by $1.2\times$ to $5.2\times$ across every volume ($5.2\times$ on $C_1$: $0.178$ vs.\ $0.034$; $3.1\times$ on $B_4$: $0.200$ vs.\ $0.064$). \codeid{128} still suffered one last algorithmic pinch: calibrating the replica grid from Cold starts alone left a single tight swap gap between slots $0$ and $1$ ($\min \text{acc} = 0.051$), capping melt round trips at $67$ and keeping strict qualification at $0/4$.
+Second, think about estimating the uncertainty of a mountain photograph: if you nail the mountain's summit and width to the page before asking how uncertain the picture is, you hide a large share of the uncertainty. Our end-to-end block jackknife~\cite{Efron1982Jackknife} re-fits peak center, width, discrete alignment shift, and covariance inside every delete-one block. Across the final 12 volumes (Figure~\ref{fig:mirage}(b)), this combined geometry-and-alignment refit inflates standard errors by $1.23\times$ to $5.20\times$ relative to fixed-geometry bars (note that refitting discrete integer shifts alone can occasionally decrease an individual error bar, as occurred in Act~IV's audit on $V_4$ [$0.1184 \to 0.1178$, $2/8$ shifted blocks] and the $6.5\mathrm{k}$ living test [$0.1118 \to 0.1013$, $3/8$ shifted blocks]; in the final suite, $9/12$ volumes had zero changed integer shifts, so most of the $1.2\times\text{--}5.2\times$ factor reflects refitting droplet shape and width). Act~IV tied its open-loop control in the bake-off ($12$ vs.\ $12$), reached $4/4$ non-wrapping and $3/4$ two-start closure, but left one stubborn pinch at swap gap $0\text{--}1$ ($\min\text{acc} = 0.051$, $67$ round trips), keeping full equilibration at $0/4$.
 
-\subsection{Act V: Minimax Dual-Branch Equirejection Breaks the Qualification Wall (\codeid{129})}
+\subsection{Act V: Fix the Weakest Rung}
 
-\codeid{EXP-LP-129} fixed all three remaining engineering bottlenecks in one unified stroke:
+A ladder is only as useful as its widest gap. Warm and Cold walkers encounter resistance at different rungs along the melting bridge (earlier pinches struck gap $8\text{--}9$ in the baseline, $3\text{--}4$ in Act~II-a, $5\text{--}6$ in Act~III-b, and $0\text{--}1$ in Act~IV). Our \emph{final three-way stage} (Act~V) closed the remaining bottlenecks with three coordinated upgrades:
 \begin{enumerate}
-  \item \textbf{Minimax Dual-Branch Syed Equirejection ($M = 10\text{--}12$):} Instead of placing ladder slots using only one branch, the calibration stage measures rejection barriers along \emph{both} Warm and Cold trajectories and chooses grid placements to maximize the \emph{minimum} swap acceptance across both branches and every adjacent gap $(k, k+1)$ (formalized in Lean Module~129 Part~1).
-  \item \textbf{Expanded safe ceiling ($Q_{\max} = 4.2$):} Raising the $B_{\mathrm{TI}}$ domain ceiling from $3.2$ to $4.2$ eliminated out-of-domain excursions completely.
-  \item \textbf{Native end-to-end shift-refitting block jackknife:} Baked directly into every volume and every arm of the three-arm continuum comparison.
+  \item \textbf{Minimax dual-branch equirejection ($M = 10\text{--}12$):} During calibration, an iterative damped/clipped schedule estimates rejection barriers along \emph{both} Warm and Cold branches and repositions slots to raise the worst-branch acceptance across every gap (guided by our formal fixed-total-rejection bounds in Section~\ref{sec:lean}).
+  \item \textbf{Expanded safe ceiling ($Q_{\max} = 4.2$):} Raising the counterweight ceiling eliminated mid-block domain excursions.
+  \item \textbf{Native end-to-end refit jackknife:} Applied uniformly across all twelve volumes of the three-arm comparison (Arms~A, B, and C, defined in Section~\ref{sec:three_arm}).
 \end{enumerate}
 
-The payoff, visible in Figures~\ref{fig:arc} and~\ref{fig:minimax}, was dramatic. Across all $12$ volumes spanning three physical arms ($5\mathrm{k}\text{--}12.5\mathrm{k}$):
+The real triumph of Act~V is not simply aggregate volume of circulation---comparing Act~V's $2{,}554$ trips across $12$ volumes ($8.9212\text{B}$ production moves) to Act~III-b's $668$ across $4$ volumes reflects roughly $3.7\times$ more compute (Arm~A alone recorded $651$ trips at the same fixed couplings as Act~III-b's $668$). Rather, the breakthrough is \textbf{universal reliability} (Figure~\ref{fig:minimax}):
 \begin{itemize}
-  \item \textbf{Zero swap pinch anywhere:} Every single gap on every arm cleared the $0.25$ floor, with global minimum acceptance $0.3071$ on Arm~A (at $A_4$ Cold gap $10\text{--}11$; $11/12$ volumes exceeded $0.31$), $0.3918$ on Arm~B, and $0.4582$ on Arm~C (Figure~\ref{fig:minimax}(a)).
-  \item \textbf{Massive global circulation:} $12/12$ volumes achieved $\mathrm{RT} \ge 2$ on both Warm and Cold starts, accumulating \textbf{$2{,}554$ total melt round trips} ($651$ Fixed, $692$ Route~\#2, $1{,}211$ Living).
-  \item \textbf{Perfect domain safety and manifold integrity:} Across \textbf{$8{,}921{,}200{,}000$} continuous step-level $\tilde{q}$ checks, the peak excursion was $\tilde{q}_{\max} = 4.1655 \le 4.20$ (\textbf{$0$ tail hits}) with \textbf{$0$ manifold-link violations} (\codeid{mod50 = 0}) and $12/12$ leave-one-out non-wrapping droplets (Figure~\ref{fig:minimax}(b)).
-  \item \textbf{Breaking the qualification wall:} After eight straight suites stuck at $0/4$, \codeid{EXP-LP-129} delivered the \textbf{first $3/12$ strictly qualified volumes} ($B_1$ at $5\mathrm{k}$, $B_2$ at $6.5\mathrm{k}$, and live autonomous living $C_1$ at $5\mathrm{k}$).
+  \item \textbf{No broken swap gap anywhere:} Across all $12$ volumes and both starts, every adjacent swap gap cleared the $0.25$ diagnostic target; the global worst gap was $0.3071$ (Arm~A $12.5\mathrm{k}$ Cold, gap $10\text{--}11$; Warm minima were $0.320$, $0.441$, and $0.526$ across the three $12.5\mathrm{k}$ arms).
+  \item \textbf{Consistent circulation and domain safety:} $12/12$ volumes completed $\mathrm{RT} \ge 2$ on both Warm and Cold starts, $12/12$ passed separate-start and leave-one-out non-wrapping ($T_{\mathrm{blob}} < T$), and across $8{,}921{,}200{,}000$ production step checks (tracking resets after burn-in), the peak post-step coordinate was $\tilde{q}_{\max} = 4.1655 \le 4.20$ with \textbf{$0$ tail hits} and \textbf{$0$ topological manifold errors}.
+  \item \textbf{Breaking the $0/4$ qualification wall:} Three volumes---$B_1$ ($5\mathrm{k}$), $B_2$ ($6.5\mathrm{k}$), and $C_1$ ($5\mathrm{k}$)---passed every single equilibration and integrity criterion simultaneously.
 \end{itemize}
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=\textwidth]{figures/fig04_minimax_equirejection_and_droplets.png}
-  \caption{\textbf{Minimax Dual-Branch Equirejection and emergent 4D de~Sitter droplets at the largest volume ($N_4 = 12.5\mathrm{k}$, $T = 56$, $M = 12$).}
-  \textbf{(a)}~Swap acceptance probability across all $11$ adjacent ladder gaps for Warm (solid) and Cold (dashed) chains on all three arms: the historic pair-$(0,1)$ pinch is completely gone, and every gap exceeds the $0.25$ qualification floor (worst gap: $0.3071$ on Arm~A Cold gap $10\text{--}11$; Arm~C Living stays $\ge 0.4582$ everywhere).
-  \textbf{(b)}~Fitted-center-aligned spatial volume profiles $\langle N_3(t) \rangle$ on $T = 56$ rings showing clean, localized, non-wrapping de~Sitter droplets resting atop flat minimal stalks across all three physical arms.}
+  \includegraphics[width=\textwidth]{figures/fig03_minimax_equirejection_and_droplets.png}
+  \caption{\textbf{Minimax dual-branch swap profiles and aligned emergent droplets at the largest volume ($N_4 = 12.5\mathrm{k}$, $T = 56$, $M = 12$).}
+  \textbf{(a)}~Swap acceptance across all $11$ ladder gaps for Warm (solid) and Cold (dashed) chains on all three arms. Every gap exceeds the $0.25$ diagnostic target; the global minimum across all 12 volumes is $0.3071$ (Arm~A Cold, gap $10\text{--}11$).
+  \textbf{(b)}~Fitted-center-aligned mean spatial profiles $\langle N_3(t) \rangle$ showing localized non-wrapping droplets across all three arms. Note that Arm~B encloses a larger area under $\langle N_3(t) \rangle = \langle N_{41}(t) \rangle / 2$ at the same fixed total $N_4 = N_{41} + N_{32} = 12{,}500$ because lowering $\Delta$ to $0.18$ shifts the simplex ratio toward higher $N_{41}$ (and a thicker stalk near $45\text{--}50$).}
   \label{fig:minimax}
 \end{figure}
 
 % ==============================================================================
-\section{The Living Lattice's Built-In Thermostat: Eight-Run Replication and Dual Four-Volume Flow}
+\section{The Living Lattice's Built-In Thermostat: Eight Replications and Dual Four-Volume Flows}
 \label{sec:thermostat}
 % ==============================================================================
 
-While the sampling machinery matured across Section~\ref{sec:five_acts}, every single suite from \codeid{EXP-LP-122} through \codeid{EXP-LP-129} ran a strict, matched-parity three-arm test of our central physical hypothesis: \emph{does a living ($\dot{K}_e \neq 0$) alignment-coupled spacetime lattice autonomously self-regulate into a unique interior geometric equilibrium without hand-tuned couplings?}
+Alongside the sampling campaign of Section~\ref{sec:five_acts}, every single one of our eight post-baseline stages ran an identical matched-parity test of dynamic coupling feedback at $N_4 = 6.5\mathrm{k}$ ($4$ chains per arm, $24\text{M}$ local moves/chain, $96\text{M}$/arm, matched $2.0\%$ teleportation rate). Each arm initialized two chains at a Phase~A bare-coupling extreme and two at a Phase~B bare-coupling extreme, comparing three laws: (i)~\emph{living feedback} ($\dot{K}_e \neq 0$ with live geometric alignment $c_e$), (ii)~an \emph{uncoupled control} ($\dot{K}_e \neq 0$ with $c_e \equiv 1$), and (iii)~a \emph{frozen control} ($\dot{K}_e = 0$, couplings locked at their starting values).
 
-Each suite initialized four independent chains at $N_4 = 6.5\mathrm{k}$ ($24\text{M}$ local moves per chain, $96\text{M}$ per arm, $2.0\%$ teleportation rate matched $1{:}1$ across all arms) from two extreme opposite corners of the CDT phase diagram---two replicates deep in crumpled Phase~B and two replicates deep in fragmented Phase~A---and compared three dynamical laws:
-\begin{enumerate}
-  \item \textbf{Living Coupled (\codeid{CliffordCLR}, $\dot{K}_e \neq 0$, live $c_e$):} Bond couplings continuously adapt to real-time dihedral alignment fluctuations via Eq.~\eqref{eq:clr}.
-  \item \textbf{Uncoupled Control ($c_e \equiv 1$):} Couplings evolve under Eq.~\eqref{eq:clr} with geometric feedback switched off ($c_e$ pinned to $1$), isolating whether geometric alignment feedback actually moves the attractor.
-  \item \textbf{Frozen Control ($\dot{K}_e = 0$):} Traditional static CDT where couplings remain locked forever at their initial Phase~A or Phase~B values (zero drift identically).
-\end{enumerate}
+\subsection{Two Thermostats: Eight Independent Replications at \texorpdfstring{$6.5\mathrm{k}$}{6.5k}}
 
-\subsection{Eight Consecutive Virgin-Seed Replications at $N_4 = 6.5\mathrm{k}$}
+Think of two thermostats placed in the same room. One follows a fixed internal program (the uncoupled $c_e \equiv 1$ control); the other also reads the room's geometric roughness (the living lattice with live $c_e$). Crucially, \emph{both} thermostats settle reliably no matter where they start: in fact, the uncoupled control converges even more tightly ($\kappa_0 = 3.12705$ and $3.12707$ across all eight runs) than the living arm. Convergence alone is therefore \emph{not} the signature of geometric feedback. The signature is the \textbf{reproducible shifted destination}.
 
-The result, plotted in Figure~\ref{fig:thermostat}(a)--(b) and summarized in Table~\ref{tab:living_8run}, is the cleanest, most reproducible positive phenomenon in our 4D simplicial program. Across \textbf{eight consecutive independent virgin Philox seed namespaces} (\codeid{0x21AF} through \codeid{0x21BE}, $32$ independent extreme trajectories), the living lattice acts as an unmistakable geometric thermostat:
+Across all eight independent, previously unused random-seed streams ($32$ living trajectories in total; Figure~\ref{fig:thermostat}(a)--(b) and Table~\ref{tab:living_8run}):
 \begin{itemize}
-  \item \textbf{Exact convergence from opposite extremes:} Whereas the pre-settlement \codeid{120A} baseline still had a large Phase~A--Phase~B gap ($\Delta\kappa_0 = 0.1312$, drift $0.1314$), all eight settled suites (\codeid{122}--\codeid{129}) collapse Phase~A and Phase~B starts onto one razor-sharp interior point: $K_{\mathrm{SL}}^* \in [1.3437, 1.3455]$, $K_{\mathrm{TL}}^* \in [2.3847, 2.3856]$, $\kappa_0^* \in [2.9897, 2.9971]$, and $\Delta^* \in [0.5197, 0.5208]$, with warm--cold $\kappa_0$ gap collapsing by more than an order of magnitude to $[0.0002, 0.0101]$ and tail-half drift $\le 0.0069$.
-  \item \textbf{Unbroken separation from both controls:} In every single suite ($8/8$), live geometric alignment feedback pulls $K_{\mathrm{SL}}^*$ cleanly away from the uncoupled ($c \equiv 1$) plateau ($1.4743$, $\kappa_0 = 3.1271$) by an unbroken worst-case margin of $0.1272\text{--}0.1303$ (and pulls $K_{\mathrm{TL}}^*$ down by $0.385$ from $2.7700$ to $2.385$), while the frozen control stays trapped indefinitely in Phase~A and Phase~B ($0.0000$ drift).
+  \item \textbf{Tight opposite-start collapse at a shifted equilibrium:} Whereas the pre-settlement baseline still had an opposite-start $\kappa_0$ gap of $0.1312$ (tail-half drift $0.1314$), all eight settled replications collapse opposite coupling starts into one narrow interior band: $K_{\mathrm{SL}}^* \in [1.3437, 1.3455]$, $K_{\mathrm{TL}}^* \in [2.3847, 2.3856]$, $\kappa_0^* \in [2.9897, 2.9971]$, and $\Delta^* \in [0.5197, 0.5208]$, with opposite-start $\kappa_0$ gap $\le 0.0102$ (exact max $0.01011$) and tail-half drift $\le 0.0070$ (exact max $0.00694$).
+  \item \textbf{Unbroken separation from the uncoupled control:} Live geometric alignment feedback shifts $K_{\mathrm{SL}}^*$ below the uncoupled equilibrium ($1.4743$, $\kappa_0 = 3.1271$) by an unbroken worst-case margin ($\min K_{\mathrm{SL}}^{\mathrm{unc}} - \max K_{\mathrm{SL}}^{\mathrm{liv}}$) of $0.1272\text{--}0.1303$ across every run (and lowers $K_{\mathrm{TL}}^*$ by $0.385$, from $2.7700$ to $2.385$), while the frozen control stays pinned at its two distant starting values straddling the living point from opposite sides.
 \end{itemize}
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=\textwidth]{figures/fig03_living_thermostat_8run_and_4vol_flow.png}
-  \caption{\textbf{The living lattice's built-in geometric thermostat: eight-run virgin-seed replication and dual four-volume flow.}
-  \textbf{(a)}~Settled spacelike coupling $K_{\mathrm{SL}}^*$ across eight consecutive independent virgin-seed suites (\codeid{122}--\codeid{129}) at $N_4 = 6.5\mathrm{k}$ (with pre-settlement \codeid{120A} shaded gray): live alignment feedback maintains an unbroken $\ge 0.127$ separation below the uncoupled ($c \equiv 1$) control.
-  \textbf{(b)}~Effective bare coupling $\kappa_0^*$: opposite Phase~A and Phase~B starts collapse to one interior point ($\kappa_0^* \approx 2.990\text{--}2.997$, warm--cold gap $\le 0.010$) far below the uncoupled control ($3.127$).
-  \textbf{(c)}~Three-arm trajectories in the $(\kappa_0, \Delta)$ coupling plane: Arm~A stays pinned at $(2.20, 0.60)$; Arm~B traverses the prescribed Route~\#2 diagonal cone (endpoint slope $-19/66$); both independent four-volume Living flows (\codeid{128} and \codeid{129}, $5\mathrm{k}\text{--}12.5\mathrm{k}$) lock tightly inside the interior de~Sitter phase around $(2.99, 0.52)$ with total span $< 0.009$.
-  \textbf{(d)}~Zoomed overlay of $\Delta^*(N_4)$ and $K_{\mathrm{TL}}^*(N_4)$ across $5\mathrm{k}\text{--}12.5\mathrm{k}$ in \codeid{128} vs.\ \codeid{129}: both independent seeds trace the exact same gentle monotonic drift, matching at $12.5\mathrm{k}$ to four decimal places ($K_{\mathrm{TL}}^* = 2.378948$ vs.\ $2.378946$).}
+  \includegraphics[width=\textwidth]{figures/fig04_living_thermostat_and_4vol_flow.png}
+  \caption{\textbf{The living geometric thermostat: eight independent replications and dual four-volume coupling flows.}
+  \textbf{(a)}~Settled spacelike coupling $K_{\mathrm{SL}}^*$ across eight independent runs at $6.5\mathrm{k}$ (pre-settlement baseline shaded gray): geometric feedback maintains an unbroken worst-case margin $\ge 0.127$ below the uncoupled ($c \equiv 1$) thermostat (the frozen control stays fixed at distant starting corners outside this window).
+  \textbf{(b)}~Effective bare coupling $\kappa_0^*$: both uncoupled (settled $3.127$; baseline $3.118$) and living thermostats collapse opposite starts, with living feedback shifting the destination reproducibly to $2.990\text{--}2.997$ (gap $\le 0.0102$).
+  \textbf{(c)}~Three-arm trajectories in the $(\kappa_0, \Delta)$ plane showing Arm~A fixed, Arm~B's prescribed path (endpoint slope $-19/66$), and the tightly clustered dual living flows (combined $\kappa_0$ span $0.0105$; individual spans $< 0.009$).
+  \textbf{(d)--(e)}~Separate panels for $\Delta^*(N_4)$ and $K_{\mathrm{TL}}^*(N_4)$ across $5\mathrm{k}\text{--}12.5\mathrm{k}$ in the two independent flows: both trace the same gentle monotonic drift, with $K_{\mathrm{TL}}^*(12.5\mathrm{k})$ agreeing to four decimal places ($2.378948$ vs.\ $2.378946$).}
   \label{fig:thermostat}
 \end{figure}
 
 \begin{table}[htbp]
 \centering
-\caption{Eight consecutive virgin-seed replications of the living \codeid{CliffordCLR} geometric thermostat at $N_4 = 6.5\mathrm{k}$ (\codeid{EXP-LP-122}--\codeid{129}, with pre-settlement \codeid{120A} shown for contrast). Every settled run starts from opposite Phase~A and Phase~B extremes ($4$ chains per arm) under strict $1{:}1$ compute parity.}
+\caption{Eight consecutive independent replications of living coupling feedback at $N_4 = 6.5\mathrm{k}$ (with the pre-settlement baseline shown above the rule). ``Worst margin'' is $\min K_{\mathrm{SL}}^{\mathrm{unc}} - \max K_{\mathrm{SL}}^{\mathrm{liv}}$ across chains in each run (distinct from the difference of arm means, which is $0.10917$ in the baseline).}
 \label{tab:living_8run}
 \scriptsize
-\begin{tabular}{@{}lccccccc@{}}
+\begin{tabular}{@{}lcccccc@{}}
 \toprule
-\textbf{Suite} & \textbf{Seed NS} & $K_{\mathrm{SL}}^*$ (Liv.) & $K_{\mathrm{SL}}$ (Unc.) & \textbf{Margin} & $\kappa_0^*$ (Liv.) & \textbf{Phase A--B gap} & $\Delta^*$ (Liv.) \\
+\textbf{Run} & $K_{\mathrm{SL}}^*$ (Living) & $K_{\mathrm{SL}}$ (Uncoupled) & \textbf{Worst margin} & $\kappa_0^*$ (Living) & \textbf{Opp.-start gap} & $\Delta^*$ (Living) \\
 \midrule
-\codeid{120A} (pre-settle) & \codeid{0x21A9} & $1.36072$ & $1.46989$ & $0.10917$ & $3.09347$ & $0.13120$ & $0.49434$ \\
+Baseline (pre-settle) & $1.36072$ & $1.46989$ & $0.09611$ & $3.09347$ & $0.13120$ & $0.49434$ \\
 \midrule
-\codeid{122} & \codeid{0x21AF} & $1.34372$ & $1.47427$ & $0.13005$ & $2.98975$ & $0.00091$ & $0.52070$ \\
-\codeid{123} & \codeid{0x21B0} & $1.34400$ & $1.47427$ & $0.12724$ & $2.99075$ & $0.01011$ & $0.52063$ \\
-\codeid{124} & \codeid{0x21B4} & $1.34389$ & $1.47427$ & $0.13026$ & $2.99011$ & $0.00020$ & $0.52078$ \\
-\codeid{125} & \codeid{0x21B6} & $1.34512$ & $1.47427$ & $0.12761$ & $2.99534$ & $0.00323$ & $0.52001$ \\
-\codeid{126} & \codeid{0x21B8} & $1.34449$ & $1.47427$ & $0.12829$ & $2.99323$ & $0.00888$ & $0.52012$ \\
-\codeid{127} & \codeid{0x21BA} & $1.34552$ & $1.47427$ & $0.12779$ & $2.99714$ & $0.00440$ & $0.51972$ \\
-\codeid{128} & \codeid{0x21BC} & $1.34464$ & $1.47427$ & $0.12831$ & $2.99297$ & $0.00239$ & $0.52048$ \\
-\codeid{129} & \codeid{0x21BE} & $1.34514$ & $1.47427$ & $0.12784$ & $2.99539$ & $0.00591$ & $0.52001$ \\
+Replication 1 (Act~I-a)   & $1.34372$ & $1.47427$ & $0.13005$ & $2.98975$ & $0.00091$ & $0.52070$ \\
+Replication 2 (Act~I-b)   & $1.34400$ & $1.47427$ & $0.12724$ & $2.99075$ & $0.01011$ & $0.52063$ \\
+Replication 3 (Act~II-a)  & $1.34389$ & $1.47427$ & $0.13026$ & $2.99011$ & $0.00020$ & $0.52078$ \\
+Replication 4 (Act~II-b)  & $1.34512$ & $1.47427$ & $0.12761$ & $2.99534$ & $0.00323$ & $0.52001$ \\
+Replication 5 (Act~III-a) & $1.34449$ & $1.47427$ & $0.12829$ & $2.99323$ & $0.00888$ & $0.52012$ \\
+Replication 6 (Act~III-b) & $1.34552$ & $1.47427$ & $0.12779$ & $2.99714$ & $0.00440$ & $0.51972$ \\
+Replication 7 (Act~IV)    & $1.34464$ & $1.47427$ & $0.12831$ & $2.99297$ & $0.00239$ & $0.52048$ \\
+Replication 8 (Act~V)     & $1.34514$ & $1.47427$ & $0.12784$ & $2.99539$ & $0.00591$ & $0.52001$ \\
 \midrule
-\textbf{8-run range} & \textbf{8 virgin} & $1.3437\text{--}1.3455$ & $1.4743$ & $\ge 0.1272$ & $2.9897\text{--}2.9971$ & $0.0002\text{--}0.0101$ & $0.5197\text{--}0.5208$ \\
+\textbf{8-run range} & $1.3437\text{--}1.3455$ & $1.4743$ & $\ge 0.1272$ & $2.9897\text{--}2.9971$ & $0.0002\text{--}0.0101$ & $0.5197\text{--}0.5208$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\subsection{Dual Independent Four-Volume Flow ($5\mathrm{k} \to 12.5\mathrm{k}$): Interior Stability vs.\ Boundary Drift}
+\paragraph{A steady thermostat setting does not yet guarantee a relaxed universe.}
+Checking the empirical phase labels across all $32$ living trajectories in Replications~1--8 reveals a vital boundary between \emph{coupling stabilization} and \emph{geometric equilibration}. Immediately after lattice growth, all $16/16$ Phase~A coupling starts classify geometrically as \codeid{PHASE\_A}, whereas only $1/16$ Phase~B coupling starts classifies as \codeid{PHASE\_B} (the other $15/16$ classify as \codeid{CROSSOVER}). By the end of the $24\text{M}$-move trajectories, the $32$ final living states split evenly into \textbf{$16$ \codeid{PHASE\_C\_DS} and $16$ \codeid{CROSSOVER}} (including all $4/4$ in Replication~8). Likewise, in dedicated $6.5\mathrm{k}$ spatial-closure tests run alongside Acts~I-b through~IV, circulation peaked at $2{,}127$ round trips ($1{,}341$ Warm + $786$ Cold) in Act~I-b and reached $862$ in Act~IV; Acts~II-b and~III-a actually passed their secondary shape-closure gates (gaps $0.0180$ and $0.0306$, drifts $0.0331$ and $0.0410$), while failing stricter criteria on minimum round trips ($0$ Warm in Act~II-b) or top flattening (Act~III-a, despite $97/58$ trips). The data therefore certify reproducible \emph{bare-coupling stabilization} from opposite coupling extremes---not automatic geometric rescue into a fully settled de~Sitter droplet.
 
-Does the living thermostat stay put as the universe grows, or does it drift autonomously toward a phase boundary (like the diagonal $A$--$C_b$--$C_{\mathrm{dS}}$ triple point)? To find out, both \codeid{EXP-LP-128} and \codeid{EXP-LP-129} ran completely independent virgin-seed four-volume living flows across $N_4 \in \{5\mathrm{k}, 6.5\mathrm{k}, 9\mathrm{k}, 12.5\mathrm{k}\}$.
+\subsection{Dual Four-Volume Flows (\texorpdfstring{$5\mathrm{k} \to 12.5\mathrm{k}$}{5k to 12.5k}): Interior Anchor, Not Boundary Seeker}
 
-Figure~\ref{fig:thermostat}(c)--(d) and Table~\ref{tab:4vol_flow} deliver a remarkably sharp answer. Rather than running away toward a phase edge, the living lattice stays firmly anchored inside the de~Sitter interior across the entire $2.5\times$ volume range:
-\begin{itemize}
-  \item In \codeid{EXP-LP-128}, $\kappa_0^*(N_4)$ stays within $[2.9869, 2.9953]$ (total span $0.0084$) and $\Delta^*(N_4)$ stays within $[0.5177, 0.5223]$ (span $0.0046$).
-  \item In \codeid{EXP-LP-129}, $\kappa_0^*(N_4)$ stays within $[2.9935, 2.9973]$ (span $0.0038$) and $\Delta^*(N_4)$ stays within $[0.5175, 0.5226]$ (span $0.0051$).
-  \item Even the tiny monotonic finite-size relaxation of the timelike coupling $K_{\mathrm{TL}}^*(N_4)$ ($2.391 \to 2.385 \to 2.380 \to 2.379$) and asymmetry $\Delta^*(N_4)$ ($0.5225 \to 0.520 \to 0.518 \to 0.5175$) replicates across the two independent virgin seeds to \emph{four decimal places} at $12.5\mathrm{k}$ ($K_{\mathrm{TL}}^* = 2.378948$ vs.\ $2.378946$).
-\end{itemize}
-
-This finding carries a crucial physical implication: \textbf{the living thermostat is an interior stabilizer, not a spontaneous boundary-seeking UV fixed point.} It rescues arbitrary crumpled or fragmented geometries into a smooth, healthy 4D de~Sitter interior automatically, without fine-tuning---which raises the decisive empirical question tested next: how does the emergent Planck-unit lattice spacing along this autonomous interior trajectory compare against both fixed couplings and an externally steered Route~\#2 RG trajectory?
+To see whether the thermostat drifts toward a phase transition as the universe grows, both Act~IV and Act~V ran independent four-volume live coupling evolutions across $N_4 \in \{5\mathrm{k}, 6.5\mathrm{k}, 9\mathrm{k}, 12.5\mathrm{k}\}$ (Figure~\ref{fig:thermostat}(c)--(e) and Table~\ref{tab:4vol_flow}). Both flows stay anchored tightly inside the de~Sitter interior: within each flow, $\kappa_0^*$ spans only $0.0084$ (Flow~1) and $0.0038$ (Flow~2; combined two-flow span $0.0105$), while $\Delta^*$ spans $0.0046$ and $0.0051$. Both independent runs trace the same gentle monotonic downward drift in $K_{\mathrm{TL}}^*(N_4)$ ($2.391 \to 2.385 \to 2.380 \to 2.379$), agreeing to four decimal places at $12.5\mathrm{k}$ ($2.378948$ vs.\ $2.378946$, while $\Delta^*(12.5\mathrm{k})$ sits at $0.5177$ vs.\ $0.5175$ and $\kappa_0^*$ varies up to $\sim 0.007$ between seeds). Physically, the living feedback law behaves as an \emph{interior stabilizer} rather than an autonomous boundary-seeking critical flow.
 
 \begin{table}[htbp]
 \centering
-\caption{Dual independent virgin-seed four-volume Living \codeid{CliffordCLR} coupling flows (\codeid{EXP-LP-128} vs.\ \codeid{EXP-LP-129}, $N_4 = 5\mathrm{k}\text{--}12.5\mathrm{k}$).}
+\caption{Two independent four-volume live coupling flows ($5\mathrm{k}\text{--}12.5\mathrm{k}$) from Act~IV (Flow~1) and Act~V (Flow~2, whose four mean coupling pairs supply Arm~C in Section~\ref{sec:three_arm}).}
 \label{tab:4vol_flow}
 \scriptsize
 \begin{tabular}{@{}lccccccc@{}}
 \toprule
-\textbf{Volume} & $T$ & $\kappa_0^*$ (\codeid{128}) & $\kappa_0^*$ (\codeid{129}) & $\Delta^*$ (\codeid{128}) & $\Delta^*$ (\codeid{129}) & $K_{\mathrm{TL}}^*$ (\codeid{128}) & $K_{\mathrm{TL}}^*$ (\codeid{129}) \\
+\textbf{Volume} & $T$ & $\kappa_0^*$ (Flow~1) & $\kappa_0^*$ (Flow~2) & $\Delta^*$ (Flow~1) & $\Delta^*$ (Flow~2) & $K_{\mathrm{TL}}^*$ (Flow~1) & $K_{\mathrm{TL}}^*$ (Flow~2) \\
 \midrule
-$L_1$ ($5.0\mathrm{k}$)  & $36$ & $2.994209$ & $2.993516$ & $0.522345$ & $0.522575$ & $2.390989$ & $2.391373$ \\
-$L_2$ ($6.5\mathrm{k}$)  & $38$ & $2.986860$ & $2.994665$ & $0.521219$ & $0.520173$ & $2.385539$ & $2.385350$ \\
-$L_3$ ($9.0\mathrm{k}$)  & $42$ & $2.990542$ & $2.997347$ & $0.518778$ & $0.517676$ & $2.380254$ & $2.379586$ \\
-$L_4$ ($12.5\mathrm{k}$) & $56$ & $2.995277$ & $2.997098$ & $0.517696$ & $0.517468$ & $2.378948$ & $2.378946$ \\
+$5.0\mathrm{k}$  & $36$ & $2.994209$ & $2.993516$ & $0.522345$ & $0.522575$ & $2.390989$ & $2.391373$ \\
+$6.5\mathrm{k}$  & $38$ & $2.986860$ & $2.994665$ & $0.521219$ & $0.520173$ & $2.385539$ & $2.385350$ \\
+$9.0\mathrm{k}$  & $42$ & $2.990542$ & $2.997347$ & $0.518778$ & $0.517676$ & $2.380254$ & $2.379586$ \\
+$12.5\mathrm{k}$ & $56$ & $2.995277$ & $2.997098$ & $0.517696$ & $0.517468$ & $2.378948$ & $2.378946$ \\
 \midrule
-\textbf{4-vol span} & --- & $0.008417$ & $0.003831$ & $0.004649$ & $0.005108$ & $0.012041$ & $0.012427$ \\
+\textbf{Single-flow span} & --- & $0.008417$ & $0.003831$ & $0.004649$ & $0.005108$ & $0.012041$ & $0.012427$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\paragraph{Important boundary: coupling equilibration vs.\ spatial geometry closure.}
-We emphasize one nuance that keeps our ledger strictly honest: settling the couplings $(\kappa_0^*, \Delta^*)$ into a sharp interior point is necessary, but not automatically sufficient, for the \emph{spatial droplet geometry} (measured by the $R_1$ shape observable) to achieve strict two-start closure at every volume. In the $6.5\mathrm{k}$ living spatial-closure tests across \codeid{123}--\codeid{128}, round trips surged as high as $862$ (\codeid{128}), yet residual half-drift or $R_1$ gap kept the dedicated $6.5\mathrm{k}$ spatial-closure gate open (and in \codeid{129}, $C_2$ at $6.5\mathrm{k}$ achieved $616$ round trips and two-start closure with $R_1\text{ gap} = 0.022$, but failed drift settling at $0.170 > 0.08$ and top flattening, making gate \codeid{H2 = False}). Conversely, $C_1$ at $5\mathrm{k}$ passed \emph{every} single gate---becoming our first strictly qualified live living volume.
-
 % ==============================================================================
-\section{The Decisive Three-Arm Continuum-Scaling Test}
+\section{The Three-Arm Continuum-Scaling Comparison}
 \label{sec:three_arm}
 % ==============================================================================
 
-With Minimax Dual-Branch Syed Equirejection ($M = 10\text{--}12$), the expanded $Q_{\max} = 4.2$ safe ceiling, and native end-to-end shift-refitting block jackknife all verified and locked, \codeid{EXP-LP-129} staged the decisive head-to-head physics showdown across three distinct bare-coupling trajectories on the exact same four volumes ($5\mathrm{k}$, $6.5\mathrm{k}$, $9\mathrm{k}$, $12.5\mathrm{k}$; $T = 36, 38, 42, 56$):
+With the minimax dual-branch engine, expanded $Q_{\max} = 4.2$ safe ceiling, and native end-to-end refit jackknife in place, our final stage compared three bare-coupling trajectories head-to-head across $N_4 \in \{5\mathrm{k}, 6.5\mathrm{k}, 9\mathrm{k}, 12.5\mathrm{k}\}$ ($T = 36, 38, 42, 56$):
 \begin{itemize}
-  \item \textbf{Arm~A (Fixed Bare Couplings, $(2.20, 0.60)$):} The classic AJL reference point held constant as $N_4$ grows~\cite{AmbjornGorlichJurkiewiczLoll2008}, serving as our static finite-cutoff benchmark.
-  \item \textbf{Arm~B (Prescribed Route~\#2 RG Flow):} An externally steered diagonal trajectory $(2.40, 0.56) \to (3.05, 0.45) \to (3.55, 0.35) \to (3.72, 0.18)$ marching toward the $A$--$C_b$--$C_{\mathrm{dS}}$ triple-point corridor identified in Paper~07B~\cite{Sharpe2026Paper07B,AmbjornGizbertStudnicki2017Cb}. Its overall endpoint slope is $-19/66 \approx -0.288$, sitting strictly inside the formal Route~\#2 cone $(-1/2, -1/8)$ (while we note explicitly that the cone proof is endpoint-only; consecutive segment slopes are $-0.169$, $-0.200$, and $-1.000$, steepening sharply on the final step toward the $C_b$ edge).
-  \item \textbf{Arm~C (Autonomous Living \codeid{CliffordCLR}):} Evaluated directly at the live four-volume thermostat couplings produced by Part~2 of \codeid{EXP-LP-129} ($(2.9935, 0.5226) \to (2.9947, 0.5202) \to (2.9973, 0.5177) \to (2.9971, 0.5175)$)---with zero manual coupling tuning.
+  \item \textbf{Arm~A (Fixed Reference, $(2.20, 0.60)$):} The classic fixed de~Sitter point~\cite{AmbjornGorlichJurkiewiczLoll2008}, serving as a static benchmark.
+  \item \textbf{Arm~B (Prescribed Path Toward the Phase Boundary):} An externally steered diagonal trajectory $(2.40, 0.56) \to (3.05, 0.45) \to (3.55, 0.35) \to (3.72, 0.18)$ heading toward the $B\text{--}C_b\text{--}C_{\mathrm{dS}}$ / $A\text{--}B\text{--}C_{\mathrm{dS}}$ triple-point corridor examined in~\cite{Sharpe2026Paper07B,AmbjornGizbertStudnicki2017Cb}. Its overall endpoint slope is $-19/66 \approx -0.288$, inside our formal $(-1/2, -1/8)$ endpoint cone, though its consecutive segment slopes steepen along the path ($-0.169$, $-0.200$, and $-1.000$).
+  \item \textbf{Arm~C (Quenched Trajectory at Thermostat-Selected Couplings):} Evaluated at the exact four mean coupling pairs produced autonomously by Flow~2 of Section~\ref{sec:thermostat} ($(2.9935, 0.5226)$ through $(2.9971, 0.5175)$). We emphasize an essential experimental boundary: while Flow~2 genuinely evolved $\dot{K}_e \neq 0$ to discover these couplings, Arm~C's production ladders hold each volume's thermostat-selected $(\kappa_0^*, \Delta^*)$ \emph{fixed} during replica-exchange sampling so all three arms share the exact same canonical detailed-balance machinery. Arm~C therefore tests the \emph{thermostat-selected trajectory}, not concurrent $\dot{K}_e \neq 0$ evolution during continuum sampling.
 \end{itemize}
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\textwidth]{figures/fig05_three_arm_continuum_comparison.png}
-  \caption{\textbf{Decisive three-arm continuum-scaling test in \codeid{EXP-LP-129} ($12$ volumes, end-to-end shift-refitting jackknife).}
-  \textbf{(a)}~Inferred Planck-unit lattice spacing $a/\ell_{\mathrm{Pl}}$ versus volume $N_4$ for Arm~A (Fixed), Arm~B (Route~\#2 RG), and Arm~C (Living \codeid{CliffordCLR}), plotted with full four-point non-wrapping power-law fits (dashed lines). Gold stars mark the first three strictly qualified volumes in the program ($B_1$, $B_2$, and live Living $C_1$). We intentionally do \emph{not} extrapolate Arm~B's $n = 2$ qualified pair across $9\mathrm{k}\text{--}12.5\mathrm{k}$.
-  \textbf{(b)}~Scaling-exponent forest plot ($\beta$ with $95\%$ CI): all three four-volume slopes span $\beta = 0$ cleanly, consistent with a flat finite Planck cutoff across $5\mathrm{k}\text{--}12.5\mathrm{k}$. Arm~B's $n = 2$ qualified-only pair ($-1.006 \pm 0.501$) is shown separately in the gray callout band and fails preregistered certification (\codeid{H6 = FAIL}).
-  \textbf{(c)}~Pairwise spacing separations: Arm~C Living achieves a statistically finer lattice spacing than Arm~A Fixed at $12.5\mathrm{k}$ ($+2.72\sigma$) and across all four volumes combined ($+2.87\sigma$ IVW), while Arm~B and Arm~C remain statistically indistinguishable ($-0.84\sigma$ at $12.5\mathrm{k}$).}
+  \caption{\textbf{Three-arm continuum-scaling comparison across $12$ volumes (end-to-end refit jackknife).}
+  \textbf{(a)}~Planck-unit lattice spacing $a/\ell_{\mathrm{Pl}}$ versus volume $N_4$ (with $\pm 2.5\%$ horizontal jitter separating overlapping volumes; faint dotted curves show four-point fits). Gold star halos behind the colored arm markers identify the three fully equilibrated volumes ($B_1$, $B_2$, and $C_1$).
+  \textbf{(b)}~Scaling-exponent forest plot ($\beta$ with nominal $95\%$ CI): all three four-volume intervals include zero and remain wide, leaving scaling unresolved. Arm~B's two-point qualified pair ($-1.006 \pm 0.501$) is separated in gray and does not meet the pre-specified $\ge 3$-point criterion.
+  \textbf{(c)}~Exploratory pairwise spacing contrasts plotted with a consistent sign convention ($z > 0$ means the second arm has finer spacing). Because $A_4$ and $C_4$ fail closure and drift and Arm~A has $0/4$ qualified points, these unadjusted contrasts are exploratory leads rather than equilibrium proof.}
   \label{fig:three_arm}
 \end{figure}
 
 \begin{table}[htbp]
 \centering
-\caption{Complete 12-volume breakdown of \codeid{EXP-LP-129} (Minimax Dual-Branch Equirejection, $Q_{\max} = 4.2$, native end-to-end shift-refitting jackknife). Every volume achieves $0$ out-of-domain tail hits, $0$ \codeid{mod50} errors, leave-one-out non-wrapping (\codeid{NW}), post-alignment (\codeid{Al}), and $\mathrm{RT} \ge 2$ on both starts. Bold rows denote the three first-ever strictly qualified (\codeid{Qual129}) volumes.}
+\caption{Complete 12-volume ledger for the final three-arm comparison (minimax dual-branch equirejection, $Q_{\max} = 4.2$, end-to-end refit jackknife). All 12 volumes pass non-wrapping ($T_{\mathrm{blob}} < T$), post-alignment, $\mathrm{RT} \ge 2$ on both starts, $0$ out-of-domain tail hits, and $0$ topological manifold errors. Gate shorthand: \textbf{TF} = top-slot flattened, \textbf{Cl} = two-start closed, \textbf{Dr} = half-drift settled. Bold rows pass every equilibration gate.}
 \label{tab:129_12vol}
 \scriptsize
 \begin{tabular}{@{}lccccccccc@{}}
 \toprule
-\textbf{Vol.} & $(\kappa_0, \Delta)$ & $M$ & $\mathrm{RT}$ (W+C) & $\min\mathrm{acc}$ & $\tilde{q}_{\max}$ & \textbf{Gates (TF/Cl/Dr)} & \codeid{Qual129} & $a/\ell_{\mathrm{Pl}} \pm \mathrm{SE}_{\mathrm{e2e}}$ & $\mathrm{SE}_{\mathrm{e2e}}/\mathrm{SE}_{\mathrm{fix}}$ \\
+\textbf{Vol.} & $(\kappa_0, \Delta)$ & $M$ & $\mathrm{RT}$ (W+C) & $\min\mathrm{acc}$ & $\tilde{q}_{\max}$ & \textbf{TF/Cl/Dr} & \textbf{Equil.} & $a/\ell_{\mathrm{Pl}} \pm \mathrm{SE}_{\mathrm{refit}}$ & $\mathrm{SE}_{\mathrm{refit}}/\mathrm{SE}_{\mathrm{fix}}$ \\
 \midrule
 $A_1$ ($5\mathrm{k}$)    & $(2.200, 0.600)$ & $10$ & $64$ ($37+27$)   & $0.5700$ & $2.585$ & Y / Y / N & No  & $1.943 \pm 0.112$ & $1.23\times$ \\
 $A_2$ ($6.5\mathrm{k}$)  & $(2.200, 0.600)$ & $10$ & $55$ ($39+16$)   & $0.5573$ & $2.441$ & Y / N / Y & No  & $1.591 \pm 0.113$ & $1.64\times$ \\
@@ -394,9 +378,9 @@ $A_4$ ($12.5\mathrm{k}$) & $(2.200, 0.600)$ & $12$ & $372$ ($342+30$) & $0.3071$
 \textbf{$B_1$ ($5\mathrm{k}$)}    & $(2.400, 0.560)$ & $10$ & $137$ ($67+70$)  & $0.5262$ & $2.483$ & \textbf{Y / Y / Y} & \textbf{Yes} & $\mathbf{1.654 \pm 0.112}$ & $1.57\times$ \\
 \textbf{$B_2$ ($6.5\mathrm{k}$)}  & $(3.050, 0.450)$ & $10$ & $190$ ($56+134$) & $0.6122$ & $2.967$ & \textbf{Y / Y / Y} & \textbf{Yes} & $\mathbf{1.270 \pm 0.143}$ & $2.91\times$ \\
 $B_3$ ($9\mathrm{k}$)    & $(3.550, 0.350)$ & $12$ & $357$ ($280+77$) & $0.5268$ & $3.074$ & N / Y / N & No  & $1.475 \pm 0.082$ & $1.89\times$ \\
-$B_4$ ($12.5\mathrm{k}$) & $(3.720, 0.180)$ & $12$ & $8$ ($5+3$)      & $0.3918$ & $4.166$ & Y / N / N & No  & $1.482 \pm 0.200$ & $3.13\times$ \\
+$B_4$ ($12.5\mathrm{k}$) & $(3.720, 0.180)$ & $12$ & $8$ ($5+3$)      & $0.3918$ & $4.166$ & Y / N / N & No  & $1.481 \pm 0.200$ & $3.13\times$ \\
 \midrule
-\textbf{$C_1$ ($5\mathrm{k}$)}    & $(2.994, 0.523)$ & $10$ & $104$ ($40+64$)  & $0.5982$ & $2.107$ & \textbf{Y / Y / Y} & \textbf{Yes} & $\mathbf{1.173 \pm 0.178}$ & $5.19\times$ \\
+\textbf{$C_1$ ($5\mathrm{k}$)}    & $(2.994, 0.523)$ & $10$ & $104$ ($40+64$)  & $0.5982$ & $2.107$ & \textbf{Y / Y / Y} & \textbf{Yes} & $\mathbf{1.172 \pm 0.178}$ & $5.20\times$ \\
 $C_2$ ($6.5\mathrm{k}$)  & $(2.995, 0.520)$ & $10$ & $616$ ($428+188$)& $0.6531$ & $2.938$ & N / Y / N & No  & $1.563 \pm 0.129$ & $2.20\times$ \\
 $C_3$ ($9\mathrm{k}$)    & $(2.997, 0.518)$ & $12$ & $317$ ($102+215$)& $0.5170$ & $2.832$ & Y / N / Y & No  & $1.460 \pm 0.074$ & $1.44\times$ \\
 $C_4$ ($12.5\mathrm{k}$) & $(2.997, 0.517)$ & $12$ & $174$ ($14+160$) & $0.4582$ & $3.233$ & Y / N / N & No  & $1.286 \pm 0.118$ & $1.60\times$ \\
@@ -404,125 +388,120 @@ $C_4$ ($12.5\mathrm{k}$) & $(2.997, 0.517)$ & $12$ & $174$ ($14+160$) & $0.4582$
 \end{tabular}
 \end{table}
 
-\subsection{Reading the Three-Arm Verdict Clearly}
+\subsection{Reading the Three-Arm Evidence Without Overclaiming}
 
-Table~\ref{tab:129_12vol} and Figure~\ref{fig:three_arm} tell a nuanced, deeply physical story with zero ambiguity:
+Table~\ref{tab:129_12vol} and Figures~\ref{fig:three_arm}--\ref{fig:evaporation} yield three disciplined conclusions:
 
 \begin{enumerate}
-  \item \textbf{All three four-volume slopes span $\beta = 0$ (no certified continuum contraction at $5\mathrm{k}\text{--}12.5\mathrm{k}$):}
-  Using our conservative primary error model ($\max(\mathrm{SE}_{\mathrm{WLS}}, \mathrm{SE}_{\mathrm{LOO}})$ over end-to-end shift-refit block jackknife errors), the four-volume power-law fits across all three arms are statistically flat:
+  \item \textbf{No resolved volume dependence across $5\mathrm{k}\text{--}12.5\mathrm{k}$ (wide, inconclusive intervals):}
+  Across all four non-wrapping points of each arm, the primary power-law regressions give
   \begin{align*}
     \text{Arm~A (Fixed):}\quad & \beta_A = -0.194 \pm 0.441 \quad (95\%\text{ CI } [-1.060, +0.671]), \\
-    \text{Arm~B (Route~\#2 RG):}\quad & \beta_B = -0.129 \pm 0.317 \quad (95\%\text{ CI } [-0.751, +0.493]), \\
-    \text{Arm~C (Living \codeid{CliffordCLR}):}\quad & \beta_C = -0.079 \pm 0.270 \quad (95\%\text{ CI } [-0.609, +0.451]).
+    \text{Arm~B (Prescribed path):}\quad & \beta_B = -0.129 \pm 0.317 \quad (95\%\text{ CI } [-0.751, +0.493]), \\
+    \text{Arm~C (Thermostat-selected):}\quad & \beta_C = -0.079 \pm 0.270 \quad (95\%\text{ CI } [-0.609, +0.451]).
   \end{align*}
-  Both Hartlap-debiased fits ($\beta_A = -0.228 \pm 0.383$, $\beta_B = -0.161 \pm 0.289$, $\beta_C = -0.109 \pm 0.289$) and independent conditional core-subspace Method~B fits ($\beta_A = -0.245 \pm 0.421$, $\beta_B = -0.111 \pm 0.316$, $\beta_C = +0.0004 \pm 0.247$) agree completely: every $95\%$ interval straddles zero. Although Arm~B's two strictly qualified points ($B_1$ at $1.654$ and $B_2$ at $1.270$) yield a two-point descriptive slope of $-1.006 \pm 0.501$, a two-point fit has zero degrees of freedom for leave-one-out validation and explicitly fails preregistered certification (\codeid{H6 = FAIL}); moreover, at $B_3$ and $B_4$ the spacing rebounds to $1.475$ and $1.482$, where approaching the weak first-order / bimodal $C_b$ transition edge~\cite{ChallaLandauBinder1986,AmbjornGizbertStudnicki2017Cb} sharply slows global mixing ($B_4$ drops to $8$ round trips and peaks at $\tilde{q}_{\max} = 4.166$).
+  Both sensitivity estimators agree completely: Hartlap-debiased fits give $\beta_A = -0.228 \pm 0.383$, $\beta_B = -0.142 \pm 0.297$, and $\beta_C = -0.109 \pm 0.289$, while conditional core-subspace Method~B gives $\beta_A = -0.245 \pm 0.421$, $\beta_B = -0.136 \pm 0.318$, and $\beta_C = +0.0004 \pm 0.247$. Every interval includes zero, \emph{and every interval remains wide}: Arm~A's interval still encompasses the baseline slope $-0.95$, and its four points ($1.94, 1.59, 1.41, 1.82$) show substantial scatter ($\chi^2 \approx 11.7$ on $2$ degrees of freedom). On Arm~B, the two fully equilibrated points ($B_1$ at $1.654$, $B_2$ at $1.270$) yield a two-point slope of $-1.006 \pm 0.501$ (nominal upper edge $-0.025$), which fails the pre-specified $\ge 3$-point criterion; at $B_3$ and $B_4$ the spacing rebounds to $1.475$ and $1.481$, while circulation at $B_4$ drops sharply to $8$ round trips near the $C_{\mathrm{dS}}\text{--}C_b$ boundary (a transition supported by published evidence as higher order~\cite{AmbjornGizbertStudnicki2017Cb,AmbjornGizbertStudnicki2019UV,ChallaLandauBinder1986}; our drop in round trips reflects slower barrier crossing and does not diagnose transition order).
 
-  \item \textbf{The living lattice achieves a genuinely finer Planck spacing and nearly double the global circulation:}
-  Even though all three arms sit on an $O(1)$ finite-cutoff plateau across $5\mathrm{k}\text{--}12.5\mathrm{k}$, the living lattice does not merely duplicate fixed couplings. At $N_4 = 12.5\mathrm{k}$, Arm~C attains $a/\ell_{\mathrm{Pl}} = 1.286 \pm 0.118$ versus Arm~A's $1.817 \pm 0.156$---a statistically clean reduction of $\Delta(a/\ell_{\mathrm{Pl}}) = +0.531 \pm 0.196$ ($z = +2.72\sigma$). Combining all four volumes via inverse-variance weighting sharpens this separation to $+0.222 \pm 0.077$ ($z = +2.87\sigma$; Arm~C IVW mean $1.416 \pm 0.054$ vs.\ Arm~A $1.637 \pm 0.056$). Simultaneously, Arm~C completes \textbf{$1{,}211$ melt round trips}---$1.86\times$ Arm~A ($651$) and $1.75\times$ Arm~B ($692$)---while maintaining the highest swap floor ($0.4582$) and the calmest step-level excursion ($\tilde{q}_{\max} = 3.233$ vs.\ $3.929$ and $4.166$). Physically, the living thermostat places the universe in a deeper, smoother basin of the de~Sitter phase whose volume fluctuations are stiffer (higher $k_1$, finer $a/\ell_{\mathrm{Pl}}$) and whose free-energy barriers are softer to traverse than either $(2.20, 0.60)$ or the near-critical $C_b$ edge at $(3.72, 0.18)$.
+  \item \textbf{Thermostat-selected couplings yield an exploratory finer spacing and higher pooled circulation---with clear caveats:}
+  Pooled across its four volumes, Arm~C records $1{,}211$ melt round trips ($1.79\times$ Arm~A and $1.69\times$ Arm~B per production move, with production move totals $2.931\text{B}$, $2.945\text{B}$, and $3.046\text{B}$) and the highest minimum acceptance ($0.4582$). That pooled lead, however, is driven heavily by $C_2$ ($616$ trips); at the largest volume ($12.5\mathrm{k}$), Arm~A actually completes more trips than Arm~C ($372$ vs.\ $174$). Similarly, Arm~C's average spacing is smaller than Arm~A's---at $12.5\mathrm{k}$ ($1.286$ vs.\ $1.817$, driven by both wider droplet width $w = 6.267$ vs.\ $5.067$ and lower stiffness $k_1^{(V_3)} = 0.0452$ vs.\ $0.0696$, giving $+0.531 \pm 0.196$, $z = +2.72\sigma$), in separate-arm inverse-variance weighted (IVW) means ($+0.222 \pm 0.077$, $z = +2.87\sigma$; Arm~C $1.416 \pm 0.054$ vs.\ Arm~A $1.637 \pm 0.056$), and in matched-volume IVW differences ($+0.183 \pm 0.080$, $z = +2.30\sigma$). Yet this is a lead, not an established equilibrium law: the difference appears at $5\mathrm{k}$ and $12.5\mathrm{k}$, is tiny at $6.5\mathrm{k}$, reverses slightly at $9\mathrm{k}$, uses unadjusted exploratory contrasts, and compares largely unqualified runs ($A_4$ and $C_4$ both fail closure and drift; Arm~A has $0/4$ fully equilibrated volumes).
 
-  \item \textbf{How earlier steep slopes evaporated under discipline:}
-  Figure~\ref{fig:illusion}(a) places the entire nine-suite campaign on a single timeline. Across \codeid{120A}, \codeid{122}, \codeid{123}, and \codeid{126}---whenever chains had low round trips, incomplete two-start closure, unaligned peaks, or naive fixed-geometry jackknife bars---the descriptive four-volume slope repeatedly screamed ``UV contraction'' ($\beta \in [-0.78, -1.50]$). Once alignment erasure, step-level domain safety, minimax equirejection, and end-to-end shift-refitting error bars were enforced (\codeid{128 R2} and \codeid{129}), every single arm collapsed straight into the flat $\beta \approx 0$ band. For any discrete quantum-gravity study claiming continuum scaling from small-to-moderate volumes, Figure~\ref{fig:illusion}(a) stands as a sobering cautionary benchmark.
+  \item \textbf{What really happened to the early steep slopes:}
+  Figure~\ref{fig:evaporation} places the entire campaign on one axis. Early unrelaxed or fixed-geometry runs (spanning $2$ to $4$ non-wrapping volumes, including Act~I-b's remediated $3$-volume fit $-1.124 \pm 0.286$) repeatedly returned nominal negative slopes from $-0.29$ to $-1.50$. In the final suite, however, alignment recentering changed almost nothing on $11/12$ volumes (shifting $C_4$ by only $0.0005$), and in Act~IV's audit the Hartlap-debiased slope ($-0.292 \pm 0.092$) still excluded zero while its primary interval ($[-0.454, +0.013]$) only barely crossed zero. What truly transformed the verdict was \emph{honest error estimation}: once geometry-and-alignment refitting replaced artificially tight fixed-geometry bars, apparent $4\text{--}13\sigma$ precision dissolved into wide intervals spanning zero.
 \end{enumerate}
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=\textwidth]{figures/fig06_false_slope_illusion_vs_relaxation.png}
-  \caption{\textbf{Why strict equilibration and alignment discipline matter.}
-  \textbf{(a)}~Chronological trajectory of descriptive four-volume UV scaling slopes $\beta$ ($95\%$ CI) from \codeid{EXP-LP-120A} through \codeid{EXP-LP-129}. Before alignment and end-to-end jackknife controls (red-shaded band), unrelaxed ensembles repeatedly fabricated $6\text{--}13\sigma$ negative slopes ($\beta = -0.78$ to $-1.50$). Once fitted-center alignment, two-sided minimax transport, and end-to-end shift-refitting jackknife errors are enforced (green-shaded band), all four slopes (\codeid{128 R2} and all three \codeid{129} arms) settle cleanly across $\beta = 0$.
-  \textbf{(b)}~Equal-compute bake-off progression across \codeid{122}--\codeid{128}, documenting how each new algorithmic mechanism was tested head-to-head against its immediate predecessor at matched local-move budget before entering production.}
-  \label{fig:illusion}
+  \includegraphics[width=0.92\textwidth]{figures/fig06_false_slope_evaporation.png}
+  \caption{\textbf{How apparent continuum contraction dissolved into wide, inconclusive intervals across the campaign.}
+  Chronological descriptive scaling slopes $\beta$ (nominal $95\%$ CI) from the baseline through the final three-arm comparison, using remediated non-wrapping fits throughout (including Act~I-b's corrected $3$-volume fit $-1.12 \pm 0.29$ and both Act~IV primary and Hartlap-debiased refit regressions). Early unrelaxed or fixed-geometry runs repeatedly produced narrow nominal negative slopes (red band); the Act~III-b alignment audit demonstrated how offset pooling can mask even a positive slope (purple band); and full end-to-end refitting in the final three arms yields wide intervals straddling zero (green band), revealing how little precision small-volume slopes possess without complete equilibration.}
+  \label{fig:evaporation}
 \end{figure}
 
+\clearpage
 % ==============================================================================
-\section{Machine-Checked Mathematical Architecture (Lean 4 Modules 122--129)}
+\section{Machine-Checked Mathematical Guarantees and Exact Formal Scope}
 \label{sec:lean}
 % ==============================================================================
 
-Every algorithmic design choice and statistical safeguard in Sections~\ref{sec:five_acts}--\ref{sec:three_arm} is backed by an explicit formal theorem proved in Lean~4~\cite{MouraUllrich2021,MathlibCommunity2020} before production simulation ran (``Always Lean to Start''). Across Modules~122--129, this formal spine comprises \textbf{$6{,}518$ lines of Lean~4}, \textbf{$40$ registered nodes} ($16$ \codeid{.rooted} \codeid{eft\_interface\_bridged} witnesses rooted in \codeid{CliffordMotherPrimitive} plus $24$ \codeid{.mathematics} theorems), \textbf{$40$ public theorems}, \textbf{$81$ private helper lemmas}, and \textbf{$132$ definitions}, compiling with \textbf{zero \texttt{sorry}} and strictly standard axioms (\codeid{\{propext, Classical.choice, Quot.sound\}}, verified by \codeid{./foundationctl check --strict} at $3{,}467$ total repository nodes).
+Every major algorithmic mechanism and statistical pitfall in this campaign is accompanied by machine-checked theorems in Lean~4~\cite{MouraUllrich2021,MathlibCommunity2020} (Modules~122--129, archived in Appendix Table~\ref{tab:app_lean}; zero \texttt{sorry}, standard axioms only). Together they establish five exact analytical pillars: (i)~ballistic versus diffusive parallel-tempering scaling, idealized $2\Lambda$ replica-count bounds, and fixed-total-rejection Cauchy--Schwarz/minimax equirejection inequalities; (ii)~detailed balance for extended multi-parameter actions, direct swap updates, $\mathbb{Z}_T$ cyclic invariance, and mixture kernels (conditional on component kernel properties); (iii)~Parseval variance rigidity, scale-invariant lumpiness bounds, analytic continuity/monotonicity of the C99 quadratic bias tail, endpoint-vs.-step blind-spot counterexamples, and the numerical enclosure $3.2 < 3.32 \le 4.2$; (iv)~the law-of-total-variance decomposition for pooled coordinate means, conditional variance erasure when means coincide, explicit finite-block witnesses proving fixed-shift jackknife can understate variance (e.g., $0 < 9$ on a 4-block witness), and the equal-size contiguous-group mean identity; and (v)~conditional living-coupling ordering/separation (extending the general Amos--Riccati enclosure proved earlier in~\cite{Sharpe2026Paper07B}), the endpoint-only $(-1/2, -1/8)$ prescribed-path cone, and pairwise $2\sigma$ separation predicates.
 
-Conceptually, the eight modules certify five classes of exact analytical structure:
-\begin{enumerate}
-  \item \textbf{Non-reversible transport and minimax equirejection (Modules~122, 126, 129):} Proves the Syed ballistic vs.\ diffusive speedup inequality, compute-optimal replica-count bounds, and the Cauchy--Schwarz optimality of equirejection schedules together with the minimax dual-branch worst-gap lower bound.
-  \item \textbf{Detailed balance and periodic symmetry (Modules~123, 124, 125, 126, 127, 128):} Proves exact detailed-balance conservation for $6$-, $9$-, and $10$-parameter extended actions, strict sandwich teleportation mixtures, direct swap kernels, $\mathbb{Z}_T$ cyclic shift invariance, and nonnegative Markov closure.
-  \item \textbf{Bias-table domain safety and Parseval flattening (Modules~123, 124, 127, 128, 129):} Proves Parseval variance rigidity (a flat temporal profile minimizes $Q_{\mathrm{var}}$ uniquely), scale-invariant joint coordinate bounds, $C^0$/monotonicity properties of the actual C99 quadratic tail (Module~127~R2), step-level vs.\ endpoint blind-spot counterexamples (Module~128), and the expanded $Q_{\max} = 4.2$ zero-hit safety enclosure (Module~129).
-  \item \textbf{Alignment variance decomposition and end-to-end jackknife sensitivity (Modules~127~R2, 128, 129):} Proves the exact law-of-total-variance formula showing how displaced Warm/Cold centers inflate pooled variance and depress inferred $a/\ell_{\mathrm{Pl}}$, proves two-stage $\mathbb{Z}_T$ recentering erasure, and proves via explicit finite-block witnesses that fixing discrete shifts inside jackknife can understate true resampling variance (e.g., $0 < 9$ on a prescribed 4-block witness in Module~129 Part~2), alongside the equal-size contiguous-group mean identity.
-  \item \textbf{Living \codeid{CliffordCLR} interior enclosure and Route~\#2 cone geometry (Modules~122--129):} Certifies the zero-parameter Bessel--Amos living coupling bracket, strict separation from uncoupled ($c \equiv 1$) controls, the formal Route~\#2 diagonal cone ($\text{slope} \in (-1/2, -1/8)$), and the pairwise $2\sigma$ arm-spacing separation inequalities.
-\end{enumerate}
-
-\paragraph{Strict formal-versus-empirical scope boundary.}
-Following our program's epistemic discipline and the precision notes from our independent R1 audit of \codeid{EXP-LP-129}, we state cleanly what Lean~4 does \emph{not} prove: Modules~122--129 certify exact theorems over closed-form mathematical abstractions, not formal program verification of the C99 Pachner kernel or Python driver. Specifically, (i)~Module~129 Part~2 proves shift-sensitivity on a prescribed witness vector ($0 < 9$), whereas actual shift-refit error inflation ($1.2\times\text{--}5.2\times$) is measured empirically; (ii)~Part~3 encodes the positive separation sign inside \codeid{armSpacingSeparated2Sigma}; (iii)~Part~4A projects the minimax dual-branch lower bound while full Cauchy--Schwarz equirejection optimality lives in Part~1; and (iv)~Arm~B's formal Route~\#2 cone theorem covers the endpoint ratio $(-19/66)$ rather than each individual intermediate segment. Furthermore, on $C_2$ ($220$ production blocks per start in \codeid{EXP-LP-129}), the pooled 8-block jackknife uses exact equal blocks of $55$, while the secondary 8-group autocorrelation diagnostic partitions $220 = 7 \times 27 + 31$ (outside the equal-size group-mean theorem). Every C99 kernel invariant is verified empirically via independent 55-digit \codeid{mpmath} checks, detailed-balance self-tests, and bit-exact SHA-256 receipts (Appendix~\ref{app:provenance}).
+We keep the boundary between formal proof and empirical code strict. Most modules were formalized before their corresponding runs, while remediations such as Act~III-b's alignment variance theorem were added during post-run R2 audits. Lean~4 proves exact statements over closed-form mathematical abstractions---not formal verification of the C99 Pachner kernel or Python driver. In particular, empirical error inflation ($1.2\times\text{--}5.2\times$), empirical zero tail hits, empirical arm separations, and the damped/clipped minimax grid heuristic are audited by deterministic replay and targeted 55-digit \codeid{mpmath} identity checks rather than proved by Lean; nearest-integer $\mathbb{Z}_T$ shifts do not guarantee exact equality of continuous coordinate means (on Act~IV's $6.5\mathrm{k}$ living test, integer recentering shifted the residual offset from $0.166$ to $0.834$ slices); and on $C_2$ ($220$ production blocks per start), the pooled 8-block jackknife uses exact equal blocks of $55$ ($440 = 8 \times 55$), whereas each start's secondary 8-group autocorrelation diagnostic partitions $220 = 7 \times 27 + 31$ outside the equal-size group-mean theorem.
 
 % ==============================================================================
-\section{Honest Negative Custody, Lessons Learned, and the Path Forward}
+\section{What Remains Unresolved and What to Try Next}
 \label{sec:discussion}
 % ==============================================================================
 
-Scientific credibility in emergent quantum gravity depends as much on what a paper refuses to claim as on what it discovers. We therefore close with an explicit, eight-item custody ledger preserving every open failure alongside our durable positive findings:
-
+Our eight-stage investigation ends with three clear limitations that define the open continuum frontier:
 \begin{enumerate}
-  \item \textbf{Target~3C-2 (non-perturbative 4D continuum limit) remains strictly OPEN:} Across all nine suites (\codeid{120A} and \codeid{122}--\codeid{129}), \codeid{overall\_pass = False} holds verbatim. Even in \codeid{EXP-LP-129}---our cleanest, most globally mixed run by three orders of magnitude---only $4/9$ preregistered gates pass (\codeid{G0}, \codeid{G1}, \codeid{G2}, \codeid{H1}), while \codeid{H2}--\codeid{H6} fail honestly because $3/12$ qualified volumes falls short of the $\ge 3/4$-per-arm qualification requirement and all three four-volume scaling slopes span $\beta = 0$.
-  \item \textbf{Small-to-moderate volume window ($5\mathrm{k}\text{--}12.5\mathrm{k}$):} Reaching $2{,}554$ globally mixed round trips across three arms required operating in the $5\mathrm{k}\text{--}12.5\mathrm{k}$ range rather than the $32\mathrm{k}\text{--}128\mathrm{k}$ un-tempered range explored in Paper~07B~\cite{Sharpe2026Paper07B}. Our present data neither certify nor rule out continuum contraction at $N_4 \ge 32\mathrm{k}\text{--}256\mathrm{k}$ once Minimax Dual-Branch Equirejection is scaled up.
-  \item \textbf{Unfinished spatial closure at $9\mathrm{k}\text{--}12.5\mathrm{k}$:} While $12/12$ volumes pass non-wrapping, $\mathrm{RT} \ge 2$, $\min\mathrm{acc} \ge 0.307$, post-alignment, and $0$ tail hits, strict two-start $R_1$ closure ($6/12$) and half-drift settling ($5/12$) remain incomplete at the largest volumes ($A_4, B_4, C_4$), demonstrating that even $174\text{--}372$ round trips require longer production windows or stronger internal droplet-reshaping moves as $N_4$ grows.
-  \item \textbf{Arm~B's $n = 2$ qualified pair is strictly descriptive:} Although $B_1$ ($1.654 \pm 0.112$) and $B_2$ ($1.270 \pm 0.143$) drop steeply ($\beta = -1.006 \pm 0.501$), $B_3$ ($1.475$) and $B_4$ ($1.482$) do not continue that drop, and $B_4$'s steep final segment ($s = -1.000$ toward the $C_b$ edge) slows circulation to just $8$ round trips.
-  \item \textbf{Nearest-integer $\mathbb{Z}_T$ alignment reduces, but does not erase, sub-slice offsets:} Shifting discrete profiles by integer slices removes multi-slice alignment mirages like \codeid{127 R2}'s $4.34$-slice gap, but continuous mean offsets up to $\pm 0.5$ slices can persist (and on \codeid{128 R2}'s living $6.5\mathrm{k}$ run, rounding shifted the residual offset from $0.166$ to $0.834$ slices).
-  \item \textbf{Coupling stability vs.\ spatial convergence in the living arm:} Living \codeid{CliffordCLR} reliably equilibrates couplings to four decimal places across $8/8$ seeds and $2/2$ four-volume flows, yet spatial $R_1$ half-drift still failed on $C_2$ ($0.170$) and $C_4$ ($0.114$), leaving \codeid{H2} and \codeid{H5} open.
-  \item \textbf{Residual finite-volume systematics on $C_2$:} As noted in Section~\ref{sec:lean}, $C_2$'s $220$ production blocks partition cleanly into $8 \times 55$ for pooled jackknife but $7 \times 27 + 31$ for its secondary 8-group autocorrelation check.
-  \item \textbf{Zero claims on cosmological constant or spin-2 graviton masslessness:} As in Papers~07B, 07E, and 07F~\cite{Sharpe2026Paper07B,Sharpe2026Paper07E,Sharpe2026Paper07F}, the cosmological-constant problem (Target~3C-3) and long-range $1/r^4$ spin-2 graviton propagation past the finite de~Sitter horizon remain explicitly open frontiers.
+  \item \textbf{Small-to-moderate volume window ($5\mathrm{k}\text{--}12.5\mathrm{k}$):} Running $12$ globally tempered ladders required staying an order of magnitude below the $32\mathrm{k}\text{--}128\mathrm{k}$ un-tempered range of~\cite{Sharpe2026Paper07B}. At $5\mathrm{k}\text{--}12.5\mathrm{k}$, finite-size effects remain large and the $2.5$-fold volume lever arm cannot distinguish a flat Planck floor from modest contraction.
+  \item \textbf{Incomplete spatial equilibration at $9\mathrm{k}\text{--}12.5\mathrm{k}$:} Although minimax dual-branch equirejection achieved $12/12$ non-wrapping, $12/12$ both-start circulation, and $0$ tail hits in $8.92\text{B}$ production checks, only $3/12$ volumes ($B_1, B_2, C_1$) cleared every single gate simultaneously; at $12.5\mathrm{k}$, $A_4$, $B_4$, and $C_4$ still failed two-start shape closure and half-drift settling, and all nine suites preserve \codeid{overall\_pass = False} verbatim ($4/9$ gates passed in Act~V).
+  \item \textbf{Quenched Arm~C and open quantum-gravity frontiers:} Because Arm~C held thermostat-selected couplings fixed during replica-exchange production, testing fully concurrent $\dot{K}_e \neq 0$ dynamics inside tempered continuum ladders remains open---as do the cosmological-constant problem and long-range massless spin-2 graviton propagation beyond the finite de~Sitter horizon~\cite{Sharpe2026Paper07B,Sharpe2026Paper07E,Sharpe2026Paper07F}.
 \end{enumerate}
 
-\paragraph{What the physics tells us to try next.}
-Taken together, this eight-rung campaign hands the next stage of discrete quantum-gravity research three sharp tools and one clear experimental target. Methodologically, we now possess a battle-tested, zero-pinch, zero-tail-hit global sampling engine (\emph{Minimax Dual-Branch Syed Equirejection} + fitted-center alignment + end-to-end shift-refitting jackknife) that eliminates the false-slope mirages plaguing small-volume CDT studies. Physically, we have established across eight independent seeds and two four-volume flows that a zero-parameter living spacetime lattice acts as an autonomous interior de~Sitter thermostat that outperforms fixed bare couplings in both circulation speed ($\sim 2\times$) and effective Planck-unit resolution ($2.7\text{--}2.9\sigma$).
+\paragraph{Where the evidence points next.}
+We now hold a reliable, zero-pinch, zero-tail-hit global sampling framework alongside an honest statistical pipeline that refuses to manufacture precision from misaligned or fixed-shape fits. Two concrete questions immediately follow. Computationally, can minimax dual-branch equirejection be scaled with longer production windows and stronger droplet-reshaping moves into the $32\mathrm{k}\text{--}128\mathrm{k}$ regime so that all four volumes per arm fully equilibrate? Physically, since our local dihedral-alignment thermostat acts as a reproducible interior stabilizer around $(2.99, 0.52)$, does coupling Eq.~\eqref{eq:clr} to a multiscale or curvature-renormalized geometric observable allow a living spacetime lattice to track a critical phase boundary on its own---or does autonomous stabilization naturally select a finite Planckian grain size? Answering that question requires fully equilibrated ensembles over an order-of-magnitude span in volume; until then, the continuum limit stays open.
 
-The natural next step is now crystal clear: scale this exact minimax dual-branch engine from $N_4 = 12.5\mathrm{k}$ into the $32\mathrm{k}\text{--}128\mathrm{k}$ regime with adaptive top-slot flattening and longer production horizons, while asking a deeper theoretical question about the living law itself---whether coupling Eq.~\eqref{eq:clr} to a multiscale or curvature-renormalized alignment observable allows the living thermostat to track the Route~\#2 critical ridge autonomously rather than remaining anchored in the finite-cutoff interior. Until strictly qualified volumes across an order-of-magnitude volume span certify $\beta < 0$ cleanly under end-to-end refit errors, we leave the continuum limit honestly open---and let the locked geometry speak for itself.
-
+\clearpage
 % ==============================================================================
 \appendix
-\section{Complete Reproducibility, Audit, and SHA-256 Provenance Ledger}
+\section{Experiment Mapping, Diagnostics, and SHA-256 Provenance Ledger}
 \label{app:provenance}
 % ==============================================================================
 
-Every figure, number, and verdict in this manuscript can be reproduced dynamically from the locked JSON receipts in \codeid{experiments/lattice\_physics/results/} via \codeid{papers/07g\_living\_4d\_simplicial\_gravity\_relaxation\_and\_continuum\_scaling/generate\_figures\_07g.py} and verified against the Lean~4 kernel (\codeid{lake --no-cache build} and \codeid{./foundationctl check --strict}). All $15/15$ primary and companion receipts carry matching \codeid{.sha256} sidecars and deterministic virgin Philox RNG namespaces~\cite{Salmon2011Philox}. Tables~\ref{tab:app_suites}, \ref{tab:app_lean}, and~\ref{tab:app_receipts} record the complete machine-verified audit trail.
+All figures in this paper are generated dynamically from the locked JSON receipts in \codeid{experiments/lattice\_physics/results/} by \codeid{papers/07g\_living\_4d\_simplicial\_gravity\_relaxation\_and\_continuum\_scaling/generate\_figures\_07g.py}, which verifies the SHA-256 sidecar of every loaded receipt before plotting. Deterministic random streams are generated by truncated SHA-256 keys seeding C \codeid{xoroshiro128+}~\cite{BlackmanVigna2021} (the legacy helper class is named \codeid{PhiloxStreamLedger} in the codebase). The Lean~4 repository passes \codeid{./foundationctl check --strict} ($3{,}467$ total nodes across $629$ files, $0$ \texttt{sorry}). Independent technical audits of the locked datasets were conducted as AI-assisted internal audits (\codeid{gpt-6.3-astra}) alongside deterministic replay; historical verdicts preserve \codeid{PASS\_WITH\_P2} where non-blocking notes remained.
+
+Figure~\ref{fig:app_diag} archives the three technical diagnostic panels (swap pinches, step-level domain safety, and equal-compute bake-offs), Table~\ref{tab:app_suites} provides the Rosetta Stone mapping every plain-English stage in the main text to its repository experiment code and audit verdict, Table~\ref{tab:app_lean} inventories Lean~4 Modules~122--129, and Table~\ref{tab:app_receipts} lists all $15$ verified SHA-256 receipts ($9$ primary simulation runs plus $6$ R2 audit/remediation companions).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/figA1_diagnostics_and_bakeoffs.png}
+  \caption{\textbf{Technical sampling diagnostics and equal-compute bake-off ledger (\codeid{EXP-LP-120A}, \codeid{122}--\codeid{129}).}
+  \textbf{(a)}~Worst swap-gap acceptance across all nine suites (historical minima below $0.10$ struck gaps $8\text{--}9$ in \codeid{120A}, $3\text{--}4$ in \codeid{124}, $5\text{--}6$ in \codeid{127}, and $0\text{--}1$ in \codeid{128}; \codeid{129} clears $0.307$ everywhere).
+  \textbf{(b)}~Peak post-step $\tilde{q}_{\max}$ under continuous step-level tracking ($3$ tail evaluations on \codeid{128} $V_4$ Cold above $Q_{\max} = 3.2$ vs.\ $0$ hits across $8.9212\text{B}$ production checks in \codeid{129} below $Q_{\max} = 4.2$).
+  \textbf{(c)}~Equal-compute bake-offs comparing each candidate mechanism against its true closest predecessor or control arm at matched locked burn+production moves ($216\text{M}$/start in \codeid{122}, where \codeid{SEO-V} scored $0$; $100.8\text{M}$/start in \codeid{123}--\codeid{128}; pre-production calibration budgets vary across arms). Both \codeid{124} ($3$ vs.\ $12$), \codeid{127} ($8$ vs.\ $11$), and \codeid{128} ($12$ vs.\ $12$) are shown transparently.}
+  \label{fig:app_diag}
+\end{figure}
 
 \begin{table}[htbp]
 \centering
-\caption{Master nine-suite experimental scorecard and independent adversarial audit ledger (\codeid{EXP-LP-120A} and \codeid{122}--\codeid{129}). All suites preserve \codeid{overall\_pass = False} verbatim; independent cold audits (Astra \codeid{xhigh}) passed with $0$ P0 / $0$ P1 blockers after R1 or scoped R2 remediation.}
+\caption{Rosetta Stone mapping narrative stages to repository experiment codes, stream namespaces, gate counts, and AI-assisted internal audit verdicts. All nine primary suites preserve \codeid{overall\_pass = False} verbatim. In \codeid{EXP-LP-129}, gates \codeid{G0}--\codeid{G2} (math checks, stream disjointness, zero tail/manifold hits) and \codeid{H1} (living thermostat separation and 4-volume flow stability) pass; \codeid{H2} ($C_2$ qualification), \codeid{H3}--\codeid{H5} ($\ge 3/4$ qualified per arm), and \codeid{H6} ($\ge 3$ qualified Arm~B points with negative upper Wald bound) fail.}
 \label{tab:app_suites}
 \scriptsize
-\begin{tabularx}{\textwidth}{@{}lcccrcccX@{}}
+\begin{tabularx}{\textwidth}{@{}llcccrccX@{}}
 \toprule
-\textbf{Suite} & \textbf{Seed NS} & \textbf{Gates} & \textbf{RT} & $\min\mathrm{acc}$ & \textbf{NW} & \textbf{Cl} & \textbf{Qual} & \textbf{Independent Audit Verdict \& Key Milestone} \\
+\textbf{Narrative Stage} & \textbf{Code} & \textbf{NS} & \textbf{Gates} & \textbf{RT} & $\min\mathrm{acc}$ & \textbf{NW/Cl/Eq} & \textbf{Audit Verdict (P0/P1)} & \textbf{Key Technical Note} \\
 \midrule
-\codeid{120A} & \codeid{0x21A9} & $5/7$ & $2$     & $0.082$ & $4/4$   & $2/4$  & $0/4$  & R2 \codeid{PASS} ($0$/$0$): Baseline V-PT; reveals $2$-RT trap ($\beta=-0.95$). \\
-\codeid{122}  & \codeid{0x21AF} & $5/7$ & $36$    & $0.469$ & $4/4$   & $1/4$  & $0/4$  & R2 \codeid{PASS} ($0$/$0$): Ballistic DEO; 1st settled living 3-arm. \\
-\codeid{123}  & \codeid{0x21B0} & $5/8$ & $70$    & $0.498$ & $3/4$   & $0/4$  & $0/4$  & R2 \codeid{PASS} ($0$/$0$): Parseval $Q_{\mathrm{var}}$ flattening ($4/4$ flat). \\
-\codeid{124}  & \codeid{0x21B4} & $5/9$ & $35$    & $0.083$ & $3/4$   & $0/4$  & $0/4$  & R2 \codeid{PASS} ($0$/$0$): Sandwich teleport + convex umbrella. \\
-\codeid{125}  & \codeid{0x21B6} & $6/9$ & $66$    & $0.406$ & $2/4$   & $1/4$  & $0/4$  & R1 \codeid{PASS} ($0$/$0$): Exact $\mathbb{Z}_T$ symmetry; two-sided ladder. \\
-\codeid{126}  & \codeid{0x21B8} & $5/9$ & $21$    & $0.180$ & $4/4$   & $2/4$  & $0/4$  & R1 \codeid{PASS} ($0$/$0$): Syed $M=8$ $B_{\mathrm{TI}}$ + scale-matched rings. \\
-\codeid{127}  & \codeid{0x21BA} & $5/9$ & $668$   & $0.077$ & $4/4$   & $2/4$  & $0/4$  & R2 \codeid{PASS} ($0$/$0$): CL-$B_{\mathrm{TI}}$ $668$ RTs; exposes $4.34$-slice mirage. \\
-\codeid{128}  & \codeid{0x21BC} & $5/9$ & $67$    & $0.051$ & $4/4$   & $3/4$  & $0/4$  & R2 \codeid{PASS} ($0$/$0$): 1st 4-vol living flow; e2e refit JK; $3$ step hits. \\
-\codeid{129}  & \codeid{0x21BE} & $4/9$ & $2{,}554$ & $0.307$ & $12/12$ & $6/12$ & $3/12$ & R1 \codeid{PASS} ($0$/$0$): Minimax dual-branch; $0$ hits in $8.92\mathrm{B}$; 3-arm test. \\
+Baseline     & \codeid{120A} & \codeid{0x21A9} & $5/7$ & $2$     & $0.082$ & $4/2/0$  & R2 \codeid{PASS} ($0/0$)          & $0/4$ $\mathrm{RT}\ge 2$; $\beta=-0.95$. \\
+Act~I-a      & \codeid{122}  & \codeid{0x21AF} & $5/7$ & $36$    & $0.469$ & $4/1/0$  & R2 \codeid{PASS} ($0/0$)          & DEO $\kappa_0$-PT; 1st settled living. \\
+Act~I-b      & \codeid{123}  & \codeid{0x21B0} & $5/8$ & $70$    & $0.498$ & $3/0/0$  & R2 \codeid{PASS} ($0/0$)          & Parseval $Q_{\mathrm{var}}$; R2 3-vol fit. \\
+Act~II-a     & \codeid{124}  & \codeid{0x21B4} & $5/9$ & $35$    & $0.083$ & $3/0/0$  & R2 \codeid{PASS} ($0/0$)          & Sandwich teleport; gap $3\text{--}4$ pinch. \\
+Act~II-b     & \codeid{125}  & \codeid{0x21B6} & $6/9$ & $66$    & $0.406$ & $2/1/0$  & R1 \codeid{PASS} ($0/0$)          & 2-sided ladder; $0$ full-span RT. \\
+Act~III-a    & \codeid{126}  & \codeid{0x21B8} & $5/9$ & $21$    & $0.180$ & $4/2/0$  & R1 \codeid{PASS\_P2} ($0/0$)      & $M=8$ open-loop $B_{\mathrm{TI}}$; \codeid{H1} miss. \\
+Act~III-b    & \codeid{127}  & \codeid{0x21BA} & $5/9$ & $668$   & $0.077$ & $4/2/0$  & R2 \codeid{PASS\_P2} ($0/0$)      & CL-$B_{\mathrm{TI}}$; R2 $4.34$-slice mirage. \\
+Act~IV       & \codeid{128}  & \codeid{0x21BC} & $5/9$ & $67$    & $0.051$ & $4/3/0$  & R2 \codeid{PASS\_P2} ($0/0$)      & Flow~1; R2 e2e JK; $3$ tail evals. \\
+Act~V (3-arm)& \codeid{129}  & \codeid{0x21BE} & $4/9$ & $2{,}554$ & $0.307$ & $12/6/3$ & R1 \codeid{PASS\_P2} ($0/0$)      & Minimax; $0$ hits/$8.92\mathrm{B}$; 1st $3/12$. \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
 \begin{table}[htbp]
 \centering
-\caption{Formal Lean~4 spine for Paper~07G: Modules~122--129 under \codeid{Foundation/Rung2\_Matter\_3D/} ($6{,}518$ lines, $40$ registered nodes = $16$ \codeid{.rooted} + $24$ \codeid{.mathematics}, $40$ public theorems, $81$ private helper lemmas, $132$ definitions, $0$ \texttt{sorry}, axioms $\subseteq \{\text{propext}, \text{Classical.choice}, \text{Quot.sound}\}$).}
+\caption{Formal Lean~4 Modules~122--129 under \codeid{Foundation/Rung2\_Matter\_3D/} ($6{,}518$ lines, $40$ registered nodes = $16$ rooted [$8$ bridges + $8$ existence witnesses] + $24$ mathematics, $40$ public theorems, $81$ private helper lemmas, $132$ definitions, $0$ \texttt{sorry}, axioms $\subseteq \{\text{propext}, \text{Classical.choice}, \text{Quot.sound}\}$).}
 \label{tab:app_lean}
 \scriptsize
 \begin{tabularx}{\textwidth}{@{}cXcccc@{}}
 \toprule
 \textbf{Mod} & \textbf{Lean~4 File (\codeid{Foundation/Rung2\_Matter\_3D/...})} & \textbf{Lines} & \textbf{Nodes} & \textbf{Thm/Lem} & \textbf{SHA-256 (12)} \\
 \midrule
-122 & \leanpath{FourDBallisticDeoMeltingBridgeAndSettledLivingCdtLaw.lean} & $798$ & $5$ ($2\mathrm{R}+3\mathrm{M}$) & $5 / 3$ & \codeid{eea9ec85ed47} \\
-123 & \leanpath{FourDParsevalVarianceFlatteningDeoAndLivingGeometryClosureLaw.lean} & $793$ & $5$ ($2\mathrm{R}+3\mathrm{M}$) & $5 / 6$ & \codeid{7b86868791ee} \\
-124 & \leanpath{FourDSandwichTeleportScaleInvariantParsevalAndConvexUmbrellaLaw.lean} & $748$ & $5$ ($2\mathrm{R}+3\mathrm{M}$) & $5 / 4$ & \codeid{ef4791ec201a} \\
-125 & \leanpath{FourDCyclicTimeSymmetryModeSelectiveBipolarAndTwoSidedClosureLaw.lean} & $1{,}257$ & $5$ ($2\mathrm{R}+3\mathrm{M}$) & $5 / 21$ & \codeid{bc1f9b56d4d9} \\
-126 & \leanpath{FourDSyedOptimalBtiScaleMatchedRingAndTeleportClosureLaw.lean} & $894$ & $5$ ($2\mathrm{R}+3\mathrm{M}$) & $5 / 13$ & \codeid{f8b7834a2eb1} \\
-127 & \leanpath{FourDClosedLoopGainControlledBtiCubicUmbrellaAndNonnegMarkovClosureLaw.lean} & $899$ & $5$ ($2\mathrm{R}+3\mathrm{M}$) & $5 / 24$ & \codeid{c82a8a3fdaef} \\
-128 & \leanpath{FourDAllColdGainCalibrationFittedCenterAlignmentAndLivingVolumeFlowLaw.lean} & $561$ & $5$ ($2\mathrm{R}+3\mathrm{M}$) & $5 / 7$ & \codeid{a5e8fc70bc98} \\
-129 & \leanpath{FourDMinimaxDualBranchEquirejectionAndThreeArmContinuumFlowLaw.lean} & $568$ & $5$ ($2\mathrm{R}+3\mathrm{M}$) & $5 / 3$ & \codeid{565b1b6433b1} \\
+122 & \leanpath{FourDBallisticDeoMeltingBridge\-AndSettledLivingCdtLaw.lean} & $798$ & $5$ ($2\mathrm{R}+3\mathrm{M}$) & $5 / 3$ & \codeid{eea9ec85ed47} \\
+123 & \leanpath{FourDParsevalVarianceFlatteningDeo\-AndLivingGeometryClosureLaw.lean} & $793$ & $5$ ($2\mathrm{R}+3\mathrm{M}$) & $5 / 6$ & \codeid{7b86868791ee} \\
+124 & \leanpath{FourDSandwichTeleportScaleInvariant\-ParsevalAndConvexUmbrellaLaw.lean} & $748$ & $5$ ($2\mathrm{R}+3\mathrm{M}$) & $5 / 4$ & \codeid{ef4791ec201a} \\
+125 & \leanpath{FourDCyclicTimeSymmetryModeSelective\-BipolarAndTwoSidedClosureLaw.lean} & $1{,}257$ & $5$ ($2\mathrm{R}+3\mathrm{M}$) & $5 / 21$ & \codeid{bc1f9b56d4d9} \\
+126 & \leanpath{FourDSyedOptimalBtiScaleMatchedRing\-AndTeleportClosureLaw.lean} & $894$ & $5$ ($2\mathrm{R}+3\mathrm{M}$) & $5 / 13$ & \codeid{f8b7834a2eb1} \\
+127 & \leanpath{FourDClosedLoopGainControlledBtiCubic\-UmbrellaAndNonnegMarkovClosureLaw.lean} & $899$ & $5$ ($2\mathrm{R}+3\mathrm{M}$) & $5 / 24$ & \codeid{c82a8a3fdaef} \\
+128 & \leanpath{FourDAllColdGainCalibrationFittedCenter\-AlignmentAndLivingVolumeFlowLaw.lean} & $561$ & $5$ ($2\mathrm{R}+3\mathrm{M}$) & $5 / 7$ & \codeid{a5e8fc70bc98} \\
+129 & \leanpath{FourDMinimaxDualBranchEquirejection\-AndThreeArmContinuumFlowLaw.lean} & $568$ & $5$ ($2\mathrm{R}+3\mathrm{M}$) & $5 / 3$ & \codeid{565b1b6433b1} \\
 \midrule
 \textbf{Tot.} & \textbf{8 Lean~4 modules (all transitively imported in \codeid{Foundation.lean})} & $\mathbf{6{,}518}$ & $\mathbf{40}$ ($\mathbf{16\mathrm{R}+24\mathrm{M}}$) & $\mathbf{40 / 81}$ & \textbf{0 \texttt{sorry}} \\
 \bottomrule
@@ -531,32 +510,33 @@ Every figure, number, and verdict in this manuscript can be reproduced dynamical
 
 \begin{table}[htbp]
 \centering
-\caption{Complete 15-receipt SHA-256 provenance index under \codeid{experiments/lattice\_physics/results/}. All $15/15$ \codeid{.sha256} sidecars verify byte-identically against disk.}
+\caption{Complete 15-receipt SHA-256 provenance index under \codeid{experiments/lattice\_physics/results/}: $9$ primary independent-seed runs plus $6$ R2 audit/remediation companions reusing locked data or diagnostic replays. All $15/15$ \codeid{.sha256} sidecars verify byte-identically against disk.}
 \label{tab:app_receipts}
 \scriptsize
 \begin{tabularx}{\textwidth}{@{}Xccc@{}}
 \toprule
-\textbf{Locked Receipt Relpath (\codeid{experiments/lattice\_physics/results/...})} & \textbf{Role} & \textbf{Seed NS} & \textbf{SHA-256 (12)} \\
+\textbf{Locked Receipt Filename} & \textbf{Role} & \textbf{Stream NS} & \textbf{SHA-256 (12)} \\
 \midrule
-\leanpath{exp_lp120a_results.json} & Primary R1 (baseline) & \codeid{0x21A9} & \codeid{d36579d05f91} \\
-\leanpath{exp_lp120a_r2_provenance_correction.json} & R2 audit companion & audit & \codeid{0eaedf89bc78} \\
-\leanpath{exp_lp122_results.json} & Primary R1 & \codeid{0x21AF} & \codeid{73b18beff4b7} \\
-\leanpath{exp_lp122_r2_scope_and_diagnostic_correction.json} & R2 audit companion & audit & \codeid{cfa195408cc0} \\
-\leanpath{exp_lp123_results.json} & Primary R1 & \codeid{0x21B0} & \codeid{9add1c8f5e52} \\
-\leanpath{exp_lp123_r2_remediation_results.json} & R2 remediation & \codeid{0x21B0} & \codeid{093f2f87e7f6} \\
-\leanpath{exp_lp124_results.json} & Primary R1 & \codeid{0x21B4} & \codeid{f496aa9afbfb} \\
-\leanpath{exp_lp124_r2_remediation_results.json} & R2 remediation & \codeid{0x21B4} & \codeid{7d1b67c1804b} \\
-\leanpath{exp_lp125_results.json} & Primary R1 (1st-shot pass) & \codeid{0x21B6} & \codeid{a1099eb55619} \\
-\leanpath{exp_lp126_results.json} & Primary R1 (1st-shot pass) & \codeid{0x21B8} & \codeid{573ec30bf8ec} \\
-\leanpath{exp_lp127_results.json} & Primary R1 & \codeid{0x21BA} & \codeid{966e5b0c32f9} \\
-\leanpath{exp_lp127_r2_remediation_and_alignment_audit.json} & R2 alignment audit & audit & \codeid{cb862a164ccb} \\
-\leanpath{exp_lp128_results.json} & Primary R1 & \codeid{0x21BC} & \codeid{b901b40cb22c} \\
-\leanpath{exp_lp128_r2_end_to_end_fullrefit_audit.json} & R2 e2e-JK audit & audit & \codeid{477faeb0de65} \\
-\leanpath{exp_lp129_results.json} & Primary R1 (1st-shot pass) & \codeid{0x21BE} & \codeid{f63355238bf3} \\
+\leanpath{exp\_lp120a\_results.json} & Primary R1 (baseline) & \codeid{0x21A9} & \codeid{d36579d05f91} \\
+\leanpath{exp\_lp120a\_r2\_provenance\_correction.json} & R2 audit companion & audit & \codeid{0eaedf89bc78} \\
+\leanpath{exp\_lp122\_results.json} & Primary R1 & \codeid{0x21AF} & \codeid{73b18beff4b7} \\
+\leanpath{exp\_lp122\_r2\_scope\_and\_diagnostic\_correction.json} & R2 audit companion & audit & \codeid{cfa195408cc0} \\
+\leanpath{exp\_lp123\_results.json} & Primary R1 & \codeid{0x21B0} & \codeid{9add1c8f5e52} \\
+\leanpath{exp\_lp123\_r2\_remediation\_results.json} & R2 remediation (used in Fig.~6) & \codeid{0x21B0} & \codeid{093f2f87e7f6} \\
+\leanpath{exp\_lp124\_results.json} & Primary R1 & \codeid{0x21B4} & \codeid{f496aa9afbfb} \\
+\leanpath{exp\_lp124\_r2\_remediation\_results.json} & R2 remediation (used in Fig.~6) & \codeid{0x21B4} & \codeid{7d1b67c1804b} \\
+\leanpath{exp\_lp125\_results.json} & Primary R1 (1st-shot pass) & \codeid{0x21B6} & \codeid{a1099eb55619} \\
+\leanpath{exp\_lp126\_results.json} & Primary R1 (1st-shot pass) & \codeid{0x21B8} & \codeid{573ec30bf8ec} \\
+\leanpath{exp\_lp127\_results.json} & Primary R1 & \codeid{0x21BA} & \codeid{966e5b0c32f9} \\
+\leanpath{exp\_lp127\_r2\_remediation\_and\_alignment\_audit.json} & R2 alignment audit & audit & \codeid{cb862a164ccb} \\
+\leanpath{exp\_lp128\_results.json} & Primary R1 & \codeid{0x21BC} & \codeid{b901b40cb22c} \\
+\leanpath{exp\_lp128\_r2\_end\_to\_end\_fullrefit\_audit.json} & R2 e2e-JK audit & audit & \codeid{477faeb0de65} \\
+\leanpath{exp\_lp129\_results.json} & Primary R1 (1st-shot pass) & \codeid{0x21BE} & \codeid{f63355238bf3} \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
+\clearpage
 \bibliographystyle{unsrtnat}
 \bibliography{references}
 
