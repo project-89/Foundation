@@ -330,7 +330,7 @@ def run_engine_self_tests_127(lib: ctypes.CDLL, ledger: m119.PhiloxStreamLedger,
     )
     for i in range(2):
         lib.cdt_set_tele_b(reps_b[i], TELE_B_127)
-        lib.cdt_set_qt_unified_124(reps_b[i], 0.0, 0.0, 0.0, 1.0, WB_JOINT, QT_SCALE, QT_NBINS, Bp)
+        lib.cdt_set_qt_unified_124(reps_b[i], 0.0, 0.0, 0.0, 1.35, WB_JOINT, QT_SCALE, QT_NBINS, Bp)
     flat_moves_b = 500000 if dev_mode else 1200000
     lib.cdt_pool_step_independent(reps_b, 2, 2, flat_moves_b)
     st_arr = np.zeros(18, dtype=np.float64); sv3 = np.zeros(36, dtype=np.int32); sb = np.zeros(36, dtype=np.int32)
