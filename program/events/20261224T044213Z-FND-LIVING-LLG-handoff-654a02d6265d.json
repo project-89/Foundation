@@ -1,0 +1,27 @@
+{
+  "actor": "lean-steward",
+  "at": "2026-12-24T04:42:13.282450Z",
+  "branch": "lean/living-llg-gyrotropic-oscillators",
+  "commit": "dc0800cc3dd004bc5377cf5bee9384708660ccb9",
+  "content_sha256": "654a02d6265d52ebdd7a7d570df7667b671ce73f9ea325bdf50520155df19907",
+  "id": "20261224T044213Z-FND-LIVING-LLG-handoff-654a02d6265d",
+  "kind": "handoff",
+  "packet": "FND-LIVING-LLG",
+  "payload": {
+    "dirty_paths": [
+      "M program/packets/FND-LIVING-LLG.json",
+      "?? program/events/20261224T044136Z-FND-LIVING-LLG-transition-4531628c15e0.json"
+    ],
+    "model": "gemini-4-neon",
+    "next_actions": [
+      "Refresh declaration map and rendered views, run review-readiness --full, and execute detached independent review-run."
+    ],
+    "provider": "other",
+    "role": "author",
+    "session": "20261224T044041Z-lean-steward-c3b53416",
+    "status": "complete",
+    "summary": "Proposed FND-LIVING-LLG for detached full-suite review-gate certification.",
+    "validation": []
+  },
+  "schema_version": 1
+}

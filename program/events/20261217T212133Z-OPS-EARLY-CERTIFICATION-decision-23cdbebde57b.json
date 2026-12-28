@@ -1,0 +1,17 @@
+{
+  "actor": "foundation-intake-author",
+  "at": "2026-12-17T21:21:33.655269Z",
+  "branch": "ops/early-certification-checks",
+  "commit": "f3a38261477d6239084df1a8993783161d90fcb3",
+  "content_sha256": "23cdbebde57b521f5911158530a6235fcbce1f0d859aca2f7aec9c1e66702ffd",
+  "id": "20261217T212133Z-OPS-EARLY-CERTIFICATION-decision-23cdbebde57b",
+  "kind": "decision",
+  "packet": "OPS-EARLY-CERTIFICATION",
+  "payload": {
+    "action": "packet-created",
+    "reason": "Detect inexpensive certification failures before the owner waits for full validation or a reviewer spends a single-use attempt.",
+    "session": "20261217T212133Z-foundation-intake-author-e527483f",
+    "stage": "scout"
+  },
+  "schema_version": 1
+}

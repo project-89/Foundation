@@ -1,0 +1,27 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-12-16T11:54:42.228383Z",
+  "branch": "lean/steward-main-sync",
+  "commit": "a7b0f52bdf3d47de2bc452c2df91b93baac5f277",
+  "content_sha256": "238b90248ae4dd4bf04880644a78593659b420fd077bf5bfe8ac617e5cd74e09",
+  "id": "20261216T115442Z-FND-LEAN-MIND-BRIDGES-handoff-238b90248ae4",
+  "kind": "handoff",
+  "packet": "FND-LEAN-MIND-BRIDGES",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Locate the critical connectivity price and test robustness to phase and donor asymmetry."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20261216T113425Z-codex-sol-59109175",
+    "status": "complete",
+    "summary": "Can sharing strength protect an isolated neighbor while raising the joint score? Yes, when the score rewards connectivity enough. At the old reward the same uphill rule lets the bridge fade. Raising the reward protects it even on a fixed budget. Next test how far the price can fall before protection fails.",
+    "validation": [
+      "PROVEN (Lean 4) for compatible differentiable paths on the simple paw branch. Both metric laws have nonnegative instantaneous joint rate. Full projection also preserves total strength. The original flat law has an exact coexistence test and both signs occur.",
+      "The all-step results are unit Euler under stationary antipodal phases. Low gains drain from the matched seed. A higher spectral weight protects the bridge under both metric laws. No finite-step capital monotonicity or phase stability claim."
+    ]
+  },
+  "schema_version": 1
+}

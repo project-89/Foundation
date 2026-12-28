@@ -1,0 +1,27 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-12-16T12:28:16.958665Z",
+  "branch": "lean/steward-main-sync",
+  "commit": "93bb483858e03a7dcc52ef3debb197560993032a",
+  "content_sha256": "25dd67e914c002974e22832e2b09355884467b45a601550eeb4182b5fbb3b05a",
+  "id": "20261216T122816Z-FND-LEAN-MIND-BRIDGES-handoff-25dd67e914c0",
+  "kind": "handoff",
+  "packet": "FND-LEAN-MIND-BRIDGES",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Test the local sign threshold along moving-core trajectories and small phase perturbations."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20261216T121132Z-codex-sol-a4d6532d",
+    "status": "complete",
+    "summary": "Would uneven links change the reward needed to regrow a fading bridge? The limiting price survives when donor pressures balance. At any small positive strength uneven links make recovery more expensive, and the stronger hub can pay alone. Next test the threshold as the donors and phases evolve together.",
+    "validation": [
+      "PROVEN (Lean 4) for each fixed positive paw core, a simple least positive mode and a right limit. Direct and projected bridge signs are exact, with the projected shift determined by aggregate CLR drift. At the nonnegative critical price positive weak bridges still decay.",
+      "The first correction compares cores at fixed back weight and hub sum with matched residual. This is local motion, not an all-time survival or phase stability claim. The branch derivative is conditional on differentiability."
+    ]
+  },
+  "schema_version": 1
+}

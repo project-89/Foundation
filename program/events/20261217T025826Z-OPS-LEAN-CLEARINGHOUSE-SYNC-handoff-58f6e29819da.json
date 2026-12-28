@@ -1,0 +1,26 @@
+{
+  "actor": "lean-steward",
+  "at": "2026-12-17T02:58:26.296798Z",
+  "branch": "lean/clearinghouse-main-sync",
+  "commit": "dbd73e90e53e163e0a200ffa5ab792b16109ae76",
+  "content_sha256": "58f6e29819da61c4517fab48c819d7ee0e4094a695da415e68df634965ab83e5",
+  "id": "20261217T025826Z-OPS-LEAN-CLEARINGHOUSE-SYNC-handoff-58f6e29819da",
+  "kind": "handoff",
+  "packet": "OPS-LEAN-CLEARINGHOUSE-SYNC",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Validate the committed candidate via owner readiness, both regression corpora and both hostile harnesses, then request a fresh independent single-use review."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20261217T025632Z-lean-steward-5842ade0",
+    "status": "complete",
+    "summary": "Refresh the live audit and formula bindings, preserve the inventories and keep process-group denial fatal unless the macOS writer has exited and its group no longer exists.",
+    "validation": [
+      "Verified 124 originally stale bindings across 34 sources against the diagnosis. All 77 opaque tests, 11 formula tests, both runtime controls, 44 isolated publisher tests and 3 diagnostic tests passed. Only the missing exact interpreter tree was restored."
+    ]
+  },
+  "schema_version": 1
+}

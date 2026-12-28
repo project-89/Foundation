@@ -1,0 +1,26 @@
+{
+  "actor": "lean-steward",
+  "at": "2026-12-17T20:03:08.345270Z",
+  "branch": "lean/clearinghouse-main-sync",
+  "commit": "d50ded29c0e14638b7d9a1208fe889744c421774",
+  "content_sha256": "f2efb7df7d700e25b781a4de6336766fb3674acb95a6d80d6b952f73598435ad",
+  "id": "20261217T200308Z-OPS-LEAN-CLEARINGHOUSE-SYNC-handoff-f2efb7df7d70",
+  "kind": "handoff",
+  "packet": "OPS-LEAN-CLEARINGHOUSE-SYNC",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Verify attached test accounting and readiness, then require independent certification on the new exact candidate."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20261217T200229Z-lean-steward-8f36fc4e",
+    "status": "complete",
+    "summary": "Keep the hostile probe regression under the existing Foundation telemetry namespace. Preserve the observer, historical manifest and every test assertion.",
+    "validation": [
+      "Discovery has 221 unique accepted test IDs and all 191 baseline IDs in order. The prior 220 recorded tests retain their order. The moved test passed all its cases."
+    ]
+  },
+  "schema_version": 1
+}

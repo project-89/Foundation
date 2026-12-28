@@ -4,6 +4,7 @@ import hashlib
 import importlib.machinery
 import importlib.util
 import json
+import lzma
 import os
 import subprocess
 import shutil
@@ -83,6 +84,24 @@ class ProgramValidationTests(unittest.TestCase):
                 "--owner-role", "author",
             ])
             self.assertEqual(tool.call_args.args[0][13], "--cache-source")
+
+    def test_first_readiness_issues_a_lease_only_to_bound_checks(self):
+        spec = importlib.util.spec_from_file_location("review_gate", ROOT / "ci/review_gate.py")
+        gate = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(gate)
+        with tempfile.TemporaryDirectory() as directory:
+            common = Path(directory)
+            control = common / gate.CONTROL_DIRECTORY
+            control.mkdir(mode=0o700)
+            with gate.exclusive_control_lock(control), mock.patch.object(
+                CTL, "git_common_dir", return_value=common
+            ), mock.patch.dict(os.environ, {}, clear=True):
+                self.assertFalse((control / ".active.json").exists())
+                env = gate.readiness_environment(control, ROOT, "TEST-PACKET", "a" * 40)
+                with self.assertRaisesRegex(CTL.ProgramError, "sealed"):
+                    CTL.enforce_single_use_review_lease()
+                with mock.patch.dict(os.environ, env):
+                    CTL.enforce_single_use_review_lease()
 
     def test_active_review_lease_seals_only_its_private_run_root(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -870,10 +889,15 @@ class ProgramValidationTests(unittest.TestCase):
         errors = CTL.living_mind_source_object_errors(escaped, "source")
         self.assertTrue(any("normalized and repository-relative" in error for error in errors), errors)
 
-        nonancestor = copy.deepcopy(source)
-        nonancestor["commit"] = "19f151f1fd743aad6904515b578b59190f1c9ae4"
-        errors = CTL.living_mind_source_object_errors(nonancestor, "source")
-        self.assertTrue(any("not in HEAD ancestry" in error for error in errors), errors)
+        # The exact blob is valid today but was outside its parent's history.
+        # Both commits remain reachable in a fresh checkout.
+        self.assertEqual(CTL.living_mind_source_object_errors(source, "source"), [])
+        parent = CTL.run_git("rev-parse", source["commit"] + "^")
+        with mock.patch.object(CTL, "validation_head", return_value=parent):
+            errors = CTL.living_mind_source_object_errors(source, "source")
+        self.assertEqual(errors, [
+            "source: source commit is not in HEAD ancestry; import an on-branch snapshot first"
+        ])
 
     def test_living_mind_import_git_proof_recomputes_commit_tree_and_blob(self):
         with tempfile.TemporaryDirectory() as tmp_text:
@@ -3211,6 +3235,25 @@ class ProgramValidationTests(unittest.TestCase):
                     CTL._validated_release_work_reservations(home), []
                 )
 
+    def test_relocated_research_guides_preserve_exact_worker_scope(self):
+        work = {
+            "read_scope": ["AGENT.md", "requirements-certs.txt", "other/AGENT.md"],
+            "write_scope": ["LIVING_MIND.md"],
+        }
+        original = copy.deepcopy(work)
+        live = CTL.living_mind_source_scopes(work)
+        self.assertEqual(live, [
+            "docs/governance/AGENT.md", "certs/requirements-certs.txt",
+            "other/AGENT.md", "docs/research/LIVING_MIND.md",
+        ])
+        writes = CTL.living_mind_worker_write_scope(work)
+        self.assertEqual(writes, ["docs/research/LIVING_MIND.md"])
+        for other in ("LIVING_MIND.md", "docs/research/other.md", "docs/governance/AGENT.md"):
+            self.assertFalse(CTL.work_scope_allows(other, writes))
+        self.assertEqual(CTL.living_mind_worker_write_scope(work, historical=True),
+                         ["LIVING_MIND.md"])
+        self.assertEqual(work, original)
+
     def test_real_frozen_release_bus_replays_all_cutover_and_42_reservations(self):
         """The exact pre-repair journal remains a permanent compatibility test."""
 
@@ -3258,21 +3301,26 @@ class ProgramValidationTests(unittest.TestCase):
             ("ee05555620176965fd84200745b4d8504f138ba83ba7ad4b3f78565bedb76ad6", "LMWORK-0022"),
             ("f190690ea7a692b8cde7e303b55da6485e520b5bb84e8aaea402a6197fa82620", "LMFORMAL-0009"),
         )
-        source_home = CTL.coord_home()
+        # Frozen August 2026 lm-release journal from the original coordination
+        # store. Values are UTF-8 file contents. Operations and contexts are
+        # byte-exact. Only the session worktree paths have been anonymized.
+        fixture = ROOT / "tests/fixtures/release-journal.json.xz"
+        with lzma.open(fixture, "rt", encoding="utf-8") as stream:
+            files = json.load(stream)
         with tempfile.TemporaryDirectory() as tmp_text:
             home = Path(tmp_text)
-            for operation_id, _work_id in expected:
-                source_operation = source_home / "operations" / f"{operation_id}.json"
-                operation = CTL.read_json(source_operation)
-                destination = home / "operations" / source_operation.name
-                destination.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copy2(source_operation, destination)
 
-                session_id = operation["session_id"]
-                source_session = source_home / "sessions" / f"{session_id}.json"
-                destination_session = home / "sessions" / source_session.name
-                destination_session.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copy2(source_session, destination_session)
+            def restore(directory, key):
+                name = f"{key}.json"
+                self.assertEqual(Path(name).name, name)
+                destination = home / directory / name
+                destination.parent.mkdir(exist_ok=True)
+                destination.write_bytes(files[f"{directory}/{name}"].encode("utf-8"))
+                return destination
+
+            for operation_id, _work_id in expected:
+                operation = CTL.read_json(restore("operations", operation_id))
+                restore("sessions", operation["session_id"])
 
                 claim_write = next(
                     row
@@ -3281,11 +3329,7 @@ class ProgramValidationTests(unittest.TestCase):
                     and row["path"].startswith("work_claims/")
                 )
                 pre_claim = json.loads(claim_write["preimage"])
-                context_sha256 = pre_claim["context_sha256"]
-                source_context = source_home / "contexts" / f"{context_sha256}.json"
-                destination_context = home / "contexts" / source_context.name
-                destination_context.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copy2(source_context, destination_context)
+                restore("contexts", pre_claim["context_sha256"])
 
             reservations = CTL._validated_release_work_reservations(home)
             self.assertEqual(
@@ -7472,11 +7516,11 @@ class ProgramValidationTests(unittest.TestCase):
         receipt_id = "future-receipt"
         artifact = {
             "kind": "fixture",
-            "path": "AGENT.md",
+            "path": "docs/governance/AGENT.md",
             "repo": "foundation",
             "status": "present",
-            "sha256": CTL.sha256_file(CTL.ROOT / "AGENT.md"),
-            "bytes": (CTL.ROOT / "AGENT.md").stat().st_size,
+            "sha256": CTL.sha256_file(CTL.ROOT / "docs/governance/AGENT.md"),
+            "bytes": (CTL.ROOT / "docs/governance/AGENT.md").stat().st_size,
             "commit": head,
             "receipt_event_id": receipt_id,
             "gate_role": "freeze_candidate",
@@ -7489,7 +7533,7 @@ class ProgramValidationTests(unittest.TestCase):
             "commit": head,
             "payload": {
                 "kind": "fixture",
-                "path": "AGENT.md",
+                "path": "docs/governance/AGENT.md",
                 "repo": "foundation",
                 "sha256": artifact["sha256"],
                 "bytes": artifact["bytes"],
@@ -7538,9 +7582,9 @@ class ProgramValidationTests(unittest.TestCase):
 
     def test_committed_bytes_are_the_artifact_identity(self):
         head = CTL.run_git("rev-parse", "HEAD")
-        committed = CTL.committed_file_bytes(head, "AGENT.md")
+        committed = CTL.committed_file_bytes(head, "docs/governance/AGENT.md")
         self.assertIsNotNone(committed)
-        self.assertEqual(committed, (ROOT / "AGENT.md").read_bytes())
+        self.assertEqual(committed, (ROOT / "docs/governance/AGENT.md").read_bytes())
 
     def test_parent_mine_root_is_worktree_stable(self):
         self.assertEqual(CTL.primary_worktree_root(), CTL.git_common_dir().parent)
@@ -9079,7 +9123,7 @@ class ProgramValidationTests(unittest.TestCase):
             step = architecture["organs"][0]["experiment_ladder"][0]
             step["status"] = "complete"
             step["evidence_class"] = "machine_checked"
-            step["artifacts"] = ["AGENT.md"]
+            step["artifacts"] = ["docs/governance/AGENT.md"]
 
         rejected("path-only terminal evidence", fake_terminal_path, "closure receipt is not typed")
 
@@ -9304,7 +9348,7 @@ class ProgramValidationTests(unittest.TestCase):
                 packet="FND-LEAN-MIND-BRIDGES",
                 session="session-test",
                 source="source.txt",
-                destination="AGENT.md",
+                destination="docs/governance/AGENT.md",
                 source_snapshot=None,
                 claim="LM-BODY-RECIPROCAL",
                 transformation="object split and re-tier",
@@ -10485,6 +10529,101 @@ class FormalFrontierStatusV2Tests(unittest.TestCase):
             len(inventory["formal_frontier"]["rows"]),
             inventory["formal_frontier"]["summary"]["rows"],
         )
+
+
+# Exercise both hostile shell scripts with deterministic cache and Lake stand-ins.
+PROBES = {
+    "negative_test.sh": (
+        "GATE FAIL: proven node `Foundation.NegTest.fake_proven` has a non-allowlisted "
+        "basis (sorry=true, offlist=true); axioms = [sorryAx]",
+        "1 proven node(s) violate the axiom gate; 0 cross-rung leak(s); 0 root-flag violation(s).",
+    ),
+    "rung_negative_test.sh": (
+        "RUNG LEAK: node Foundation.RungNegTest.leaky (rung 0) depends on "
+        "Foundation.Rung2.bravais_rank_bound (rung 2 > 0)",
+        "0 proven node(s) violate the axiom gate; 1 cross-rung leak(s); 0 root-flag violation(s).",
+    ),
+}
+
+CACHE = """\
+import os
+from pathlib import Path
+import sys
+
+assert sys.argv[1:] == ["--repo", str(Path.cwd()), "verify"]
+assert Path("Foundation.lean").read_text() == "import Foundation.Meta\\n"
+assert not list(Path("Foundation").iterdir())
+with open("calls", "a") as log:
+    print("verify", file=log)
+if os.environ["FAIL"] == "cache":
+    sys.exit(42)
+"""
+
+LAKE = """#!/bin/bash
+set -eu
+stage=restored
+if grep -q NegTest Foundation.lean; then stage=injected; fi
+if [[ "$1" == --no-cache ]]; then
+    echo "build $stage" >> calls
+    if [[ "$FAIL" == "build-$stage" ]]; then exit 7; fi
+    exit 0
+fi
+echo "analyze $stage" >> calls
+if [[ "$stage" == restored ]]; then
+    if [[ "$FAIL" == restore ]]; then exit 8; fi
+    exit 0
+fi
+if [[ "$FAIL" == crash ]]; then echo 'analyzer error' >&2; exit 1; fi
+if [[ "$FAIL" != wrong-node ]]; then echo "$DIAGNOSTIC" >&2; fi
+if [[ "$FAIL" != wrong-count ]]; then echo "gen_views FAILED — $COUNTS" >&2; fi
+if [[ "$FAIL" == accepted ]]; then exit 0; fi
+if [[ "$FAIL" == killed ]]; then exit 137; fi
+exit 1
+"""
+
+
+class NegativeProbeTests(unittest.TestCase):
+    def test_only_the_intended_rejection_and_clean_restoration_pass(self):
+        for script, (diagnostic, counts) in PROBES.items():
+            failures = ("", "crash", "wrong-node", "wrong-count", "accepted", "killed",
+                        "build-injected", "build-restored", "restore")
+            scenarios = [(mode, failure) for mode in (None, "forensic-rebuild") for failure in failures]
+            for mode, failure in scenarios + [(None, "cache")]:
+                with self.subTest(script=script, mode=mode, failure=failure), tempfile.TemporaryDirectory() as tmp:
+                    repo = Path(tmp)
+                    (repo / "ci").mkdir()
+                    (repo / "ci/lean_cache.py").write_text(CACHE)
+                    for name in (script, "negative_probe.sh"):
+                        shutil.copyfile(ROOT / "ci" / name, repo / "ci" / name)
+                    (repo / "Foundation").mkdir()
+                    umbrella = repo / "Foundation.lean"
+                    umbrella.write_bytes(b"import Foundation.Meta\n")
+                    lake = repo / ".elan/bin/lake"
+                    lake.parent.mkdir(parents=True)
+                    lake.write_text(LAKE)
+                    lake.chmod(0o755)
+                    env = dict(os.environ, HOME=tmp, DIAGNOSTIC=diagnostic, COUNTS=counts, FAIL=failure)
+                    env.pop("FOUNDATION_LEAN_BUILD_MODE", None)
+                    if mode:
+                        env["FOUNDATION_LEAN_BUILD_MODE"] = mode
+                    run = subprocess.run(["bash", "ci/" + script], cwd=repo, env=env,
+                                         capture_output=True, text=True, timeout=15)
+                    self.assertEqual(run.returncode == 0, not failure, run)
+                    self.assertEqual("NEGATIVE TEST PASS" in run.stdout, not failure, run)
+                    self.assertEqual(umbrella.read_bytes(), b"import Foundation.Meta\n")
+                    self.assertEqual(list((repo / "Foundation").iterdir()), [])
+                    if failure == "cache":
+                        self.assertEqual(run.returncode, 42, run)
+                        self.assertEqual((repo / "calls").read_text(), "verify\n")
+                        self.assertFalse(list(repo.glob("Foundation.lean.*.bak")))
+                        continue
+                    expected = ["build injected"] if mode else ["verify", "build injected"]
+                    if failure != "build-injected":
+                        expected.append("analyze injected")
+                    expected.append("build restored")
+                    if failure != "build-restored":
+                        expected.append("analyze restored")
+                    self.assertEqual((repo / "calls").read_text().splitlines(), expected, run)
 
 
 if __name__ == "__main__":

@@ -1,14 +1,16 @@
-# foundation/docs
+# Foundation research and documentation
 
-> **New here? Start with [`INDEX.md`](INDEX.md)** for a categorized map of the
-> 300 indexed top-level files and 14 subdirectories in `docs/` (including the Dec 2026
-> [`MOTHER_PRIMITIVES_PARADIGM_AND_RECENT_LEDGER_2026-12-04.md`](MOTHER_PRIMITIVES_PARADIGM_AND_RECENT_LEDGER_2026-12-04.md)
-> and the 3,022-node Lean 4 library summary). For repository-wide agent
-> orientation, read [`../AGENTS.md`](../AGENTS.md).
+| Read about | Start here |
+| --- | --- |
+| Research directions | [Roadmap](roadmap/ROADMAP_BEGINNING_TO_MIND.md) · [Open problems](../OPEN_PROBLEMS.md) |
+| Formal foundations | [Architecture](architecture/ARCHITECTURE.md) · [Compiled registry](../generated/registry.yaml) |
+| Experiments | [Search by question or study](../experiments/README.md#search-the-registry) · [Living Mind](research/LIVING_MIND.md) |
+| How we work | [Operating protocol](governance/AGENT.md) · [Stewardship](governance/STEWARDSHIP.md) · [Agent guide](../AGENTS.md) |
+| Historical snapshots | [June scaffold ledger](archive/SCAFFOLD_STATUS.md) · [July synthesis](archive/STATE.md) |
+| Topics and corrections | [Document index](INDEX.md) · [Current program status](../generated/program_status.md) |
 
-For Living Mind navigation, begin at [`../LIVING_MIND.md`](../LIVING_MIND.md).
-This directory contains theory and historical documents; it is not a parallel
-status ledger.
+Historical citations use the filenames at the revision where they were recorded.
+The pages above give current locations.
 
 For current experiment design and execution, start at
 [`../experiments/lm_core/RESEARCH_AGENT_GUIDE.md`](../experiments/lm_core/RESEARCH_AGENT_GUIDE.md).

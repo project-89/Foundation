@@ -1,0 +1,27 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-12-16T10:12:24.202214Z",
+  "branch": "lean/steward-main-sync",
+  "commit": "1846a762ece71dcc602556d06246591415c2f756",
+  "content_sha256": "e0bc0e2d973bad54fc4d9d9ce3367783f98cf333a6a7146bec3c0c94c924ce04",
+  "id": "20261216T101224Z-FND-LEAN-MIND-BRIDGES-handoff-e0bc0e2d973b",
+  "kind": "handoff",
+  "packet": "FND-LEAN-MIND-BRIDGES",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Test capture and circulation on a living triangle with a gauge-invariant loop angle."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20261216T095229Z-codex-sol-e09a123b",
+    "status": "complete",
+    "summary": "Can a disturbed bond recover its rotating lock? The earlier state is a saddle, but a stronger state attracts a whole region at the same drive and mobility. A spring eventually runs out of travel and loses lock. The next question is whether a loop can share this turning motion.",
+    "validation": [
+      "PROVEN (Lean 4) for the reduced circle pair. Nonlinear Euler contraction on a full rectangle at a smaller step, conditional continuous exponential capture on an ellipsoid, and loss of relative lock under every positive real-lift spring. No claim of universal extinction or capture by the earlier elastic map.",
+      "Targeted build and axiom checks passed. The old bulk step overshoots the fast linear mode. The unit lock has opposite-sign continuous linear modes."
+    ]
+  },
+  "schema_version": 1
+}

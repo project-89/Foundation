@@ -1,0 +1,27 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-12-16T07:07:52.630064Z",
+  "branch": "lean/steward-main-sync",
+  "commit": "e0bac680da793b24a781135c0798e8e5eed9ed61",
+  "content_sha256": "3ffca36ede9e575d5555705d7502a194c7f53d96d58268459ed0712277bcf292",
+  "id": "20261216T070752Z-FND-LEAN-MIND-BRIDGES-handoff-3ffca36ede9e",
+  "kind": "handoff",
+  "packet": "FND-LEAN-MIND-BRIDGES",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Measure the drift at matched support from weak and strong seeds, then compare histories at matched strength and input."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20261216T065803Z-codex-sol-ce45b4e0",
+    "status": "complete",
+    "summary": "Can a bond survive on less support than it needs to form? Yes, in the rational model. A weak seed fades while an established bond recovers under the same support. A long enough interruption crosses the boundary between those outcomes. The exact character response lacks this window, so the next test is which response the lattice realizes.",
+    "validation": [
+      "PROVEN (Lean 4) for the specified deterministic maps. The sharp fold, exact basins, finite write and reset, missed samples and sustained opposition are conditional results. Distinguishing histories at identical visible strength and input requires more information. A single delayed sample can suffice.",
+      "Targeted build and axiom audit passed for seventeen public results. Full build and compiled views follow."
+    ]
+  },
+  "schema_version": 1
+}

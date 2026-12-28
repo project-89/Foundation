@@ -10,6 +10,7 @@ point with a materialized request and write one bounded, creditless result.
 from __future__ import annotations
 
 import argparse
+import errno
 import hashlib
 import json
 import os
@@ -69,6 +70,23 @@ def parse_axiom_allowlist(path: Path) -> set[str]:
     }
 
 
+def _stop_diagnostic_group(process: subprocess.Popen[bytes]) -> None:
+    try:
+        os.killpg(process.pid, signal.SIGKILL)
+    except ProcessLookupError:
+        return
+    except PermissionError as exc:
+        # On macOS the writer may have exited with its last bytes still in
+        # the pipe. Reap it, then check for descendants before accepting EPERM.
+        if sys.platform != "darwin" or exc.errno != errno.EPERM or process.poll() is None:
+            raise
+        try:
+            os.killpg(process.pid, 0)
+        except ProcessLookupError:
+            return
+        raise
+
+
 def bounded_run(
     argv: list[str],
     *,
@@ -105,10 +123,7 @@ def bounded_run(
                     continue
                 buffer.extend(chunk)
                 if len(buffer) > limit:
-                    try:
-                        os.killpg(process.pid, signal.SIGKILL)
-                    except ProcessLookupError:
-                        pass
+                    _stop_diagnostic_group(process)
                     process.wait()
                     raise SystemExit(
                         "Lean diagnostic output exceeded the sealed request bounds"

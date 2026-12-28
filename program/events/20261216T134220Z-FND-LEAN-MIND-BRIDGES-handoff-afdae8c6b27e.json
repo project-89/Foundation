@@ -1,0 +1,27 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-12-16T13:42:20.877527Z",
+  "branch": "lean/steward-main-sync",
+  "commit": "f37cf128f58f2dd51610812cddf3a808b0c0e660",
+  "content_sha256": "afdae8c6b27e6c3648273a427d6dbf156451ff995cebd3dbb71fe37e25724e68",
+  "id": "20261216T134220Z-FND-LEAN-MIND-BRIDGES-handoff-afdae8c6b27e",
+  "kind": "handoff",
+  "packet": "FND-LEAN-MIND-BRIDGES",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Widen the initial core spread or test persistent frequency mismatch after release."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20261216T132746Z-codex-sol-896791eb",
+    "status": "complete",
+    "summary": "Can the group absorb the pull from a struggling neighbor when every member can move? Yes in the proved starting range. The core stays close and the protected link lasts until all sites enter a shared phase interval. Then they synchronize without support. Without the reward the bridge fades. Next test larger starting spreads and detuning.",
+    "validation": [
+      "PROVEN (Lean 4) for four free phases and four living strengths with simultaneous Euler step 1/16, weight mobility prefactor 1/8192 and coordination 8. The two zero-reward arms disconnect. Projected reward 2 conserves total strength through the first crossing. All released phases tend to the original mean under direct CLR.",
+      "The continuous joint rate uses the moving unequal Fiedler derivative and exact endpoint phases. No finite-step capital monotonicity, switch credit or arbitrary initial dispersion claim."
+    ]
+  },
+  "schema_version": 1
+}

@@ -1,0 +1,35 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-12-14T23:33:04.672363Z",
+  "branch": "lean/steward-main-sync",
+  "commit": "6c11e65e3b7e018e47bd25559e6f657146140a76",
+  "content_sha256": "b9dddc0995cdaca4325e419ed68aa31c5d69f747c8f43dba9c2f8ec0610dc573",
+  "id": "20261214T233304Z-FND-LEAN-MIND-BRIDGES-handoff-b9dddc0995cd",
+  "kind": "handoff",
+  "packet": "FND-LEAN-MIND-BRIDGES",
+  "payload": {
+    "dirty_paths": [
+      "M  Foundation.lean",
+      "A  Foundation/Rung0_Substrate/DrivenCoherenceAscent.lean",
+      "A  Foundation/Rung0_Substrate/SharedResonance.lean",
+      "M  generated/living_mind_inventory.json",
+      "M  generated/living_mind_status.md",
+      "M  generated/program_graph.json",
+      "M  generated/program_status.md",
+      "A  program/events/20261212T234558Z-FND-LEAN-MIND-BRIDGES-handoff-4fef28c1b8b8.json"
+    ],
+    "model": "unspecified",
+    "next_actions": [
+      "Rebuild the merged Lean environment and check the exact registry union before starting the D5 proof."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20261214T233124Z-codex-sol-bc4a7d96",
+    "status": "complete",
+    "summary": "Combined both driven-ascent imports with the existing main umbrella and preserved the original voice handoff by ancestry. No Rung 2 source changes. The compiled registry, supplemental bridge audits and program views will be regenerated separately.",
+    "validation": [
+      "Compared umbrella against main and inspected both imported modules. Compiler checks pending."
+    ]
+  },
+  "schema_version": 1
+}

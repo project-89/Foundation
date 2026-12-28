@@ -74,6 +74,124 @@ so you know the exact baselines and controls.
    bounded, non-settling internal circulation (`NonreciprocalFlow.lean`,
    `BoundedNonsettling.lean`) coupled to real learning remain open.
 
+   **PROVEN (Lean 4) under explicit assumptions.** A
+   [directed two-context model](Foundation/Rung0_Substrate/DirectedMultiAttractorLearning.lean)
+   learns distinct binary transition probabilities while a detuned oscillator
+   pair in each context keeps turning. A triadic sign selects the active
+   memory. With exact conditional means, recurrent visits and an initial
+   state in the specified disk, squared error falls by a factor of at most
+   5/8 per visit. From the smaller disk, switching laws after any finite
+   prefix permits renewed convergence without resetting the state.
+
+   **PROVEN (Lean 4) for individual observations.** With recurrent visible
+   cues, the learner estimates signed outcomes and eventually recovers the
+   predictive grouping when exactly two distinct mean levels occur in the
+   admissible interval. Sample means must converge. Pairwise independent,
+   identically distributed observations per cue suffice almost surely.
+   The update ascends a clamped quadratic capital rooted in the Clifford
+   Mother energy. Changes in the observation and the extra bulk maintenance
+   enter the [exact work balance](docs/DIRECTED_CONTEXT_HANDOFF.md).
+
+   **PROVEN (Lean 4) for deterministic binary streams.** Without a cue
+   list or state count, the minimum consistent history length converges
+   whenever a finite deterministic order exists. On an exactly repeating
+   stream, after two periods the catalogue keys distinguish all future
+   continuations with the minimum state count for an exact autonomous
+   deterministic generator. The rotating register alone can lose that
+   distinction even when the next bit is correct. The learner receives
+   no period. On a return, replay agrees with one local living update.
+   The [construction and limits](docs/DIRECTED_CONTEXT_HANDOFF.md#forming-predictive-states-from-a-single-stream)
+   include a sharp split price for opposite answers and an obstruction to
+   deciding from a quiet prefix when the catalogue is complete.
+
+   **PROVEN (Lean 4) for multi-horizon memory valuation and living CLR gating.**
+   In `DirectedMultiAttractorLearning.Valuation`, a horizon-`H` living bank
+   lives on one composite Clifford Mother `BondGraph (3*H) (2*H)` (matching
+   `JointCoherenceAscent.freeCapital` at unit horizon weights). For arbitrary
+   positive encounter weights and admissible profiles, an exact variance-weighted
+   split-value law (`sepVal`) separates memories whose immediate next answers
+   match when a positively weighted later lag diverges (resolving the `pulse`
+   register collision at `H = 2`), caps centered quadratic split value at
+   `(min p q / 8) * ∑ γ`, and exhibits a strict collision hierarchy on
+   `metronome (H + 2)` for every finite `H ≥ 1` (while `Formation.count_mono`
+   proves exact catalogue-size monotonicity across depth increases). Under
+   diverging clocks, convergent relative encounter frequencies, and admissible
+   limiting means (with `empVal = 0` when a cue has zero visits), the empirical
+   live-oscillator valuation converges (almost surely for deterministic clocks
+   and per-`(cue, lag)` pairwise-independent, identically distributed
+   integrable streams) and recovers post-switch regimes without reset. Coupling
+   the empirical surplus through a prescribed physical phase-gap map into a
+   living Bessel CLR gate bond (`Spine.clr`, `r > 4`, `0 < 2η < r`, `β > 0`,
+   `k₀ > 0`) yields finite-time crossing and eternal persistence above an
+   explicit positive floor above slot price, geometric dissolution to zero
+   below price, and end-to-end switched-stream crossings in both directions
+   without reset. Additive finite-budget allocation
+   (`physical_budget_allocation_optimal` for independent splits, requiring
+   feasibility plus either a full slot cap or inclusion of every profitable
+   split) and `myopic_vs_horizon_witness` separate a genuine budget-1
+   myopic-vs-horizon-2 purchase reversal (at `c = 1/256`) from
+   independent-gate upward Bessel CLR ignition vs. dissolution and frozen-bond
+   immobility on that non-fixed-point transition (at `c = 3/256` from seed
+   `1/100`) on deterministic binary `±1` streams.
+
+   **PROVEN (Lean 4) for noisy raw-stream split scoring, driven Adler phase
+   locking, and shared-cost CLR competition (three separate constructions).**
+   In `DirectedMultiAttractorLearning.Autonomy`:
+   (i) Causal raw-stream suffix scoring (`splitScore_causal`,
+   `raw_childCell_consistent`, `noisy_tree_consistency`) converges to `sepVal`
+   on clipped conditional profiles directly from one unlabelled binary stream
+   for a supplied suffix and depth. On `noisyOrder1` (a zero-density
+   perturbation of a 50-bit cycle whose one- and two-bit transitions match an
+   order-1 law at `±1/5`, unclipped at depths 0–1), exact `Formation.depth`
+   diverges while shallow `splitScore` yields an eventual depth-1 greedy
+   stopping pattern (`noisy_stream_beats_exact_depth`, disclosing deeper 3-bit
+   structure at depth 2 with limiting score `3/100`). Horizon-2 lookahead breaks
+   the myopic depth-0 trap on `pulse` (`pulse_horizon_escapes_depth0_trap`),
+   while the balanced 12-bit parity cycle `xor12` drives both `H = 1` and
+   `H = 2` root `splitScore` to `0` asymptotically while both depth-1 splits
+   converge to `1/32` (`hidden_parity_greedy_obstruction`, disclosing clipping
+   of `±1/3` to `±1/4` and restricting the obstruction to eventual positive-price
+   root decisions at `H ∈ {1, 2}`).
+   (ii) Discrete Adler dynamics rooted on `Spine.canonPhaseFlow` at fixed `Kφ`
+   (`adler_on_spine`, `adler_locks`, under `r > 4`, `0 < Kφ`, `0 < τ`,
+   `2 Kφ τ ≤ 1`, `θ₀ ∈ [0, arccos(2/r)]`, convergent valuation `v → V`, and
+   explicit surplus-to-detuning transducer `dynDetune`) lock one-way into
+   `Spine.clr` at the live angle `θ_n` (`coupled_phase_clr_on_spine`,
+   `coupled_phase_clr_gate`, requiring `0 < η`, `2η < r`, `0 < β`, `0 < k₀`,
+   without `arccos` in the bond law and without bond-to-phase `k → Kφ`
+   feedback), with phase-slip (`Kφ ≥ 0`, `τ > 0`, `Δω > 2 Kφ`,
+   `adler_unlocked_drift`) and anti-aligned fixed-point (`π - arccos a`,
+   `adler_unstable_equilibrium`) controls.
+   (iii) Shared-cost `Spine.clr` maintenance (`lam_shared = lam₀ + μ ∑_e k_e`,
+   `comp_is_spine_clr`, `comp_invariant`) mediates global winner-take-all
+   exclusion across any finite candidate family (`0 < η ≤ 1`, `0 < lam₀ < 1/4`,
+   `0 < μ`, nonnegative cosines `Real.cos (θ n e) → c e`, positive seeds with
+   `∑ k₀ ≤ compCap`, `4 lam₀ < c eStar`, and strict Bessel curvature margin
+   `c e < c eStar * (1 - compCap^2 / 4)`), driving weaker individually
+   profitable rivals to `0` while `eStar` eventually persists inside
+   `[compWinFloor, compCap]` and reverses dominance without reset
+   (`comp_winner_takes_all`, `comp_reversible_takeover`). Conversely,
+   `comp_abundant_coexistence` (`μ = 0`, `0 < η`, `0 < lam₀ < 1/4`,
+   `2 η lam₀ < 1`, nonnegative convergent cosines, positive seeds) yields
+   simultaneous persistence of all profitable candidates, and
+   `comp_near_tie_coexistence` exhibits an exact stationary coexistence
+   equilibrium of strictly ranked profitable rivals inside the excluded Bessel
+   curvature band. Two driven cascade witnesses (`unified_autonomous_witness`
+   and `comp_switched_takeover_witness`) compose empirical valuation from
+   supplied candidate-indexed deterministic `±1` streams → `dynDetune` →
+   Adler locking → competitive `Spine.clr` (contrasted with abundant-budget and
+   frozen-bond controls; they do not consume raw-stream `splitScore`).
+
+   **Open.** Composing raw-stream candidate discovery (`splitScore`) into
+   competitive physical gates, oscillator-driven candidate discovery, reciprocal
+   bond-to-phase (`k → Kφ`) feedback, unforced oscillator synthesis of the
+   surplus-to-detuning transducer `dynDetune`, non-greedy multi-bit search over
+   noisy raw streams (beyond balanced-parity obstructions like `xor12` and
+   deeper structure like depth-2 of `base50`), physical multi-slot (`K > 1`)
+   competitive equilibria and general near-tie dynamics inside the Bessel
+   curvature band, adaptive closed-loop sampling, autonomous multi-hop control,
+   and continuous-time barrier-crossing rates remain open.
+
 7. **Matched External Baselines.**
    Compare the small Resonant Organism head-to-head on its own reward-only
    continual-memory, revision, and 32/64-back worlds against matched classical
@@ -244,7 +362,7 @@ so you know the exact baselines and controls.
        (`0.61–0.63` `E=12, N=0` cosmic birefringence). Both positive
        constructions and sharp no-go theorems are welcome.
 
-2. **Candidate Dynamical Markers on Scaled Oscillator Substrates (`STEWARDSHIP.md`, untested hypothesis).**
+2. **Candidate Dynamical Markers on Scaled Oscillator Substrates ([stewardship](docs/governance/STEWARDSHIP.md), untested hypothesis).**
    Once scaled continuous organisms exist, implement passive, non-invasive
    instruments measuring candidate shape/trajectory observables—loop closure,
    holonomy/curvature, proximity to structural transitions, and causal

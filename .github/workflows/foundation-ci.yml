@@ -2,6 +2,7 @@ name: foundation-ci
 
 on:
   pull_request:
+  workflow_dispatch:
   push:
     branches: [main]
 
@@ -9,11 +10,46 @@ permissions:
   contents: read
 
 jobs:
-  build-and-gate:
+  plan:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    outputs:
+      tracks: ${{ steps.route.outputs.tracks }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Test verification routing
+        run: |
+          python3 -B -m unittest discover -s tests -p 'test_verify_tracks.py'
+          python3 -B -m unittest discover -s tests -p 'test_scoped_review.py'
+
+      - name: Select affected tracks or the complete integration gate
+        id: route
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
+            tracks="$(python3 -B ci/verify_tracks.py --base "${BASE_SHA:?}" --plan)"
+          elif [[ "$GITHUB_EVENT_NAME" == push ]]; then
+            tracks="$(python3 -B ci/verify_tracks.py --integration-base "$BEFORE_SHA")"
+          else
+            tracks='["integration"]'
+          fi
+          echo "tracks=$tracks" >> "$GITHUB_OUTPUT"
+
+  verify:
+    needs: plan
+    strategy:
+      fail-fast: false
+      matrix:
+        track: ${{ fromJSON(needs.plan.outputs.tracks) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
     steps:
       - name: Free runner disk space for full Lean 4 + Mathlib build
+        if: matrix.track == 'math' || matrix.track == 'integration'
         run: |
           df -h /
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost /usr/local/.ghcup
@@ -29,22 +65,24 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-          cache: pip
-          cache-dependency-path: requirements-certs.txt
 
       - name: Install certificate runtime
-        run: python -m pip install --requirement requirements-certs.txt
+        if: matrix.track == 'living-mind' || matrix.track == 'integration'
+        run: python -m pip install --requirement certs/requirements-certs.txt
 
       - name: Install Lean toolchain
+        if: matrix.track == 'math' || matrix.track == 'integration'
         run: |
           curl -fsSL https://elan.lean-lang.org/elan-init.sh | sh -s -- -y
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
 
       - name: Bind Lean cache identity
+        if: matrix.track == 'math' || matrix.track == 'integration'
         id: lean-cache
         run: echo "key=$(python3 ci/lean_cache.py key)" >> "$GITHUB_OUTPUT"
 
       - name: Restore exact Lean dependency cache
+        if: matrix.track == 'math' || matrix.track == 'integration'
         uses: actions/cache@v4
         with:
           # Cache only inert Mathlib archives. The same directory can contain
@@ -54,16 +92,39 @@ jobs:
           key: ${{ runner.os }}-${{ runner.arch }}-${{ steps.lean-cache.outputs.key }}
 
       - name: Explicitly acquire and verify Mathlib cache
+        if: matrix.track == 'math' || matrix.track == 'integration'
         run: python3 ci/lean_cache.py acquire
 
+      - name: Verify affected track
+        if: matrix.track != 'integration'
+        env:
+          TRACK: ${{ matrix.track }}
+        run: python3 -I -B ci/verify_tracks.py --track "$TRACK"
+
       - name: Compiler, program graph, certs, and generated-purity gates
+        if: matrix.track == 'integration'
         run: bash ci/check.sh
 
       - name: Axiom gate negative control
+        if: matrix.track == 'integration'
         run: bash ci/negative_test.sh
 
       - name: Rung gate negative control
+        if: matrix.track == 'integration'
         run: bash ci/rung_negative_test.sh
 
       - name: Root gate negative control
+        if: matrix.track == 'integration'
         run: bash ci/root_negative_test.sh
+
+  # Keep the original required status name. An omitted or failed matrix is red.
+  build-and-gate:
+    needs: [plan, verify]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require every selected check
+        env:
+          PLAN: ${{ needs.plan.result }}
+          VERIFY: ${{ needs.verify.result }}
+        run: test "$PLAN" = success && test "$VERIFY" = success

@@ -1,0 +1,26 @@
+{
+  "actor": "lean-steward",
+  "at": "2026-12-17T23:25:41.180050Z",
+  "branch": "ops/early-certification-checks",
+  "commit": "eae16df30f2e0dcbf1588f7edd02c8506a49038b",
+  "content_sha256": "449fd08ccad2a99d52f5ea20ab41ab4043c8a26da69750bfee99cf05103a2b79",
+  "id": "20261217T232541Z-OPS-EARLY-CERTIFICATION-handoff-449fd08ccad2",
+  "kind": "handoff",
+  "packet": "OPS-EARLY-CERTIFICATION",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Coordinate independent local integration of this branch through the full gate. Retain the math verification instructions when reconciling the separate publication README."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20261217T231648Z-lean-steward-b4525e8d",
+    "status": "complete",
+    "summary": "Separate the ordinary math track from experiments and governance. Check compiled import coverage and compare the registry and bridge reports in scratch. Route generated handoff records to governance, and reserve certificate packages for Living Mind and full integration.",
+    "validation": [
+      "Warm math with site packages disabled passed in 191.8 seconds, 616 modules and 3638 nodes. All 30 focused tests passed. Research hypotheses and backlog valid. Full certification unchanged and not invoked."
+    ]
+  },
+  "schema_version": 1
+}

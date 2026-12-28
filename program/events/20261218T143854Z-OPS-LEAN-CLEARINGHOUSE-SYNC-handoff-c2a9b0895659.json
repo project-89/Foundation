@@ -1,0 +1,24 @@
+{
+  "actor": "lean-steward",
+  "at": "2026-12-18T14:38:54.744549Z",
+  "branch": "release/open-foundation-20261218",
+  "commit": "730976963d67a7bfc65311fa5e7ed210d337f55a",
+  "content_sha256": "c2a9b0895659bf77cce4898fa8799d935939b64deaff113c5ddbd5d1478b7bc6",
+  "id": "20261218T143854Z-OPS-LEAN-CLEARINGHOUSE-SYNC-handoff-c2a9b0895659",
+  "kind": "handoff",
+  "packet": "OPS-LEAN-CLEARINGHOUSE-SYNC",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Prepare a single candidate descending from public and local main."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20261218T143839Z-lean-steward-f13f52df",
+    "status": "complete",
+    "summary": "Reserve exactly the additional paths for the contributor guide, verification tracks and their existing work records.",
+    "validation": []
+  },
+  "schema_version": 1
+}

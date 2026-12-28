@@ -1,0 +1,26 @@
+{
+  "actor": "lean-steward",
+  "at": "2026-12-16T22:31:22.406999Z",
+  "branch": "lean/clearinghouse-main-sync",
+  "commit": "d5dd6c5dd235e1903dd3974560f0aec5170d5564",
+  "content_sha256": "6693c067e4960b691f04f209784be0df05972b601f1041ddb8c18d545b0623bf",
+  "id": "20261216T223122Z-OPS-LEAN-CLEARINGHOUSE-SYNC-handoff-6693c067e496",
+  "kind": "handoff",
+  "packet": "OPS-LEAN-CLEARINGHOUSE-SYNC",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Verify the whole candidate from a clean tree before independent certification."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20261216T223042Z-lean-steward-63611885",
+    "status": "complete",
+    "summary": "Publish the active owner lease under the controller lock and bind its checks to a fresh nonce. All review checks, independent certification, fuses and cutover requirements remain in force.",
+    "validation": [
+      "Four focused readiness and active-lease tests pass, including first use without an existing lease and rejection of unbound commands."
+    ]
+  },
+  "schema_version": 1
+}

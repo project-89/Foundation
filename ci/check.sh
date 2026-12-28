@@ -30,7 +30,7 @@ resolve_cert_python() {
     fi
   done
   echo "FAIL: no Python with numpy+scipy found." >&2
-  echo "Create .venv and install requirements-certs.txt, or set FOUNDATION_PYTHON." >&2
+  echo "Create .venv and install certs/requirements-certs.txt, or set FOUNDATION_PYTHON." >&2
   return 1
 }
 

@@ -1,79 +1,80 @@
-# Coherence-First Foundation
+# Foundation · The search for a law of intelligence
 
-**Seeking a universal law of intelligence as physics: building toward a clean
-Lean 4 derivation chain from core oscillator primitives alongside a small,
-continuous Resonant Organism that learns and acts in phase dynamics.**
+**Can the same physics that organizes matter also explain how a system learns, remembers and changes its mind?**
 
-This repository holds three coupled lines of pure-physics, math, and geometry work
-("No AI, No Neural Networks, All Physics, Math & Geometry") under one anti-drift
-discipline:
+Foundation is the mathematical backbone and open laboratory of [Coherence Lattice](https://coherence.greenloom.org/). We study networks of oscillators whose connections change as they interact. An experience can end, the oscillators can fall quiet, and the pattern of connections can still change how the network responds next time. We want to know when that trace becomes useful knowledge, when it disappears, and what it costs to keep.
 
-1. **A Lean 4 formal library (`Foundation/`):** **3,022 registered nodes** across
-   **532 `.lean` files** (**3,021** kernel-proven, **1** explicitly marked `.assumed`
-   definition `K_BKT = 2/π` in `Rung1_EM_2D/Critical.lean`, zero `sorry`; all 3,021
-   proven nodes use only Lean's standard three axioms `propext`, `Classical.choice`,
-   `Quot.sound`, with zero custom axioms). `MotherPrimitive`, `MotherSpine`,
-   `SpineOrganismBridge`, and Rung-2 Modules 46–47 (`MotherPrimitivePhysicsBridges`,
-   `SimplexProjectorAndLiquidCrystalGravity`) connect one matrix-oscillator energy
-   $H_G(U)$ to the twisted $U(1)$ phase/organism sector, curved $SU(2)$ frames,
-   acoustic oscillator synthesis, Platonic/Lohe/FoldCore geometry, Geometry of
-   Consciousness (GoC) & BCI invariants, and 3D/4D lattice physics.
-   *(Connectivity status below: 181/530 content modules now transitively reach a
-   `Primitives`/`Spine*`/`Mother*` module, while 147 zero-import math islands remain.)*
-2. **A small, continuous Resonant Organism (`experiments/lm_core/organism/`):**
-   a reward-only cognitive substrate made of coupled Stuart–Landau oscillators
-   whose memories live in phase couplings, tested under preregistration, matched
-   nulls, seed discipline, and dual-family adversarial review (through `DESIGN 11.440`
-   / `d463`, including `d402_mute_home_partB` confirmatory `PASS` and scope-qualified
-   `LANGUAGE-3: PASS` alongside immutable negative custody on rejected stages).
-3. **3D/4D Lattice Physics & Emergent Quantum Gravity (`experiments/lattice_physics/` — Candidate Framework, NOT "Solved Quantum Gravity"):**
-   the `EXP-LP-001`–`045` computational physics suite (paired with causal
-   Minkowski Modules `28, 29A` in Rung 0 and Rung-2 Modules `29B, 32–47`, all
-   Referee `PASS`, moving Rung 2 from `0 → 11` `.rooted` Mother-Primitive
-   bridges), anchored strictly in zero-free-parameter `MotherPrimitive` +
-   `Spine.clr` (`CLR`) + `Coherence Capital` + the Living Dynamic Vacuum
-   (**Nov 2025 `CGAT` controller is RETIRED**). Ships 4 core engines, JSON
-   receipts in `results/kz_pilot_2026-12-01/`, 53 figures (`fig1`–`fig53`), 4
-   watertight 3D-printable `.STL` Zero-Kleinman analog-GR acoustic metamaterial
-   models (`EXP-LP-025`), and 3 zero-CDN interactive viewers — strictly separated
-   into **Tier A** (classical wave/metamaterial hardware), **Tier B** (real
-   DESI, Planck/ACT/LiteBIRD, LIGO/GWOSC, LHAASO, SPARC data), **Tier C**
-   (speculative vacuum nulls), and **Tier D** (retired ledger).
+The [Lean 4 library](generated/registry.yaml) contains **3,924 machine-checked proofs**. A result about a single connection can become a premise in a proof about a whole network. Lean checks each inference, so researchers working on memory, geometry or molecular structure can see exactly which assumptions they share and where their models diverge.
 
-> **Authority rule:** Prose never grants credit. Compiled Lean status lives in
-> [`generated/registry.yaml`](generated/registry.yaml), machine program status
-> in [`generated/program_status.md`](generated/program_status.md) and
-> [`generated/living_mind_status.md`](generated/living_mind_status.md), the
-> chronological Resonant Organism & Living Vacuum lab record in
-> [`experiments/lm_core/nursery_gate_v0/v15/DESIGN.md`](experiments/lm_core/nursery_gate_v0/v15/DESIGN.md)
-> (summarized in [`experiments/lm_core/organism/RESULTS.md`](experiments/lm_core/organism/RESULTS.md)),
-> and the Lattice Physics ledger in
-> [`experiments/lattice_physics/README.md`](experiments/lattice_physics/README.md).
-> Note that the 31 claims in `program/` track the broader Foundation control
-> graph (including fluid dynamics, semantic ear/mouth, and compression-transfer
-> frontiers). When prose disagrees with compiled or event-sourced records, the
-> records win.
->
-> **For agents and new contributors:** start at [`AGENTS.md`](AGENTS.md) (1-page
-> orientation) and [`AGENT.md`](AGENT.md) (full governance & Directive #0).
+The [experimental record](experiments/README.md) shows what happened when we put those ideas to the test. We keep the questions, runnable models, comparisons, raw results, independent reviews and failed attempts together. You can follow an idea from its first equation to the experiment that made us reconsider it.
 
----
+[Explore the experiments](#explore-the-experiments) · [Check a proof](#check-a-proof) · [Run a learning experiment](#teach-an-oscillator-network) · [Open problems](OPEN_PROBLEMS.md) · [Contribute](CONTRIBUTING.md)
 
-## Try It in Two Minutes
+## The conjecture
 
-### 1. Run the small Resonant Organism (Python + NumPy)
+**HYPOTHESIS** · We call our proposed organizing principle **Coherence Ascent**. Picture clocks connected by adjustable links. The clocks pull on each other. Their relative timing strengthens or weakens the links, changing how strongly they pull next time. We call this feedback a **living lattice**. The physical model uses no neural networks. Holding the links fixed gives us a control for testing what their ability to change contributes.
 
-This example runs the twin-locked `v15` baseline configuration
-(`selection="screen"`—a computed ranking—and `write_keys="all"`; verified
-locally at `6/6` in `1.44s`), learning 6 cues from noisy phase patterns by
-**reward alone** (no target labels, no backpropagation, one continuous
-oscillator trajectory). See
-[`experiments/lm_core/organism/README.md`](experiments/lm_core/organism/README.md)
-for the physical-selection (`selection="physical"`), Hebbian-key
-(`tuning="hebbian"`), and key-write lever (`write_keys="none"`) options.
+Coordination has a price. A stronger link can help two clocks move together, but maintaining it costs more. We can [prove under specific conditions](#check-a-proof) that the network's weighted agreement minus that cost never decreases. A roomful of clocks can still agree on the wrong time. Whether a network learns anything useful requires a test with an answer independent of its own agreement.
 
-```python
-import sys; sys.path[:0] = ["experiments", "experiments/lm_core/nursery_gate_v0"]
+Our [long-term aim](VISION.md) is a machine that learns throughout your life, runs on hardware you own and leaves you in control of what it remembers. The [Intelligence Conjecture](https://coherence.greenloom.org/INTELLIGENCE_CONJECTURE.md) sets out the larger scientific question.
+
+## What a proof buys us
+
+Imagine three clocks ticking together and a fourth nearly opposite them, connected to the group by one weak link. Can the group bring the outsider back into time before the link fades?
+
+**PROVEN (Lean 4)** · In [a four-clock model](Foundation/Rung0_Substrate/FullPawCapture.lean#L875), the weak link tends to zero under the local learning rule for the specified starting conditions. Keeping the total strength fixed also fails on its own. Temporarily redistributing that same budget to protect connectivity buys enough time for the clocks to draw closer. Once the support is removed, the original local rule keeps the link alive and all four clocks synchronize.
+
+The proof builds on [which link matters most](Foundation/Rung0_Substrate/PawFiedlerRedistribution.lean), [how to redistribute strength without creating it](Foundation/Rung0_Substrate/MetricPawAscent.lean), and [when a weak link starts growing](Foundation/Rung0_Substrate/PawConnectivityThreshold.lean). You can inspect the exact starting conditions and update rules. Whether this mechanism helps a larger system retain a rare experience remains open.
+
+## Explore the experiments
+
+Pick a question. The links lead to the study materials, including controls and counterexamples. Each result has its own scope and evidence level.
+
+| Research question | Where to start |
+| --- | --- |
+| **Learning from reward** · Can a network discover the right action from a noisy cue and a reward alone? | [Run the example below](#teach-an-oscillator-network) · [Organism studies](experiments/lm_core/organism/studies/) · [Results and failures](experiments/lm_core/organism/RESULTS.md) |
+| **Memory and replay** · Can we reproduce a saved organism's decisions before changing what it remembers? | [Replay protocol and code](experiments/lm_core/organism/studies/d1225_replay/replay.py) · [Follow-up report](experiments/lm_core/organism/studies/d1225_replay/followup_report.txt) |
+| **Binding** · Can a network settle into a pattern that satisfies several relationships at once? | [Constraint experiment](experiments/ep_kuramoto/binding_by_relaxation.py) · [Comparison against a reservoir](experiments/ep_kuramoto/binding_reservoir_null_results.json) |
+| **Learning across time** · Can noise help a later error tell us which earlier connection to change? | [Learning experiment](experiments/ep_vehicle/basin_credit_test.py) · [Recorded results](experiments/ep_vehicle/basin_credit_results_full.json) |
+| **Persistent structure** · After an external drive stops, what traces remain in a lattice? | [Driven lattice experiments and fixed-link controls](experiments/lm_core/theory/driven_lattice/README.md) |
+| **Waves and materials** · How do equations for wave motion translate into a structure we can fabricate? | [Acoustic lattice design and geometry checks](experiments/lattice_physics/exp_lp025_zero_kleinman_analog_gr_cad.py) · [Physics ledger](experiments/lattice_physics/README.md) |
+| **Chemical bonding** · What changes when the bonds in a molecular model can adjust during a reaction? | [Formal model](Foundation/Rung2_Matter_3D/LivingCovalentBondingAndReactionPathwayGeometry.lean) · [Simulation](experiments/lattice_physics/exp_lp096_living_covalent_bonding_and_cgc.py) · [Results](experiments/lattice_physics/results/exp_lp096_results.json) |
+| **Protein folding** · How well do simulated folds match measured structures when the model receives only the sequence? | [Peptide geometry](Foundation/Rung3_Biology/LivingPeptideCliffordRotorsAndKineticAnnealing.lean) · [Blind tests](experiments/lattice_physics/exp_lp099_living_pdb_protein_folding.py) · [Results including the failed G08 check](experiments/lattice_physics/results/exp_lp099_results.json#L101509) |
+
+**Search the [experiment registry](experiments/README.md#search-the-registry)** by study identifier, filename or registered question. For example, run `python3 -I -S scripts/experiments.py --search d313` from the repository root to find a [claim withheld after a control failed](#read-the-research-record). The search uses Git and Python and runs no experiments.
+
+
+## Geometry of Number · Riemann and Euler
+
+**Can perfect agreement hide a difference?** Give each number a clock and represent multiplication by adding turns. When every hand points to midnight, every correct product fits. Every wrong answer fits too.
+
+Riemann asks whether changing bonds can retain a trace after the hands return to the same position, and which nudge could reveal it. Euler asks which missing products would distinguish two possible inventories. Could a symbol that seems to be a basic ingredient be another symbol's square?
+
+The [Platonic Manifolds project](https://github.com/project-89/platonic-manifolds) explores related geometry. Here you can inspect the [bond energy](Foundation/Rung0_Substrate/MotherPrimitive.lean), its [connection to phase models](Foundation/Rung0_Substrate/MotherSpine.lean) and the [living bond law](Foundation/Rung0_Substrate/Spine.lean). The [Foundation registry](generated/registry.yaml) identifies exactly which results are included in this checkout.
+
+## Check a proof
+
+**PROVEN (Lean 4)** · In [joint_coherence_ascent](Foundation/Rung0_Substrate/JointCoherenceAscent.lean#L222), the phases move while the bonds strengthen or weaken. The proof gives each kind of motion its own nonnegative contribution to the rate of change of free coherence capital.
+
+The theorem concerns a finite graph of unit-amplitude oscillators with the same natural frequency, positive bonds and the specified deterministic phase and bond laws. It does not establish that a noisy machine learns, that a simulation with large time steps is stable, or that intelligence follows from increasing capital.
+
+- **Read it** · Start with [the two primitives](Foundation/Rung0_Substrate/Primitives.lean), follow the [joint calculation](Foundation/Rung0_Substrate/JointCoherenceAscent.lean), then inspect [how the graph energy matches the underlying model](Foundation/Rung0_Substrate/SpineCoherenceAscent.lean).
+- **Explore it** · The [interactive proof explorer](https://coherence.greenloom.org/lean/) offers another route through the mathematics. Its published snapshot may differ from your checkout.
+- **Verify it** · Follow the [Lean build instructions](CONTRIBUTING.md#verify-the-mathematics). The [compiled registry](generated/registry.yaml) records each declaration, status and axiom basis. The [bridge audit](generated/BRIDGE_AUDIT.md) describes its relationship to the underlying laws.
+
+The [registry](generated/registry.yaml) lists **3,925 entries**. Lean checked 3,924 proofs, and [one imported value](Foundation/Rung1_EM_2D/Critical.lean) is explicitly marked as assumed. The audit found no `sorry` placeholders and only the [standard allowlisted axioms](AXIOM_ALLOWLIST.txt). The larger conjecture remains open.
+
+## Teach an oscillator network
+
+Give the [Resonant Organism](experiments/lm_core/organism/README.md) a noisy cue, let it choose an action, then tell it only whether that action earned a reward. After training, switch learning off and ask again. Can the network answer on a new presentation of each cue?
+
+Run this from the repository root with Python, NumPy and Numba. [Set up an environment](CONTRIBUTING.md#run-a-small-replication) if needed.
+
+```sh
+python3 - <<'PY'
+import sys
+
+sys.path[:0] = ["experiments", "experiments/lm_core/nursery_gate_v0"]
 import numpy as np
 from lm_core.organism import Organism
 from world1 import make_bandit_world
@@ -93,97 +94,41 @@ for c in world.cues("A"):
     cue, mask = world.present(c, ev, 1)
     r = organism.respond(cue[0], mask[0], learn=False, rng=ev)
     print(f"cue {c}: answered {r.action}, correct {world.rule[c]}, home {r.register}")
+PY
 ```
 
-### 2. Verify the Lean 4 Library & Anti-Drift Gates
+Compare `answered` with `correct`. With these seeds, the reference run matched all six cues. This demonstration uses a computed ranking to select a memory register. It tests familiar cues with new noise and one training seed. For a harder question, compare the [physical selection and key-writing controls](experiments/lm_core/organism/README.md#choices-you-can-make) using the same cues and tuning budget.
 
-```sh
-elan toolchain install $(cat lean-toolchain)
-python3 ci/lean_cache.py acquire          # fetch pinned Mathlib cache
-python3 ci/lean_cache.py verify           # offline rehash preflight
-lake --no-cache build                     # compile Foundation/, Foundation.lean, and Tools/
-lake --no-cache exe gen_views && git diff --exit-code generated/registry.yaml
-./foundationctl check --strict
-```
+## Read the research record
 
----
+A result that changes our minds is worth preserving. In [study d313](experiments/lm_core/organism/RESULTS.md#3-selected-preregistered--registered-failures-recorded-as-they-fell), the organism passed its task tests, but a shuffled control scored too well. The team withheld the claim. You can trace the decision through the [design log](experiments/lm_core/nursery_gate_v0/v15/DESIGN.md) and [chronological ledger](experiments/lm_core/organism/LEDGER.md).
 
-## What Is Earned vs. What Is Open
+| Question | Where to look |
+| --- | --- |
+| What follows from the equations? | [Lean library](Foundation.lean) · [Clifford formulation](Foundation/Rung0_Substrate/CliffordMotherPrimitive.lean) · [Architecture](docs/architecture/ARCHITECTURE.md) |
+| What can an organism learn? | [Living Mind](docs/research/LIVING_MIND.md) · [Results and failures](experiments/lm_core/organism/RESULTS.md) · [Experiments](experiments/README.md) |
+| How far do the models reach in physics? | [Lattice physics](experiments/lattice_physics/README.md) · [A geometry theorem](Foundation/Rung2_Matter_3D/LivingStiefelManifoldPeriodicTableAndCouplingAtlas.lean) · [Its separate simulation](experiments/lattice_physics/exp_lp095_periodic_table_stiefel_settling.py) · [Recorded output](experiments/lattice_physics/results/exp_lp095_results.json) |
+| What changed, and why? | [Research decisions](program/events/) · [Work in progress](generated/program_status.md) · [Corrections](docs/ERRATA_2026-07-09.md) · [Documentation map](docs/README.md) |
 
-We state what has **not** been shown as plainly as what **has**.
+**PROVEN (Lean 4)** and **ALGEBRAIC IDENTITY** describe mathematical evidence. **MEASURED (Audited)** and **PRELIMINARY / EXPLORATORY** distinguish kinds of experimental evidence. **HYPOTHESIS** marks a proposal. **FALSIFIED / RETIRED** keeps rejected ideas visible. Historical notes describe the state of knowledge when written. Check the linked evidence and later corrections before citing a claim.
 
-| Area | Earned / Verified | Honestly Open, Development-Only, or Downgraded |
-|---|---|---|
-| **Lean 4 Library** | **3,022 registered nodes** across **532** `Foundation/` files (**3,021** kernel-proven, **1** `.assumed` definition `K_BKT = 2/π`, zero `sorry`, zero custom axioms, rung-clean, root-flag checked). By rung: Rung 0 = `2,836`, Rung 1 = `2`, Rung 2 = `184` (no longer isolated: **`0 → 11` `.rooted` Mother-Primitive bridges** via **Module 46 `MotherPrimitivePhysicsBridges.lean`** [8 `.rooted`] & **Module 47 `SimplexProjectorAndLiquidCrystalGravity.lean`** [3 `.rooted` + 1 `.mathematics`, zero free parameters]). By root: `144` `spine`, `440` `rooted` (`584` = `19.3%`), `130` `controller`, `39` `scaffold`, `1,959` `mathematics`, `310` `unrooted` (`2,269` = `75.1%`). Covers `MotherPrimitive`/`MotherSpine`, acoustic oscillator synthesis (9 modules), Platonic/Zero-NN/Lohe/FoldCore (Modules 1–31), GoC & BCI invariants, runtime-bridge Tier-2 contracts, Resonant Organism Waves, and Modules `28, 29A, 29B, 32–47` physics tower. | **Partial graph connectivity:** **181/530** content modules transitively reach a `Primitives`/`Spine*`/`Mother*` module, leaving **147** zero-import mathematics/exploratory islands. Rust sparse/float32 engine trace refinement (`FND-LEAN-MIND-BRIDGES`) remains open. |
-| **Small Resonant Organism & Embodied/Language Frontier** | **Classic v15/organism fresh-seed claims:** physical selection replaces screen at 1,024 oscillators (`0.974` mean, `11.61`); local Hebbian keys (`11.62`); fast revision `R5` (`15/16`, `11.87`); **Stage 2 closed** at 32 contexts/cue + shared context transfer (`11.138`); **long range closed** at 16- and 32-back (`11.189`); **64-back** (`0.852`, `11.231`); **key-write lever** (`write_keys="none"`, `11.263`); **64-oscillator pacemaker** (`11.280`, `11.336`/`11.341`); **mute-home confirmatory `PASS`** (`d402_mute_home_partB`: `unit0_phasor` removes monopole collapse `0/9` OL & `0/11` CL-all vs `7/9` monopole collapse, Fresh Gate `n=16`, Opus 5.5 R1+R2 upheld). **Embodied & Unified Frontier (`d411–d463`):** scope-qualified confirmations across delayed credit, continuous 2D maze/SLAM, fiber-bundle LM (`d427` `71.97` vs `KN3 76.37`), Stages S0–S13 scoped deliverables (`d431–d452`), and **`d463` Stage S23 Pure-Physics `LANGUAGE-3: PASS`** (`6/6` Primary Holm, `14/14` gates, unanimous Dual-Family R2 `0B/0M`). | **Classic organism open walls:** lever + pacemaker not yet joined; `one_turn` non-fresh (`11.346`, `11.349`); `d402` live closed-loop `B1(i-CL-ctx)` `m=2 < 3` withheld as descriptive only; 128/256-back depth law open (`11.279`, `11.297`, `11.344`); classic `v15` `L0–L4` delayed reward & `G2` composition open. **Embodied/Unified candid negatives & rejections (immutable custody):** Stages S9 (`d440`), S10-v1 (`d441`), S10-A (`d442`), S10-B-v1 (`d443`), S10-B2 (`d445`), S11 (`d446`), S10-B3 (`d447`), S11-v2 (`d451`), S14-v2 (`d454`), and S15–S22 (`d455–d462`) recorded `0` confirmatory credit; `d463` `LANGUAGE-3` emits grounded telegraphic continuations (`G14 = 0.457`), not fluent prose, and trails unconstrained `128D` vector EMA / `ArgmaxKNN` where disclosed. |
-| **3D/4D Lattice Physics & Emergent Gravity (`experiments/lattice_physics/`)** | **Candidate Framework (NOT "Solved Quantum Gravity") — Verified Math, Sims, Tier A & Tier B (`EXP-LP-001`–`045` + Modules `28, 29A, 29B, 32–47`):** Emergent Sakharov linearized Einstein–Hilbert ($\gamma_{\text{PPN}} = +1$); background-free 3D dynamical Regge–Sakharov (`EXP-LP-028`); unique `r = 4/5` OS-positive non-backtracking simplex-projector fermion (`Tr(H^{1..5}) \equiv 0`, chair-hex trace `-1024/125`, exact 4D inversion); single-shell rank-6 graviton birefringence no-go (`A_4/B_4/F_4` vs. 120-vertex `600-cell` `2I` exact 2/4/6-design); zero-knob pure `CLR` + `Capital` living-vacuum unjamming & Anderson-localization protection (`EXP-LP-045`, **Nov 2025 `CGAT` retired**); conformal clock protection ($\partial \ln \alpha / \partial K \equiv 0$ with $M_{\text{Pl}}^2(K) = K R_0(K) = \mathrm{capital}(R_0(K), K)$); **Tier A Hardware 1** (`EXP-LP-025`: 4 watertight 3D-printable `.STL` Zero-Kleinman analog-GR acoustic metamaterials + BOM + viewer); **Tier B Real Astrophysical Data** (DESI DR2 $F(K)R$, `E=12, N=0` cosmic birefringence + LiteBIRD `0.61–0.63`, LIGO O4/O5 `11.8%` Boltzmann echo window). | **Explicitly Retired (`Tier D`, kept visible):** Legacy `1/137.036` scalar-BKT derivation (`11.257`, `EXP-LP-033/034/035`), `[H-STIFF]`, rigid `334 fm` / `3D×1D` / fixed periodic 4D crystal gravity (`A_4/B_4/F_4`, `EXP-LP-037/042/043`), SPARC soliton EOS & `cH_0/6` (`EXP-LP-038`), 5D bulk gauge & rep-split Route D′ (`EXP-LP-040/042`), classical local hidden-variable Bell models (Modules 36 & 40), March skyrmion thermal-floor claim (`11.260`), and 2D/1D living-vacuum registered failures (`11.276`, `11.286`, `11.316–11.322`). **Open Emergent-Gravity Problems (`OPEN_PROBLEMS.md` §4):** non-perturbative 4D dynamical triangulations phase transition, nonlinear spin-2 diffeomorphism Ward identity at $\Lambda a \sim 1$, Lorentzian 4D path integral / black-hole entropy, and SM $\mathrm{Str}[1] = -62$ / gauge-coupling split (`PHY-ALPHA-CHAIN` remains `FRONTIER`). |
-| **Scaling, Hardware & Multimodal Direction** | Pure-Rust zero-crate edge core prototype (`d449` `living_mind_pi_rs/`, `19.11 µs/tick` @ `M=64`, `<= 6.44e-15` float parity vs Python; honestly `~7×` slower than 1-step compiled Hopfield) and analog readiness spec (`d449`, `HARDWARE-FRONTIER OPEN`). | Compiled GPU/society-of-organisms scaling, hybrid small-LLM continual adaptation, physical fabrication of `EXP-LP-025` acoustic metamaterials, and multimodal Resonant Organism sensing (`LM-EAR-SEMANTIC`, `LM-SEMANTIC-EAR-MOUTH` remain `FRONTIER` / `built_referee_blocked`) are open frontiers. |
+## Find your way around
 
----
+| If you want to… | Start here |
+| --- | --- |
+| Understand the research direction | [Vision](VISION.md) · [Roadmap](docs/roadmap/ROADMAP_BEGINNING_TO_MIND.md) · [Open problems](OPEN_PROBLEMS.md) |
+| See what is established today | [Proof registry](generated/registry.yaml) · [Program status](generated/program_status.md) · [Living Mind status](generated/living_mind_status.md) |
+| Find a study, control or failed run | [Search experiments](experiments/README.md#search-the-registry) · [Experiment registry](experiments/registry.json) · [Agent guide](AGENTS.md) |
+| Reproduce or challenge a result | [Experiments](experiments/README.md) · [Numerical checks](certs/) · [Papers](papers/) · [Contributing](CONTRIBUTING.md) |
+| Follow a review | [Research decisions](program/events/) · [Review collections](docs/reviews/) · [Wave 30 transcripts](reviews/) |
 
-## Other Active Tracks in `program/`
+The [June scaffold ledger](docs/archive/SCAFFOLD_STATUS.md) and [July synthesis](docs/archive/STATE.md)
+are historical snapshots from 2026. Older research records cite their original root paths.
+For current counts, use the generated reports above, including when an older
+guide quotes a different total.
 
-Beyond the Resonant Organism (`DESIGN.md`) and Lattice Physics (`experiments/lattice_physics/`),
-the machine-checked program graph in [`generated/program_status.md`](generated/program_status.md)
-tracks 31 formal and empirical claims—almost all `FRONTIER`—including:
-- **Fluid dynamics (`PHY-WEIGHTED-VORTICITY-GRADIENT`, `PHY-FLUID-MIGRATION`, `PHY-NS-PACKET-DEPLETION`):** bounded finite-packet bookkeeping theorems only; **no Navier–Stokes regularity or PDE claim is made.**
-- **Living Mind V3 organs (`LM-*`, 18 organs, 54 open rungs):** `LM-BODY-RECIPROCAL` and `LM-EP-LOCAL-LEARNING` are `PROVEN` mathematically (runtime Rust refinement open); `LM-BINDING-JOINT` and `LM-RETENTION-CRITICAL` are `EMPIRICAL`; `LM-EAR-SEMANTIC`, `LM-MOUTH-LEARNED`, `LM-SEPARATION-SEMANTIC`, and `LM-LANGUAGE-CONTINUAL` remain `FRONTIER`.
-- **Transfer & scale (`XFER-*`, `FND-SCALE-SUBSTRATE-INVARIANCE`) and control integrity (`OPS-CONTROL-INTEGRITY`):** all `FRONTIER` (note the local coordination bus is a cooperative local transport, not an authenticated network service).
+## Take part
 
----
+Bring a proof, a failed reproduction, a question or a clearer explanation. [Open an issue](https://github.com/project-89/Foundation/issues/new) or [submit a change](CONTRIBUTING.md). To find collaborators across projects, visit [Coherence Lattice](https://coherence.greenloom.org/contribute/).
 
-## Where to Read Next
-
-| Document | Purpose |
-|---|---|
-| [`AGENTS.md`](AGENTS.md) | **Start here (1-page agent & collaborator front door):** core paradigm, authority rule, live counts, track map, essential commands, and guardrails. |
-| [`AGENT.md`](AGENT.md) | Full Foundation governance handbook: Directive #0 (symmetric selection budgets & nulls), errata E1–E11, and control-plane discipline. |
-| [`VISION.md`](VISION.md) | Research program: intelligence as physics, `MotherPrimitive` → `MotherSpine`, small-substrate ladder, scaling, and the oscillator physics paradigm. |
-| [`OPEN_PROBLEMS.md`](OPEN_PROBLEMS.md) | Concrete, falsifiable frontiers where outside researchers and agents can contribute immediately. |
-| [`STEWARDSHIP.md`](STEWARDSHIP.md) | Ethics, transparency, and consciousness stewardship: honest baseline today, why observability and AGPL transparency norms belong in the design before scaling. |
-| [`experiments/README.md`](experiments/README.md) | Directory guide indexing all 7 experimental tracks (active Resonant Organism & Lattice Physics vs. specialized/historical tracks). |
-| [`experiments/lm_core/organism/README.md`](experiments/lm_core/organism/README.md) | Plain-English guide to the Resonant Organism code, worlds, and Gate battery. |
-| [`experiments/lm_core/organism/RESULTS.md`](experiments/lm_core/organism/RESULTS.md) & [`LEDGER.md`](experiments/lm_core/organism/LEDGER.md) | Selected ledger of fresh-seed claims, non-fresh confirmations, rejections, and mechanism-by-mechanism physics vs. computed audit (full record in `DESIGN.md`). |
-| [`experiments/lattice_physics/README.md`](experiments/lattice_physics/README.md) | Complete 3D/4D Lattice Physics guide (`EXP-LP-001`–`045`), Tier A/B/C/D adjudication, hardware STLs, and WebGPU/WebGL2 viewers. |
-| [`docs/INDEX.md`](docs/INDEX.md) | Categorized index of the 300 indexed top-level files and 14 subdirectories in `docs/` (including [`MOTHER_PRIMITIVES_PARADIGM_AND_RECENT_LEDGER_2026-12-04.md`](docs/MOTHER_PRIMITIVES_PARADIGM_AND_RECENT_LEDGER_2026-12-04.md) and [`LEAN_ATLAS_2026-11-07.md`](docs/LEAN_ATLAS_2026-11-07.md)). |
-| [`LIVING_MIND.md`](LIVING_MIND.md) | Canonical doorway for the formal program graph (`program/`, `foundationctl`, `researchctl`). |
-| [`ARCHITECTURE.md`](ARCHITECTURE.md) | Design of the anti-drift Lean + certificate architecture and rung-leak gate. |
-| [`STATE.md`](STATE.md) & [`SCAFFOLD_STATUS.md`](SCAFFOLD_STATUS.md) | **Historical archives** (July 2026 synthesis snapshot & June 2026 scaffold honesty ledger; kept at root for `program/` reference integrity — never live status). |
-| [`LICENSE`](LICENSE) & [`CITATION.cff`](CITATION.cff) | Split license (`Apache-2.0` Lean, `CC-BY-4.0` prose/records, `AGPL-3.0-only` executable code) and citation metadata. |
-
----
-
-## Repository Layout
-
-```
-AGENTS.md / CLAUDE.md    Concise agent front door & harness pointer
-AGENT.md                 Full governance handbook, Directive #0, and errata E1–E11
-Foundation/              Lean 4 formal library (532 files, 3,022 registered nodes)
-  Meta.lean                NodeMeta taxonomy & root-flag declarations
-  FrozenRootFlags.lean     Frozen root-flag registry (imported last in Foundation.lean)
-  Rung0_Substrate/         499 files, 2,836 nodes — MotherPrimitive/Spine, CLR, Bessel, EP, runtime bridge, Acoustic, Platonic/Lohe/FoldCore, GoC/BCI, Organism Waves
-  Rung1_EM_2D/             1 file (Critical.lean), 2 nodes — imported K_BKT = 2/π (.assumed) & marginality identity
-  Rung2_Matter_3D/         28 files, 184 nodes — Diamond, Dirac, Simplex + Modules 32–47 (incl. 11 .rooted Mother-Primitive bridges)
-  Upstream/                2 files — QuaternionSU2, SphereGradient
-  (Rungs 3 and 4 currently hold 0 registered nodes.)
-Foundation.lean          Umbrella import file (all 532 Foundation/ modules imported)
-Tools/GenViews.lean      Regenerates generated/registry.yaml and enforces axiom, rung, and root-flag gates
-experiments/             All empirical tracks (see experiments/README.md)
-  lm_core/organism/        Resonant Organism package, Gate battery, pacemaker, studies (d264–d463)
-  lm_core/nursery_gate_v0/ Frozen historical v15 baseline, RESONANT_ORGANISM.md, and DESIGN.md (11.1–11.440)
-  lattice_physics/         EXP-LP-001..045 physics suite, Phase-3 STL hardware kit, WebGPU/WebGL2 viewers
-  ep_kuramoto/, ep_vehicle/, lm_hello/, n2_strict_minima/, attention_correspondence/   Historical & specialized tracks
-certs/                   15 standalone numeric and empirical certificates (Python/NumPy)
-program/                 Machine-validated claims, work packets, architecture graph, append-only event records
-generated/               Auto-generated views from Lean and program/ — never hand-edited
-docs/                    300 indexed top-level theory/audit/prereg files + 14 subdirs (see docs/INDEX.md)
-ci/                      Anti-drift verification scripts and offline Mathlib cache management
-LICENSES/                Full canonical texts of Apache-2.0, AGPL-3.0-only, and CC-BY-4.0
-```
-
----
-
-*Built as an open, falsifiable scientific instrument. Negative results, downgrades,
-and refutations are preserved on the same footing as positive results; Lean's
-kernel checks formal proofs, while preregistration logs and adversarial reviews
-discipline empirical work.*
+[Mission](https://coherence.greenloom.org/mission/) · [Research methods](docs/METHODOLOGY.md) · [Stewardship](docs/governance/STEWARDSHIP.md) · [Agent guide](AGENTS.md) · [Licenses](LICENSE) · [Cite Foundation](CITATION.cff)

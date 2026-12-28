@@ -1,0 +1,28 @@
+{
+  "actor": "foundation-intake-author",
+  "at": "2026-12-17T18:09:11.158705Z",
+  "branch": "lean/clearinghouse-main-sync",
+  "commit": "c6b73067bb96ad3362f1c1513adf6bb7158b11c9",
+  "content_sha256": "7d16e72a2c3fce557d34b517fcb5140327f627bf1ea081d54cb663d7af6d6463",
+  "id": "20261217T180911Z-OPS-INTAKE-handoff-7d16e72a2c3f",
+  "kind": "handoff",
+  "packet": "OPS-INTAKE",
+  "payload": {
+    "dirty_paths": [
+      "M program/packets/OPS-LEAN-CLEARINGHOUSE-SYNC.json"
+    ],
+    "model": "unspecified",
+    "next_actions": [
+      "Test the default path through both wrappers and run the Living Mind suite before fresh review."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20261217T180909Z-foundation-intake-author-fee9101e",
+    "status": "complete",
+    "summary": "Include the existing cache-order test in the shared negative probe repair.",
+    "validation": [
+      "The test searched the wrappers for a check now in their helper. Retain the cache-before-build requirement."
+    ]
+  },
+  "schema_version": 1
+}

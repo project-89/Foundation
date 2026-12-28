@@ -1,30 +1,30 @@
 {
   "adapter_id": "lm-core-u1-formula-v1",
   "authority": "formula_binding_only_no_dynamics_or_rung_credit",
-  "binding_commit": "6e73b68f8e1ff5941f3afe0bb86d6692eab468c6",
+  "binding_commit": "360151131d255ecb98a6bd3ebff3663c61b453ef",
   "claim_id": "LM-BODY-RECIPROCAL",
   "formal_basis": [
     {
-      "blob": "82d915a2f581c79aefe6046f24a9a7512d09aa30",
-      "bytes": 10600,
+      "blob": "c78cdb32f6471955510da44dd6c8abe3382e4735",
+      "bytes": 10685,
       "declarations": [
         "Foundation.Rung0.kuramotoEnergy",
         "Foundation.Rung0.kuramotoGrad",
         "Foundation.Rung0.kuramoto_hasGradientAt"
       ],
       "path": "Foundation/Rung0_Substrate/Kuramoto.lean",
-      "sha256": "340654723d45d5e5f263cff6a39a4e2e07fb107e12b4c3c0fafd4170757049a1"
+      "sha256": "a3bc316485a1d1f5e4b983d6212082861b101bea93094f1b70c0c7b709bafb1b"
     },
     {
-      "blob": "d3cfc3f5376ef34752a570ca74be2661613af895",
-      "bytes": 16223,
+      "blob": "53ab95c4b4bc64aea3456f3131e26b89114b1f3e",
+      "bytes": 16335,
       "declarations": [
         "Foundation.Rung0.symPart",
         "Foundation.Rung0.kuramotoEnergy_eq_symPart",
         "Foundation.Rung0.kuramotoGrad_eq_symPart"
       ],
       "path": "Foundation/Rung0_Substrate/Cancellation.lean",
-      "sha256": "dfd8b91fb389eb87f26ae925fe9b806bfa84d6df27db0d70c93f78a5ec14f1f5"
+      "sha256": "8bac937e6e488bdf7a1b76410eb006197f188e68e36cc336fb7d63bbc731ef58"
     },
     {
       "blob": "a7d366d97258854cfdd5f5e35d00112854ea17d5",

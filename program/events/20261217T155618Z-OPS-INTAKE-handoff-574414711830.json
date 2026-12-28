@@ -1,0 +1,28 @@
+{
+  "actor": "foundation-intake-author",
+  "at": "2026-12-17T15:56:18.522641Z",
+  "branch": "lean/clearinghouse-main-sync",
+  "commit": "5049c6ac32691f4d7284a4de271a9a721a19a9c9",
+  "content_sha256": "57441471183073943eb91e27355d16bbd62e2e6c91d57e080ff2dacbfca9b55a",
+  "id": "20261217T155618Z-OPS-INTAKE-handoff-574414711830",
+  "kind": "handoff",
+  "packet": "OPS-INTAKE",
+  "payload": {
+    "dirty_paths": [
+      "M program/packets/OPS-LEAN-CLEARINGHOUSE-SYNC.json"
+    ],
+    "model": "unspecified",
+    "next_actions": [
+      "Verify each deliberate rejection and restoration, then submit a new exact candidate for independent certification."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20261217T155617Z-foundation-intake-author-56c294d4",
+    "status": "complete",
+    "summary": "Scope the two negative harnesses, a shared assertion helper, regression tests and review duration guidance after the interrupted certification.",
+    "validation": [
+      "The existing scripts accept arbitrary nonzero analyzer exits and ignore build failures. The previous review lacks an attestation and cannot be reused."
+    ]
+  },
+  "schema_version": 1
+}

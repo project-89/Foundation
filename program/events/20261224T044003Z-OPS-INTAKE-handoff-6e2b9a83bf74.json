@@ -1,0 +1,27 @@
+{
+  "actor": "foundation-intake-author",
+  "at": "2026-12-24T04:40:03.274283Z",
+  "branch": "lean/living-llg-gyrotropic-oscillators",
+  "commit": "d476694e69c7a39bce43452a0a3ffe5c8c5bc63b",
+  "content_sha256": "6e2b9a83bf7446547612ed5410249b66a97e9b61baba8dc583752ba745e09e94",
+  "id": "20261224T044003Z-OPS-INTAKE-handoff-6e2b9a83bf74",
+  "kind": "handoff",
+  "packet": "OPS-INTAKE",
+  "payload": {
+    "dirty_paths": [
+      "?? program/events/20261224T044002Z-FND-LIVING-LLG-decision-23001d5e3c00.json",
+      "?? program/packets/FND-LIVING-LLG.json"
+    ],
+    "model": "gemini-4-neon",
+    "next_actions": [
+      "Transition FND-LIVING-LLG to proposed and run owner review-readiness (--full)."
+    ],
+    "provider": "other",
+    "role": "author",
+    "session": "20261224T044001Z-foundation-intake-author-9e30d582",
+    "status": "complete",
+    "summary": "Registered local formal scout packet FND-LIVING-LLG covering the Rung-0 Living LLG Gyrotropic Coherence Bridge (6 theorems).",
+    "validation": []
+  },
+  "schema_version": 1
+}

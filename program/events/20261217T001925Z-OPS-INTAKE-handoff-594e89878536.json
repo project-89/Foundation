@@ -1,0 +1,28 @@
+{
+  "actor": "foundation-intake-author",
+  "at": "2026-12-17T00:19:25.966411Z",
+  "branch": "lean/clearinghouse-main-sync",
+  "commit": "3f4d42a6c9ac3c5d89d5c2759eaa32b1dd60b287",
+  "content_sha256": "594e89878536d5d7753e4c71b24af08729d09a3b7ec32f53bf00e806f10e9c9b",
+  "id": "20261217T001925Z-OPS-INTAKE-handoff-594e89878536",
+  "kind": "handoff",
+  "packet": "OPS-INTAKE",
+  "payload": {
+    "dirty_paths": [
+      "M program/packets/OPS-LEAN-CLEARINGHOUSE-SYNC.json"
+    ],
+    "model": "unspecified",
+    "next_actions": [
+      "Commit portable regression inputs and run owner checks on a new candidate before a fresh independent review."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20261217T001924Z-foundation-intake-author-8219cd22",
+    "status": "complete",
+    "summary": "Scope a test fixture for the original historical journal after independent certification stopped on unavailable local state. Preserve all original compatibility checks.",
+    "validation": [
+      "The old journal replayed in isolation with the unchanged cab04b20ae394fcd037440a20f5a7f5809889a0c87ea9f7d6dd0af4168e8fb86 digest."
+    ]
+  },
+  "schema_version": 1
+}

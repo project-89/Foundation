@@ -737,16 +737,24 @@ class ControlPlaneMeasurementTests(unittest.TestCase):
         self.assertFalse(receipt["command"]["session_and_process_group_changed"])
 
     def test_timeout_returns_124_and_cleans_root(self) -> None:
+        # Use the same audited sparse checkout as the descendant test. Prepare
+        # it outside the deadline, then time the entire real wrapper invocation.
+        repo = self.new_repository()
         started = time.monotonic()
         completed, receipt, _ = self.run_gate(
             "import signal,time;signal.signal(signal.SIGTERM,signal.SIG_IGN);time.sleep(30)",
             label="fixture-timeout",
             timeout=0.15,
+            repo=repo,
         )
         self.assertEqual(completed.returncode, 124)
         self.assertLess(time.monotonic() - started, 4.0)
         self.assertTrue(receipt["outcome"]["timed_out"])
         self.assertEqual(receipt["outcome"]["reported_wrapper_exit"], 124)
+        # TERM can arrive before the interpreter installs SIG_IGN. Either way,
+        # require a reaped child and drained pipes, beyond the wrapper status.
+        self.assertIn(receipt["outcome"]["signal"], (signal.SIGTERM, signal.SIGKILL))
+        self.assertTrue(receipt["outcome"]["child_streams_complete"])
 
     def test_targeted_term_is_forwarded_once_and_wrapper_resignals(self) -> None:
         temporary = self.new_temporary()
@@ -853,6 +861,9 @@ class ControlPlaneMeasurementTests(unittest.TestCase):
         )
 
     def test_timeout_kills_setsid_descendant_holding_pipe(self) -> None:
+        # Keep the cleanup deadline independent of the growing event archive.
+        # The sparse fixture retains the real audit history and observer checks.
+        repo = self.new_repository()
         temporary = self.new_temporary()
         pid_path = temporary / "descendant-pid"
         descendant = (
@@ -870,6 +881,7 @@ class ControlPlaneMeasurementTests(unittest.TestCase):
             [str(PYTHON), "-c", root, str(pid_path)],
             label="fixture-timeout",
             timeout=0.35,
+            repo=repo,
         )
         started = time.monotonic()
         completed = subprocess.run(

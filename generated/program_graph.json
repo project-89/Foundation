@@ -1928,9 +1928,35 @@
       "status": "frontier"
     }
   ],
-  "event_count": 2542,
+  "event_count": 2634,
   "living_mind_intake_record_count": 3,
   "packets": [
+    {
+      "claim_ids": [
+        "LM-THOUGHT-CONTINUOUS",
+        "LM-ROUTING-DIRECTIONAL",
+        "LM-BINDING-JOINT",
+        "LM-EP-LOCAL-LEARNING"
+      ],
+      "id": "FND-CONTINUOUS-THOUGHT",
+      "lane": "foundation",
+      "prerequisites": [],
+      "priority": "P0",
+      "stage": "proposed",
+      "work_kind": "formal"
+    },
+    {
+      "claim_ids": [
+        "LM-ROUTING-DIRECTIONAL",
+        "LM-EP-LOCAL-LEARNING"
+      ],
+      "id": "FND-DIRECTED-CONTEXT",
+      "lane": "foundation",
+      "prerequisites": [],
+      "priority": "P0",
+      "stage": "proposed",
+      "work_kind": "formal"
+    },
     {
       "claim_ids": [
         "LM-BODY-RECIPROCAL",
@@ -1940,6 +1966,20 @@
         "LM-TEMPORAL-CREDIT"
       ],
       "id": "FND-LEAN-MIND-BRIDGES",
+      "lane": "foundation",
+      "prerequisites": [],
+      "priority": "P0",
+      "stage": "proposed",
+      "work_kind": "formal"
+    },
+    {
+      "claim_ids": [
+        "FND-SCALE-SUBSTRATE-INVARIANCE",
+        "LM-BODY-RECIPROCAL",
+        "LM-COHERENCE-CAUSAL",
+        "LM-EP-LOCAL-LEARNING"
+      ],
+      "id": "FND-LIVING-LLG",
       "lane": "foundation",
       "prerequisites": [],
       "priority": "P0",
@@ -2184,6 +2224,17 @@
       "claim_ids": [
         "OPS-CONTROL-INTEGRITY"
       ],
+      "id": "OPS-AGENT-DISCOVERY",
+      "lane": "operations",
+      "prerequisites": [],
+      "priority": "P1",
+      "stage": "scout",
+      "work_kind": "operations"
+    },
+    {
+      "claim_ids": [
+        "OPS-CONTROL-INTEGRITY"
+      ],
       "id": "OPS-CONTROL-PLANE",
       "lane": "operations",
       "prerequisites": [],
@@ -2206,7 +2257,40 @@
       "claim_ids": [
         "OPS-CONTROL-INTEGRITY"
       ],
+      "id": "OPS-EARLY-CERTIFICATION",
+      "lane": "operations",
+      "prerequisites": [],
+      "priority": "P0",
+      "stage": "scout",
+      "work_kind": "operations"
+    },
+    {
+      "claim_ids": [
+        "OPS-CONTROL-INTEGRITY"
+      ],
       "id": "OPS-INTAKE",
+      "lane": "operations",
+      "prerequisites": [],
+      "priority": "P0",
+      "stage": "scout",
+      "work_kind": "operations"
+    },
+    {
+      "claim_ids": [
+        "OPS-CONTROL-INTEGRITY"
+      ],
+      "id": "OPS-LEAN-CLEARINGHOUSE-SYNC",
+      "lane": "operations",
+      "prerequisites": [],
+      "priority": "P0",
+      "stage": "retired",
+      "work_kind": "operations"
+    },
+    {
+      "claim_ids": [
+        "OPS-CONTROL-INTEGRITY"
+      ],
+      "id": "OPS-OPEN-RESEARCH",
       "lane": "operations",
       "prerequisites": [],
       "priority": "P0",
@@ -2247,6 +2331,17 @@
       "claim_ids": [
         "OPS-CONTROL-INTEGRITY"
       ],
+      "id": "OPS-RESEARCH-MAP",
+      "lane": "operations",
+      "prerequisites": [],
+      "priority": "P0",
+      "stage": "scout",
+      "work_kind": "operations"
+    },
+    {
+      "claim_ids": [
+        "OPS-CONTROL-INTEGRITY"
+      ],
       "id": "OPS-ROOTS-REPORT-CONFORMANCE",
       "lane": "operations",
       "prerequisites": [],
@@ -2274,13 +2369,24 @@
     },
     {
       "claim_ids": [
+        "OPS-CONTROL-INTEGRITY"
+      ],
+      "id": "OPS-SCOPED-CERTIFICATION",
+      "lane": "operations",
+      "prerequisites": [],
+      "priority": "P0",
+      "stage": "proposed",
+      "work_kind": "operations"
+    },
+    {
+      "claim_ids": [
         "PHY-WEIGHTED-VORTICITY-GRADIENT"
       ],
       "id": "PHY-FLUID-MIGRATION",
       "lane": "physics",
       "prerequisites": [],
       "priority": "P0",
-      "stage": "proposed",
+      "stage": "retired",
       "work_kind": "formal"
     },
     {

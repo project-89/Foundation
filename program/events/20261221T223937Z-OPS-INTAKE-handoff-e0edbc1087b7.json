@@ -1,0 +1,26 @@
+{
+  "actor": "foundation-intake-author",
+  "at": "2026-12-21T22:39:37.552874Z",
+  "branch": "lean/directed-context-learning",
+  "commit": "48dd67f8256797674053b85a0cc22cf54fd435d3",
+  "content_sha256": "e0edbc1087b72b6750318f9622150c4cbbe7c96588f7a24926273d3c8be30670",
+  "id": "20261221T223937Z-OPS-INTAKE-handoff-e0edbc1087b7",
+  "kind": "handoff",
+  "packet": "OPS-INTAKE",
+  "payload": {
+    "dirty_paths": [
+      "M program/packets/FND-DIRECTED-CONTEXT.json"
+    ],
+    "model": "gemini-neon",
+    "next_actions": [
+      "Transition FND-DIRECTED-CONTEXT from scout to proposed for detached review-gate certification."
+    ],
+    "provider": "other",
+    "role": "author",
+    "session": "20261221T223936Z-foundation-intake-author-4b0d8128",
+    "status": "complete",
+    "summary": "Extend FND-DIRECTED-CONTEXT write_scope to include HankelRealizationEntanglement.lean and LivingLatticeArbitrationAndReciprocalFeedback.lean prior to independent certification.",
+    "validation": []
+  },
+  "schema_version": 1
+}

@@ -1,0 +1,29 @@
+{
+  "actor": "codex-fluid-integrator",
+  "at": "2026-12-16T22:25:35.408068Z",
+  "branch": "lean/clearinghouse-main-sync",
+  "commit": "fb86ad59d75fda51f38f0cddfd2f5b42963b94b6",
+  "content_sha256": "dc5a7ad0ae3a0bd2b2128abfa3bb90b358cfe28418b380f43b86e7d9be9a2bb9",
+  "id": "20261216T222535Z-PHY-FLUID-MIGRATION-handoff-dc5a7ad0ae3a",
+  "kind": "handoff",
+  "packet": "PHY-FLUID-MIGRATION",
+  "payload": {
+    "dirty_paths": [
+      "M program/packets/PHY-FLUID-MIGRATION.json",
+      "?? program/events/20261216T222514Z-PHY-FLUID-MIGRATION-transition-2328158f28e1.json"
+    ],
+    "model": "unspecified",
+    "next_actions": [
+      "Keep future claims separate from this archived tracker."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20261216T222443Z-codex-fluid-integrator-e4a7c911",
+    "status": "complete",
+    "summary": "The finite geometry proof remains in the registry. The PI retired its tracking packet after the conditional audit. No experimental verdict or new physics credit.",
+    "validation": [
+      "The integrator used the proposed to retired policy transition. The claim and Lean carrier are unchanged."
+    ]
+  },
+  "schema_version": 1
+}

@@ -1,0 +1,27 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-12-16T13:08:25.983347Z",
+  "branch": "lean/steward-main-sync",
+  "commit": "9c4544d45aad3d1cbab1524fd973e7dffdf217c8",
+  "content_sha256": "ed037c14cda56ed7c3f13f9009f92edc023fe0bd82f4c0f8257e07531eaccdc0",
+  "id": "20261216T130825Z-FND-LEAN-MIND-BRIDGES-handoff-ed037c14cda5",
+  "kind": "handoff",
+  "packet": "FND-LEAN-MIND-BRIDGES",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Test the same release mechanism with independent clique phases and internal phase dispersion."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20261216T124739Z-codex-sol-0c6cd1fc",
+    "status": "complete",
+    "summary": "Can temporary protection give an isolated neighbor time to align and then keep the connection unaided? Yes in the reduced model. Without the reward the bridge fades too soon, even under a fixed budget. With it the bridge lasts until alignment can sustain it. More equal hubs can still leave recovery more costly. Next allow each site to move independently.",
+    "validation": [
+      "PROVEN (Lean 4) for a single relative phase and four moving weights. Supported unit-prefactor field scaled by 1/4096, spectral price 2, Euler step 1/8. Matched pure and projected controls drain. At phase at most 1/2, release to pure CLR retains a positive floor and aligns. Hub contraction and a rising penalty can coexist.",
+      "Continuous rate and exact strength budget are separate from Euler trajectory results. No discrete capital monotonicity, free switching credit or full four-phase capture claim."
+    ]
+  },
+  "schema_version": 1
+}

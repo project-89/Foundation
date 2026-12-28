@@ -1,0 +1,26 @@
+{
+  "actor": "lean-steward",
+  "at": "2026-12-18T16:10:55.004425Z",
+  "branch": "release/open-foundation-20261218",
+  "commit": "816955af52bb01d46526e20592c69078632460a6",
+  "content_sha256": "f8272dc74515bddcea718e27fcdb0795c5445181cabbe260831d835924f1a0be",
+  "id": "20261218T161055Z-OPS-LEAN-CLEARINGHOUSE-SYNC-handoff-f8272dc74515",
+  "kind": "handoff",
+  "packet": "OPS-LEAN-CLEARINGHOUSE-SYNC",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Require a fresh independent review on this revision. Do not reuse the previous review or its suite results."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20261218T160937Z-lean-steward-df533b9a",
+    "status": "complete",
+    "summary": "Add a root navigation guide and identify historical archive paths. Preserve the interrupted b5bb77d30 review and log the start of each negative-probe phase so an interrupted run can be located without guessing from a blank log. Document the recovery checks.",
+    "validation": [
+      "All 83 local README and contributor links checked, including 11 anchors. Thirty focused tests passed. Removing only the five progress lines reproduces the previous probe byte for byte."
+    ]
+  },
+  "schema_version": 1
+}

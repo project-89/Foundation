@@ -2,7 +2,7 @@
 
 Read [`AGENTS.md`](AGENTS.md) first for the concise 1-page repository map, core paradigm (*"No AI, No Neural Networks, All Physics, Math & Geometry"*), active research tracks (`Foundation/`, `experiments/lm_core/organism/`, `experiments/lattice_physics/`), and live verification commands.
 
-Then consult [`AGENT.md`](AGENT.md) for the full governance protocol, Directive #0 (symmetric selection budgets & strongest nulls), errata E1–E11, and control-plane rules.
+Then consult [`AGENT.md`](docs/governance/AGENT.md) for the full governance protocol, Directive #0 (symmetric selection budgets & strongest nulls), errata E1–E11, and control-plane rules.
 
 ## Authority & Quick Commands
 

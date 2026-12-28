@@ -1,0 +1,26 @@
+{
+  "actor": "lean-steward",
+  "at": "2026-12-17T21:26:04.928168Z",
+  "branch": "ops/early-certification-checks",
+  "commit": "6b5d2c716197a06a9f91d1e752989f1d1cf3dfde",
+  "content_sha256": "003559725e2c307a44ba815fc48ed4f0ccc861ca10c59960a8d96e12eeb93247",
+  "id": "20261217T212604Z-OPS-EARLY-CERTIFICATION-handoff-003559725e2c",
+  "kind": "handoff",
+  "packet": "OPS-EARLY-CERTIFICATION",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Validate the local draft and reserve independent integration after its predecessor. The predecessor’s active review stays separate."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20261217T212135Z-lean-steward-dfde6ade",
+    "status": "complete",
+    "summary": "Run the repeatable smoke checks before expensive owner validation and repeat the quick checks before the review cache clone. Keep the full build, test, timing and hostile gates mandatory.",
+    "validation": [
+      "Owner smoke passed 84 focused tests and checked 221 Foundation and 734 Living Mind IDs in 23 seconds. All 16 controller tests passed. A restrictive umask failed at startup, and simulated preflight failure reached neither the cache clone nor the fuse."
+    ]
+  },
+  "schema_version": 1
+}

@@ -1,0 +1,29 @@
+{
+  "actor": "foundation-intake-author",
+  "at": "2026-12-16T22:26:16.087896Z",
+  "branch": "lean/clearinghouse-main-sync",
+  "commit": "70b71faaa9a4daa25e6bcd87e1d18832dc2604be",
+  "content_sha256": "a6ab344cc433f23a9b05ef2d6d8e6a32a46f67e000873ed341caa4358640c2d0",
+  "id": "20261216T222616Z-OPS-INTAKE-handoff-a6ab344cc433",
+  "kind": "handoff",
+  "packet": "OPS-INTAKE",
+  "payload": {
+    "dirty_paths": [
+      "?? program/events/20261216T222615Z-OPS-LEAN-CLEARINGHOUSE-SYNC-decision-f7ae9ec7fbb8.json",
+      "?? program/packets/OPS-LEAN-CLEARINGHOUSE-SYNC.json"
+    ],
+    "model": "unspecified",
+    "next_actions": [
+      "Owner checks and independent gated review."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20261216T222542Z-foundation-intake-author-8274c5e7",
+    "status": "complete",
+    "summary": "Scoped local integration of the Steward predecessor, fluid tracker retirement and capacity change. The next proof bundles stay separate.",
+    "validation": [
+      "No new proof or claim promotion by intake."
+    ]
+  },
+  "schema_version": 1
+}

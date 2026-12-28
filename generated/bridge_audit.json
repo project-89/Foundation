@@ -1,22 +1,22 @@
 {"totals_by_semantic_tier":
  {"unrooted": 310,
-  "standalone_mathematics": 2266,
-  "spine_law_strict": 436,
-  "spine_conjunction_bundle": 140,
+  "standalone_mathematics": 2716,
+  "spine_law_strict": 615,
+  "spine_conjunction_bundle": 158,
   "scaffold": 39,
-  "primitive_mention_only": 49,
-  "eft_interface_bridged": 97,
+  "primitive_mention_only": 51,
+  "eft_interface_bridged": 99,
   "controller": 130},
  "summary_by_rung":
- [{"total": 2938,
+ [{"total": 3579,
    "rung": 0,
    "by_semantic_tier":
    {"unrooted": 303,
-    "standalone_mathematics": 1867,
-    "spine_law_strict": 432,
-    "spine_conjunction_bundle": 118,
+    "standalone_mathematics": 2309,
+    "spine_law_strict": 611,
+    "spine_conjunction_bundle": 136,
     "scaffold": 39,
-    "primitive_mention_only": 49,
+    "primitive_mention_only": 51,
     "eft_interface_bridged": 0,
     "controller": 130}},
   {"total": 2,
@@ -30,16 +30,27 @@
     "primitive_mention_only": 0,
     "eft_interface_bridged": 0,
     "controller": 0}},
-  {"total": 527,
+  {"total": 532,
    "rung": 2,
    "by_semantic_tier":
    {"unrooted": 7,
-    "standalone_mathematics": 397,
+    "standalone_mathematics": 401,
     "spine_law_strict": 4,
     "spine_conjunction_bundle": 22,
     "scaffold": 0,
     "primitive_mention_only": 0,
-    "eft_interface_bridged": 97,
+    "eft_interface_bridged": 98,
+    "controller": 0}},
+  {"total": 5,
+   "rung": 3,
+   "by_semantic_tier":
+   {"unrooted": 0,
+    "standalone_mathematics": 4,
+    "spine_law_strict": 0,
+    "spine_conjunction_bundle": 0,
+    "scaffold": 0,
+    "primitive_mention_only": 0,
+    "eft_interface_bridged": 1,
     "controller": 0}}],
  "spine_conjunction_bundle_nodes":
  [{"total_conjuncts": 4,
@@ -208,6 +219,67 @@
    "kind": "proven",
    "decl":
    "Foundation.Rung0.CorrelatedByzantineFrontierAndHeadroomStability.headroom_lag_bounds_and_continuous_hbar_oscillator_stability"},
+  {"total_conjuncts": 2,
+   "title":
+   "Each clamped visit recovers a fixed fraction of the capital deficit",
+   "spine_conjuncts": 1,
+   "rung": 0,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung0.DirectedMultiAttractorLearning.Observation.ascent"},
+  {"total_conjuncts": 3,
+   "title":
+   "The clamped capital gradient and its rotation generate the learning step",
+   "spine_conjuncts": 1,
+   "rung": 0,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung0.DirectedMultiAttractorLearning.Observation.gradient_split"},
+  {"total_conjuncts": 4,
+   "title":
+   "Simultaneous multi-horizon update keeps all pairs turning and recovers at least 3/16 of discounted risk",
+   "spine_conjuncts": 2,
+   "rung": 0,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung0.DirectedMultiAttractorLearning.Valuation.bank_ascent"},
+  {"total_conjuncts": 2,
+   "title":
+   "Above slot price the living Bessel CLR memory gate ignites in finite time and persists above threshold",
+   "spine_conjuncts": 1,
+   "rung": 0,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung0.DirectedMultiAttractorLearning.Valuation.gate_ignites_and_persists"},
+  {"total_conjuncts": 8,
+   "title":
+   "Horizon-2 living banks break the pulse register collision and justify the split missed at horizon 1",
+   "spine_conjuncts": 1,
+   "rung": 0,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung0.DirectedMultiAttractorLearning.Valuation.pulse_collision_resolved"},
+  {"total_conjuncts": 2,
+   "title":
+   "Simultaneous bulk Euler steps preserve a strong rectangle without clipping",
+   "spine_conjuncts": 1,
+   "rung": 0,
+   "root": "spine",
+   "kind": "proven",
+   "decl": "Foundation.Rung0.DirectionalCapture.invariant"},
+  {"total_conjuncts": 2,
+   "title":
+   "Exact line derivatives of the reduced phase and strength equations",
+   "spine_conjuncts": 1,
+   "rung": 0,
+   "root": "spine",
+   "kind": "proven",
+   "decl": "Foundation.Rung0.DirectionalCapture.linearization"},
   {"total_conjuncts": 8,
    "title":
    "BIDIRECTIONAL CHIRAL RING SWITCHING VS STATIC ORIENTATION TRAP & SPINE DISSIPATION LEDGER (SPINE CHIRAL RING ROOTING): on ZMod N (N >= 3), any fixed unit step suffers a mirror target requiring N - 1 steps while sign reversal hits in 1 step, bidirectional choice hits every target in <= floor(N/2) steps, and mid-walk switching at tick k arrives at the mirror target at tick 2k + 1; welded to Spine.canonPhaseFlow on chiralRingCoupling (for g > 0, non-stall iff not (m+1) | 2q, antisymmetric under exogenous q -> -q, reciprocalRingCoupling stalls at 0); strictly one-signed sigma(t) matches static alpha0 identically on ZMod N and up to strictly monotone time reparametrization of the tangential wall-sweep coordinate on SLPlane straight-wall dynamics; rooting thermoMargin at the exact Spine ChiralRing Lyapunov dissipation rate W = -d/dt(ringEnergy) >= 0 reproduces the n_carved <= 1 or I_phi = 0 tautology (for 0 < n_carved, 0 <= I_phi <= 1) across all ring states while yielding multi-floor violation (-log 6 < 0) on zero-dissipation rigidly rotating twisted states and strict satisfaction (> 0) on non-rigid pulse states at T_act = 1, n_carved = 6, I_phi = 1, C_0 = 0 whenever g >= 1",
@@ -217,6 +289,20 @@
    "kind": "proven",
    "decl":
    "Foundation.Rung0.DriftRobustNavigationAndSwitching.chiral_ring_bidirectional_switching_and_ledger_falsifiability"},
+  {"total_conjuncts": 1,
+   "title": "Work-compensated capital is monotone along a driven interval",
+   "spine_conjuncts": 0,
+   "rung": 0,
+   "root": "rooted",
+   "kind": "proven",
+   "decl": "Foundation.Rung0.DrivenCoherenceAscent.compensated"},
+  {"total_conjuncts": 1,
+   "title": "Matched transport recovers joint coherence ascent",
+   "spine_conjuncts": 0,
+   "rung": 0,
+   "root": "rooted",
+   "kind": "proven",
+   "decl": "Foundation.Rung0.DrivenCoherenceAscent.spine_ascent"},
   {"total_conjuncts": 6,
    "title":
    "DENSE SUPERPOSITION INTERFERENCE CAPACITY WALL VS. SPARSE THRESHOLD-GATED NPD ZERO-CROSSTALK RECOVERY & HODGE SKEW-FLOW CONSERVATION (COUPLED INTO loheRHS) - proves: (a) dense linear superposition of K episodes with K - 1 orthogonal-rival distractors at overlap rho > 0 yields signal 1 and rival crosstalk (K - 1) * rho (overwhelming signal whenever 1 < (K - 1) * rho), whereas sparse threshold-gated NPD with rho <= tau < 1 recovers exact v_j with zero crosstalk for arbitrary K; (b) skew-symmetric Hodge discourse-flow operators J^T = -J satisfy exact zero self-energy x^T J x = 0, antisymmetric circulation x^T J y = -y^T J x, and O(D) conjugation equivariance; (c) upstream loheRHS coupling drives O(D)-invariant Sparse NPD target win (re -> 1) vs. Dense Superposition rival takeover (imI -> 1); and (d) concrete rational Pythagorean-triple D = 2, K = 3 witness (dense rival 6/5 > 1 vs. sparse NPD exact 1 > 0)",
@@ -378,6 +464,30 @@
    "kind": "proven",
    "decl":
    "Foundation.Rung0.FluentRoleBoundSpeechAndEpisodicReturn.runner_up_contrast_halting_and_bath_invariance"},
+  {"total_conjuncts": 4,
+   "title":
+   "Global phase translation preserves all torques and weight fields and translates the phase step",
+   "spine_conjuncts": 3,
+   "rung": 0,
+   "root": "spine",
+   "kind": "proven",
+   "decl": "Foundation.Rung0.FullPawCapture.covariance"},
+  {"total_conjuncts": 4,
+   "title":
+   "Full four-phase projected motion conserves the phase mean and total strength with exact joint ascent",
+   "spine_conjuncts": 2,
+   "rung": 0,
+   "root": "spine",
+   "kind": "proven",
+   "decl": "Foundation.Rung0.FullPawCapture.joint_ascent"},
+  {"total_conjuncts": 3,
+   "title":
+   "The endpoint torque drives a uniform decrease of the pendant lag before capture",
+   "spine_conjuncts": 2,
+   "rung": 0,
+   "root": "spine",
+   "kind": "proven",
+   "decl": "Foundation.Rung0.FullPawCapture.turning"},
   {"total_conjuncts": 13,
    "title":
    "UNIFIED SPACE-TRAJECTORY GAUGE INVARIANCE, NOETHER CONSERVATION, METRIPLECTIC SPLIT & INTELLIGENCE FLUX: proves global O(D) invariance of spectralCoherenceCapital; local SU(2) gauge invariance of MotherSpine-rooted su2TwistedAlignment, global SU(2) invariance of su2TwistedCoherenceCapital, and exact untwisted r ≡ 1 bridge to SpineSU2.su2Energy and Euclidean spectralCoherenceCapital; exact Noether conservation (d‖z_i‖²/dt = d⟨z_i,z_j⟩/dt = dI_φ/dt = 0, and whenever 0 < frobSq G, dPR/dt = dC_p/dt = 0) along skew-symmetric gauge transport ż_i = Ω z_i (Ωᵀ = -Ω); exact Metriplectic Split along ż_i = η • capSphericalGrad + Ω z_i (Kᵀ = K, Ωᵀ = -Ω, 0 < N, unit sphere, 0 < I_φ) giving zero gauge leakage in every Gram derivative, exact sphere tangency, d/dt log C_p = η ∑ ‖g_i‖², 0 < C_p, and direct Intelligence Flux dC_p/dt = η C_p ∑ ‖g_i‖² ≥ 0 (0 ≤ η; for 0 < η, > 0 iff off spherical stationary points ∃ i, g_i ≠ 0), plus concrete N = D = 2 strict-ascent witness",
@@ -550,6 +660,22 @@
    "Foundation.Rung0.LearningMouthAndAdaptiveHaltingLaws.rank_r_subspace_protection_vs_byte_matched_continuous_replay_rank_nullity"},
   {"total_conjuncts": 4,
    "title":
+   "Free capital and all three velocities are invariant under constant local changes of frame",
+   "spine_conjuncts": 1,
+   "rung": 0,
+   "root": "spine",
+   "kind": "proven",
+   "decl": "Foundation.Rung0.LivingDirectionalTransport.free_gauge"},
+  {"total_conjuncts": 4,
+   "title":
+   "The rotating triangle has three moving links and work exactly cancels internal production",
+   "spine_conjuncts": 1,
+   "rung": 0,
+   "root": "spine",
+   "kind": "proven",
+   "decl": "Foundation.Rung0.LivingGaugeTriangle.steady_accounting"},
+  {"total_conjuncts": 4,
+   "title":
    "MODULE 15 COMPREHENSIVE NON-VACUITY WITNESS (ALL PARTS 1–4 + CYCLING S² SUBSPACE SPLIT + loheRHS WELD): concrete κ=1/4, ε=5/2, δ=10 depth-100 bound (constant step_c := fun _ _ => 0), non-collapsing 4-concept period-4 cycling unit-sphere S² subspace-split retrieval (exported margin ≥ 28/65 at every depth L) + rank-1 projection witness, unit-anchor S³ loheRHS weld with all 3 drive terms and tangent projections nonzero (‖L‖²=949/2500, tangent-line dE/dt=-949/2500) + T=5 frozen-bath invariance + barycentric bias reversal at γ_mean=1/2, 2-probe pool strict uniqueness & dominance, and n=2 u+v and (u,v) inseparability + Theorem 4b(a) scores (+4, +4, -4, -4)",
    "spine_conjuncts": 1,
    "rung": 0,
@@ -712,6 +838,38 @@
    "kind": "proven",
    "decl":
    "Foundation.Rung0.PathHazardThoughtTransitiveConsolidationAndPolarityLaws.polarity_blind_quotient_impossibility_and_external_semantic_question_separation"},
+  {"total_conjuncts": 2,
+   "title":
+   "Antipodal phases have zero torque even on the unequal paw and alignment lowers the threshold",
+   "spine_conjuncts": 1,
+   "rung": 0,
+   "root": "spine",
+   "kind": "proven",
+   "decl": "Foundation.Rung0.PawConnectivityThreshold.antipodal"},
+  {"total_conjuncts": 1,
+   "title":
+   "Individual aligned CLR rest at common cost forces equal hub strengths",
+   "spine_conjuncts": 0,
+   "rung": 0,
+   "root": "spine",
+   "kind": "proven",
+   "decl": "Foundation.Rung0.PawConnectivityThreshold.individual_rest"},
+  {"total_conjuncts": 3,
+   "title":
+   "Continuous projected phase capture conserves strength and has nonnegative joint capital rate",
+   "spine_conjuncts": 2,
+   "rung": 0,
+   "root": "spine",
+   "kind": "proven",
+   "decl": "Foundation.Rung0.PawPhaseCapture.joint_ascent"},
+  {"total_conjuncts": 3,
+   "title":
+   "Temporary support separates capture from disconnection at matched initial torque and rates",
+   "spine_conjuncts": 2,
+   "rung": 0,
+   "root": "spine",
+   "kind": "proven",
+   "decl": "Foundation.Rung0.PawPhaseCapture.scaffolding"},
   {"total_conjuncts": 4,
    "title":
    "SPINE-ROOTED SHARED HUB FOR LOHE: zero-holonomy O(4) maps factor through a hub U (unique up to global O(4)); by O(4)-equivariance of loheRHS on S³, hub charts and pairwise maps intertwine loheRHS, and R-related states agree in hub coordinates",
@@ -1278,7 +1436,7 @@
    "Foundation.Rung2.ZeroParameterDiophantineSpectrumSu5QuantizationAndRadiativeResonance.clr_zero_parameter_reduction_master_bridge"}],
  "schema_version": 1,
  "rung2_breakdown":
- {"total": 527,
+ {"total": 532,
   "nodes":
   [{"uses_typed_bridge": true,
     "total_conjuncts": 21,
@@ -3872,6 +4030,66 @@
     "kind": "proven",
     "decl":
     "Foundation.Rung2.LivingConditionalTopDownAlphaUStarPlateauAndGrassmannNewton.ks_sharper_lipschitz_pairwise_potential_and_finite_mesh_plateau_law"},
+   {"uses_typed_bridge": true,
+    "total_conjuncts": 10,
+    "title":
+    "PART 5 (MOD 96) — STRICTLY IRREDUCIBLE `LivingCovalentPackage` SUBSTRATE BRIDGE, `B = 1` HYDROGEN DIMER PATH & GLOBAL CLR ATTRACTION (`.rooted`, `eft_interface_bridged`)",
+    "spine_conjuncts": 10,
+    "semantic_tier": "eft_interface_bridged",
+    "root": "rooted",
+    "reaches_spine_law": true,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingCovalentBondingAndReactionPathwayGeometry.canonical_living_covalent_bonding_substrate_bridge"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 7,
+    "title":
+    "PART 3 (MOD 96) — CONTINUOUS CORRIDOR REWIRING, COMPLEX 6-CYCLE PERICYCLIC LOOP INVARIANT, PULAY GRADIENT & EXACT INDEX-1 SADDLE LAW",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingCovalentBondingAndReactionPathwayGeometry.continuous_corridor_rewiring_loop_and_saddle_law"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 5,
+    "title":
+    "PART 1 (MOD 96) — GENERALIZED LÖWDIN STIEFEL COHERENCE ASCENT, MOVING-BASIS METRIC TRANSPORT & GAUGE-INVARIANT MAYER/WIBERG/GHF BOND LAW",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingCovalentBondingAndReactionPathwayGeometry.lowdin_metric_stiefel_ascent_and_bond_gauge_law"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 5,
+    "title":
+    "PART 4 (MOD 96) — RADIAL-TO-DEBYE ATOMIC FORM-FACTOR LAW, `E(3)` INVARIANCE, CONSTRUCTIVE 3D DEBYE POSITIVITY & `L¹` SPECTRAL TRANSFER",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingCovalentBondingAndReactionPathwayGeometry.radial_form_factor_debye_E3_psd_and_transfer_law"},
+   {"uses_typed_bridge": false,
+    "total_conjuncts": 7,
+    "title":
+    "PART 2 (MOD 96) — TWO-CENTER PAULI COVALENCY SEPARATION, CI/HL/PAULI WALL & GLOBAL `CliffordCLR` EQUILIBRIUM ATTRACTION LAW",
+    "spine_conjuncts": 0,
+    "semantic_tier": "standalone_mathematics",
+    "root": "mathematics",
+    "reaches_spine_law": false,
+    "reaches_primitive": false,
+    "kind": "proven",
+    "decl":
+    "Foundation.Rung2.LivingCovalentBondingAndReactionPathwayGeometry.two_center_pauli_covalency_and_clr_attraction_law"},
    {"uses_typed_bridge": true,
     "total_conjuncts": 1,
     "title":
@@ -7499,12 +7717,12 @@
     "decl": "Foundation.Rung2.weighted_pairwise_sqDist3_reflection_invariant"}],
   "by_semantic_tier":
   {"unrooted": 7,
-   "standalone_mathematics": 397,
+   "standalone_mathematics": 401,
    "spine_law_strict": 4,
    "spine_conjunction_bundle": 22,
    "scaffold": 0,
    "primitive_mention_only": 0,
-   "eft_interface_bridged": 97,
+   "eft_interface_bridged": 98,
    "controller": 0}},
  "primitive_mention_only_nodes":
  [{"title":
@@ -7619,6 +7837,19 @@
    "kind": "proven",
    "decl":
    "Foundation.Rung0.ContinuousCurveFiberSymbolicTransport.multistep_depth_attenuation_and_subspace_factored_stability"},
+  {"title": "Two positive reference links realize the empirical alignment term",
+   "rung": 0,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung0.DirectedMultiAttractorLearning.Observation.field_value"},
+  {"title":
+   "Composite Clifford Mother energy decomposes into discounted per-horizon alignment fields",
+   "rung": 0,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung0.DirectedMultiAttractorLearning.Valuation.bank_field_value"},
   {"title":
    "SLAM DRIFT DOORWAY APERTURE THRESHOLD & UNIVERSAL PINCHING IMPOSSIBILITY (SPATIAL CONDUCTANCE ROOTING): bounded SLAM pose drift |delta| <= eps and scar radius r_cut smear wall scars across [a - r_cut - eps, a + r_cut + eps] and [b - r_cut - eps, b + r_cut + eps], contracting the un-cut doorway to (a + r_cut + eps, b - r_cut - eps) of width w_eff = (b - a) - 2*eps - 2*r_cut; for h > 0, phase-universal un-cut cell existence holds iff h <= w_eff/2, yielding positive psi*(inl 1) and doorway flux across all bounded drifts for any window shift k_off covering a contracted fitting cell (with phase-universal existence of such k_off when h <= w_eff/2 and 1 <= N), while h > w_eff/2 causes g = 0 blackout (psi*(inl 1) = 0, zero flux) at explicit opposite-sign drift (eps, -eps) and adversarial midpoint phase (a + b - h)/2; above two-pass threshold eps >= ((b - a) - 2*r_cut)/2, scars cover [a, b] and (eps, -eps) forces g = 0 and psi*(inl 1) = 0 at every h > 0 and phase x0; for a single rigid offset d, driftedRight - driftedLeft = (b - a) - r_cut - max(|d|, r_cut) (sign-invariant in d), pinching iff (b - a) - r_cut <= max(|d|, r_cut)",
    "rung": 0,
@@ -7842,7 +8073,7 @@
    "root": "rooted",
    "kind": "proven",
    "decl": "Foundation.Rung0.bareCoupling_does_not_determine_topology"}],
- "node_count": 3467,
+ "node_count": 4118,
  "eft_interface_bridged_nodes":
  [{"total_conjuncts": 21,
    "title":
@@ -8285,6 +8516,15 @@
    "kind": "proven",
    "decl":
    "Foundation.Rung2.LivingConditionalTopDownAlphaUStarPlateauAndGrassmannNewton.canonical_living_conditional_alpha_plateau_substrate_bridge"},
+  {"total_conjuncts": 10,
+   "title":
+   "PART 5 (MOD 96) — STRICTLY IRREDUCIBLE `LivingCovalentPackage` SUBSTRATE BRIDGE, `B = 1` HYDROGEN DIMER PATH & GLOBAL CLR ATTRACTION (`.rooted`, `eft_interface_bridged`)",
+   "spine_conjuncts": 10,
+   "rung": 2,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung2.LivingCovalentBondingAndReactionPathwayGeometry.canonical_living_covalent_bonding_substrate_bridge"},
   {"total_conjuncts": 1,
    "title":
    "PART 5 (MOD 103) — STRICTLY IRREDUCIBLE `LivingComplianceTwoCurvatureBridgePackage` SUBSTRATE BRIDGE & WITNESS (`.rooted`, `eft_interface_bridged`)",
@@ -8716,4 +8956,13 @@
    "root": "rooted",
    "kind": "proven",
    "decl":
-   "Foundation.Rung2.Validated4DCDTDeSitterDropletQRCAndCovarianceRank.validated_cdt_substrate_amos_phase_cds_bridge"}]}
+   "Foundation.Rung2.Validated4DCDTDeSitterDropletQRCAndCovarianceRank.validated_cdt_substrate_amos_phase_cds_bridge"},
+  {"total_conjuncts": 17,
+   "title":
+   "PART 5 (MOD 99) — STRICTLY IRREDUCIBLE `LivingProteinFoldingPackage` EFT-INTERFACE BRIDGE (`Rung 0 → 2.5 → 3.0`, `.rooted`, `eft_interface_bridged`)",
+   "spine_conjuncts": 17,
+   "rung": 3,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung3.LivingPeptideCliffordRotorsAndKineticAnnealing.canonical_living_protein_folding_substrate_bridge"}]}

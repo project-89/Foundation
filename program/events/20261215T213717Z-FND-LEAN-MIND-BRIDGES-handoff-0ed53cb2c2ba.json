@@ -1,0 +1,31 @@
+{
+  "actor": "codex-sol",
+  "at": "2026-12-15T21:37:17.149883Z",
+  "branch": "lean/steward-main-sync",
+  "commit": "665a90097af68b3d23734d4d66844383305bfd97",
+  "content_sha256": "0ed53cb2c2ba873e663c92c988d2ed72042c75807b7658eb5a4d07fffc74752f",
+  "id": "20261215T213717Z-FND-LEAN-MIND-BRIDGES-handoff-0ed53cb2c2ba",
+  "kind": "handoff",
+  "packet": "FND-LEAN-MIND-BRIDGES",
+  "payload": {
+    "dirty_paths": [],
+    "model": "unspecified",
+    "next_actions": [
+      "Refresh the formal inventory and run strict validation and the program view check on the unified branch."
+    ],
+    "provider": "openai",
+    "role": "integrator",
+    "session": "20261215T213716Z-codex-sol-ba5bbb82",
+    "status": "complete",
+    "summary": "Fast-forwarded the unified spine to Rung 3.0 at 665a90097. Module 99 adds five conditional results, including a rooted bridge with 17 of 17 conjuncts. EXP-LP-099 remains PRELIMINARY / EXPLORATORY with 11 of 12 gates passing and G08 false.",
+    "validation": [
+      "Full Lake build passed with the same 228 warnings as the previous build. Module 99 passed with warnings treated as errors. All 27 public theorems use only allowed axioms.",
+      "Compiled gen_views reproduced 3347 nodes, retaining all 3342 previous entries. The four locked digests match. No experiment rerun or claim promotion.",
+      "SHA-256 221551af42da8244b0ee18f64ad17eaea271d1b1a710aad146f6bf3a93f3792d  Foundation/Rung3_Biology/LivingPeptideCliffordRotorsAndKineticAnnealing.lean",
+      "SHA-256 e6b31f789e478244c9c412fc08df31c888266b321d2afe0a250c7d845a13405c  experiments/lattice_physics/exp_lp099_living_pdb_protein_folding.py",
+      "SHA-256 ac4b97f9c3dab95f053363c1275457f81e10f4d374e6dacf2ebaf58d8f155b97  experiments/lattice_physics/results/exp_lp099_results.json",
+      "SHA-256 b40b8a3022cb4e935b58a7c2398e9f4205807bd75ca4efe70f4b243971d4a49d  experiments/lattice_physics/results/exp_lp099_protein_folding_visualizer.html"
+    ]
+  },
+  "schema_version": 1
+}

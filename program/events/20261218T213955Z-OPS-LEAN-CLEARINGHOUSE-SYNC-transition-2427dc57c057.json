@@ -1,0 +1,19 @@
+{
+  "actor": "lean-steward",
+  "at": "2026-12-18T21:39:55.521589Z",
+  "branch": "ops/scoped-foundation-certification",
+  "commit": "7e4845f9d74e235aaf724c4136b1fdf709d18213",
+  "content_sha256": "2427dc57c057d2d1ebbf27819eb1ea4a9dceee126701db09dbcaa1402572fdc2",
+  "id": "20261218T213955Z-OPS-LEAN-CLEARINGHOUSE-SYNC-transition-2427dc57c057",
+  "kind": "transition",
+  "packet": "OPS-LEAN-CLEARINGHOUSE-SYNC",
+  "payload": {
+    "evidence_event_id": null,
+    "from": "proposed",
+    "reason": "The preceding integration finished. Independent review clearinghouse-sync-a96824191-r8 passed each required suite once and its guarded cutover installed a96824191b9683ea942e79f3073e70a2426042f7. Local main and the published main tracking ref agree. Close only the delivered operations tracker before the next independent integration.",
+    "role": "integrator",
+    "session": "20261218T213928Z-lean-steward-45db7165",
+    "to": "retired"
+  },
+  "schema_version": 1
+}

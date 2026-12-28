@@ -1,15 +1,85 @@
 {
   "$schema": "../schema/packet.schema.json",
-  "id": "PHY-FLUID-MIGRATION",
-  "title": "Fluid-dynamics mine audit and minimal formal rung",
-  "lane": "physics",
+  "artifacts": [
+    {
+      "kind": "parent-mine",
+      "path": "papers/current/physics/ns_global_helical_packet_program.md",
+      "repo": "parent",
+      "status": "expected"
+    },
+    {
+      "kind": "parent-audit",
+      "path": "audits/2026-05-11-cfd-status-audit.md",
+      "repo": "parent",
+      "status": "expected"
+    },
+    {
+      "kind": "inventory",
+      "path": "docs/FLUID_DYNAMICS_MINE_INVENTORY_2026-07-17.md",
+      "repo": "foundation",
+      "status": "present"
+    },
+    {
+      "kind": "claim-ledger",
+      "path": "docs/FLUID_DYNAMICS_CLAIM_LEDGER_2026-07-17.md",
+      "repo": "foundation",
+      "status": "present"
+    },
+    {
+      "bytes": 4321,
+      "commit": "117d63c7a76ec48582c926d7027284e9fadbbd3f",
+      "kind": "formal-carrier",
+      "path": "Foundation/Rung0_Substrate/FluidPacket.lean",
+      "receipt_event_id": "20260718T013029Z-PHY-FLUID-MIGRATION-artifact-7b0219095803",
+      "repo": "foundation",
+      "sha256": "23fdee9293137f4b627a657eb6df78a138839000c797943abcabb352bf2968e5",
+      "status": "present"
+    }
+  ],
   "claim_ids": [
     "PHY-WEIGHTED-VORTICITY-GRADIENT"
   ],
-  "stage": "proposed",
-  "priority": "P0",
-  "work_kind": "formal",
+  "history": [
+    {
+      "actor": "codex-fluid-integrator",
+      "at": "2026-07-17T17:51:51Z",
+      "event_id": "20260717T180647Z-PHY-FLUID-MIGRATION-decision-873b2667020b",
+      "initial": true,
+      "reason": "A separate user-delegated fluid mine requires a non-overlapping formal packet before any Foundation author can claim a lawful path lease.",
+      "stage": "proposed"
+    },
+    {
+      "actor": "codex-fluid-integrator",
+      "at": "2026-12-16T22:25:14.670644Z",
+      "event_id": "20261216T222514Z-PHY-FLUID-MIGRATION-transition-2328158f28e1",
+      "reason": "PI Michael authorized administrative retirement of the finite algebra migration tracker. The fresh Claude Opus 5.5 read-only CONDITIONAL PASS on fb86ad59d75fda51f38f0cddfd2f5b42963b94b6 reports a fresh compile of FluidPacket.lean (SHA-256 23fdee9293137f4b627a657eb6df78a138839000c797943abcabb352bf2968e5), zero sorry, only propext, Classical.choice and Quot.sound, and a verified counterexample without orthogonality. PHY-WEIGHTED-VORTICITY-GRADIENT remains proven. The proved finite mathematics exits the six-step experimental workflow. No claim of experiment completion, parent provenance closure, depletion, or Navier–Stokes regularity.",
+      "stage": "retired"
+    }
+  ],
+  "id": "PHY-FLUID-MIGRATION",
+  "lane": "physics",
+  "next_action": "Preserve the finite weighted-gradient theorem and its evidence. Use a separately scoped packet for any additional mathematics, provenance or fluid dynamics.",
   "objective": "Build a provenance-preserving inventory and honest claim ledger for the parent fluid corpus, then migrate only the finite weighted-gradient algebra rung authorized by the domain handoff, without importing a depletion or Navier–Stokes regularity claim.",
+  "prerequisites": [],
+  "priority": "P0",
+  "role_write_scope": {
+    "domain_architect": [
+      "docs/FLUID_DYNAMICS_NS_DOMAIN_HANDOFF_2026-07-17.md"
+    ]
+  },
+  "roles": {
+    "adjudicator": "fresh-fluid-adjudicator",
+    "author": "codex-fluid-author",
+    "builder": "codex-fluid-builder",
+    "built_rig_referee": "fresh-fluid-built-referee",
+    "domain_architect": "codex-ns-domain",
+    "executor": "foundation-ci",
+    "integrator": "codex-fluid-integrator",
+    "orchestrator": "michael",
+    "referee": "fresh-fluid-referee",
+    "scout": "codex-fluid-scout"
+  },
+  "stage": "retired",
   "success_criteria": [
     "Every direct fluid/NS/Beltrami/CFD artifact family in the parent mine is inventoried with repository state, query coverage, and core source provenance",
     "The claim ledger separates established mathematics, derived-but-unverified arguments, numerical observations, analogies, and speculative coherence/living-mind bridges",
@@ -17,19 +87,8 @@
     "No numerical result is used as a proof premise and no Navier–Stokes existence or regularity result is claimed",
     "Parent sources, Foundation artifacts, registry nodes, and durable handoff events are content-addressed and strict checks pass"
   ],
-  "prerequisites": [],
-  "roles": {
-    "orchestrator": "michael",
-    "scout": "codex-fluid-scout",
-    "author": "codex-fluid-author",
-    "domain_architect": "codex-ns-domain",
-    "referee": "fresh-fluid-referee",
-    "builder": "codex-fluid-builder",
-    "built_rig_referee": "fresh-fluid-built-referee",
-    "executor": "foundation-ci",
-    "adjudicator": "fresh-fluid-adjudicator",
-    "integrator": "codex-fluid-integrator"
-  },
+  "title": "Fluid-dynamics mine audit and minimal formal rung",
+  "work_kind": "formal",
   "write_scope": [
     "Foundation/Rung0_Substrate/FluidPacket.lean",
     "Foundation.lean",
@@ -42,57 +101,5 @@
     "program/claims/PHY-WEIGHTED-VORTICITY-GRADIENT.json",
     "program/claims/PHY-NS-PACKET-DEPLETION.json",
     "program/packets/PHY-FLUID-MIGRATION.json"
-  ],
-  "role_write_scope": {
-    "domain_architect": [
-      "docs/FLUID_DYNAMICS_NS_DOMAIN_HANDOFF_2026-07-17.md"
-    ]
-  },
-  "artifacts": [
-    {
-      "kind": "parent-mine",
-      "repo": "parent",
-      "path": "papers/current/physics/ns_global_helical_packet_program.md",
-      "status": "expected"
-    },
-    {
-      "kind": "parent-audit",
-      "repo": "parent",
-      "path": "audits/2026-05-11-cfd-status-audit.md",
-      "status": "expected"
-    },
-    {
-      "kind": "inventory",
-      "repo": "foundation",
-      "path": "docs/FLUID_DYNAMICS_MINE_INVENTORY_2026-07-17.md",
-      "status": "present"
-    },
-    {
-      "kind": "claim-ledger",
-      "repo": "foundation",
-      "path": "docs/FLUID_DYNAMICS_CLAIM_LEDGER_2026-07-17.md",
-      "status": "present"
-    },
-    {
-      "bytes": 4321,
-      "commit": "117d63c7a76ec48582c926d7027284e9fadbbd3f",
-      "kind": "formal-carrier",
-      "repo": "foundation",
-      "path": "Foundation/Rung0_Substrate/FluidPacket.lean",
-      "receipt_event_id": "20260718T013029Z-PHY-FLUID-MIGRATION-artifact-7b0219095803",
-      "sha256": "23fdee9293137f4b627a657eb6df78a138839000c797943abcabb352bf2968e5",
-      "status": "present"
-    }
-  ],
-  "history": [
-    {
-      "stage": "proposed",
-      "at": "2026-07-17T17:51:51Z",
-      "actor": "codex-fluid-integrator",
-      "reason": "A separate user-delegated fluid mine requires a non-overlapping formal packet before any Foundation author can claim a lawful path lease.",
-      "initial": true,
-      "event_id": "20260717T180647Z-PHY-FLUID-MIGRATION-decision-873b2667020b"
-    }
-  ],
-  "next_action": "Object-identity referee PASS is recorded by event 20260718T040125Z-PHY-FLUID-MIGRATION-referee-1e3391022f0b. Submit the exact immutable Phase A bookkeeping candidate to a genuinely fresh fresh-fluid-adjudicator; do not promote from this builder lane. Keep PHY-FINITE-PACKET-BILINEAR-EXPANSION and PHY-NS-PACKET-DEPLETION as separate frontier claims outside this packet until separately leased and formalized. Do not add event-conditioned absorption, numerical evidence, PDE claims, or Navier-Stokes regularity content without a separate packet and lease."
+  ]
 }

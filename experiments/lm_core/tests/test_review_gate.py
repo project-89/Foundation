@@ -22,8 +22,8 @@ ROOT = Path(__file__).resolve().parents[3]
 MODULE_PATH = ROOT / "ci/review_gate.py"
 
 
-def load_module():
-    spec = importlib.util.spec_from_file_location("tested_foundation_review_gate", MODULE_PATH)
+def load_module(path=MODULE_PATH):
+    spec = importlib.util.spec_from_file_location("tested_" + path.stem, path)
     if spec is None or spec.loader is None:
         raise RuntimeError("cannot load review gate")
     module = importlib.util.module_from_spec(spec)
@@ -32,6 +32,7 @@ def load_module():
 
 
 GATE = load_module()
+SMOKE = load_module(ROOT / "ci/review_smoke.py")
 
 
 def git(repo: Path, *arguments: str) -> str:
@@ -260,17 +261,88 @@ class ReviewGateTests(unittest.TestCase):
                     run_root=parent / "other",
                 )
 
+    def test_smoke_rejects_unrecordable_ids_and_baseline_drift(self) -> None:
+        with mock.patch.dict(sys.modules), mock.patch.object(sys, "path", list(sys.path)):
+            sys.path.insert(0, str(SMOKE.MEASUREMENT))
+            import measure_foundation_tests as recorder
+
+            base = ["test_foundationctl.A.first", "test_foundationctl.B.second"]
+            for ids, reason in (
+                ([], "no tests"),
+                ([*base, "test_foundationctl_negative_probes.C.run"], "cannot register"),
+                ([*base, base[0]], "duplicate"),
+                (base[::-1], "reordered"),
+                (base[:1], "missing"),
+            ):
+                with self.subTest(ids=ids), self.assertRaisesRegex(RuntimeError, reason):
+                    SMOKE.check_ids(recorder, "foundation", ids, base)
+            SMOKE.check_ids(recorder, "foundation", [*base, "test_foundationctl.C.run"], base)
+
+    def test_smoke_detects_publisher_permission_and_reserve_failures(self) -> None:
+        with mock.patch.object(SMOKE.subprocess, "run") as wrapper:
+            with mock.patch.object(SMOKE.shutil, "disk_usage", return_value=argparse.Namespace(free=0)):
+                with self.assertRaisesRegex(RuntimeError, "reserve"):
+                    SMOKE.check_environment()
+            previous = os.umask(0o077)
+            try:
+                with mock.patch.object(SMOKE.shutil, "disk_usage", return_value=argparse.Namespace(free=8 * 1024**3)):
+                    with self.assertRaisesRegex(RuntimeError, "0444"):
+                        SMOKE.check_environment()
+            finally:
+                os.umask(previous)
+            wrapper.assert_not_called()
+
     def test_preflight_failure_cannot_spend_the_review_fuse(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             parent = Path(directory)
-            root = private_control_root(parent)
-            with self.assertRaises(GATE.ReviewGateError):
-                raise GATE.ReviewGateError("cheap preflight red")
-            review_path, candidate_path = GATE.fuse_paths(
-                root, "preflight-red", "e" * 40
+            repo = parent / "repo"
+            main, _ = initialized_repo(repo)
+            git(repo, "switch", "-c", "candidate")
+            (repo / "ci").mkdir()
+            (repo / "ci/review_gate.py").write_bytes(MODULE_PATH.read_bytes())
+            git(repo, "add", "ci/review_gate.py")
+            git(repo, "commit", "-m", "candidate")
+            candidate = git(repo, "rev-parse", "HEAD")
+            tree = git(repo, "rev-parse", "HEAD^{tree}")
+            root = GATE.control_root(repo)
+            args = argparse.Namespace(
+                repo=repo, review_id="preflight-red", packet="TEST-REVIEW",
+                candidate=candidate, expected_main=main, owner_role="author",
+                referee_report="docs/referee_transcripts/TEST_REVIEW.md",
+                cache_source=parent, python=Path(sys.executable), output_root=parent / "run",
             )
-            self.assertFalse(review_path.exists())
-            self.assertFalse(candidate_path.exists())
+            # A failed owner probe skips the slower checks and records the blocker.
+            failed = {"exit_status": 1, "log_sha256": "a" * 64}
+            with (
+                mock.patch.object(GATE, "resolve_cert_python", return_value=args.python),
+                mock.patch.object(GATE, "run_streamed", return_value=failed) as run,
+                mock.patch("builtins.print"),
+            ):
+                self.assertEqual(GATE.run_readiness(args), 1)
+            run.assert_called_once()
+            self.assertEqual(run.call_args.kwargs["argv"], GATE.smoke_command(args.python))
+            receipt = GATE.read_json(GATE.readiness_path(root, args.packet, candidate))
+            self.assertFalse(receipt["review_eligible"])
+            self.assertEqual(receipt["blockers"][0]["details"]["check"], "review-smoke")
+            self.assertTrue(all(row["invocation"] == 0 for row in receipt["checks"][1:]))
+
+            # Even a green owner can have different settings from the reviewer.
+            write_green_readiness(repo, root, candidate, tree, main)
+            with (
+                mock.patch.object(GATE, "cache_source_path", return_value=parent),
+                mock.patch.object(GATE, "resolve_cert_python", return_value=args.python),
+                mock.patch.object(GATE, "run_streamed", return_value=failed) as run,
+                mock.patch.object(GATE, "clone_cache") as clone,
+                mock.patch.object(GATE, "consume_review_fuse") as consume,
+            ):
+                with self.assertRaisesRegex(GATE.ReviewGateError, "review-smoke"):
+                    GATE.run_review(args)
+            run.assert_called_once()
+            self.assertEqual(run.call_args.kwargs["argv"], (*GATE.smoke_command(args.python), "--quick"))
+            clone.assert_not_called()
+            consume.assert_not_called()
+            for path in GATE.fuse_paths(root, args.review_id, candidate):
+                self.assertFalse(path.exists())
 
     def test_review_records_reject_duplicate_json_keys(self) -> None:
         with tempfile.TemporaryDirectory() as directory:

@@ -210,6 +210,7 @@ class LeanCacheTests(unittest.TestCase):
         gate = (REPO / "ci/check.sh").read_text()
         negative = (REPO / "ci/negative_test.sh").read_text()
         rung_negative = (REPO / "ci/rung_negative_test.sh").read_text()
+        probe = (REPO / "ci/negative_probe.sh").read_text()
 
         self.assertIn("actions/cache@v4", default)
         self.assertIn("path: ~/.cache/mathlib/*.ltar", default)
@@ -231,9 +232,14 @@ class LeanCacheTests(unittest.TestCase):
         )
         for script in (negative, rung_negative):
             self.assertLess(
-                script.index('ci/lean_cache.py --repo "$PWD" verify'),
-                script.index("lake --no-cache build Foundation"),
+                script.index("source ci/negative_probe.sh"),
+                script.index("run_negative_probe "),
             )
+            self.assertNotIn("lake --no-cache build", script)
+        self.assertLess(
+            probe.index('ci/lean_cache.py --repo "$PWD" verify'),
+            probe.index("lake --no-cache build"),
+        )
 
 
 if __name__ == "__main__":
