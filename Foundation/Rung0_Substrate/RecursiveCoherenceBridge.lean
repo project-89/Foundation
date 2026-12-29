@@ -5,7 +5,7 @@ EXACT RECURSIVE GAUGE-TRANSPORTED DIVERSITY DECOMPOSITION (ARBITRARY FINITE TREE
 GAUGE-AWARE SPECTRAL-FREE COEXISTENCE & DUAL-SECTOR RECURSIVE PARTICIPATION
 ("THE PRODUCT OF THE PROCESS BECOMES A PARTICIPANT IN THE PROCESS"),
 LOCAL-VS-GLOBAL PHYSICAL-FRAME & GAUGE-IRREDUCIBLE HOLONOMY BOUNDARIES,
-CONCRETE STRUCTURAL-VS-PARTICIPATIVE WITNESS, AND BOUNDED AUTONOMOUS SETTLING BOUNDARY.
+CONCRETE PASSIVE-VS-GAUGE-COUPLED BOND/AMBIENT-FIELD WITNESS, AND BOUNDED AUTONOMOUS SETTLING BOUNDARY.
 
 Formalizes `docs/RECURSIVE_COHERENCE_BRIDGE.md` (5 Rung-0 nodes: 3 `.rooted` `spine_law_strict` +
 2 `.mathematics` `standalone_mathematics`):
@@ -708,21 +708,29 @@ Polarity Law on `edge2`, rooted directly in `phaseSpectralFreeCap`, `s2SpectralF
    `twoOscCap k T_spec M_cost c = k * c - M_cost + T_spec * log(2 / (1 + c²))` with exact derivative
    `k - 2 T_spec c / (1 + c²)`.
 2. **Exact Sharp Optimality Bifurcation on `[-1, 1]` (`T_spec ≤ k` vs. `k < T_spec`):**
-   - Integration-locked (`0 < T_spec ≤ k`): `c = 1` (`pairSpin 1`) is the unique global maximizer
-     of `s2SpectralFreeCap` over all unit pairs `x : Fin 2 → Fin 3 → ℝ`;
+   Uniqueness holds in the **alignment (inner product) `c = ⟨x 0, x 1⟩`** (any rotated/distinct
+   unit pair sharing the same inner product attains the same capital); `pairSpin 1`, `pairSpin c*`,
+   and `pairSpin c_br` are explicit unit-sphere representatives achieving those alignments.
+   - Integration-locked (`0 < T_spec ≤ k`): alignment `c = 1` (represented by `pairSpin 1`)
+     uniquely maximizes `s2SpectralFreeCap` in `c` over all unit pairs `x : Fin 2 → Fin 3 → ℝ`
+     (strictly beating every pair with `⟨x 0, x 1⟩ < 1`);
    - Differentiated-coherent (`0 < k < T_spec`): `c = 1` fails first-order optimality (`k - T_spec < 0`)
-     and the unique interior optimum `c* = k / (T_spec + √(T_spec² - k²)) ∈ (0, 1)` uniquely maximizes
-     `s2SpectralFreeCap` over all unit pairs, strictly beating BOTH collapse (`c = 1`) AND orthogonal
-     decoupling (`c = 0`).
-3. **Continuous Living-Coupling Transition, Exact Coupled Living Branch & Stationary Ignorance Ceiling:**
+     and the unique interior optimal alignment `c* = k / (T_spec + √(T_spec² - k²)) ∈ (0, 1)`
+     (represented by `pairSpin c*`) uniquely maximizes `s2SpectralFreeCap` in `c` over all unit pairs,
+     strictly beating BOTH collapse (`c = 1`) AND orthogonal decoupling (`c = 0`).
+3. **Continuous Living-Coupling Transition, Exact Conditional Living Branch & Stationary Ignorance Ceiling:**
+   The stationarity statements below certify **conditional fixed-`k` global optimality in alignment `c`
+   together with zero `Spine.clr` bond drift** (they do not assert a joint oscillator-velocity `llgRHS = 0`
+   or coupled dynamical-stability proof):
    - For fixed `T_spec > 0`, `twoOscRegimeAlign k T_spec` is continuous on `(0, ∞)`, strictly increasing
      on `(0, T_spec)`, equals `1` on `[T_spec, ∞)`, and attains the global `s2SpectralFreeCap` maximum;
-   - At supercritical consensus `k_* > 0` (`r > 4, Spine.clr 1 r⁻¹ 0 k_* = 0`), `(pairSpin 1, k_*)` is
-     a joint equilibrium for `T_spec ≤ k_*` and strictly beaten by `pairSpin (twoOscOptAlign k_* T_spec)`
-     for `k_* < T_spec`;
+   - At supercritical consensus `k_* > 0` (`r > 4, Spine.clr 1 r⁻¹ 0 k_* = 0`), `(c = 1, k_*)`
+     (represented by `pairSpin 1`) simultaneously has `Spine.clr η r⁻¹ 0 k_* = 0` and global fixed-`k_*`
+     `s2SpectralFreeCap` optimality for `T_spec ≤ k_*`, while being strictly beaten by
+     `pairSpin (twoOscOptAlign k_* T_spec)` for `k_* < T_spec`;
    - For EVERY `k ∈ (0, k_*)`, `(c_br := 2 k / (r R₀(k)), k)` with `T_br := k (1 + c_br²) / (2 c_br)`
-     is an exact simultaneous living interior equilibrium (`4/r < c_br < 1`, `k < T_br`,
-     `Spine.clr η r⁻¹ (arccos c_br) k = 0`, and `pairSpin c_br` uniquely maximizes `s2SpectralFreeCap`);
+     simultaneously satisfies `4/r < c_br < 1`, `k < T_br`, `Spine.clr η r⁻¹ (arccos c_br) k = 0`,
+     and unique fixed-`k` global `s2SpectralFreeCap` optimality in `c` (represented by `pairSpin c_br`);
    - Honest un-gauged ceiling: whenever `twoOscOptAlign k T_spec ≤ 4 / r` (in particular whenever
      `k * (r² + 16) / (8 * r) ≤ T_spec`), `Spine.clr η r⁻¹ (arccos (twoOscOptAlign k T_spec)) k < 0`
      strictly (high differentiation pressure decays an un-gauged living bond). -/
@@ -1765,38 +1773,50 @@ physical-frame & holonomy boundary, rooted directly in `s2SpectralFreeCap`, `Spi
 `SpineGauge.twistedEnergy`, and `SpineGauge.holonomy`:
 1. **(3a) Spine Reductions & "Agreement Through Relationship" Coexistence:**
    - At `D = 3, U ≡ 1, B ≡ 1, k ≥ 0`, `gaugeSpectralFreeCap` reduces identically to `s2SpectralFreeCap`;
-   - In `D = 2` with `rot2D (A i j)` on unit `circleZ φ`, gauge-transported interaction equals
-     `-SpineGauge.twistedEnergy`;
-   - On `edge2` (`D = 3`), orthogonal states `z_orth = (e₀, e₁)` with `B ≡ 1` and orthogonal link
-     `U₀ = swap01_3` simultaneously attain maximal diversity `PR = 2` (`S₂ = log 2`), maximal gauge
-     alignment `gaugeAlign = 1`, exact supercritical `Spine.clr = 0` at `k_* > 0` for EVERY `T_spec > 0`,
-     and strictly surpass EVERY un-gauged unit pair in `s2SpectralFreeCap` (`∀ k > 0, T_spec > 0`).
-2. **(3b) Dual-Sector (Spatial + Transformational) Recursive Participation & Exact Coarse-Grained Closure:**
-   Under equal-block locking `N = K M → K` with local orthogonal frames `V_i ∈ O(D)`, collective
-   physical reference maps `B_macro c`, and associative composite orthogonal transports
-   `U_macro eM = relChain R (path eM)` (`ChiralStrategyAndGaugeComposition`):
+   - In `D = 2` with `rot2D (A i j)` on unit `circleZ φ`, the ordered-pair double sum
+     `∑ i, ∑ j, K i j * ⟨circleZ φ i, rot2D (A i j) *ᵥ circleZ φ j⟩` equals `-SpineGauge.twistedEnergy`;
+   - On `edge2` (`D = 3`), orthogonal states `z_orth = (e₀, e₁)` with `B ≡ 1` and the orthogonal
+     reflection `U₀ = swap01_3 ∈ O(3)` (`det = -1`, without pricing added link/transport complexity)
+     simultaneously attain maximal diversity `PR = 2` (`S₂ = log 2`), maximal gauge alignment
+     `gaugeAlign = 1`, exact supercritical `Spine.clr = 0` at `k_* > 0` for EVERY `T_spec > 0`, and
+     strictly surpass EVERY un-gauged unit pair in `s2SpectralFreeCap` (`∀ k > 0, T_spec > 0`).
+2. **(3b) Dual-Sector (Spatial + Transformational) Locked-Slice Coarse-Grained Closure (Static Identity):**
+   On `completeGraph (K * M)` under equal-block locking `z_lift i = V_i *ᵥ Z (blockOf i)` (`V_i ∈ O(D)`),
+   covariant physical reference maps `B_lift i = B_macro (blockOf i) * V_iᵀ`, uniform intra-block coupling
+   `k_intra`, replicated inter-block coupling `k_macro` (`liftedBlockK`), compatible lifted orthogonal
+   transports `liftedBlockU`, and associative composite orthogonal transports `U_macro eM = relChain R (path eM)`
+   (`ChiralStrategyAndGaugeComposition`, multiplying in operator/left-action order on arbitrary token lists
+   `path eM` without endpoint compatibility — use `relChainL` / reversal for chronological transport):
    - Every `U_macro` and lifted micro transport `U_lift` is strictly orthogonal;
    - Physical-frame purity, `PR`, and `S₂` are identically preserved across scale;
    - Every intra-block edge has `gaugeAlign = 1` (`Spine.clr` at `0`), every inter-block edge has
      exact collective alignment `gaugeAlign ... Z eM` and form-invariant intensive `Spine.clr`;
-   - `gaugeSpectralFreeCap` reduces **identically** to the `K`-macro-oscillator gauge-aware capital
-     with `M²`-replicated intensive maintenance and identical macro spectral richness `T_spec log PR(B_macro Z)`
-     (specializing at `M = 1` to `gaugeSpectralFreeCap` on `K` oscillators, and at `U = B = V = 1, D = 3`
-     to `s2SpectralFreeCap`).
+   - **Exact Three-Term Coarse-Grained Capital Identity (static one-step identity on the prescribed locked
+     slice; autonomous dynamical slice preservation is NOT proved here):**
+     `gaugeSpectralFreeCap (completeGraph (K * M)) r T_spec U_lift B_lift z_lift k_lift =`
+     `(∑ e, M² * (k_macro e * gaugeAlign ... Z e - profileCost0 r0Profile r (k_macro e))) +`
+     `T_spec * log (PR (G (B_macro Z))) +`
+     `((K * (M * (M - 1) / 2) : ℕ) : ℝ) * (k_intra - profileCost0 r0Profile r k_intra)`.
+     Both inter-block alignment and inter-block maintenance scale by `M²`, while the nonzero intra-block
+     coherence surplus `K * (M * (M - 1) / 2) * (k_intra - profileCost0 r0Profile r k_intra)` is retained
+     explicitly (vanishing at `M = 1` or when `k_intra = profileCost0 r0Profile r k_intra`).
 3. **(3c) Honest Local-vs-Global Frame Boundary & Gauge-Irreducible Holonomy (`FrameGaugeNegative` + `SpineGauge`):**
-   - Shared global `Q ∈ O(D)` (`z_i ↦ Q z_i, U_e ↦ Q U_e Qᵀ`) preserves raw `PR(z)`, `gaugeAlign`,
-     `gaugeSpectralFreeCap`, and `Spine.clr`;
-   - Independent local site gauge `Q_i ∈ O(D)` + shared lab rotation `Q₀ ∈ O(D)` (`z_i ↦ Q_i z_i`,
-     `U_e ↦ Q_{src e} U_e Q_{dst e}ᵀ`, `B_i ↦ Q₀ B_i Q_iᵀ`) preserves `gaugeAlign`, physical `PR(B z)`,
-     `gaugeSpectralFreeCap`, and `Spine.clr`;
+   - **Independent local site gauge `Q_i ∈ O(D)` + shared lab rotation `Q₀ ∈ O(D)`:** transforming
+     `(z_i ↦ Q_i z_i, U_e ↦ Q_{src e} U_e Q_{dst e}ᵀ, B_i ↦ Q₀ B_i Q_iᵀ)` preserves `gaugeAlign`,
+     `Spine.clr`, `gramMatrix (physFrame B z)`, and `gaugeSpectralFreeCap` identically;
+   - **Shared global `Q_i ≡ Q₀` specialization with raw frame `B ≡ 1`:** preserves raw `gramMatrix z`
+     and raw-frame `gaugeSpectralFreeCap ... (fun _ => 1)` identically (for general fixed `B_i`, covariant
+     transformation `B'_i = Q₀ B_i Q₀ᵀ` — or `B_i Q₀ᵀ` with `Q₀ = 1` — is required rather than keeping `B_i` fixed);
    - Explicit raw-`PR` local-gauge non-invariance witness: on `edge2` (`z_orth, U = swap01_3`), local
      `Q₀ = 1, Q₁ = swap01_3` preserves `gaugeAlign = 1` and `Spine.clr` yet collapses raw `PR` from `2`
      to `1` and drops raw-frame capital by `-T_spec log 2 < 0` (`T_spec > 0`), whereas covariant
      `B'_i = B_i Q_iᵀ` keeps `PR = 2` and `gaugeSpectralFreeCap` invariant;
    - Closed-triangle holonomy transforms by conjugation `H' = Q₀ H Q₀ᵀ` (preserving `Tr`, `frobSq`,
-     and `H' = 1 ↔ H = 1`), with an explicit `SO(3)` gauge-irreducible holonomy witness (`Tr(H) = 0 ≠ 3`,
-     untrivializable by any local `(Q₀, Q₁, Q₂)`) and the `U(1)` bridge contrasting
-     `FrameGaugeNegative.singlePattern_holonomy_zero` (`holonomy = 0`) against nontrivial `SpineGauge.holonomy ≠ 0`. -/
+     and `H' = 1 ↔ H = 1`), with an explicit `SO(3)` gauge-irreducible holonomy witness (`H' ≠ 1` for
+     all local `(Q₀, Q₁, Q₂) ∈ O(3)³`, proved via intermediate trace witness `Tr(H) = 0 ≠ 3`) and the
+     `U(1)` bridge contrasting `FrameGaugeNegative.singlePattern_holonomy_zero` (`holonomy = 0` under
+     strictly positive off-diagonal weights `∀ i ≠ j, 0 < c i j`) against nontrivial `SpineGauge.holonomy ≠ 0`
+     (proved via intermediate `π` twist witness). -/
 theorem gauge_spectral_free_coexistence_recursive_participation_and_frame_boundary :
     -- (3a) Spine reductions & strict "Agreement Through Relationship" coexistence
     ((∀ {n m : ℕ} (g : BondGraph n m) (r T_spec : ℝ)
@@ -2148,7 +2168,7 @@ theorem gauge_spectral_free_coexistence_recursive_participation_and_frame_bounda
           _ = 1 := by rw [Matrix.mul_one, hQ0]
       · intro h; rw [h, Matrix.mul_one]; exact orth_mul_transpose_self hQ0
     refine ⟨hconj, htr, hfrob, hiff, ?_, ?_, ?_⟩
-    · -- SO(3) gauge-irreducible holonomy witness: Tr(gaugeRot01 3 * gaugeRot12 3) = 1 ≠ 3
+    · -- SO(3) gauge-irreducible holonomy witness: Tr(gaugeRot01 3 * gaugeRot12 3) = 0 ≠ 3
       intro Q0_3 Q1_3 Q2_3 h0 h1 h2 htriv
       have hconj3 : triangleHolonomy (Q0_3 * gaugeRot01 3 * Q1_3ᵀ) (Q1_3 * gaugeRot12 3 * Q2_3ᵀ)
           (Q2_3 * (1 : Matrix (Fin 3) (Fin 3) ℝ) * Q0_3ᵀ) =
@@ -2301,7 +2321,8 @@ private lemma witness_block1_gaugeField_flip (k_star : ℝ) (j : Fin 4)
     · exfalso; exact hj (by decide)
     · exact Or.inl rfl
     · exact Or.inr rfl
-  -- Direct exact evaluation of the gauge-bond difference vector = (-4 * k_star) • e₁
+  -- Direct exact evaluation of the radial gauge-bond field change = (-4 * k_star) • e₁
+  -- (collinear with recipient spin e₁, hence zero immediate tangential gauge torque on aligned Block-1 spins)
   have hdiff_vec :
       gaugeBondField (completeGraph 4) witnessParticipativeU4 (fun _ => k_star) witnessFlippedSpin4 j -
         gaugeBondField (completeGraph 4) witnessParticipativeU4 (fun _ => k_star) witnessBlockSpin4 j =
@@ -2376,30 +2397,40 @@ private lemma gyroPrecessSpin_unit (γ t : ℝ) (i : Fin 2) :
 
 /-- **Node 4 (`participative_vs_structural_recursion_living_witness`, `.rooted`,
 `spine_law_strict`):**
-Provides an explicit finite-dimensional witness separating passive structural partitioning from
-dynamically effective (participative) recursion AND separating dissipative settling from conservative
-gyrotropic precession directly on `s2SpectralFreeCap`, `llgRHS`, and `Spine.clr`:
+Provides an explicit finite-dimensional single-transition witness separating a passive structural
+partition from a gauge-coupled ambient-field and bond-response configuration AND separating
+dissipative settling from conservative gyrotropic precession directly on `s2SpectralFreeCap`,
+`llgRHS`, and `Spine.clr`:
 1. **Concrete 4-Oscillator (`K = 2, M = 2`, `D = 3`, `r > 4`, `T_spec ≥ 0`, `η > 0`, `k_* > 0`)
-   Three-Way Witness Sharing Identical Physical Leaf Diversity (`PR = 2, S₂ = log 2, D = 1/2`):**
+   Three-Way Witness at Identical Leaf Diversity (`PR = 2` exported for all 3; `S₂ = log 2, D = 1/2`
+   exported for Configs A/B and proved for Config C in private helper `witness4_PR_S2_div`):**
    - **Config A (Passive Structural Partition — `k_intra = k_*, k_inter = 0, U = 1`):** exact
      equilibrium (`Spine.clr = 0` on all 6 edges, `tangentProjVec = 0` on all 4 sites), absorbing
      `k_inter = 0` (`∀ θ, Spine.clr η r⁻¹ θ 0 = 0`), and ZERO inter-group response under Block-0
      `180°` flip (`s2SpectralFreeCap` unchanged and `specFreeField` on Block 1 unchanged);
-   - **Config B (Participative Gauge-Coupled Recursion — SAME physical states `z = (e₀, e₀, e₁, e₁)`,
-     `B = 1`, `k_intra = k_inter = k_*`, inter-block `U = swap01_3`):** exact SAME leaf diversity
-     (`PR = 2, S₂ = log 2, D = 1/2`), exact supercritical `Spine.clr = 0` on ALL 6 edges (both
-     intra- and inter-block), STRICTLY HIGHER capital than Passive A by exact collective surplus
-     `4 * (k_* - profileCost0 r0Profile r k_*) > 0`, AND strict nonzero dynamical inter-group
-     participation under Block-0 `180°` flip (`‖ΔH_gauge(j ∈ B₁)‖² = 16 k_*² > 0` and inter-block
-     `Spine.clr < 0`);
-   - **Config C (Broken Internal Closure — `z = (e₀, e₁, e₀, e₁)`):** exact SAME leaf diversity
-     (`PR = 2, S₂ = log 2, D = 1/2`), yet intra-block sites are orthogonal so internal
-     `Spine.clr η r⁻¹ (π/2) k_* = -(2 η / r) k_* < 0` actively erodes the block.
+   - **Config B (Gauge-Coupled Single-Transition Ambient-Field & Bond-Response Witness — SAME physical
+     states `z = (e₀, e₀, e₁, e₁)`, `B = 1`, `k_intra = k_inter = k_*`, inter-block `U = swap01_3`):**
+     exact SAME leaf diversity (`PR = 2, S₂ = log 2, D = 1/2`), exact supercritical `Spine.clr = 0` on
+     ALL 6 edges (both intra- and inter-block), STRICTLY HIGHER capital than Passive A by exact
+     collective surplus `4 * (k_* - profileCost0 r0Profile r k_*) > 0`, AND strict nonzero single-transition
+     inter-group response under Block-0 `180°` flip: radial ambient gauge-field change
+     `ΔH_gauge(j ∈ B₁) = -4 k_* e₁` (`‖ΔH_gauge(j ∈ B₁)‖² = 16 k_*² > 0`) together with negative
+     inter-block bond drift (`gaugeAlign: +1 → -1`, `Spine.clr < 0`).
+     *Honest scope note:* because `ΔH_gauge = -4 k_* e₁` is collinear with the aligned Block-1 recipient
+     spin `e₁`, the immediate tangential gauge torque on aligned Block-1 spins vanishes
+     (`tangentProjVec e₁ ΔH_gauge = 0`) at the flip instant; the immediate dynamical channel separating
+     Config B from Passive A here is the radial ambient gauge-field shift and the living inter-block
+     `Spine.clr < 0` bond response (nonzero tangential recipient torque / multi-transition dynamics requires
+     a tilted witness, listed in `docs/RECURSIVE_COHERENCE_BRIDGE.md` §6);
+   - **Config C (Broken Internal Closure — `z = (e₀, e₁, e₀, e₁)`):** publicly exports `PR = 2`
+     (with `S₂ = log 2, D = 1/2` proved in private helper `witness4_PR_S2_div`) and an intra-block
+     edge with orthogonal sites where `Spine.clr η r⁻¹ (π/2) k_* = -(2 η / r) k_* < 0` actively
+     erodes internal coherence.
 2. **Concrete Conservative Gyrotropic Precession Witness on `s2SpectralFreeCap` (`α = 0, γ ≠ 0`):**
    Along `gyroPrecessSpin γ t` on `edge2` with constant vertical drive `h ≡ (0, 0, 1)` and constant
    `k ≡ k_*`, the trajectory exactly solves `ẋ_i = llgRHS γ 0 x_i (specFreeField ...)` and
    `Spine.clr = 0`, has **exact ZERO `s2SpectralFreeCap` production** (`HasDerivAt ... 0 t`) on a
-   constant level set, YET maintains strictly nonzero speed `‖ẋ_i‖² = γ² > 0` forever! -/
+   constant level set, YET maintains strictly nonzero squared speed `‖ẋ_i‖² = γ² > 0` forever! -/
 theorem participative_vs_structural_recursion_living_witness :
     -- (1) Three-way 4-oscillator witness separating Passive A vs. Participative B vs. Broken Closure C
     (∀ (r T_spec η k_star : ℝ), 4 < r → 0 ≤ T_spec → 0 < η → 0 < k_star →
@@ -2423,7 +2454,7 @@ theorem participative_vs_structural_recursion_living_witness :
       (∀ j : Fin 4, (blockOf (K := 2) hM j).val ≠ 0 →
         specFreeField (completeGraph 4) T_spec 0 witnessFlippedSpin4 k_pass j =
           specFreeField (completeGraph 4) T_spec 0 witnessBlockSpin4 k_pass j) ∧
-      -- Config B (Participative gauge-coupled recursion): all 6 bonds supercritical + strictly higher capital + active force transmission
+      -- Config B (Gauge-coupled single-transition witness): all 6 bonds supercritical + strictly higher capital + radial ambient field shift & negative inter-block Spine.clr response (zero immediate tangential torque on aligned e₁)
       (∀ e, gaugeAlign (completeGraph 4) witnessParticipativeU4 witnessBlockSpin4 e = 1 ∧
         Spine.clr η r⁻¹ (Real.arccos (gaugeAlign (completeGraph 4) witnessParticipativeU4 witnessBlockSpin4 e)) (k_part e) = 0) ∧
       gaugeSpectralFreeCap (completeGraph 4) r T_spec witnessParticipativeU4 (fun _ => 1) witnessBlockSpin4 k_part -
@@ -2740,7 +2771,7 @@ dissipative production, reversible conservative turning, and external work/drive
 3. **General Reversible Skew-Symmetric Conservative Turning (`Jᵀ = -J` Orthogonal to `∇F`):**
    For every skew-symmetric `J` (`Jᵀ = -J`) and vector `g`, `⟨g, J g⟩ = 0` (zero capital production),
    with explicit unit-circle rotation `x(t) = (cos(ω t), sin(ω t))` (`ω ≠ 0`) keeping zero radial
-   production and constant nonzero speed `ω² > 0` forever.
+   production and constant nonzero squared speed `‖ẋ(t)‖² = ω² > 0` forever.
 4. **Signed External Work / Drive Necessity for Sustained Positive Net Production (Discrete & Continuous):**
    Under exact work balance `F(T) - F(0) = Prod(T) + W_ext(T)` with bounded `F(T) ≤ F_max` and
    sustained positive internal production `ε * T ≤ Prod(T)` (`ε > 0`), an autonomous closed system
@@ -2916,7 +2947,7 @@ end Node5SettlingBoundary
 def node_spectral_free_two_oscillator_bifurcation_and_living_polarity : NodeMeta :=
   { decl := ``spectral_free_two_oscillator_bifurcation_and_living_polarity,
     rung := 0, kind := .proven, root := .rooted,
-    title := "TWO-OSCILLATOR SPECTRAL-FREE BIFURCATION & LIVING-COUPLING POLARITY LAW: proves exact edge2 reductions of phaseSpectralFreeCap and s2SpectralFreeCap to k c - U_r(k) + T_spec log(2/(1+c²)); sharp optimality bifurcation at T_spec = k (c = 1 uniquely maximizes on [-1,1] for T_spec ≤ k, while for k < T_spec unique interior c* = k/(T_spec + √(T_spec² - k²)) ∈ (0,1) strictly beats both c = 1 and c = 0); continuous regime transition as k crosses T_spec, exact coupled living Spine.clr interior branch on (0, k_*), and un-gauged Stationary Ignorance decay ceiling (Spine.clr < 0 when c* ≤ 4/r)",
+    title := "TWO-OSCILLATOR SPECTRAL-FREE BIFURCATION & LIVING-COUPLING POLARITY LAW: proves exact edge2 reductions of phaseSpectralFreeCap and s2SpectralFreeCap to k c - U_r(k) + T_spec log(2/(1+c²)); sharp optimality bifurcation at T_spec = k (alignment c = 1 uniquely maximizes in c on [-1,1] for T_spec ≤ k, while for k < T_spec unique interior alignment c* = k/(T_spec + √(T_spec² - k²)) ∈ (0,1) strictly beats both c = 1 and c = 0, with pairSpin representatives); continuous regime transition as k crosses T_spec, exact conditional fixed-k c-optimal living Spine.clr = 0 branch on (0, k_*), and un-gauged Stationary Ignorance decay ceiling (Spine.clr < 0 when c* ≤ 4/r)",
     paper := "docs/RECURSIVE_COHERENCE_BRIDGE.md (§1); SpectralFreeCoherenceCapital.lean; BesselTuran.lean" }
 
 def node_recursive_gauge_transported_diversity_decomposition_math : NodeMeta :=
@@ -2928,19 +2959,19 @@ def node_recursive_gauge_transported_diversity_decomposition_math : NodeMeta :=
 def node_gauge_spectral_free_coexistence_recursive_participation_and_frame_boundary : NodeMeta :=
   { decl := ``gauge_spectral_free_coexistence_recursive_participation_and_frame_boundary,
     rung := 0, kind := .proven, root := .rooted,
-    title := "GAUGE-AWARE SPECTRAL-FREE COEXISTENCE, DUAL-SECTOR RECURSIVE PARTICIPATION & LOCAL-VS-GLOBAL FRAME BOUNDARY: bridges gaugeSpectralFreeCap to s2SpectralFreeCap and -SpineGauge.twistedEnergy; proves Agreement-Through-Relationship coexistence (orthogonal states with PR = 2 and gaugeAlign = 1, exact supercritical Spine.clr = 0, strictly beating every un-gauged pair in s2SpectralFreeCap for all k, T_spec > 0); proves exact N = KM → K dual-sector recursive closure with associative composite orthogonal transports relChain, M²-replicated intensive maintenance, and form-invariant Spine.clr; and proves shared-global vs local-site Q_i invariance via independent physical reference maps B_i, raw-PR local-gauge collapse (-T_spec log 2) counterexample, SO(3) gauge-irreducible triangle holonomy, and U(1) FrameGaugeNegative vs nontrivial SpineGauge.holonomy separation",
+    title := "GAUGE-AWARE SPECTRAL-FREE COEXISTENCE, LOCKED-SLICE DUAL-SECTOR CLOSURE & LOCAL-VS-GLOBAL FRAME BOUNDARY: bridges gaugeSpectralFreeCap to s2SpectralFreeCap and -SpineGauge.twistedEnergy; proves unpriced reflection-link (swap01_3) Agreement-Through-Relationship coexistence (orthogonal states with PR = 2, gaugeAlign = 1, exact supercritical Spine.clr = 0, strictly beating every un-gauged pair in s2SpectralFreeCap for all k, T_spec > 0); proves exact static locked-slice N = KM → K three-term closure on completeGraph (K * M) (M²-scaled inter-block alignment and maintenance + T_spec log PR(G(B_macro Z)) + nonzero intra-block surplus K*(M*(M-1)/2)*(k_intra - U_r(k_intra)), associative relChain, form-invariant Spine.clr); and proves independent local Q_i + lab Q₀ invariance via covariant B_i ↦ Q₀ B_i Q_iᵀ vs. shared-global Q with raw B ≡ 1, raw-PR local-gauge collapse (-T_spec log 2) counterexample, SO(3) gauge-irreducible triangle holonomy, and U(1) FrameGaugeNegative vs nontrivial SpineGauge.holonomy separation",
     paper := "docs/RECURSIVE_COHERENCE_BRIDGE.md (§3); MaxwellOrganogenesisAndScaleLaws.lean; ChiralStrategyAndGaugeComposition.lean; FrameGaugeNegative.lean; SpineGauge.lean" }
 
 def node_participative_vs_structural_recursion_living_witness : NodeMeta :=
   { decl := ``participative_vs_structural_recursion_living_witness,
     rung := 0, kind := .proven, root := .rooted,
-    title := "CONCRETE 4-OSCILLATOR STRUCTURAL-VS-PARTICIPATIVE RECURSION WITNESS & CONSERVATIVE PRECESSION ON s2SpectralFreeCap: constructs 3 configurations sharing identical PR = 2, S₂ = log 2, D = 1/2 leaf diversity separating Passive Structural Partition (k_inter = 0 absorbing, zero inter-group flip response), Dynamically Effective Gauge-Coupled Recursion (all 6 bonds supercritical Spine.clr = 0, strictly higher capital by 4(k_* - U_r(k_*)) > 0, exact 16 k_*² inter-group force transmission and negative inter-block Spine.clr on flip), and Broken Closure (intra-block Spine.clr < 0); plus explicit α = 0 gyrotropic llgRHS precession witness on edge2 with exact zero s2SpectralFreeCap production and permanent speed γ² > 0",
+    title := "CONCRETE 4-OSCILLATOR PASSIVE-VS-GAUGE-COUPLED BOND/AMBIENT-FIELD WITNESS & CONSERVATIVE PRECESSION ON s2SpectralFreeCap: constructs 3 configurations sharing PR = 2 (with S₂ = log 2, D = 1/2 exported for A/B) separating Passive Structural Partition (k_inter = 0 absorbing, zero inter-group flip response), Gauge-Coupled Single-Transition Witness (all 6 bonds supercritical Spine.clr = 0, strictly higher capital by 4(k_* - U_r(k_*)) > 0, exact 16 k_*² radial ambient gauge-field change collinear with e₁ [zero immediate tangential torque on aligned e₁] and negative inter-block Spine.clr < 0 on 180° flip), and Broken Closure (PR = 2 with intra-block Spine.clr < 0); plus explicit α = 0 gyrotropic llgRHS precession witness on edge2 with exact zero s2SpectralFreeCap production and permanent squared speed γ² > 0",
     paper := "docs/RECURSIVE_COHERENCE_BRIDGE.md (§4); MaxwellOrganogenesisAndScaleLaws.lean; SpectralFreeCoherenceCapital.lean" }
 
 def node_bounded_ascent_settling_conservative_turning_and_work_necessity_math : NodeMeta :=
   { decl := ``bounded_ascent_settling_conservative_turning_and_work_necessity_math,
     rung := 0, kind := .proven, root := .mathematics,
-    title := "BOUNDED MONOTONE ASCENT SETTLING, REVERSIBLE CONSERVATIVE TURNING & SIGNED EXTERNAL WORK NECESSITY: proves discrete and continuous bounded monotone ascent force vanishing long-run mean production ((F T - F 0)/T → 0) and discrete per-step vanishing (with sufficient-increase α stepSq ≤ ΔF implying ∑ stepSq ≤ (F_max - F 0)/α and stepSq → 0); separates dissipative settling from reversible skew-symmetric turning (Jᵀ = -J ⇒ ⟨g, J g⟩ = 0, explicit unit-circle rotation with zero radial production and speed ω² > 0 forever); and proves sustained linear positive production ε T ≤ Prod T on bounded F is impossible for closed W_ext ≡ 0 and strictly requires negative signed external work W_ext T ≤ (F_max - F 0) - ε T < 0",
+    title := "BOUNDED MONOTONE ASCENT SETTLING, REVERSIBLE CONSERVATIVE TURNING & SIGNED EXTERNAL WORK NECESSITY: proves discrete and continuous bounded monotone ascent force vanishing long-run mean production ((F T - F 0)/T → 0) and discrete per-step vanishing (with sufficient-increase α stepSq ≤ ΔF implying ∑ stepSq ≤ (F_max - F 0)/α and stepSq → 0); separates dissipative settling from reversible skew-symmetric turning (Jᵀ = -J ⇒ ⟨g, J g⟩ = 0, explicit unit-circle rotation with zero radial production and squared speed ω² > 0 forever); and proves sustained linear positive production ε T ≤ Prod T on bounded F is impossible for closed W_ext ≡ 0 and strictly requires negative signed external work W_ext T ≤ (F_max - F 0) - ε T < 0 for all T > (F_max - F 0) / ε",
     paper := "docs/RECURSIVE_COHERENCE_BRIDGE.md (§5)" }
 
 end
