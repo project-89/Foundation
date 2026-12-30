@@ -1,0 +1,56 @@
+{
+  "archive_sha256": "9afc329029bcfcf0b8518078e1e53d095e57b95bb7321d5410693472e10e7577",
+  "environment": {
+    "cuda_bindings": "13.1.1",
+    "driver_api": 13050,
+    "gpu": "NVIDIA GeForce RTX 5050 Laptop GPU",
+    "numpy": "2.2.6",
+    "python": "3.12.16",
+    "sm": "12.0"
+  },
+  "results": {
+    "dot_64_times_one_eighth_at_32_minus16_code3": 1.1719107627868652,
+    "eight_value_states": 259080,
+    "endpoint_pair_minus127_minus128": [
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      1.0
+    ],
+    "input_sha256": "4a9de8bd72e2eb5539c82eacfa2b9dc4264b672c775b7e607db623e3d1cf76d1",
+    "mismatches": {
+      "channel": 0,
+      "conversion": 0,
+      "filter": 0,
+      "fixed_model": 0,
+      "ramp43": 0,
+      "slot": 0
+    },
+    "raw_sha256": "45c50ee5c833214671001122ab83ee1767120ed867b1ce26f948e530228287c4",
+    "scalar_samples": 4194304,
+    "states": 524288,
+    "texture_reads": 2097152,
+    "worst_conversion": {
+      "absolute_error": 2.9794136685571552e-08,
+      "code": 2,
+      "e0": 127,
+      "e1": 119
+    },
+    "worst_ramp43": {
+      "absolute_error": 4.07708267483644e-05,
+      "code": 4,
+      "e0": 127,
+      "e1": -64
+    },
+    "worst_ramp7": {
+      "absolute_error": 0.02661214130265372,
+      "code": 4,
+      "e0": 127,
+      "e1": -127
+    }
+  }
+}
