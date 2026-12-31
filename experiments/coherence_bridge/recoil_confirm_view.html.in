@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CB-005B: Higher-Statistics Confirmation &amp; Rare t=0.96 Metastable Collapse Discovery</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light dark;--ink:var(--foreground,light-dark(#152c38,#eef3f6));--sub:color-mix(in srgb,var(--ink) 52%,var(--muted-foreground,light-dark(#445a68,#adc0ce)));--line:color-mix(in srgb,var(--ink) 14%,transparent);--teal:var(--chart-2,light-dark(#007a6b,#5eead4));--blue:var(--chart-1,light-dark(#2563eb,#93c5fd));--purple:var(--chart-4,light-dark(#7c3aed,#c4b5fd));--amber:var(--chart-3,light-dark(#d97706,#fcd34d));--red:var(--destructive,light-dark(#dc2626,#f87171));--muted:color-mix(in srgb,var(--ink) 40%,transparent)}
+body{margin:0;color:var(--ink);font:13.5px/1.45 var(--font-sans,system-ui,-apple-system,sans-serif);font-variant-numeric:tabular-nums}
+nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:4px 14px;width:100%}
+header,footer,.head,.legend{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px}
+header{border-bottom:1px solid var(--line);padding-bottom:4px}
+button{font:inherit;background:transparent;color:var(--sub);cursor:pointer;padding:6px 2px;border:0;border-bottom:2px solid transparent}
+button[aria-pressed=true]{font-weight:650;color:var(--ink);border-color:var(--teal)}
+.head{margin:11px 0 6px}
+h2{color:var(--ink);font-size:15.5px;margin:0}
+.head,footer,aside,.legend{color:var(--sub);font-size:12px}
+#plot{display:grid;gap:10px;margin:8px 0 11px}
+.row{display:grid;grid-template-columns:182px minmax(56px,1fr) 114px;align-items:center;gap:8px}
+.split .row{grid-template-columns:112px minmax(46px,1fr) 54px;gap:7px}
+.card .row + .row{margin-top:7px}
+.lbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}
+.lbl b{color:var(--ink);font-weight:630}
+.track{position:relative;height:13px;background:color-mix(in srgb,var(--ink) 8%,transparent);border-radius:3px;overflow:hidden}
+.fill{position:absolute;top:0;height:100%;border-radius:3px}
+.zero-line{position:absolute;top:0;bottom:0;width:1.5px;background:color-mix(in srgb,var(--ink) 45%,transparent)}
+output{text-align:right;font-weight:640;font-size:11.5px;white-space:nowrap}
+.legend{justify-content:flex-start;gap:6px 12px;margin-bottom:4px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+svg.chart{width:100%;height:205px;display:block}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card{border:1px solid var(--line);border-radius:var(--radius,8px);padding:10px 12px;min-width:0}
+.card h3{margin:0 0 8px;font-size:12.5px;color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:2px 0}
+.kpi{border:1px solid var(--line);border-radius:var(--radius,7px);padding:8px 9px;min-width:0}
+.kpi .v{font-size:14px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi .k{font-size:11px;color:var(--sub);margin-top:2px;line-height:1.3}
+.badge{display:inline-block;padding:1px 5px;border-radius:4px;font-size:10.5px;font-weight:650}
+.ok{background:color-mix(in srgb,var(--teal) 16%,transparent);color:var(--teal)}
+.hold{background:color-mix(in srgb,var(--amber) 18%,transparent);color:var(--amber)}
+aside{border-top:1px solid var(--line);padding-top:8px;line-height:1.46}
+footer{font-size:11px;margin-top:8px;padding-top:6px;border-top:1px solid var(--line)}
+@media(max-width:600px){.row,.split .row{grid-template-columns:108px minmax(40px,1fr) 74px;font-size:11.5px}.split{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header>
+<nav aria-label="View">
+<button data-tab="compare" aria-pressed="true">CB-005 vs CB-005B</button>
+<button data-tab="collapse">G3/G4 &amp; t=0.96 Collapse</button>
+<button data-tab="recoil">Recoil &amp; Wake (P2/P3)</button>
+<button data-tab="closure">Field Momentum &amp; Gates</button>
+</nav>
+</header>
+<section aria-live="polite">
+<div class="head"><h2 id="question"></h2><span id="unit"></span></div>
+<div class="legend" id="legend"></div>
+<div id="plot"></div>
+<aside id="explain"></aside>
+</section>
+<footer><span>CB-005B (0xCB5B · 16 blocks · 736 keys) · 10/10 Holm tests pass · 7/9 gates (rare t=0.96 collapse caught on G3 static &amp; G4 blk-08)</span><span>CB-005B · Confirmation Pass</span></footer>
+<script>
+const D = __DATA__;
+let tab = 'compare';
+
+function barRow(label, val, maxVal, color, text, isDiverging=false) {
+  let barHtml = '';
+  if (!isDiverging) {
+    const w = Math.max(0, Math.min(100, (Math.abs(val) / maxVal) * 100));
+    barHtml = `<div class="track"><div class="fill" style="left:0;width:${w.toFixed(2)}%;background:${color}"></div></div>`;
+  } else {
+    const mid = 50;
+    const w = Math.min(49, (Math.abs(val) / maxVal) * 48);
+    const left = val >= 0 ? mid : mid - w;
+    barHtml = `<div class="track"><div class="zero-line" style="left:${mid}%"></div><div class="fill" style="left:${left.toFixed(2)}%;width:${w.toFixed(2)}%;background:${color}"></div></div>`;
+  }
+  return `<div class="row"><span class="lbl">${label}</span>${barHtml}<output>${text}</output></div>`;
+}
+
+function renderCompare() {
+  document.getElementById('question').textContent = 'Did fresh higher-statistics CB-005B replicate every physical law and crush single-block calibration noise?';
+  document.getElementById('unit').textContent = '16 fresh blocks (0xCB5B) vs CB-005 (0xCB05) · 10/10 Holm PASS';
+  document.getElementById('legend').innerHTML =
+    `<span><i class="dot" style="background:var(--teal)"></i>CB-005B (1,440 cal snaps · M=10 P1)</span>` +
+    `<span><i class="dot" style="background:var(--amber)"></i>CB-005 (320 cal snaps · M=1 P1)</span>` +
+    `<span><i class="dot" style="background:var(--red)"></i>Locked 10.0% G3 per-block ceiling</span>`;
+
+  const ag = D.aggregates;
+  const c0 = D.compare_cb005;
+  const ex = D.ledger_extrema;
+
+  const kpis = `<div class="kpis">
+    <div class="kpi"><div class="v">${ag.p1_nat_ratio.mean.toFixed(4)} ± ${ag.p1_nat_ratio.se.toFixed(4)}</div><div class="k">Active mass A/B (16/16 · 3× tighter)</div></div>
+    <div class="kpi"><div class="v">${ag.p3_closed_abs_dyA_over_dyB.mean.toFixed(4)} ± ${ag.p3_closed_abs_dyA_over_dyB.se.toFixed(4)}</div><div class="k">Closed 2:1 recoil (16/16 · 0.10% err)</div></div>
+    <div class="kpi"><div class="v">${(100*ex.max_val_iso).toFixed(2)}% max</div><div class="k">All 16/16 cal RMS &lt;10% (was 10.15%)</div></div>
+    <div class="kpi"><div class="v">14/16 H6</div><div class="k">Up from 13/16 · 10/10 Holm pass</div></div>
+  </div>`;
+
+  const W = 700, H = 195, L = 54, R = 18, T = 16, B = 28;
+  const pw = W - L - R, ph = H - T - B;
+  const ymax = 0.115;
+  const xOf = b => L + (b / 15) * pw;
+  const yOf = v => T + ((ymax - Math.max(0, Math.min(ymax, v))) / ymax) * ph;
+
+  let svg = `<svg class="chart" style="height:195px" viewBox="0 0 ${W} ${H}" role="img" aria-label="Per-block G3 heldout isotropic calibration RMS CB-005 vs CB-005B">`;
+  for (const g of [0.0, 0.025, 0.05, 0.075, 0.10]) {
+    const yy = yOf(g).toFixed(1);
+    const st = g === 0.10 ? 'stroke="var(--red)" stroke-width="1.5" stroke-dasharray="5 4"' : 'stroke="var(--line)" stroke-width="1"';
+    svg += `<line x1="${L}" y1="${yy}" x2="${W-R}" y2="${yy}" ${st}/>`;
+    svg += `<text x="${L-7}" y="${Number(yy)+4}" text-anchor="end" font-size="10.5" fill="var(--sub)">${(100*g).toFixed(1)}%</text>`;
+  }
+  const ptsA = c0.per_block_val_iso.map((v, b) => `${xOf(b).toFixed(1)},${yOf(v).toFixed(1)}`).join(' ');
+  const ptsB = D.per_block.map(r => `${xOf(r.block).toFixed(1)},${yOf(r.val_iso).toFixed(1)}`).join(' ');
+  svg += `<polyline fill="none" stroke="var(--amber)" stroke-width="1.8" stroke-dasharray="4 3" points="${ptsA}"/>`;
+  svg += c0.per_block_val_iso.map((v, b) => `<circle cx="${xOf(b).toFixed(1)}" cy="${yOf(v).toFixed(1)}" r="3.1" fill="${v>=0.10?'var(--red)':'var(--amber)'}"/>`).join('');
+  svg += `<polyline fill="none" stroke="var(--teal)" stroke-width="2.5" points="${ptsB}"/>`;
+  svg += D.per_block.map(r => `<circle cx="${xOf(r.block).toFixed(1)}" cy="${yOf(r.val_iso).toFixed(1)}" r="3.4" fill="var(--teal)"/>`).join('');
+  for (let b = 0; b < 16; b += 3) svg += `<text x="${xOf(b).toFixed(1)}" y="${H-8}" text-anchor="middle" font-size="11" fill="var(--sub)">Blk ${b}</text>`;
+  svg += `<text x="${xOf(15).toFixed(1)}" y="${H-8}" text-anchor="middle" font-size="11" fill="var(--sub)">Blk 15</text>`;
+  svg += `<text x="${L+6}" y="${yOf(0.008)}" text-anchor="start" font-size="10.5" fill="var(--teal)" font-weight="600">CB-005B: 16/16 blocks 2.0–4.9% (mean 3.9%)</text>`;
+  svg += `</svg>`;
+
+  const leftCard = `<div class="card"><h3>Active Mass &amp; Probe (CB-005B)</h3>` +
+    barRow('<b>Native A/B bowl</b>', ag.p1_nat_ratio.mean, 3.0, 'var(--teal)', `${ag.p1_nat_ratio.mean.toFixed(4)}`) +
+    barRow('Fixed A/B bowl', ag.p1_fix_ratio.mean, 3.0, 'var(--amber)', `${ag.p1_fix_ratio.mean.toFixed(3)}×`) +
+    barRow('<b>Live K(t) probe</b>', ag.p1_probe_nat_ratio.mean, 3.0, 'var(--blue)', `${ag.p1_probe_nat_ratio.mean.toFixed(4)}`) +
+    barRow('Fixed probe split', ag.p1_probe_fix_ratio.mean, 3.0, 'var(--amber)', `${ag.p1_probe_fix_ratio.mean.toFixed(3)}×`) +
+    `</div>`;
+
+  const rightCard = `<div class="card"><h3>Recoil, Wake &amp; Closure (CB-005B)</h3>` +
+    barRow('<b>Closed 2:1 recoil</b>', ag.p3_closed_abs_dyA_over_dyB.mean, 3.0, 'var(--teal)', `${ag.p3_closed_abs_dyA_over_dyB.mean.toFixed(4)}`) +
+    barRow('Open time-int 2:1', ag.p2_open_time_int_inertia_ratio.mean, 3.0, 'var(--blue)', `${ag.p2_open_time_int_inertia_ratio.mean.toFixed(3)}`) +
+    barRow('Wake turnover', ag.p2_wake_turnover_ratio.mean, 3.0, 'var(--purple)', `${ag.p2_wake_turnover_ratio.mean.toFixed(2)}×`) +
+    barRow('Fixed-B drop', 1 - ag.p3_closed_fixB_dPA_ratio.mean, 1.0, 'var(--teal)', `${(100*(1-ag.p3_closed_fixB_dPA_ratio.mean)).toFixed(1)}%`) +
+    `</div>`;
+
+  document.getElementById('plot').innerHTML = kpis + svg + `<div class="split">${leftCard}${rightCard}</div>`;
+  document.getElementById('explain').textContent =
+    'On completely fresh 0xCB5B seeds, every physical pillar replicated and sharpened: all 10/10 Holm hypotheses passed (8× 16/16, H7 15/16, H6 rose to 14/16), active-mass precision tightened 3× to 0.9958 ± 0.0010, closed recoil hit 1.9980 ± 0.0016, and all 16/16 Stage-1 per-block calibration spectra dropped cleanly into 2.03–4.94% (< 10% by more than 2×).';
+}
+
+function renderCollapse() {
+  document.getElementById('question').textContent = 'Why did G3 and G4 still hold? Scaling to 168 trajectories exposed rare t=0.96 spinodal collapse!';
+  document.getElementById('unit').textContent = '15/16 blocks <12.9% G4 · 1/160 P1 sub-chain & 1/8 static run nucleated collapse';
+  document.getElementById('legend').innerHTML =
+    `<span><i class="dot" style="background:var(--teal)"></i>CB-005B G4 stationarity (15/16 blocks 0.2–12.9%)</span>` +
+    `<span><i class="dot" style="background:var(--amber)"></i>CB-005 G4 stationarity (5/16 blocks &gt;25%)</span>` +
+    `<span><i class="dot" style="background:var(--red)"></i>Rare t=0.96 collapse outlier (blk 08 sc=6: 1.216)</span>`;
+
+  const sd = D.subchain_diag;
+  const c0 = D.compare_cb005;
+  const sv = D.static_val;
+  const kpis = `<div class="kpis">
+    <div class="kpi"><div class="v">15/16 &lt;12.9%</div><div class="k">G4 mean ${(100*sd.mean_stat_mis_other_15_blocks).toFixed(1)}% excluding blk 08</div></div>
+    <div class="kpi"><div class="v">1 / 160</div><div class="k">P1 sub-chain excursion (blk 08 sc 6)</div></div>
+    <div class="kpi"><div class="v">1 / 8 runs</div><div class="k">Static rid=4 collapsed to K=0.050</div></div>
+    <div class="kpi"><div class="v">ΔK* ≈ 0.09</div><div class="k">Tiny t=0.96 spinodal saddle margin</div></div>
+  </div>`;
+
+  const W = 700, H = 195, L = 54, R = 18, T = 16, B = 28;
+  const pw = W - L - R, ph = H - T - B;
+  const ymax = 0.46;
+  const xOf = b => L + (b / 15) * pw;
+  const yOf = v => T + ((ymax - Math.max(0, Math.min(ymax, v))) / ymax) * ph;
+
+  let svg = `<svg class="chart" style="height:195px" viewBox="0 0 ${W} ${H}" role="img" aria-label="Per-block G4 stationarity mismatch CB-005 vs CB-005B">`;
+  for (const g of [0.0, 0.10, 0.20, 0.25, 0.35, 0.45]) {
+    const yy = yOf(g).toFixed(1);
+    const st = g === 0.25 ? 'stroke="var(--red)" stroke-width="1.5" stroke-dasharray="5 4"' : 'stroke="var(--line)" stroke-width="1"';
+    svg += `<line x1="${L}" y1="${yy}" x2="${W-R}" y2="${yy}" ${st}/>`;
+    svg += `<text x="${L-7}" y="${Number(yy)+4}" text-anchor="end" font-size="10.5" fill="var(--sub)">${(100*g).toFixed(0)}%</text>`;
+  }
+  const ptsA = c0.per_block_stat_mis.map((v, b) => `${xOf(b).toFixed(1)},${yOf(v).toFixed(1)}`).join(' ');
+  const ptsB = D.per_block.map(r => `${xOf(r.block).toFixed(1)},${yOf(r.stat_mis).toFixed(1)}`).join(' ');
+  svg += `<polyline fill="none" stroke="var(--amber)" stroke-width="1.7" stroke-dasharray="4 3" points="${ptsA}"/>`;
+  svg += c0.per_block_stat_mis.map((v, b) => `<circle cx="${xOf(b).toFixed(1)}" cy="${yOf(v).toFixed(1)}" r="2.9" fill="var(--amber)"/>`).join('');
+  svg += `<polyline fill="none" stroke="var(--teal)" stroke-width="2.4" points="${ptsB}"/>`;
+  svg += D.per_block.map(r => `<circle cx="${xOf(r.block).toFixed(1)}" cy="${yOf(r.stat_mis).toFixed(1)}" r="${r.block===8?5.2:3.3}" fill="${r.block===8?'var(--red)':'var(--teal)'}"/>`).join('');
+  for (let b = 0; b < 16; b += 3) svg += `<text x="${xOf(b).toFixed(1)}" y="${H-8}" text-anchor="middle" font-size="11" fill="var(--sub)">Blk ${b}</text>`;
+  svg += `<text x="${xOf(15).toFixed(1)}" y="${H-8}" text-anchor="middle" font-size="11" fill="var(--sub)">Blk 15</text>`;
+  svg += `<text x="${xOf(8)+8}" y="${yOf(0.420)+4}" font-size="10.5" fill="var(--red)" font-weight="650">Blk 08 (42.0% · 1/10 sub-chain hit 121.6%)</text>`;
+  svg += `</svg>`;
+
+  const leftCard = `<div class="card"><h3>Stage-5 Static Source (8-Run Mean vs U_CLR)</h3>` +
+    barRow('U_CLR model center', sv.shells_uclr.center, 0.16, 'var(--blue)', sv.shells_uclr.center.toFixed(4)) +
+    barRow('<b>8-run MC center</b>', sv.shells_mc.center, 0.16, 'var(--red)', sv.shells_mc.center.toFixed(4)) +
+    barRow('U_CLR model r6', sv.shells_uclr.r6, 0.16, 'var(--blue)', sv.shells_uclr.r6.toFixed(4)) +
+    barRow('<b>8-run MC r6</b> (bubble!)', sv.shells_mc.r6, 0.16, 'var(--red)', sv.shells_mc.r6.toFixed(4)) +
+    `</div>`;
+
+  const rightCard = `<div class="card"><h3>Metastable Barrier vs Operating Point t</h3>` +
+    barRow('<b>t = 0.96</b> (CB-005/5B)', 0.0000594, 0.0021, 'var(--red)', '1× (fragile)') +
+    barRow('t = 1.02 (safe living)', 0.000404, 0.0021, 'var(--amber)', '~7× barrier') +
+    barRow('t = 1.10 (deep living)', 0.00203, 0.0021, 'var(--teal)', '~34× barrier') +
+    barRow('t = 1.20 (far stiff)', 0.0021, 0.0021, 'var(--purple)', '~105× barrier') +
+    `</div>`;
+
+  document.getElementById('plot').innerHTML = kpis + svg + `<div class="split">${leftCard}${rightCard}</div>`;
+  document.getElementById('explain').textContent =
+    'At t = 0.96, equilibrium K_eq = 1.327 sits only ΔK* ≈ 0.09 above the living lattice’s nonlinear disordered-phase spinodal saddle (max restoring force 0.0012 vs g_static = 0.0006). Scaling CB-005B to 168 trajectories caught two genuine rare-event false-vacuum collapse excursions (~1% rate): static run #4 plunged all the way to K = 0.050 across the box (driving 8-run r6 to 0.108 while the other 7/8 runs sat cleanly at 0.00045–0.00052), and 1/160 Pillar-1 sub-chains (blk 08 sc=6) plunged to min_K = 1.155 while all other 15/16 blocks stayed between 0.2% and 12.9%.';
+}
+
+function renderRecoil() {
+  document.getElementById('question').textContent = 'Did unpinned two-body recoil and constant-cadence viscoelastic wake drag replicate cleanly?';
+  document.getElementById('unit').textContent = 'Body A (E₀) vs Body B (2E₀) · Wake fixed at 72 MC sweeps/epoch across all η';
+  document.getElementById('legend').innerHTML =
+    `<span><i class="dot" style="background:var(--teal)"></i>Closed Yoshida-4 raw |Δy_A/Δy_B| (16/16)</span>` +
+    `<span><i class="dot" style="background:var(--blue)"></i>Open time-int inertia ratio (14/16 H6)</span>` +
+    `<span><i class="dot" style="background:var(--purple)"></i>Live MC wake drag D(η) (16/16 H8)</span>`;
+
+  const ag = D.aggregates;
+  const dw = D.deterministic_controls.det_wake_comparator;
+  const kpis = `<div class="kpis">
+    <div class="kpi"><div class="v">${ag.p3_closed_abs_dyA_over_dyB.mean.toFixed(4)} ± ${ag.p3_closed_abs_dyA_over_dyB.se.toFixed(4)}</div><div class="k">Closed raw 2:1 recoil (16/16)</div></div>
+    <div class="kpi"><div class="v">${ag.p2_open_time_int_inertia_ratio.mean.toFixed(3)} ± ${ag.p2_open_time_int_inertia_ratio.se.toFixed(3)}</div><div class="k">Open time-int inertia (14/16)</div></div>
+    <div class="kpi"><div class="v">${ag.p2_wake_turnover_ratio.mean.toFixed(2)}× ± ${ag.p2_wake_turnover_ratio.se.toFixed(2)}×</div><div class="k">Live wake turnover (det ${dw.turnover_ratio.toFixed(2)}×)</div></div>
+    <div class="kpi"><div class="v">${(100*(1-ag.p2_open_fixB_dPA_ratio.mean)).toFixed(1)}%</div><div class="k">Fixed-B impulse collapse (16/16)</div></div>
+  </div>`;
+
+  // Wake curve SVG
+  const W = 700, H = 200, L = 58, R = 20, T = 16, B = 32;
+  const pw = W - L - R, ph = H - T - B;
+  const wc = D.wake_curve;
+  const logMin = Math.log10(0.25), logMax = Math.log10(216.0);
+  const ymax = 6.5e-5;
+  const xOf = eta => L + ((Math.log10(eta) - logMin) / (logMax - logMin)) * pw;
+  const yOf = v => T + ((ymax - Math.max(0, v)) / ymax) * ph;
+
+  let svg = `<svg class="chart" style="height:200px" viewBox="0 0 ${W} ${H}" role="img" aria-label="CB-005B wake drag turnover curve">`;
+  for (let g = 0; g <= 6; g += 2) {
+    const yy = yOf(g * 1e-5).toFixed(1);
+    svg += `<line x1="${L}" y1="${yy}" x2="${W-R}" y2="${yy}" stroke="var(--line)" stroke-width="1"/>`;
+    svg += `<text x="${L-8}" y="${Number(yy)+4}" text-anchor="end" font-size="10.5" fill="var(--sub)">${g}e-5</text>`;
+  }
+  const detPts = wc.map(r => `${xOf(r.eta).toFixed(1)},${yOf(r.det_drag).toFixed(1)}`).join(' ');
+  const mcPts = wc.map(r => `${xOf(r.eta).toFixed(1)},${yOf(r.mc_drag.mean).toFixed(1)}`).join(' ');
+  svg += `<polyline fill="none" stroke="var(--blue)" stroke-width="2" stroke-dasharray="6 4" points="${detPts}"/>`;
+  svg += `<polyline fill="none" stroke="var(--purple)" stroke-width="2.6" points="${mcPts}"/>`;
+  for (const r of wc) {
+    const xx = xOf(r.eta);
+    svg += `<circle cx="${xx.toFixed(1)}" cy="${yOf(r.mc_drag.mean).toFixed(1)}" r="${r.eta===24?5.2:3.8}" fill="${r.eta===24?'var(--amber)':'var(--purple)'}"/>`;
+    svg += `<circle cx="${xx.toFixed(1)}" cy="${yOf(r.det_drag).toFixed(1)}" r="3" fill="var(--blue)"/>`;
+    svg += `<text x="${xx.toFixed(1)}" y="${H-10}" text-anchor="middle" font-size="11" fill="var(--sub)">η=${r.eta}</text>`;
+  }
+  svg += `</svg>`;
+
+  const bars = `<div class="card"><h3>Two-Body Control Checks (16-Block Means)</h3>` +
+    barRow('<b>Open mutual Δy_A</b>', ag.p2_open_dyA.mean*1e5, 3.5, 'var(--teal)', `+${(ag.p2_open_dyA.mean*1e5).toFixed(2)}×10⁻⁵`, true) +
+    barRow('<b>Open mutual Δy_B</b>', ag.p2_open_dyB.mean*1e5, 3.5, 'var(--blue)', `${(ag.p2_open_dyB.mean*1e5).toFixed(2)}×10⁻⁵`, true) +
+    barRow('Open action-reaction imbal', ag.p2_open_imbal.mean, 1.0, 'var(--teal)', `${(100*ag.p2_open_imbal.mean).toFixed(2)}% (15/16 H7)`) +
+    barRow('Non-reciprocal control', 1.0, 1.0, 'var(--red)', `100.0%`) +
+    `</div>`;
+
+  document.getElementById('plot').innerHTML = kpis + svg + bars;
+  document.getElementById('explain').textContent =
+    'Every Pillar 2 and Pillar 3 physical signature replicated cleanly on fresh 0xCB5B seeds: mutual inward attraction (16/16), open time-integrated 2:1 inertia (14/16 H6, 2.112 ± 0.037), action-reaction symmetry vs 100% non-reciprocal control (15/16 H7), constant-cadence viscoelastic wake turnover peaking at η=24 (16/16 H8, 2.59× live vs 2.62× det), and raw closed 2:1 recoil (16/16 H9, 1.9980 ± 0.0016).';
+}
+
+function renderClosure() {
+  document.getElementById('question').textContent = 'Does living-bond field momentum P_K still close total momentum — and what is the full G1–G9 ledger?';
+  document.getElementById('unit').textContent = 'Closed Yoshida-4 radiation window · G5 passed at 5.90×10⁻¹¹ (<10⁻¹⁰ too)';
+  document.getElementById('legend').innerHTML =
+    `<span><i class="dot" style="background:var(--red)"></i>Matter-only P_A + P_B (4.00%)</span>` +
+    `<span><i class="dot" style="background:var(--purple)"></i>Living-bond field P_K</span>` +
+    `<span><i class="dot" style="background:var(--teal)"></i>Total P_A + P_B + P_K (3.08×10⁻⁶ · 13,116× closure)</span>`;
+
+  const ag = D.aggregates;
+  const ex = D.ledger_extrema;
+  const kpis = `<div class="kpis">
+    <div class="kpi"><div class="v">${ag.p3_closure_gain_factor.mean.toFixed(0)}×</div><div class="k">Field momentum closure (16/16)</div></div>
+    <div class="kpi"><div class="v">${D.deterministic_controls.reflected_parity_rel_err.toExponential(2)}</div><div class="k">G5 reflection parity (PASS)</div></div>
+    <div class="kpi"><div class="v">${ex.max_p3_H_drift.toExponential(2)}</div><div class="k">Max closed energy drift (G8)</div></div>
+    <div class="kpi"><div class="v">${ex.max_p3_kick_err.toExponential(2)}</div><div class="k">Max kick-drift closure err (G9)</div></div>
+  </div>`;
+
+  const W = 700, H = 190, L = 62, R = 20, T = 16, B = 28;
+  const pw = W - L - R, ph = H - T - B;
+  const pwArr = D.p3_window;
+  const maxAbs = Math.max(...pwArr.map(r => Math.max(Math.abs(r.P_mat.mean), Math.abs(r.PK.mean)))) * 1.18;
+  const xOf = t => L + (t / 8.0) * pw;
+  const yOf = v => T + ((maxAbs - v) / (2 * maxAbs)) * ph;
+
+  let svg = `<svg class="chart" style="height:190px" viewBox="0 0 ${W} ${H}" role="img" aria-label="CB-005B field momentum closure">`;
+  for (const frac of [-1, -0.5, 0, 0.5, 1]) {
+    const val = frac * maxAbs;
+    const yy = yOf(val).toFixed(1);
+    const st = frac === 0 ? 'stroke="var(--ink)" stroke-opacity="0.35" stroke-width="1.2"' : 'stroke="var(--line)" stroke-width="1"';
+    svg += `<line x1="${L}" y1="${yy}" x2="${W-R}" y2="${yy}" ${st}/>`;
+    svg += `<text x="${L-8}" y="${Number(yy)+4}" text-anchor="end" font-size="10.5" fill="var(--sub)">${val===0?'0':val.toExponential(1)}</text>`;
+  }
+  const line = (fn, col, w, dash='') => {
+    const pts = pwArr.map(r => `${xOf(r.t).toFixed(1)},${yOf(fn(r)).toFixed(1)}`).join(' ');
+    return `<polyline fill="none" stroke="${col}" stroke-width="${w}" ${dash} points="${pts}"/>` +
+      pwArr.map(r => `<circle cx="${xOf(r.t).toFixed(1)}" cy="${yOf(fn(r)).toFixed(1)}" r="3.4" fill="${col}"/>`).join('');
+  };
+  svg += line(r => r.P_mat.mean, 'var(--red)', 2.4);
+  svg += line(r => r.PK.mean, 'var(--purple)', 2.4, 'stroke-dasharray="6 4"');
+  svg += line(r => r.P_tot.mean, 'var(--teal)', 2.6);
+  for (const r of pwArr) svg += `<text x="${xOf(r.t).toFixed(1)}" y="${H-8}" text-anchor="middle" font-size="11" fill="var(--sub)">t = ${r.t}</text>`;
+  svg += `</svg>`;
+
+  const gateCards = `<div class="card"><h3>Preregistered Gate Status (7/9 Pass · 10/10 Holm Pass · Rare t=0.96 Collapse Caught)</h3>` +
+    `<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:12px">` +
+    Object.entries(D.gates).map(([k, v]) => {
+      const tag = v ? '<span class="badge ok">PASS</span>' : '<span class="badge hold">HOLD</span>';
+      let note = '';
+      if (k.startsWith('G3')) note = ` (16/16 cal &lt;4.94% PASS; 1/8 static rid=4 collapsed to K=0.050)`;
+      if (k.startsWith('G4')) note = ` (15/16 blks &lt;12.9% PASS; blk 08 sc=6 hit 121.6% excursion)`;
+      return `<div>${tag} <b>${k.split('_')[0]}</b>${note}</div>`;
+    }).join('') +
+    `</div></div>`;
+
+  document.getElementById('plot').innerHTML = kpis + svg + gateCards;
+  document.getElementById('explain').textContent =
+    'Living-bond field momentum P_K again cancels 4.00% matter-only radiation imbalance by 13,116× down to 3.08×10⁻⁶ across all 16/16 blocks, and G5 reflection parity passed at 5.90×10⁻¹¹. Strict preregistered gating faithfully caught the genuine metastable collapse boundary of t = 0.96 rather than smoothing over it.';
+}
+
+function draw() {
+  document.querySelectorAll('nav button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tab === tab)));
+  if (tab === 'compare') renderCompare();
+  else if (tab === 'collapse') renderCollapse();
+  else if (tab === 'recoil') renderRecoil();
+  else renderClosure();
+}
+document.querySelectorAll('nav button').forEach(b => b.addEventListener('click', () => { tab = b.dataset.tab; draw(); }));
+draw();
+</script>
+</body>
+</html>

@@ -1,0 +1,203 @@
+<!doctype html>
+<!--
+---
+# PROJECT 89 DOCUMENT METADATA
+doc_id: coherence-bridge-figure-003i
+version: 1.0.0
+last_updated: 2026-12-15
+status: complete
+author: Codex
+contributors: []
+
+# DOCUMENT RELATIONSHIPS
+parent_docs:
+  - doc_id: coherence-bridge-program-001
+    relationship: extends
+child_docs: []
+related_docs:
+  - doc_id: coherence-bridge-result-003h
+    relationship: follows
+
+# CONTENT CLASSIFICATION
+domain: intelligence
+sub_domain: coherence-lattice
+keywords: [matched trials, wall response, support]
+
+# SYNCHRONIZATION
+last_sync: 2026-12-15
+sync_notes: Display paired outcomes, held-out source checks and descriptive contributions.
+---
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wall response in matched trials</title>
+<style>
+:root{
+  color-scheme:light dark;
+  --ink:var(--foreground, CanvasText);
+  --sub:color-mix(in srgb,var(--ink) 73%,transparent);
+  --line:var(--border,#8884);
+  --lo:var(--chart-1,#3868c6);
+  --hi:var(--chart-2,#008575);
+  --ref:var(--chart-3,#bd650f);
+}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:13px/1.46 var(--font-sans,system-ui);font-variant-numeric:tabular-nums}
+p{margin:3px 0 10px}
+h3{font-size:12px;color:var(--sub);margin:10px 0 8px}
+nav,.bar,.legend{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+button,select{color:inherit;font:inherit;background:transparent;border:1px solid var(--line);padding:4px 9px;border-radius:6px;cursor:pointer}
+select{background:var(--background,Canvas);min-width:64px}
+button[aria-pressed=true]{background:var(--secondary,#9992);font-weight:600}
+.bar{margin:12px 0 5px;justify-content:space-between}
+.legend{font-size:12px;color:var(--sub);gap:5px 16px;margin:0 0 10px}
+.legend i{display:inline-block;width:15px;margin:0 4px 3px 0;border-top:3px solid}
+#panels{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.panel{min-width:0}
+.title{font-weight:620}
+.title i{display:inline-block;border-radius:50%;width:9px;height:9px;margin-right:6px}
+svg{display:block;width:100%;height:198px;overflow:visible}
+svg text{fill:var(--sub);font-size:11px}
+.metric{font-size:12px;padding-top:6px;border-top:1px solid var(--line);margin-top:5px}
+.metric b{font-size:15px}
+.hint{color:var(--sub);font-size:12px;margin:9px 0 0}
+#picker{display:flex;gap:8px;align-items:center;font-size:12px}
+#picker[hidden]{display:none}
+@media(max-width:540px){
+ #panels{grid-template-columns:1fr;gap:13px}
+ svg{height:158px}
+ button{padding:4px 6px}
+ nav{gap:4px}
+}
+</style>
+</head>
+<body>
+<p id="story">We asked whether a push would grow at a weaker setting and fade at a stronger one.
+At the stronger setting the group averages came back close to the starting point.
+At the weaker one the copies spread apart as the whole group drifted downward.
+The next test should check how often individual trials recover when we repeat the calibration.</p>
+<h3>Technical Details &amp; Receipts</h3>
+<nav aria-label="Choose comparison">
+<button data-mode="trials">Matched trials</button>
+<button data-mode="gain">Gap over time</button>
+<button data-mode="load">Support</button>
+<button data-mode="terms">Contributions</button>
+</nav>
+<div class="bar"><strong id="heading"></strong>
+<label id="picker">Update <select id="when" aria-label="Update"></select></label></div>
+<div class="legend" id="keys"></div>
+<div id="panels" aria-live="polite"></div>
+<p class="hint" id="note"></p>
+<p class="hint" id="limits"></p>
+<script>
+const dataset={"sides":[{"x":0.85,"steps":[{"t":0,"g":1.0,"range":[1.0,1.0],"m":[0.83,0.85,0.87],"drift":0.0,"terms":[0.0,0.0],"samples":[[0.83,0.85,0.87],[0.83,0.85,0.87],[0.83,0.85,0.87],[0.83,0.85,0.87],[0.83,0.85,0.87],[0.83,0.85,0.87],[0.83,0.85,0.87],[0.83,0.85,0.87],[0.83,0.85,0.87],[0.83,0.85,0.87],[0.83,0.85,0.87],[0.83,0.85,0.87],[0.83,0.85,0.87],[0.83,0.85,0.87],[0.83,0.85,0.87],[0.83,0.85,0.87]],"inside":0},{"t":1,"g":1.0087428006598407,"range":[0.9902738137846915,1.02721178753499],"m":[0.828925741467331,0.8489660312587861,0.8692754534937246],"drift":-0.0010339687412137602,"terms":[-0.030840292910724598,0.039583093570564776],"samples":[[0.8319656,0.8520279,0.8719033],[0.8284863,0.8484843,0.8682986],[0.8249136,0.844859,0.8646247],[0.8273159,0.8472955,0.8670927],[0.8329406,0.8530082,0.8734328],[0.8278672,0.8478539,0.8676576],[0.8295818,0.8496047,0.869443],[0.8248644,0.8451867,0.8702405],[0.8298724,0.8498936,0.8697297],[0.8262956,0.8464306,0.8662197],[0.8309351,0.850975,0.8727879],[0.8297268,0.8497471,0.8695824],[0.8322185,0.8522794,0.8721529],[0.8273226,0.8472944,0.8670835],[0.8280459,0.8480301,0.8678309],[0.8304595,0.8504861,0.870327]],"inside":0},{"t":4,"g":1.0383553140564148,"range":[0.956259102532911,1.1204515255799186],"m":[0.8247696415515177,0.8456220132998318,0.8663038541137742],"drift":-0.0043779867001682085,"terms":[-0.12293228720018369,0.1612876012565976],"samples":[[0.827459,0.8478433,0.8675001],[0.8148194,0.8353617,0.8548195],[0.8089891,0.8306447,0.8513734],[0.8187527,0.8329151,0.8534794],[0.843569,0.8650777,0.8756666],[0.8258414,0.8465185,0.8610908],[0.8257753,0.8475073,0.8673001],[0.8240294,0.8472515,0.8834856],[0.823234,0.8433478,0.8631908],[0.8242191,0.8471705,0.8695176],[0.8262098,0.8483951,0.8768599],[0.8297323,0.8502691,0.8688957],[0.8288137,0.8493916,0.8692426],[0.8260764,0.8466406,0.8671915],[0.8255177,0.8464066,0.8662548],[0.823276,0.8452112,0.8649934]],"inside":0},{"t":8,"g":1.129942739421124,"range":[0.9750572003466358,1.2848282784956124],"m":[0.8213700006684133,0.8439677815475464,0.8665677102452582],"drift":-0.006032218452453678,"terms":[-0.24509889664649012,0.37504163606761554],"samples":[[0.8266826,0.8449795,0.8652219],[0.8118309,0.8341489,0.853608],[0.7867438,0.8366196,0.8501628],[0.8155163,0.8207552,0.8557633],[0.8541329,0.871157,0.8806209],[0.8205902,0.8420804,0.8740003],[0.8408851,0.8503759,0.8712075],[0.8272692,0.8555093,0.8895146],[0.8217497,0.8390206,0.8557558],[0.8039213,0.841303,0.8668901],[0.8126672,0.8367951,0.8751842],[0.8316601,0.8540364,0.8674965],[0.8260095,0.8477777,0.870211],[0.8099961,0.8310192,0.8483561],[0.8287479,0.8533031,0.8739425],[0.8235173,0.8446036,0.8671479]],"inside":1},{"t":16,"g":1.271422136836308,"range":[0.9838157185434413,1.5590285551291745],"m":[0.8149799872289264,0.842046793019636,0.8658368727023786],"drift":-0.007953206980363892,"terms":[-0.5060017669627047,0.7774239037990177],"samples":[[0.828514,0.8591304,0.8825744],[0.8075907,0.835595,0.8434143],[0.7807992,0.8545933,0.8609191],[0.7927379,0.7835991,0.8390296],[0.8570933,0.8549275,0.8890988],[0.8198792,0.83866,0.8674823],[0.8379856,0.8518067,0.8807891],[0.8231994,0.8548027,0.8867139],[0.825449,0.824616,0.8590758],[0.7760442,0.8505504,0.8634333],[0.7812856,0.8467047,0.8835383],[0.8270667,0.8517894,0.8751394],[0.8365559,0.8522888,0.8758437],[0.8077383,0.8137205,0.8254365],[0.7947498,0.8469252,0.8473996],[0.8429911,0.8530391,0.8735018]],"inside":0},{"t":32,"g":1.7309360204968938,"range":[1.1060929308354983,2.3557791101582892],"m":[0.7844500227661753,0.8246054275431225,0.8536874635860511],"drift":-0.025394572456877512,"terms":[-0.9504029228721751,1.6813389433690829],"samples":[[0.8374144,0.8785343,0.8839057],[0.8110635,0.8049723,0.8177025],[0.72766,0.8526643,0.8805832],[0.7463317,0.7284087,0.7832697],[0.8286007,0.8218651,0.8811391],[0.8219197,0.8424323,0.8520878],[0.7616965,0.8238454,0.8375718],[0.8485799,0.8544627,0.8843745],[0.8157179,0.7691639,0.848339],[0.7075503,0.8666037,0.8429973],[0.6769001,0.843712,0.8721492],[0.8424764,0.8218424,0.8951285],[0.7600636,0.8133728,0.8679987],[0.7805789,0.771641,0.7762038],[0.7235088,0.8307282,0.8415977],[0.861138,0.8694377,0.893951]],"inside":0},{"t":48,"g":3.365807565116664,"range":[1.9876500676623199,4.743965062571008],"m":[0.7107489739492749,0.784115882563673,0.8453812765539415],"drift":-0.06588411743632694,"terms":[-1.1630753165330598,3.5288828816497366],"samples":[[0.8198212,0.8468457,0.8793582],[0.7946333,0.8093549,0.7678411],[0.6013476,0.8318103,0.8714847],[0.7034965,0.6307589,0.7400158],[0.7612886,0.7910228,0.8915023],[0.7755628,0.8042897,0.8689775],[0.6292065,0.7357948,0.8390513],[0.8123519,0.813478,0.8689629],[0.7400677,0.6514293,0.8087177],[0.5782379,0.9121093,0.8562766],[0.4487843,0.8207548,0.877726],[0.8533159,0.7541762,0.8791179],[0.6953011,0.7925279,0.8990447],[0.7238139,0.7014679,0.7084533],[0.5541312,0.8095202,0.8412165],[0.8806234,0.8405133,0.9283539]],"inside":0},{"t":64,"g":6.416680051116075,"range":[3.652291035454131,9.181069066778019],"m":[0.5588064080921871,0.6938092164634315,0.8154736101368301],"drift":-0.15619078353656843,"terms":[-1.3754412890922858,6.792121340208375],"samples":[[0.8173028,0.8705451,0.8876304],[0.8057463,0.7606876,0.696952],[0.2863475,0.8182093,0.8446717],[0.5256669,0.3165859,0.5603784],[0.68503,0.7623986,0.9117877],[0.6805139,0.7631853,0.8677639],[0.3322069,0.5142147,0.8403305],[0.7890832,0.795894,0.856339],[0.5883642,0.3727911,0.7826012],[0.2930468,0.8850476,0.8252196],[0.1388657,0.7887429,0.8765895],[0.8695546,0.6344498,0.8840519],[0.4941976,0.7365899,0.931359],[0.5463888,0.5086496,0.4730556],[0.2045759,0.7605309,0.877591],[0.8840115,0.8124253,0.9312564]],"inside":0}],"last":64,"losses":[0,0,0],"validation":[{"x":0.83,"j":0.015310815782050069,"interval":[0.014906895746491733,0.01571866635000141]},{"x":0.85,"j":0.014341348020694533,"interval":[0.013942833064062854,0.01474510126610118]},{"x":0.87,"j":0.013675855121990765,"interval":[0.013287099352170428,0.014074055732486879]}],"passed":true},{"x":0.9575,"steps":[{"t":0,"g":1.0,"range":[1.0,1.0],"m":[0.9375,0.9575,0.9775],"drift":0.0,"terms":[0.0,0.0],"samples":[[0.9375,0.9575,0.9775],[0.9375,0.9575,0.9775],[0.9375,0.9575,0.9775],[0.9375,0.9575,0.9775],[0.9375,0.9575,0.9775],[0.9375,0.9575,0.9775],[0.9375,0.9575,0.9775],[0.9375,0.9575,0.9775],[0.9375,0.9575,0.9775],[0.9375,0.9575,0.9775],[0.9375,0.9575,0.9775],[0.9375,0.9575,0.9775],[0.9375,0.9575,0.9775],[0.9375,0.9575,0.9775],[0.9375,0.9575,0.9775],[0.9375,0.9575,0.9775]],"inside":0},{"t":1,"g":0.9497979303587312,"range":[0.9431489062949633,0.956446954422499],"m":[0.9381670834315234,0.9573451973357223,0.9761590006458727],"drift":-0.00015480266427767703,"terms":[-0.08221856708536389,0.03201649744409317],"samples":[[0.9396799,0.9587154,0.9775571],[0.935192,0.954179,0.9729751],[0.9434135,0.9624851,0.9810736],[0.940665,0.9601716,0.9790225],[0.9362745,0.9552922,0.9741186],[0.9370668,0.956078,0.9748973],[0.9323214,0.9516566,0.9704398],[0.9353799,0.9563871,0.9752153],[0.9378367,0.9568607,0.9756923],[0.941151,0.9602027,0.9790595],[0.9394884,0.9585175,0.9773527],[0.9390168,0.9580474,0.9768847],[0.9451095,0.9641962,0.9830853],[0.9381405,0.957166,0.9759989],[0.9347267,0.95372,0.9725231],[0.9352107,0.9538476,0.9726482]],"inside":4},{"t":4,"g":0.810305072835664,"range":[0.7620360535631944,0.8585740921081336],"m":[0.9407552439867037,0.956657564786228,0.9731674469001302],"drift":-0.0008424352137720512,"terms":[-0.3004039079075942,0.11070898074325533],"samples":[[0.9395153,0.9537813,0.9698002],[0.9302943,0.9471359,0.9633731],[0.9509245,0.9675836,0.984765],[0.9345288,0.9516336,0.9680782],[0.9434308,0.960261,0.9764793],[0.943332,0.9600417,0.9759188],[0.9330219,0.9359952,0.9520758],[0.9338401,0.955691,0.9717958],[0.951228,0.9679833,0.984821],[0.9411997,0.9579755,0.9769739],[0.9402028,0.956968,0.97333],[0.942755,0.9595444,0.9757254],[0.9622385,0.9788615,0.9952903],[0.9358835,0.9522014,0.9683267],[0.92957,0.946468,0.9627588],[0.9401186,0.9543955,0.9711668]],"inside":7},{"t":8,"g":0.7199172804294096,"range":[0.6235659921861147,0.8162685686727045],"m":[0.9439522646487079,0.9578282472878065,0.9727489558658843],"drift":0.00032824728780646295,"terms":[-0.5604131897112554,0.28033047014066603],"samples":[[0.9457507,0.9510471,0.9737588],[0.9319858,0.9439278,0.9579744],[0.9568841,0.9694978,0.9844407],[0.9357868,0.9488108,0.9542201],[0.9454892,0.9598197,0.9764684],[0.947623,0.9743404,0.9847491],[0.9332023,0.9305787,0.9468598],[0.9273668,0.9526634,0.9664646],[0.9536621,0.9562813,0.9834498],[0.958931,0.9752154,0.9838137],[0.9439117,0.9541552,0.983331],[0.9523275,0.9668235,0.9803869],[0.9630524,0.9768935,0.9895486],[0.9489205,0.9581636,0.9715091],[0.9298554,0.9437082,0.9578398],[0.9284871,0.9633256,0.9691686]],"inside":3},{"t":16,"g":0.6306234761262389,"range":[0.4061941477848787,0.8550528044675991],"m":[0.9421045330392864,0.9531475460199146,0.9673294720843361],"drift":-0.004352453980085498,"terms":[-0.9997253363392467,0.6303488124654875],"samples":[[0.9555121,0.9499583,0.9878724],[0.9417698,0.9351238,0.9467467],[0.9652546,0.962068,0.9844469],[0.9315445,0.9506731,0.9283211],[0.9520206,0.9495717,0.9559979],[0.9528956,0.9811551,0.9959104],[0.9143533,0.9465431,0.9605912],[0.917044,0.9210997,0.9395621],[0.9363145,0.9507712,0.9732343],[0.9584711,0.9565379,0.9668575],[0.9534113,0.9528878,0.99319],[0.9289574,0.9707675,0.9702455],[0.9658636,0.9730923,0.9865075],[0.9437557,0.9477061,0.9523775],[0.9320094,0.9426314,0.9555469],[0.9244952,0.9597738,0.9798637]],"inside":4},{"t":32,"g":0.13644089316864233,"range":[-0.20356058588459297,0.47644237222187763],"m":[0.9547740444632691,0.9564363261239659,0.9602316801900147],"drift":-0.00106367387603417,"terms":[-1.5131128812483712,0.6495537744170224],"samples":[[0.9440663,0.9233167,0.9864155],[0.9910491,0.9610939,0.9508986],[0.992921,0.9748789,0.9961349],[0.9544899,0.9887659,0.9526993],[0.9881954,0.9430185,0.9403256],[0.9740269,0.9854177,0.9620906],[0.9156262,0.9350235,0.936517],[0.9423716,0.9349447,0.9306082],[0.9429131,0.9469865,0.996431],[0.9831737,0.9839171,0.9586722],[0.9557015,0.9238518,0.9750407],[0.9400207,0.9749922,0.9657381],[0.9555299,0.9550362,0.9744983],[0.9390643,0.9454526,0.9278409],[0.9133315,0.9405153,0.9357922],[0.9439035,0.9857697,0.9740035]],"inside":6},{"t":48,"g":-0.012812132798637466,"range":[-0.3306127205035399,0.30498845490626497],"m":[0.960435757173937,0.9582040653544031,0.9599232718619916],"drift":0.0007040653544030245,"terms":[-1.5678714854666767,0.5550593526680403],"samples":[[0.9640489,0.9512441,0.9695669],[1.0047451,0.9511342,0.9506189],[1.0016971,0.9906148,1.0201395],[0.9830501,1.0174181,0.9707709],[0.9884018,0.9499627,0.9565839],[0.9709587,0.9788135,0.9716432],[0.9299348,0.9127918,0.9452635],[0.9595645,0.9541788,0.9493783],[0.9367573,0.9485417,0.9845932],[0.9778263,0.9732272,0.9795154],[0.9491056,0.9025411,0.9533612],[0.9588354,0.9706449,0.9298069],[0.9586915,0.965127,0.94335],[0.9242324,0.9114011,0.9155461],[0.8984934,0.9453282,0.9602313],[0.9606292,1.0082958,0.958403]],"inside":6},{"t":64,"g":-0.22859630812123075,"range":[-0.553230626276526,0.09603801003406445],"m":[0.9636920684649563,0.9603321049852525,0.9545482161401071],"drift":0.002832104985252333,"terms":[-1.329880959645415,0.10128465152418173],"samples":[[0.9841624,0.9787052,0.9590081],[0.9959967,0.9557489,0.927046],[1.0102009,0.9884264,0.988166],[0.9907198,1.0176037,0.9865563],[0.9379585,0.9404469,0.9638246],[0.9805508,0.9725781,0.975061],[0.9081697,0.8907692,0.9286919],[0.9884991,0.9919243,0.9906463],[0.9670674,0.9530771,0.9467151],[0.97719,0.9733264,0.9842447],[0.9399072,0.9122526,0.9261639],[0.9741401,0.9664732,0.9296428],[0.9612297,0.9618764,0.9461291],[0.94987,0.9201832,0.9294123],[0.8839946,0.9285029,0.9214815],[0.9694162,1.0134193,0.9699819]],"inside":4}],"last":64,"losses":[0,0,0],"validation":[{"x":0.9375,"j":0.013943925308970262,"interval":[0.01352614026827747,0.014361710349663053]},{"x":0.9575,"j":0.014573001071266245,"interval":[0.014175869199275895,0.014970132943256595]},{"x":0.9775,"j":0.015446791346373723,"interval":[0.01504642870256085,0.015847153990186595]}],"passed":true}],"load":0.014534180525105383,"push":0.02};
+const $=id=>document.getElementById(id), ink='var(--ink)', sub='var(--sub)', line='var(--line)', ref='var(--ref)';
+const colors=['var(--lo)','var(--hi)'];
+const fmt=(x,d=2)=>x.toFixed(d).replace(/^-/,'−');
+const label=(x,y,t,a='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+a+'">'+t+'</text>';
+const rule=(x,y,x2,y2,c=line,ds='',w=1)=>'<line x1="'+x+'" y1="'+y+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+ds+'"/>';
+const dot=(x,y,c,r=3,o=1)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" opacity="'+o+'"/>';
+const path=(pts,c,w,o=1)=>'<polyline fill="none" stroke="'+c+'" opacity="'+o+'" stroke-width="'+w+'" points="'+pts.map(p=>p.join(',')).join(' ')+'"/>';
+const key=(c,t,d='solid')=>'<span><i style="color:'+c+';border-top-style:'+d+'"></i>'+t+'</span>';
+let mode='trials';
+const headings={trials:'Shift from the center · push units', gain:'Signed gap ÷ starting gap',
+                load:'Required support · thousandths',terms:'Change in gap · starting gap units'};
+const notes={
+ trials:'Each thin line joins copies of a single warmed state. The heavy line joins the means. At launch the pushed copies are at −1 and +1, with the unpushed copy at 0. The shaded strip marks the starting push range. One push changes the outer coupling by 0.02.',
+ gain:'The gap is the upward mean minus the downward mean, divided by 0.04. The whiskers show ±2 paired error scales. A smaller gap can coexist with drift away from the launch.',
+ load:'The horizontal line is the same applied support at both settings. The intervals show the held-out sensitivity ranges after the interior adjusts. A center overlap alone cannot establish balance.',
+ terms:'The common term compares responses at the average alignment of the pushed copies. The difference term accounts for their alignment difference. Adding both terms to 1 gives the observed signed gap ratio. The split describes the recorded motion. It cannot establish what caused it.'
+};
+function setup(){
+ const times=[...new Set(dataset.sides.flatMap(s=>s.steps.map(q=>q.t)))].sort((a,b)=>a-b);
+ $('when').innerHTML=times.map(t=>'<option value="'+t+'">'+t+(t===32?' · primary':'')+'</option>').join('');
+ if(times.includes(32))$('when').value=32;
+ $('when').onchange=draw;
+ for(const b of document.querySelectorAll('button'))b.onclick=()=>{mode=b.dataset.mode;draw()};
+ window.addEventListener('resize',draw);draw();
+}
+function gridRange(vals){
+ const end=Math.max(...vals,1), start=Math.min(...vals,0);
+ const step=[.25,.5,1,2,3,4,5,8,10,20,25,50].find(v=>(end-start)/v<=5.5)||100;
+ return [Math.floor(start/step)*step,Math.ceil(end/step)*step,step];
+}
+function draw(){
+ const time=Number($('when').value), sides=dataset.sides, rows=sides.map(s=>s.steps.find(r=>r.t===time));
+ const paired=mode==='trials',fit=mode==='load',gain=mode==='gain';
+ $('heading').textContent=headings[mode];
+ $('note').textContent=notes[mode];
+ $('picker').hidden=fit||gain;
+ for(const b of document.querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.mode===mode);
+ $('keys').innerHTML=paired?key(ink,'Group mean')+key(sub,'Individual triplet')+key(ref,'Starting center','dashed'):
+ fit?key(sub,'Independent fit')+key(ref,'Applied '+fmt(dataset.load,6),'dashed'):
+ gain?key(ref,'Unchanged separation','dashed')+key(sub,'Primary update 32','dashed'):
+ key(colors[0],'Common alignment')+key(colors[1],'Alignment difference')+key(ink,'Net change');
+ $('limits').textContent=fit?'Each interval uses 16 new chains. All ranges are sensitivity checks without assigned confidence levels.':
+ 'All 96 paths stayed connected through update 64. The return counts by trial are supplementary. The planned test uses group means at update 32.';
+ let range;
+ if(paired)range=gridRange([-1,1,...rows.flatMap((r,i)=>r?r.samples.flat().map(v=>(v-sides[i].x)/dataset.push):[])]);
+ else if(fit){
+   const vals=[1000*dataset.load,...sides.flatMap(s=>s.validation.flatMap(v=>v.interval.map(x=>x*1000)))];
+   range=[Math.floor(Math.min(...vals)*2)/2,Math.ceil(Math.max(...vals)*2)/2,.5];
+ }else if(gain)range=gridRange(sides.flatMap(s=>s.steps.flatMap(p=>p.range)));
+ else range=gridRange(rows.flatMap(r=>r?[...r.terms,r.g-1]:[]));
+ $('panels').innerHTML=sides.map((s,i)=>'<div class="panel"><div class="title"><i style="background:'+colors[i]+'"></i>'+
+   (i?'Stronger':'Weaker')+' start · '+fmt(s.x,4)+'</div><svg role="img" id="plot'+i+'" aria-label="'+headings[mode]+' at '+s.x+'"></svg><div class="metric" id="data'+i+'"></div></div>').join('');
+ sides.forEach((s,i)=>{
+   const svg=$('plot'+i),out=$('data'+i),w=svg.clientWidth,h=svg.clientHeight, col=colors[i];
+   const [a,b,dy]=range, l=36, right=w-12, bottom=h-23, r=rows[i];
+   const Y=v=>bottom-(v-a)*(bottom-11)/(b-a);
+   const X=k=>gain?l+(right-l)*k/64:l+(right-l)*(k+.5)/3;
+   if((!r&&!gain&&!fit)||(fit&&!s.validation.length)){
+     svg.innerHTML=label(w/2,h/2,'Comparison withheld');
+     out.textContent=fit?'No held-out fit.':'Last complete update '+s.last+'.';return;
+   }
+   let g='';
+   for(let v=a;v<=b+.001;v+=dy)g+=rule(l,Y(v),right,Y(v),v===0?sub:line)+label(l-5,Y(v)+4,Number(v.toFixed(3)),'end');
+   const names=paired?['Down','No push','Up']:fit?['Below','Center','Above']:['Common','Difference','Net'];
+   if(!gain)names.forEach((v,j)=>g+=label(X(j),h-5,v));
+   if(paired){
+     const pts=arr=>arr.map((v,j)=>[X(j),Y((v-s.x)/dataset.push)]);
+     g+='<rect x="'+l+'" y="'+Y(1)+'" width="'+(right-l)+'" height="'+(Y(-1)-Y(1))+'" fill="'+col+'" opacity=".11"/>';
+     g+=rule(l,Y(0),right,Y(0),ref,'4 3',1.4);
+     for(const row of r.samples){
+       const p=pts(row);g+=path(p,col,1,.25)+p.map(t=>dot(...t,col,2,.54)).join('');
+     }
+     g+=path(pts(r.m),ink,2.5)+pts(r.m).map(t=>dot(...t,ink,3.8)).join('');
+   }else if(fit){
+     g+=rule(l,Y(dataset.load*1000),right,Y(dataset.load*1000),ref,'5 3',1.6);
+     g+=path(s.validation.map((v,j)=>[X(j),Y(1000*v.j)]),col,1.5,.5);
+     s.validation.forEach((v,j)=>{
+       let [lo,hi]=v.interval.map(z=>Y(1000*z)),x=X(j);
+       g+=rule(x,lo,x,hi,col,'',2)+rule(x-5,lo,x+5,lo,col)+rule(x-5,hi,x+5,hi,col)+dot(x,Y(1000*v.j),col,4);
+     });
+     out.innerHTML='<b>'+(s.passed?'Passed':'Unresolved')+'</b> · independent checks<br>Center range × 1,000 · '+s.validation[1].interval.map(v=>fmt(v*1000,3)).join(' to ');
+     svg.innerHTML=g;return;
+   }else if(gain){
+     for(const v of [0,16,32,48,64])g+=label(X(v),h-5,v);
+     g+=rule(l,Y(1),right,Y(1),ref,'4 3')+rule(X(32),11,X(32),bottom,sub,'3 4');
+     g+=path(s.steps.map(q=>[X(q.t),Y(q.g)]),col,2);
+     s.steps.forEach(q=>{
+       const x=X(q.t),y=Y(q.g),[lo,hi]=q.range.map(Y);
+       g+=rule(x,lo,x,hi,col)+rule(x-3,lo,x+3,lo,col)+rule(x-3,hi,x+3,hi,col)+dot(x,y,col,3);
+     });
+   }else{
+     [...r.terms,r.g-1].forEach((v,j)=>{
+       let x=X(j),y=Y(v),base=Y(0);
+       g+=rule(x,base,x,y,[...colors,ink][j],'',25);
+       g+=label(x,v>=0?Math.max(y-5,9):Math.min(y+13,bottom+1),fmt(v));
+     });
+   }
+   svg.innerHTML=g;
+   const chosen=gain?s.steps.find(e=>e.t===32):r;
+   out.innerHTML=chosen?'<b>'+fmt(chosen.g,3)+'×</b> gap at '+chosen.t+' · Drift '+fmt(chosen.drift/dataset.push,2)+' pushes'+'<br>Gain band '+chosen.range.map(v=>fmt(v)).join(' to '):'Primary comparison withheld.';
+   if(paired)out.innerHTML+='<br>Both pushed copies inside range in <b>'+r.inside+'/16</b> trials.';
+   else out.innerHTML+='<br>'+s.losses.reduce((a,v)=>a+v,0)+' of 48 paths lost a wall by update 64.';
+ });
+}
+setup();
+</script>
+</body>
+</html>

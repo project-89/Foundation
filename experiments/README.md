@@ -101,3 +101,9 @@ Before launching or modifying any experiment here:
 3. **Never delete historical scripts, raw JSONs, or rejected runs:** failed preregistrations and `0`-credit rejections are first-class scientific custody.
 4. **Keep local machine paths out of tracked files:** store repository-relative paths in configs, manifests, and reports (zero absolute workstation or home-directory path leaks).
 5. **Distinguish verification from research:** standalone certificates live in [`../certs/`](../certs/) (no Rust engine dependency); formal proofs live in [`../Foundation/`](../Foundation/).
+
+## Coherence Bridge & Oscillator Bench (`experiments/coherence_bridge/`)
+
+- **Track ID:** `coherence-bridge` (`CB-001`–`CB-016`, 47 preregistered stages + dual-track Oscillator Bench `v4.0.3`)
+- **Formal Companion Spine:** `Foundation/Rung4_Gravity_DynK/CoherenceBridge/` (67 Lean 4 modules: 24 `Core` + 43 `SlabControl`, `0 sorry`, standard axioms only)
+- **Papers & Roadmap:** `papers/07h_living_coherence_bridge_and_active_control/` (Paper 07H, `CB-001`–`CB-011`), `papers/07i_living_gravity_frontier_cb012a_cb016/` (Paper 07I, `CB-012A`–`CB-016` + Bench `v4.0.3`), and `docs/REPULSIVE_GRAVITY_FRONTIER_BLUEPRINT_2026-12-20.md`.

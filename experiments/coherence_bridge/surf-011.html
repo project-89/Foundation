@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>CB-011 Explorer — Free-Body Knot Surfing, Closed Recoil &amp; Two-Reservoir Heat Engine</title>
+<style>
+  :root {
+    --bg: #0b101b; --panel: #131b2c; --panel2: #192338; --border: #26334d;
+    --fg: #e6edf7; --muted: #93a4be; --accent: #38bdf8; --green: #34d399;
+    --amber: #fbbf24; --red: #f87171; --violet: #a78bfa; --cyan: #22d3ee;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 24px 28px 40px; background: var(--bg); color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 1160px; margin: 0 auto; }
+  header {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end;
+    gap: 16px; border-bottom: 1px solid var(--border); padding-bottom: 16px; margin-bottom: 18px;
+  }
+  h1 { margin: 0 0 6px; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+  .sub { margin: 0; color: var(--muted); font-size: 13.5px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; }
+  .badge {
+    font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 999px;
+    border: 1px solid var(--border); background: var(--panel);
+  }
+  .badge.pass { color: var(--green); border-color: rgba(52,211,153,0.4); background: rgba(52,211,153,0.08); }
+  .badge.warn { color: var(--amber); border-color: rgba(251,191,36,0.45); background: rgba(251,191,36,0.08); }
+  .badge.info { color: var(--accent); border-color: rgba(56,189,248,0.4); background: rgba(56,189,248,0.08); }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .tab {
+    cursor: pointer; background: var(--panel); color: var(--muted);
+    border: 1px solid var(--border); border-radius: 10px; padding: 9px 15px;
+    font-size: 13px; font-weight: 600; transition: all 0.15s ease;
+  }
+  .tab:hover { color: var(--fg); border-color: var(--accent); }
+  .tab.active { background: var(--accent); color: #07111f; border-color: var(--accent); }
+  .pane { display: none; }
+  .pane.active { display: block; }
+  .kpis {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px; margin-bottom: 18px;
+  }
+  .kpi {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+    padding: 13px 15px;
+  }
+  .kpi .lbl { font-size: 11.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .kpi .val { font-size: 21px; font-weight: 700; margin: 4px 0 2px; font-variant-numeric: tabular-nums; }
+  .kpi .note { font-size: 12px; color: var(--muted); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  @media (max-width: 900px) { .grid2 { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+    padding: 16px 18px; margin-bottom: 16px;
+  }
+  .card h2 { margin: 0 0 4px; font-size: 15px; font-weight: 700; }
+  .card .desc { margin: 0 0 12px; font-size: 12.5px; color: var(--muted); }
+  svg { width: 100%; height: auto; display: block; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-weight: 600; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.03em; }
+  tr:last-child td { border-bottom: none; }
+  .ok { color: var(--green); font-weight: 600; }
+  .fail { color: var(--amber); font-weight: 600; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; }
+  .callout {
+    background: rgba(251,191,36,0.08); border: 1px solid rgba(251,191,36,0.35);
+    border-radius: 10px; padding: 12px 14px; font-size: 12.8px; margin-top: 10px;
+  }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); margin-top: 8px; }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>CB-011 Confirmatory Explorer — Free-Body Knot Surfing, Closed Recoil &amp; Heat Engine</h1>
+      <p class="sub">Unified 3D L = 24 living SU(2) + CliffordCLR lattice (t_near = 3.20, t_far = 5.00) · Namespace 0xCB11F000 · N = 16 independent blocks</p>
+    </div>
+    <div class="badges">
+      <span class="badge pass">Gates G0–G3: 4/4 PASS</span>
+      <span class="badge warn">V1 Surfing: 4/5 (H1c sym)</span>
+      <span class="badge pass">V2 Recoil: 5/5 PASS</span>
+      <span class="badge pass">V3 Heat Engine: 5/5 PASS</span>
+      <span class="badge info">Lean 4: 19/19</span>
+    </div>
+  </header>
+
+  <div class="tabs" role="tablist">
+    <button class="tab active" data-tab="p1">1. Pillar 1 — Free Surfing &amp; Cloaking</button>
+    <button class="tab" data-tab="p2">2. Pillar 2 — Closed Canonical Recoil</button>
+    <button class="tab" data-tab="p3">3. Pillar 3 — Two-Reservoir Heat Engine</button>
+    <button class="tab" data-tab="audit">4. Audit Ledger &amp; Provenance</button>
+  </div>
+
+  <!-- TAB 1 -->
+  <section id="tab-p1" class="pane active">
+    <div class="kpis">
+      <div class="kpi"><div class="lbl">Free Knot Repulsive Push</div><div class="val" style="color:var(--green)">+0.2951 sites</div><div class="note">3.12× stronger than t_far = 5.00 (16/16)</div></div>
+      <div class="kpi"><div class="lbl">Cloaking → Repulsive Flip</div><div class="val" style="color:var(--accent)">92.9% → +0.216</div><div class="note">−0.373 → −0.026 → +0.216 across 16/16</div></div>
+      <div class="kpi"><div class="lbl">Traveling-Wave Surfing</div><div class="val" style="color:var(--violet)">+7.12 vs +6.21</div><div class="note">dt/2 work conv = 4.12× · B = −1 intact</div></div>
+      <div class="kpi"><div class="lbl">Dipole Bidirectional Push</div><div class="val" style="color:var(--amber)">+0.404 / −0.381</div><div class="note">16/16 both ways · 5.8% mean asym · H1c 9/16</div></div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h2>Free Unpinned B = −1 Knot Displacements Across 16 Blocks</h2>
+        <p class="desc">Cooled anti-bowl (+0.06) pushes outward, warmed bowl (−0.06) pulls inward, and cooling a Skyrmion source suppresses attraction by 92.9% before flipping it strictly repulsive.</p>
+        <div id="chart-p1-bars"></div>
+        <div class="legend">
+          <span><span class="dot" style="background:var(--green)"></span>Anti-bowl (+0.06, NEAR)</span>
+          <span><span class="dot" style="background:var(--cyan)"></span>Anti-bowl (+0.06, FAR)</span>
+          <span><span class="dot" style="background:var(--red)"></span>Warm bowl (−0.06)</span>
+          <span><span class="dot" style="background:var(--amber)"></span>Cloaked Skyrmion</span>
+          <span><span class="dot" style="background:var(--violet)"></span>Over-cooled Flip</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>H1c Dipole Autopsy: Shared Unsubtracted Background Shift (r = +0.875)</h2>
+        <p class="desc">Every single block surfed &gt; +0.25 forward (16/16) and &lt; −0.25 backward (16/16). Because neither dipole subtracted a paired δ = 0 null, both shifted together by the same random thermal drift ε_block, doubling |dy+ + dy−| = 2|ε|.</p>
+        <div id="chart-p1-dipole"></div>
+        <div class="callout">
+          <strong>Honest Confirmatory Diagnosis:</strong> Ensemble mean dy+ + dy− = +0.0229 ± 0.0296 SE (5.82% asymmetry, indistinguishable from zero, p = 0.45), while per-block r(dy+, dy−) = +0.8750 pushed 7/16 blocks past the preregistered 0.25 per-block cutoff. Kept unmodified as H1c = 9/16 (V1 = FAIL).
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2 -->
+  <section id="tab-p2" class="pane">
+    <div class="kpis">
+      <div class="kpi"><div class="lbl">Grown NESS Closed Closure</div><div class="val" style="color:var(--green)">48,977×</div><div class="note">16/16 blocks (min 40,038×, max 62,489×)</div></div>
+      <div class="kpi"><div class="lbl">Stochastic Frozen-K Kill-Switch</div><div class="val" style="color:var(--red)">1.0000×</div><div class="note">P_sky = 2.59–4.77, P_K = 0.00 (16/16)</div></div>
+      <div class="kpi"><div class="lbl">L = 32 Spatial Refinement</div><div class="val" style="color:var(--accent)">2,066,583×</div><div class="note">36.2× tighter residual at matched T_phys = 4.80</div></div>
+      <div class="kpi"><div class="lbl">Symplectic dt/2 Convergence</div><div class="val" style="color:var(--violet)">4.000005×</div><div class="note">max ΔH/H₀ = 8.89 × 10⁻⁸ · B = −1 intact</div></div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h2>Per-Block Every-Step Spectral Momentum Closure (Log Scale)</h2>
+        <p class="desc">Full two-way canonical H(q, p, K, Π) dynamics closes total knot-plus-bond momentum by 40,000× to 110,000× on every block, collapsing immediately to 1.000× when K is frozen on the exact same grown field.</p>
+        <div id="chart-p2-closure"></div>
+      </div>
+
+      <div class="card">
+        <h2>Continuum-Limit Spatial Refinement &amp; Elasticity Sensitivity</h2>
+        <p class="desc">Consistent continuum nondimensionalization (a = 3/4, unchanged μ_K, κ_K, scaled V_CLR → a² V_CLR, exact T_phys = 4.80) confirms spectral residual shrinks by 36.2× from L = 24 to L = 32.</p>
+        <table>
+          <thead><tr><th>Control Arm</th><th>Peak |P_sky|</th><th>Max |P_tot| (spec)</th><th>Closure Gain</th><th>Topology</th></tr></thead>
+          <tbody>
+            <tr><td>L = 24 Analytic Anti-Bowl (κ_K = 0.25)</td><td>3.7406</td><td>6.29 × 10⁻⁵</td><td class="ok">59,495×</td><td class="ok">−1 → −1</td></tr>
+            <tr><td>L = 24 Analytic Anti-Bowl (κ_K = 0.50)</td><td>3.5635</td><td>6.23 × 10⁻⁵</td><td class="ok">57,157×</td><td class="ok">−1 → −1</td></tr>
+            <tr><td>L = 24 Analytic Anti-Bowl (κ_K = 1.00)</td><td>3.2669</td><td>6.12 × 10⁻⁵</td><td class="ok">53,417×</td><td class="ok">−1 → −1</td></tr>
+            <tr><td><strong>L = 32 Matched-Physics Refinement</strong></td><td><strong>4.749</strong></td><td><strong>2.30 × 10⁻⁶</strong></td><td class="ok"><strong>2,066,583×</strong></td><td class="ok"><strong>−1 → −1</strong></td></tr>
+            <tr><td>L = 24 Grown NESS LP(K_+0.06) (mean 16)</td><td>~2.21</td><td>~4.5 × 10⁻⁵</td><td class="ok">48,977×</td><td class="ok">−1 → −1</td></tr>
+            <tr><td>L = 24 Frozen-K Kill-Switch on LP(K_+0.06)</td><td>2.59–4.77</td><td>2.59–4.77</td><td class="fail">1.0000×</td><td class="ok">−1 → −1</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3 -->
+  <section id="tab-p3" class="pane">
+    <div class="kpis">
+      <div class="kpi"><div class="lbl">Cross-Pillar Surfing Leverage</div><div class="val" style="color:var(--green)">9.93×</div><div class="note">L_dy NEAR/FAR · 95% CI [9.56, 10.30] (16/16)</div></div>
+      <div class="kpi"><div class="lbl">Structural Core Leverage</div><div class="val" style="color:var(--accent)">9.18×</div><div class="note">L_core NEAR/FAR · 95% CI [8.84, 9.51] (16/16)</div></div>
+      <div class="kpi"><div class="lbl">Living vs Clamped Feed-Forward</div><div class="val" style="color:var(--violet)">1.874×</div><div class="note">NEAR vs 1.294× FAR · 16/16 strict win</div></div>
+      <div class="kpi"><div class="lbl">Per-Sweep First Law / Clausius</div><div class="val" style="color:var(--cyan)">7.5e-12 / 6.6e-13</div><div class="note">Across 179,200 calorimetry sweeps</div></div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h2>Time-Scale-Invariant Transport-Normalized Leverage Across 16 Blocks</h2>
+        <p class="desc">Ratio L_near / L_far cancels any cycle-to-seconds clock conversion identically. Both structural contrast (9.18×) and cross-pillar free-Skyrmion repulsion (9.93×) clear the 5× threshold on 16/16 blocks.</p>
+        <div id="chart-p3-lev"></div>
+      </div>
+
+      <div class="card">
+        <h2>Two-Reservoir Heat Current &amp; Clausius Positivity (Both Polarities)</h2>
+        <p class="desc">Cooling (δ = +0.06) drives heat Hot → Cold; heating (δ = −0.06) reverses flow; Clausius entropy production Σ_flow stays strictly positive on both polarities (16/16), with linear current doubling (1.92×).</p>
+        <div id="chart-p3-heat"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4 -->
+  <section id="tab-audit" class="pane">
+    <div class="card">
+      <h2>Decoupled Integrity Gates &amp; 15 Preregistered Holm Hypotheses (N = 16)</h2>
+      <p class="desc">Locked commit <span class="mono">2bcfb14db13fd1a77a28d44c822e29b737f4a05a</span> · Pre-run bundle SHA-256 <span class="mono">d0d9849160da...</span> · Clean-Git audit <span class="mono">CB011_AUDIT_OK</span> · 19/19 Lean 4 theorems verified.</p>
+      <table>
+        <thead><tr><th>Family / Gate</th><th>Hypothesis / Check</th><th>Pass Count</th><th>p_Holm</th><th>Observed Mean [95% CI]</th><th>Verdict</th></tr></thead>
+        <tbody>
+          <tr><td>Gate G0–G3</td><td>Global Provenance, Wood S³, Surfing, Recoil, Stationarity, First Law</td><td>4/4 gates</td><td>—</td><td>max FL 7.47e-12 · max drift 2.68% · min K 0.627</td><td class="ok">PASS</td></tr>
+          <tr><td>V1 (Pillar 1)</td><td>H1a NESS Anti-Bowl Repulsion vs Warm Bowl</td><td>16/16</td><td>7.63e-5</td><td>+0.295 [+0.291, +0.299] vs −0.488</td><td class="ok">PASS</td></tr>
+          <tr><td>V1 (Pillar 1)</td><td>H1b Living NEAR / FAR Repulsive Amplification</td><td>16/16</td><td>7.63e-5</td><td>3.12× [3.06, 3.17] (P: 3.12×)</td><td class="ok">PASS</td></tr>
+          <tr><td>V1 (Pillar 1)</td><td>H1c Living Thermal Dipole Bidirectional Surfing</td><td>9/16</td><td>0.4018</td><td>16/16 both ways · sym 0.273 (ens 5.8%)</td><td class="fail">FAIL</td></tr>
+          <tr><td>V1 (Pillar 1)</td><td>H1d Two-Mass Common Repulsion (Heavy &amp; Medium)</td><td>16/16</td><td>7.63e-5</td><td>Med/Heavy = 1.195 [1.190, 1.201]</td><td class="ok">PASS</td></tr>
+          <tr><td>V1 (Pillar 1)</td><td>H1e Thermal Concavity &amp; NESS Cloaking Flip</td><td>16/16</td><td>7.63e-5</td><td>Concavity 1.78× · Cloak 92.9% · Flip +0.216</td><td class="ok">PASS</td></tr>
+          <tr><td>V2 (Pillar 2)</td><td>H2a Closed Anti-Bowl Spectral Recoil Closure</td><td>16/16</td><td>7.63e-5</td><td>53,461× [53,450, 53,473]</td><td class="ok">PASS</td></tr>
+          <tr><td>V2 (Pillar 2)</td><td>H2b Closed Bowl &amp; Bidirectional Dipole Mirror</td><td>16/16</td><td>7.63e-5</td><td>109,888× · mirror err 1.11e-4</td><td class="ok">PASS</td></tr>
+          <tr><td>V2 (Pillar 2)</td><td>H2c Paired Stochastic Frozen-K Kill-Switch</td><td>16/16</td><td>7.63e-5</td><td>1.0000× · P_sky 2.59–4.77 · P_K = 0</td><td class="ok">PASS</td></tr>
+          <tr><td>V2 (Pillar 2)</td><td>H2d Grown NESS LP(K_+0.06) Closed Recoil</td><td>16/16</td><td>7.63e-5</td><td>48,977× [45,179, 52,775] · dy +0.077</td><td class="ok">PASS</td></tr>
+          <tr><td>V2 (Pillar 2)</td><td>H2e Symplectic dt/2 &amp; Topology Conservation</td><td>16/16</td><td>7.63e-5</td><td>dt/2 = 4.000005 · ΔH 8.89e-8 · B = −1</td><td class="ok">PASS</td></tr>
+          <tr><td>V3 (Pillar 3)</td><td>H3a Two-Reservoir Second Law Both Polarities</td><td>16/16</td><td>7.63e-5</td><td>J_Q +0.351 / −0.390 · Σ +0.044 / +0.063</td><td class="ok">PASS</td></tr>
+          <tr><td>V3 (Pillar 3)</td><td>H3b Linear Current &amp; Quadratic Benchmark</td><td>16/16</td><td>7.63e-5</td><td>J_Q 1.92× / 1.88× · P_rev 3.85× / 3.77×</td><td class="ok">PASS</td></tr>
+          <tr><td>V3 (Pillar 3)</td><td>H3c Disjoint Exterior Shell &amp; Feed-Forward Control</td><td>16/16</td><td>7.63e-5</td><td>G_ext +0.000974 · live/ff 1.874× vs 1.294×</td><td class="ok">PASS</td></tr>
+          <tr><td>V3 (Pillar 3)</td><td>H3d Transport-Normalized Living Leverage</td><td>16/16</td><td>7.63e-5</td><td>L_core 9.18× · L_dy 9.93× (ρ = 0.993)</td><td class="ok">PASS</td></tr>
+          <tr><td>V3 (Pillar 3)</td><td>H3e Cloaked-Skyrmion Two-Reservoir Calorimetry</td><td>16/16</td><td>7.63e-5</td><td>J_Q_cv +0.353 · G_ext −0.0100 &gt; −0.0113</td><td class="ok">PASS</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<script>
+const DATA = [
+  {b:1,dy_n:0.3000,dy_w:-0.5158,dy_f:0.0950,dy_dp:0.4282,dy_dm:-0.3616,sym:0.1688,sk0:-0.3651,skc:-0.0224,sko:0.2312,c_anti:53475.7,c_dip:109925.5,c_ness:51721.2,lff_n:1.939,lff_f:1.290,jq_n:0.3230,jq_m:-0.3895,lc:9.96,ldy:10.43},
+  {b:2,dy_n:0.3086,dy_w:-0.5059,dy_f:0.0945,dy_dp:0.4841,dy_dm:-0.3325,sym:0.3712,sk0:-0.3728,skc:-0.0099,sko:0.2363,c_anti:53479.4,c_dip:109935.0,c_ness:40056.9,lff_n:1.935,lff_f:1.281,jq_n:0.3551,jq_m:-0.3759,lc:9.14,ldy:10.25},
+  {b:3,dy_n:0.2924,dy_w:-0.5273,dy_f:0.0952,dy_dp:0.4489,dy_dm:-0.3867,sym:0.1490,sk0:-0.3920,skc:-0.0232,sko:0.2164,c_anti:53440.3,c_dip:109832.8,c_ness:48521.1,lff_n:1.926,lff_f:1.304,jq_n:0.3733,jq_m:-0.4033,lc:9.20,ldy:9.23},
+  {b:4,dy_n:0.2993,dy_w:-0.5157,dy_f:0.0928,dy_dp:0.4861,dy_dm:-0.2994,sym:0.4753,sk0:-0.3736,skc:-0.0171,sko:0.2220,c_anti:53431.2,c_dip:109809.0,c_ness:47417.1,lff_n:1.873,lff_f:1.261,jq_n:0.3684,jq_m:-0.3559,lc:9.43,ldy:10.38},
+  {b:5,dy_n:0.2989,dy_w:-0.4746,dy_f:0.0916,dy_dp:0.4437,dy_dm:-0.2823,sym:0.4446,sk0:-0.3737,skc:-0.0275,sko:0.2193,c_anti:53479.9,c_dip:109936.4,c_ness:41796.6,lff_n:1.889,lff_f:1.272,jq_n:0.3546,jq_m:-0.4396,lc:9.44,ldy:10.45},
+  {b:6,dy_n:0.2842,dy_w:-0.4591,dy_f:0.0976,dy_dp:0.4296,dy_dm:-0.3777,sym:0.1287,sk0:-0.3647,skc:-0.0321,sko:0.2021,c_anti:53479.6,c_dip:109935.7,c_ness:40252.4,lff_n:1.776,lff_f:1.316,jq_n:0.3538,jq_m:-0.3560,lc:7.92,ldy:8.59},
+  {b:7,dy_n:0.3014,dy_w:-0.4972,dy_f:0.0948,dy_dp:0.4515,dy_dm:-0.3740,sym:0.1877,sk0:-0.3801,skc:-0.0224,sko:0.2251,c_anti:53451.5,c_dip:109862.2,c_ness:47641.0,lff_n:1.963,lff_f:1.305,jq_n:0.3473,jq_m:-0.3619,lc:9.61,ldy:10.29},
+  {b:8,dy_n:0.2780,dy_w:-0.4498,dy_f:0.0962,dy_dp:0.4132,dy_dm:-0.3460,sym:0.1772,sk0:-0.3586,skc:-0.0369,sko:0.1987,c_anti:53468.2,c_dip:109905.7,c_ness:45316.7,lff_n:1.777,lff_f:1.329,jq_n:0.3536,jq_m:-0.4070,lc:7.63,ldy:8.34},
+  {b:9,dy_n:0.3006,dy_w:-0.5296,dy_f:0.0980,dy_dp:0.3007,dy_dm:-0.4614,sym:0.4218,sk0:-0.3882,skc:-0.0230,sko:0.2145,c_anti:53428.7,c_dip:109802.7,c_ness:58844.7,lff_n:1.948,lff_f:1.342,jq_n:0.3361,jq_m:-0.3541,lc:9.45,ldy:10.09},
+  {b:10,dy_n:0.2965,dy_w:-0.4383,dy_f:0.0961,dy_dp:0.3369,dy_dm:-0.4260,sym:0.2334,sk0:-0.3627,skc:-0.0328,sko:0.2124,c_anti:53465.9,c_dip:109899.9,c_ness:62489.1,lff_n:1.873,lff_f:1.304,jq_n:0.3555,jq_m:-0.4365,lc:9.27,ldy:9.93},
+  {b:11,dy_n:0.2983,dy_w:-0.4887,dy_f:0.0945,dy_dp:0.3532,dy_dm:-0.4384,sym:0.2153,sk0:-0.3771,skc:-0.0258,sko:0.2254,c_anti:53441.6,c_dip:109836.2,c_ness:57716.0,lff_n:1.899,lff_f:1.308,jq_n:0.3179,jq_m:-0.4042,lc:9.75,ldy:10.85},
+  {b:12,dy_n:0.2850,dy_w:-0.4907,dy_f:0.0936,dy_dp:0.2883,dy_dm:-0.4736,sym:0.4863,sk0:-0.3745,skc:-0.0380,sko:0.2014,c_anti:53500.8,c_dip:109991.0,c_ness:44487.0,lff_n:1.767,lff_f:1.260,jq_n:0.3523,jq_m:-0.3986,lc:9.46,ldy:10.21},
+  {b:13,dy_n:0.2994,dy_w:-0.4642,dy_f:0.0958,dy_dp:0.4463,dy_dm:-0.3498,sym:0.2424,sk0:-0.3638,skc:-0.0225,sko:0.2211,c_anti:53476.6,c_dip:109927.9,c_ness:40038.4,lff_n:1.868,lff_f:1.317,jq_n:0.3762,jq_m:-0.4096,lc:8.67,ldy:9.54},
+  {b:14,dy_n:0.3000,dy_w:-0.4817,dy_f:0.0949,dy_dp:0.3742,dy_dm:-0.4020,sym:0.0717,sk0:-0.3716,skc:-0.0222,sko:0.2201,c_anti:53432.9,c_dip:109813.7,c_ness:50057.1,lff_n:1.920,lff_f:1.294,jq_n:0.3723,jq_m:-0.3707,lc:9.53,ldy:10.20},
+  {b:15,dy_n:0.2924,dy_w:-0.5176,dy_f:0.0931,dy_dp:0.3486,dy_dm:-0.4690,sym:0.2946,sk0:-0.3848,skc:-0.0365,sko:0.2067,c_anti:53459.1,c_dip:109881.9,c_ness:49867.9,lff_n:1.798,lff_f:1.270,jq_n:0.3348,jq_m:-0.3717,lc:9.16,ldy:10.39},
+  {b:16,dy_n:0.2871,dy_w:-0.4440,dy_f:0.0922,dy_dp:0.4306,dy_dm:-0.3179,sym:0.3011,sk0:-0.3573,skc:-0.0273,sko:0.2081,c_anti:53467.7,c_dip:109904.7,c_ness:57409.1,lff_n:1.834,lff_f:1.251,jq_n:0.3449,jq_m:-0.4011,lc:9.19,ldy:9.73}
+];
+
+function el(tag, attrs, text) {
+  const s = Object.entries(attrs || {}).map(([k,v]) => `${k}="${v}"`).join(' ');
+  return `<${tag}${s ? ' ' + s : ''}>${text ?? ''}</${tag}>`;
+}
+
+function renderP1Bars() {
+  const W = 520, H = 260, pl = 48, pr = 14, pt = 14, pb = 32;
+  const ymin = -0.60, ymax = 0.40;
+  const y = v => pt + (ymax - v) / (ymax - ymin) * (H - pt - pb);
+  const bw = (W - pl - pr) / 16;
+  let svg = '';
+  [-0.5, -0.25, 0, 0.25].forEach(t => {
+    svg += el('line', {x1:pl, x2:W-pr, y1:y(t), y2:y(t), stroke: t===0 ? '#64748b' : '#233049', 'stroke-width': t===0 ? 1.4 : 1});
+    svg += el('text', {x:pl-6, y:y(t)+4, fill:'#93a4be', 'font-size':10, 'text-anchor':'end'}, t.toFixed(2));
+  });
+  DATA.forEach((d, i) => {
+    const x0 = pl + i * bw + 2;
+    const cols = [[d.dy_n, '#34d399'], [d.dy_f, '#22d3ee'], [d.dy_w, '#f87171'], [d.skc, '#fbbf24'], [d.sko, '#a78bfa']];
+    const w = (bw - 5) / cols.length;
+    cols.forEach(([v, c], j) => {
+      const y0 = y(Math.max(0, v)), y1 = y(Math.min(0, v));
+      svg += el('rect', {x:(x0 + j*w).toFixed(1), y:y0.toFixed(1), width:Math.max(2, w-0.8).toFixed(1), height:Math.max(1, y1-y0).toFixed(1), fill:c, rx:1});
+    });
+    if (i % 2 === 0) svg += el('text', {x:x0 + bw/2 - 2, y:H-10, fill:'#93a4be', 'font-size':10, 'text-anchor':'middle'}, 'B' + d.b);
+  });
+  document.getElementById('chart-p1-bars').innerHTML = el('svg', {viewBox:`0 0 ${W} ${H}`}, svg);
+}
+
+function renderP1Dipole() {
+  const W = 520, H = 225, pl = 52, pr = 18, pt = 14, pb = 34;
+  const xmin = 0.25, xmax = 0.52, ymin = -0.52, ymax = -0.25;
+  const x = v => pl + (v - xmin) / (xmax - xmin) * (W - pl - pr);
+  const y = v => pt + (ymax - v) / (ymax - ymin) * (H - pt - pb);
+  let svg = '';
+  [0.3, 0.35, 0.4, 0.45, 0.5].forEach(t => {
+    svg += el('line', {x1:x(t), x2:x(t), y1:pt, y2:H-pb, stroke:'#233049'});
+    svg += el('text', {x:x(t), y:H-14, fill:'#93a4be', 'font-size':10, 'text-anchor':'middle'}, '+' + t.toFixed(2));
+  });
+  [-0.5, -0.45, -0.4, -0.35, -0.3].forEach(t => {
+    svg += el('line', {x1:pl, x2:W-pr, y1:y(t), y2:y(t), stroke:'#233049'});
+    svg += el('text', {x:pl-6, y:y(t)+4, fill:'#93a4be', 'font-size':10, 'text-anchor':'end'}, t.toFixed(2));
+  });
+  // Perfect mirror point (0.392, -0.392) and +1 slope shift guide y = x - 0.785
+  svg += el('line', {x1:x(0.28), y1:y(0.28-0.785), x2:x(0.50), y2:y(0.50-0.785), stroke:'#38bdf8', 'stroke-dasharray':'5,4', 'stroke-width':1.5});
+  svg += el('text', {x:x(0.49), y:y(-0.275), fill:'#38bdf8', 'font-size':10, 'text-anchor':'end'}, 'shared shift slope +1 (r = +0.875)');
+  DATA.forEach(d => {
+    const col = d.sym < 0.25 ? '#34d399' : '#fbbf24';
+    svg += el('circle', {cx:x(d.dy_dp).toFixed(1), cy:y(d.dy_dm).toFixed(1), r:5, fill:col, stroke:'#0b101b', 'stroke-width':1.2});
+  });
+  svg += el('text', {x:(pl+W-pr)/2, y:H-2, fill:'#93a4be', 'font-size':10.5, 'text-anchor':'middle'}, 'dy_dip+ (forward dipole, all 16 > +0.25)');
+  svg += el('text', {x:13, y:(pt+H-pb)/2, fill:'#93a4be', 'font-size':10.5, 'text-anchor':'middle', transform:`rotate(-90 13 ${(pt+H-pb)/2})`}, 'dy_dip− (all 16 < −0.25)');
+  document.getElementById('chart-p1-dipole').innerHTML = el('svg', {viewBox:`0 0 ${W} ${H}`}, svg);
+}
+
+function renderP2Closure() {
+  const W = 520, H = 260, pl = 52, pr = 14, pt = 14, pb = 32;
+  const ymin = 0, ymax = 5.4; // log10
+  const y = v => pt + (ymax - Math.log10(Math.max(1, v))) / (ymax - ymin) * (H - pt - pb);
+  const bw = (W - pl - pr) / 16;
+  let svg = '';
+  [0, 1, 2, 3, 4, 5].forEach(p => {
+    const yy = pt + (ymax - p) / (ymax - ymin) * (H - pt - pb);
+    svg += el('line', {x1:pl, x2:W-pr, y1:yy, y2:yy, stroke:'#233049'});
+    svg += el('text', {x:pl-6, y:yy+4, fill:'#93a4be', 'font-size':10, 'text-anchor':'end'}, p===0 ? '1×' : `10^${p}×`);
+  });
+  // Threshold 5000x
+  svg += el('line', {x1:pl, x2:W-pr, y1:y(5000), y2:y(5000), stroke:'#fbbf24', 'stroke-dasharray':'4,3', 'stroke-width':1.2});
+  svg += el('text', {x:W-pr-4, y:y(5000)-4, fill:'#fbbf24', 'font-size':9.5, 'text-anchor':'end'}, 'H2d gate: 5,000×');
+  DATA.forEach((d, i) => {
+    const x0 = pl + i * bw + 3;
+    const w = (bw - 6) / 3;
+    [[d.c_dip, '#a78bfa'], [d.c_ness, '#34d399'], [1.0, '#f87171']].forEach(([v, c], j) => {
+      const yy = y(v), h = Math.max(4, H - pb - yy);
+      svg += el('rect', {x:(x0+j*w).toFixed(1), y:(H-pb-h).toFixed(1), width:Math.max(3, w-1).toFixed(1), height:h.toFixed(1), fill:c, rx:1.5});
+    });
+    if (i % 2 === 0) svg += el('text', {x:x0 + bw/2 - 3, y:H-10, fill:'#93a4be', 'font-size':10, 'text-anchor':'middle'}, 'B' + d.b);
+  });
+  document.getElementById('chart-p2-closure').innerHTML = el('svg', {viewBox:`0 0 ${W} ${H}`}, svg)
+    + '<div class="legend"><span><span class="dot" style="background:var(--violet)"></span>Dipole (~110k×)</span><span><span class="dot" style="background:var(--green)"></span>Grown LP(K_NESS) (~49k×)</span><span><span class="dot" style="background:var(--red)"></span>Frozen-K Kill-Switch (1.0×)</span></div>';
+}
+
+function renderP3Lev() {
+  const W = 520, H = 250, pl = 44, pr = 14, pt = 14, pb = 32;
+  const ymax = 12;
+  const y = v => pt + (ymax - v) / ymax * (H - pt - pb);
+  const bw = (W - pl - pr) / 16;
+  let svg = '';
+  [0, 3, 5, 6, 9, 12].forEach(t => {
+    svg += el('line', {x1:pl, x2:W-pr, y1:y(t), y2:y(t), stroke: t===5 ? '#fbbf24' : '#233049', 'stroke-dasharray': t===5 ? '4,3' : ''});
+    svg += el('text', {x:pl-6, y:y(t)+4, fill: t===5 ? '#fbbf24' : '#93a4be', 'font-size':10, 'text-anchor':'end'}, t + '×');
+  });
+  DATA.forEach((d, i) => {
+    const x0 = pl + i * bw + 3;
+    const w = (bw - 6) / 2;
+    [[d.lc, '#38bdf8'], [d.ldy, '#34d399']].forEach(([v, c], j) => {
+      svg += el('rect', {x:(x0+j*w).toFixed(1), y:y(v).toFixed(1), width:Math.max(3, w-1).toFixed(1), height:(H-pb-y(v)).toFixed(1), fill:c, rx:1.5});
+    });
+    if (i % 2 === 0) svg += el('text', {x:x0 + bw/2 - 3, y:H-10, fill:'#93a4be', 'font-size':10, 'text-anchor':'middle'}, 'B' + d.b);
+  });
+  document.getElementById('chart-p3-lev').innerHTML = el('svg', {viewBox:`0 0 ${W} ${H}`}, svg)
+    + '<div class="legend"><span><span class="dot" style="background:var(--accent)"></span>Structural L_core NEAR/FAR (mean 9.18×)</span><span><span class="dot" style="background:var(--green)"></span>Free-Knot L_dy NEAR/FAR (mean 9.93×)</span><span><span class="dot" style="background:var(--amber)"></span>H3d Gate (5.0×)</span></div>';
+}
+
+function renderP3Heat() {
+  const W = 520, H = 250, pl = 48, pr = 14, pt = 14, pb = 32;
+  const ymin = -0.50, ymax = 0.50;
+  const y = v => pt + (ymax - v) / (ymax - ymin) * (H - pt - pb);
+  const bw = (W - pl - pr) / 16;
+  let svg = '';
+  [-0.4, -0.2, 0, 0.2, 0.4].forEach(t => {
+    svg += el('line', {x1:pl, x2:W-pr, y1:y(t), y2:y(t), stroke: t===0 ? '#64748b' : '#233049', 'stroke-width': t===0 ? 1.4 : 1});
+    svg += el('text', {x:pl-6, y:y(t)+4, fill:'#93a4be', 'font-size':10, 'text-anchor':'end'}, t.toFixed(1));
+  });
+  DATA.forEach((d, i) => {
+    const x0 = pl + i * bw + 4;
+    const w = (bw - 8) / 2;
+    const yP = y(d.jq_n), yM = y(d.jq_m), y0 = y(0);
+    svg += el('rect', {x:x0.toFixed(1), y:yP.toFixed(1), width:w.toFixed(1), height:(y0-yP).toFixed(1), fill:'#22d3ee', rx:1.5});
+    svg += el('rect', {x:(x0+w+1).toFixed(1), y:y0.toFixed(1), width:w.toFixed(1), height:(yM-y0).toFixed(1), fill:'#f87171', rx:1.5});
+    if (i % 2 === 0) svg += el('text', {x:x0 + bw/2 - 4, y:H-10, fill:'#93a4be', 'font-size':10, 'text-anchor':'middle'}, 'B' + d.b);
+  });
+  document.getElementById('chart-p3-heat').innerHTML = el('svg', {viewBox:`0 0 ${W} ${H}`}, svg)
+    + '<div class="legend"><span><span class="dot" style="background:var(--cyan)"></span>Cooling J_Q^cv (+0.06, mean +0.351, Σ &gt; 0)</span><span><span class="dot" style="background:var(--red)"></span>Heating J_Q^cv (−0.06, mean −0.390, Σ &gt; 0)</span></div>';
+}
+
+renderP1Bars(); renderP1Dipole(); renderP2Closure(); renderP3Lev(); renderP3Heat();
+
+document.querySelectorAll('.tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.pane').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+  });
+});
+</script>
+</body>
+</html>

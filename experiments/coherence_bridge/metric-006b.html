@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CB-006B: Clean Pillar I &amp; II Confirmation with Compact Cavity Clocks</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light dark;--ink:var(--foreground,light-dark(#152c38,#eef3f6));--sub:color-mix(in srgb,var(--ink) 52%,var(--muted-foreground,light-dark(#445a68,#adc0ce)));--line:color-mix(in srgb,var(--ink) 14%,transparent);--teal:var(--chart-2,light-dark(#007a6b,#5eead4));--blue:var(--chart-1,light-dark(#2563eb,#93c5fd));--purple:var(--chart-4,light-dark(#7c3aed,#c4b5fd));--amber:var(--chart-3,light-dark(#d97706,#fcd34d));--red:var(--destructive,light-dark(#dc2626,#f87171));--muted:color-mix(in srgb,var(--ink) 40%,transparent)}
+body{margin:0;color:var(--ink);font:13.5px/1.45 var(--font-sans,system-ui,-apple-system,sans-serif);font-variant-numeric:tabular-nums}
+nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:4px 16px;width:100%}
+header,footer,.head,.legend{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px}
+header{border-bottom:1px solid var(--line);padding-bottom:4px}
+button{font:inherit;background:transparent;color:var(--sub);cursor:pointer;padding:6px 2px;border:0;border-bottom:2px solid transparent}
+button[aria-pressed=true]{font-weight:650;color:var(--ink);border-color:var(--teal)}
+.head{margin:11px 0 6px}
+h2{color:var(--ink);font-size:15.5px;margin:0}
+.head,footer,aside,.legend{color:var(--sub);font-size:12px}
+#plot{display:grid;gap:10px;margin:8px 0 11px}
+.row{display:grid;grid-template-columns:156px minmax(48px,1fr) 96px;align-items:center;gap:7px}
+.split .row{grid-template-columns:116px minmax(42px,1fr) 74px;gap:6px}
+.card .row + .row{margin-top:7px}
+.lbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}
+.lbl b{color:var(--ink);font-weight:630}
+.track{position:relative;height:13px;background:color-mix(in srgb,var(--ink) 8%,transparent);border-radius:3px;overflow:hidden}
+.fill{position:absolute;top:0;height:100%;border-radius:3px}
+output{text-align:right;font-weight:640;font-size:11.5px;white-space:nowrap}
+.legend{justify-content:flex-start;gap:6px 12px;margin-bottom:4px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+svg.chart{width:100%;height:200px;display:block}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card{border:1px solid var(--line);border-radius:var(--radius,8px);padding:10px 12px;min-width:0}
+.card h3{margin:0 0 8px;font-size:12.5px;color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:2px 0}
+.kpi{border:1px solid var(--line);border-radius:var(--radius,7px);padding:8px 9px;min-width:0}
+.kpi .v{font-size:14px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi .k{font-size:11px;color:var(--sub);margin-top:2px;line-height:1.3}
+.badge{display:inline-block;padding:1px 5px;border-radius:4px;font-size:10.5px;font-weight:650}
+.ok{background:color-mix(in srgb,var(--teal) 16%,transparent);color:var(--teal)}
+aside{border-top:1px solid var(--line);padding-top:8px;line-height:1.46}
+footer{font-size:11px;margin-top:8px;padding-top:6px;border-top:1px solid var(--line)}
+@media(max-width:600px){.row,.split .row{grid-template-columns:104px minmax(36px,1fr) 70px;font-size:11.5px}.split{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header>
+<nav aria-label="View">
+<button data-tab="clocks" aria-pressed="true">H6 Compact Clocks (CB-006 vs 006B)</button>
+<button data-tab="replication">Fresh 16/16 Replication (H1–H7)</button>
+</nav>
+</header>
+<section aria-live="polite">
+<div class="head"><h2 id="question"></h2><span id="unit"></span></div>
+<div class="legend" id="legend"></div>
+<div id="plot"></div>
+<aside id="explain"></aside>
+</section>
+<footer><span>CB-006B (stages 21, 22, 25, 26 · 16 fresh blocks) · 5/5 gates PASS · 7/7 Holm PASS (all 16/16) · V1 PASS · V2 PASS</span><span>CB-006B · V2 Confirmation</span></footer>
+<script>
+const D = {"study":"CB-006B","git_head":"202be7a8158d52983f0332a9f5468bd1501d50f1","pre_run_bundle_sha256":"dacf796bd06c03e49d253bfbe96cd694ff92750b02d7340cbb51d2b68bc662ea","c99_sha256":"9e5cdfdcb72fc4c64439779420eecaa7011a0036346b3edabeb649b9e6318a98","timings_sec":{"blocks_v2":334.73,"calibration":63.01,"controls_and_static":47.74,"living_bowls":39.25,"primitives":0.08,"setup_and_flats":10.2,"total":496.23},"gates":{"G1_engine_and_primitives":true,"G2_living_fixed_points_and_stability":true,"G3_calibration_and_helicity":true,"G5_flying_probe_controls":true,"G6_clock_and_ruler_controls":true},"verdicts":{"V1_microscopic_xy_helicity_audit":"PASS","V2_constitutive_living_inertia_geometry_and_rulers":"PASS"},"wins":{"H1_helicity_partial_gamma":16,"H2_null_dual_bending_and_tangent":16,"H3_flying_massive_wep_and_dual_tangent":16,"H4_opposite_sign_massive_transit_flip":16,"H5_resting_freefall_wep_and_lapse":16,"H6_compact_cavity_clock_split":16,"H7_physical_yukawa_ruler_and_local_c":16},"holm_p":{"H1_helicity_partial_gamma":0.0001068115234375,"H2_null_dual_bending_and_tangent":0.0001068115234375,"H3_flying_massive_wep_and_dual_tangent":0.0001068115234375,"H4_opposite_sign_massive_transit_flip":0.0001068115234375,"H5_resting_freefall_wep_and_lapse":0.0001068115234375,"H6_compact_cavity_clock_split":0.0001068115234375,"H7_physical_yukawa_ruler_and_local_c":0.0001068115234375},"setup_meta":{"block0_L24_ruler_slope":0.49630236623736124,"clock_center_v2_weight":0.998300881026023,"clock_dt":0.02,"clock_exact_dual_split_ratio":1.3847037217171925,"clock_fA":0.9060649125647818,"clock_fB":0.3765146165715804,"clock_mu_A":[0.5,60.0],"clock_mu_B":[9.5,69.0],"clock_offset_y":3,"clock_t_end":60.0,"clock_v11_sha256":"2a8e808b5838a7f292866377af39d4c22f01c51d76a3dacf66cff07c45688f08"},"uniform_clock_control":{"dual":{"max_H_drift":0.0015397242679453,"max_Hmod_drift":2.5141826879297858e-12,"split_ratio":1.3841968533837976},"lapse":{"max_H_drift":0.0015397242679453,"max_Hmod_drift":2.5141826879297858e-12,"split_ratio":0.9996998974552792}},"flying_controls":{"anti_bowl_heavy_err":0.0032627581091917257,"anti_bowl_null_err":0.0023452334207991993,"dt_half_heavy_daP_err":3.5441577063262796e-06,"dt_half_heavy_signs_ok":true,"ext_window_heavy_signs_ok":true,"live_passage":{"mass_heavy":{"W_abs":6.352222248911816e-13,"dT18_live":1.5945581253618002e-05,"daP_live":-9.349153688556653e-05,"jump_err_max":1.563747595826031e-14,"max_dK_step":0.0001668969734103327,"min_K_live":1.4066522148766825},"null":{"W_abs":2.277165734385219e-13,"dT18_live":4.623410073634204e-05,"daP_live":-5.663069844691029e-05,"jump_err_max":9.853120174667466e-15,"max_dK_step":0.00014039064697860402,"min_K_live":1.4066379405742642}}},"static_uclr_validation":{"K_eq_mean":1.4161723556763939,"any_collapse_lt_1p25":false,"core_rel_err":0.0333470223189724,"h_star":0.0006,"min_K_overall":1.4037089292568052,"n_runs":8,"shell_1_rel_err":0.003186318113947338,"shell_2_rel_err":0.05093509467680198,"shells_live":{"core":0.0036367910755288825,"shell_1":0.00035371644918093655,"shell_2":5.895425838197998e-05,"shell_3":7.764006459895504e-06,"shell_4":1.7412444542577115e-06},"shells_pred":{"core":0.0035155149223637812,"shell_1":0.0003548435023101629,"shell_2":6.195709911426678e-05,"shell_3":7.172637343654405e-06,"shell_4":1.1510181734463773e-06}},"compare_cb006":{"cb006_clk_lapse_mean":1.0524977999377951,"cb006_clk_lapse_max":1.186064342526846,"cb006_clk_lapse_sd":0.04303513688624663,"cb006_clk_dual_sd":0.004806709318354708,"cb006_h6_wins":11,"cb006_delta_XY_mean":0.2851816390591749,"cb006_null_ratio_mean":1.6019949444158494,"cb006_ruler_slope_mean":0.4963031677572842},"aggregates":{"clk_dual":{"mean":1.3842855691109912,"sd":7.941150958272372e-07,"se":1.985287739568093e-07,"min":1.3842838974341385,"max":1.3842865312706807},"clk_lapse":{"mean":1.00361681043203,"sd":0.0009969164035208591,"se":0.0002492291008802148,"min":1.0021312355314016,"max":1.0055549808043407},"delta_XY_fixed_beta":{"mean":0.28562984798659763,"sd":0.007191755534867137,"se":0.0017979388837167842,"min":0.27297017016117675,"max":0.2963495427458105},"null_dual_over_lapse":{"mean":1.5918391951881694,"sd":0.013417833548666323,"se":0.0033544583871665807,"min":1.566381415478972,"max":1.6124517746959985},"wep_fly":{"mean":0.03710109965897745,"sd":0.0050348725519692465,"se":0.0012587181379923116,"min":0.02815266144702271,"max":0.046468334767219975},"heavy_dT18_lapse":{"mean":-2.2553066422403845e-05,"sd":8.199636156446116e-07,"se":2.049909039111529e-07,"min":-2.373487627949089e-05,"max":-2.0942356755426772e-05},"heavy_dT18_dual":{"mean":7.860995144604033e-06,"sd":2.788144861996836e-06,"se":6.97036215499209e-07,"min":1.7096383118087033e-06,"max":1.1437845728323737e-05},"ff_wep_dual":{"mean":0.011024083836285978,"sd":9.809301790044334e-06,"se":2.4523254475110835e-06,"min":0.01101034834208906,"max":0.011041880944385053},"ruler_slope_dual":{"mean":0.49630315229206534,"sd":1.2055090728837544e-06,"se":3.013772682209386e-07,"min":0.4963018890427349,"max":0.4963057287602707},"ruler_c_local_slope":{"mean":0.0036338206941261587,"sd":1.2259852210556971e-06,"se":3.064963052639243e-07,"min":0.0036312035483786896,"max":0.003635103150724202},"bowl_dual":{"mean":-0.0004402452345721741,"sd":1.3675162020363943e-05,"se":3.4187905050909857e-06,"min":-0.0004606742413983178,"max":-0.0004171856573138419},"bowl_lapse":{"mean":-0.00038626604121792005,"sd":1.2182714907525117e-05,"se":3.0456787268812794e-06,"min":-0.0004060365071000322,"max":-0.00036421696672688794}},"ledger_extrema":{"min_K_all":1.3918319910523211,"static_min_K":1.4037089292568052,"max_val_iso":0.0411085055002707,"max_clock_rayleigh_err":0.0003029598653148202,"max_clock_Hmod_drift":2.5152382392945476e-12,"max_ruler_cg_res":5.967529082894022e-14},"per_block":[{"block":0,"cb006_clk_dual":1.3876297792056704,"cb006_clk_lapse":1.1103755318643937,"cb006_h6_pass":false,"clk_dual":1.3842838974341385,"clk_lapse":1.0049958958105814,"clk_ray_err":0.0003022781936758507,"delta_XY_fixed_beta":0.2907100708776047,"null_dual_over_lapse":1.5882424798353179,"wep_fly":0.03791409877406759,"heavy_dT18_lapse":-2.3158370737519363e-05,"heavy_dT18_dual":6.6947975483344635e-06,"ff_wep_dual":0.011028143686347474,"ruler_slope_dual":0.49630236623736124,"ruler_c_local_slope":0.003634618221309375,"bowl_dual":-0.00043960433814642906,"bowl_lapse":-0.0003856941471436785,"min_K_all":1.4006870952199377},{"block":1,"cb006_clk_dual":1.393289534640174,"cb006_clk_lapse":1.06439431285523,"cb006_h6_pass":false,"clk_dual":1.38428452553489,"clk_lapse":1.0055549808043407,"clk_ray_err":0.0003024923512378395,"delta_XY_fixed_beta":0.2925976913447924,"null_dual_over_lapse":1.5686537170436259,"wep_fly":0.046040328719127194,"heavy_dT18_lapse":-2.1645807819936635e-05,"heavy_dT18_dual":3.6240549974309033e-06,"ff_wep_dual":0.011034060626222223,"ruler_slope_dual":0.4963051021365751,"ruler_c_local_slope":0.003631833243907723,"bowl_dual":-0.0004411008858916813,"bowl_lapse":-0.00038996490859727107,"min_K_all":1.395294481986633},{"block":2,"cb006_clk_dual":1.3919375457074152,"cb006_clk_lapse":1.0629578414992051,"cb006_h6_pass":false,"clk_dual":1.384286226326188,"clk_lapse":1.002477405434521,"clk_ray_err":0.00030251391384694584,"delta_XY_fixed_beta":0.27297017016117675,"null_dual_over_lapse":1.6043696053489847,"wep_fly":0.03262800078891345,"heavy_dT18_lapse":-2.1632658899761736e-05,"heavy_dT18_dual":1.0974710903610685e-05,"ff_wep_dual":0.011010625045749288,"ruler_slope_dual":0.4963051692374976,"ruler_c_local_slope":0.003631771346632047,"bowl_dual":-0.00043470450626807114,"bowl_lapse":-0.0003811306533066613,"min_K_all":1.3944229579383334},{"block":3,"cb006_clk_dual":1.3929584720172121,"cb006_clk_lapse":1.0624540165104093,"cb006_h6_pass":false,"clk_dual":1.3842860186812733,"clk_lapse":1.0039095528489796,"clk_ray_err":0.0003018511227079876,"delta_XY_fixed_beta":0.2826170986982523,"null_dual_over_lapse":1.5978646089362991,"wep_fly":0.03502059756779065,"heavy_dT18_lapse":-2.232409779878708e-05,"heavy_dT18_dual":9.54756531257317e-06,"ff_wep_dual":0.011019533058073877,"ruler_slope_dual":0.4963018890427349,"ruler_c_local_slope":0.003635103150724202,"bowl_dual":-0.00044238538463240676,"bowl_lapse":-0.00038861940000804154,"min_K_all":1.3990909771093363},{"block":4,"cb006_clk_dual":1.3943100581577497,"cb006_clk_lapse":1.0442009885085384,"cb006_h6_pass":true,"clk_dual":1.3842857266399342,"clk_lapse":1.0033716807326127,"clk_ray_err":0.0003024647071981342,"delta_XY_fixed_beta":0.2951778080067753,"null_dual_over_lapse":1.5949875006061607,"wep_fly":0.03642351834738032,"heavy_dT18_lapse":-2.3061324327500188e-05,"heavy_dT18_dual":8.75792120780261e-06,"ff_wep_dual":0.011021783934642707,"ruler_slope_dual":0.4963024860003082,"ruler_c_local_slope":0.003634498079637205,"bowl_dual":-0.0004598645558302488,"bowl_lapse":-0.00040380596281043265,"min_K_all":1.4021327509961412},{"block":5,"cb006_clk_dual":1.3981461740087044,"cb006_clk_lapse":1.0199060788331777,"cb006_h6_pass":true,"clk_dual":1.3842852303779136,"clk_lapse":1.0043334288193206,"clk_ray_err":0.00030208872501158684,"delta_XY_fixed_beta":0.2847518039539707,"null_dual_over_lapse":1.5720218232695562,"wep_fly":0.04463137379206336,"heavy_dT18_lapse":-2.344554141586741e-05,"heavy_dT18_dual":1.7096383118087033e-06,"ff_wep_dual":0.011041880944385053,"ruler_slope_dual":0.4963057287602707,"ruler_c_local_slope":0.0036312035483786896,"bowl_dual":-0.00044600150745681167,"bowl_lapse":-0.00039124981971413883,"min_K_all":1.3981179259401546},{"block":6,"cb006_clk_dual":1.3942238413526042,"cb006_clk_lapse":1.058735922890826,"cb006_h6_pass":true,"clk_dual":1.3842854891611411,"clk_lapse":1.002556966221917,"clk_ray_err":0.0003028480663023154,"delta_XY_fixed_beta":0.2792713762925803,"null_dual_over_lapse":1.598253984398013,"wep_fly":0.03419796031406042,"heavy_dT18_lapse":-2.2807406693914345e-05,"heavy_dT18_dual":7.264885397262333e-06,"ff_wep_dual":0.011010869685116375,"ruler_slope_dual":0.49630278164966296,"ruler_c_local_slope":0.0036341986314354082,"bowl_dual":-0.00044172911421973623,"bowl_lapse":-0.00038744771656500305,"min_K_all":1.4019731078565631},{"block":7,"cb006_clk_dual":1.3955393955897868,"cb006_clk_lapse":1.030951637405474,"cb006_h6_pass":true,"clk_dual":1.3842861628791454,"clk_lapse":1.0037602003837702,"clk_ray_err":0.0003018840391684288,"delta_XY_fixed_beta":0.2828094707204698,"null_dual_over_lapse":1.587913227101778,"wep_fly":0.0385396221299455,"heavy_dT18_lapse":-2.3245131885119008e-05,"heavy_dT18_dual":3.945161694218768e-06,"ff_wep_dual":0.011028052767333608,"ruler_slope_dual":0.4963037136020009,"ruler_c_local_slope":0.0036332505938231276,"bowl_dual":-0.0004465125837461078,"bowl_lapse":-0.00039187389932363964,"min_K_all":1.3994612253826242},{"block":8,"cb006_clk_dual":1.3979188608164868,"cb006_clk_lapse":1.0119110675846639,"cb006_h6_pass":true,"clk_dual":1.3842855198326656,"clk_lapse":1.0021312355314016,"clk_ray_err":0.0003029598653148202,"delta_XY_fixed_beta":0.2952740417225268,"null_dual_over_lapse":1.6098094676343067,"wep_fly":0.0316029926123941,"heavy_dT18_lapse":-2.373487627949089e-05,"heavy_dT18_dual":8.887601879337126e-06,"ff_wep_dual":0.011024589719891576,"ruler_slope_dual":0.4963028566233884,"ruler_c_local_slope":0.0036341179767358936,"bowl_dual":-0.0004589711507043874,"bowl_lapse":-0.0003978698522247658,"min_K_all":1.3918319910523211},{"block":9,"cb006_clk_dual":1.3951667456287236,"cb006_clk_lapse":1.044015279746756,"cb006_h6_pass":true,"clk_dual":1.3842860367723093,"clk_lapse":1.0023481715509888,"clk_ray_err":0.0003023895019862017,"delta_XY_fixed_beta":0.2923922676129377,"null_dual_over_lapse":1.6124517746959985,"wep_fly":0.02815266144702271,"heavy_dT18_lapse":-2.3366490893295122e-05,"heavy_dT18_dual":1.0689643104910829e-05,"ff_wep_dual":0.011013190828681985,"ruler_slope_dual":0.49630254634709314,"ruler_c_local_slope":0.0036344333146692037,"bowl_dual":-0.00041772360037253413,"bowl_lapse":-0.00036421696672688794,"min_K_all":1.3982061812203492},{"block":10,"cb006_clk_dual":1.3962787695806897,"cb006_clk_lapse":1.030723841245984,"cb006_h6_pass":true,"clk_dual":1.3842865312706807,"clk_lapse":1.003418944850564,"clk_ray_err":0.0003018217802555312,"delta_XY_fixed_beta":0.2963495427458105,"null_dual_over_lapse":1.5902249260098957,"wep_fly":0.03722476630813562,"heavy_dT18_lapse":-2.2789215890384185e-05,"heavy_dT18_dual":8.07674024372318e-06,"ff_wep_dual":0.011034322044897184,"ruler_slope_dual":0.49630343123882453,"ruler_c_local_slope":0.003633534522371304,"bowl_dual":-0.0004414988908704767,"bowl_lapse":-0.0003888244672681002,"min_K_all":1.3968229083305213},{"block":11,"cb006_clk_dual":1.3963304740895481,"cb006_clk_lapse":1.0315348445153762,"cb006_h6_pass":true,"clk_dual":1.3842860432130868,"clk_lapse":1.0042165213922314,"clk_ray_err":0.00030205292526261135,"delta_XY_fixed_beta":0.2854425255266999,"null_dual_over_lapse":1.566381415478972,"wep_fly":0.046468334767219975,"heavy_dT18_lapse":-2.1313851078730295e-05,"heavy_dT18_dual":9.615963776354874e-06,"ff_wep_dual":0.011028335467604676,"ruler_slope_dual":0.4963024460546542,"ruler_c_local_slope":0.0036345405776568632,"bowl_dual":-0.0004606742413983178,"bowl_lapse":-0.0004060365071000322,"min_K_all":1.40187015584632},{"block":12,"cb006_clk_dual":1.3955980268072914,"cb006_clk_lapse":1.0335587954228278,"cb006_h6_pass":true,"clk_dual":1.3842839864026806,"clk_lapse":1.004582267681244,"clk_ray_err":0.00030274879207567657,"delta_XY_fixed_beta":0.2798496632189853,"null_dual_over_lapse":1.598344277188378,"wep_fly":0.03522546250172932,"heavy_dT18_lapse":-2.2658297325506283e-05,"heavy_dT18_dual":6.642661062983279e-06,"ff_wep_dual":0.011035604720621966,"ruler_slope_dual":0.4963022657133603,"ruler_c_local_slope":0.003634725823176104,"bowl_dual":-0.00041852527291306763,"bowl_lapse":-0.00036565554857881735,"min_K_all":1.4014137680278451},{"block":13,"cb006_clk_dual":1.3787441839196162,"cb006_clk_lapse":1.186064342526846,"cb006_h6_pass":false,"clk_dual":1.3842859969135333,"clk_lapse":1.0026482006888828,"clk_ray_err":0.00030252274601669303,"delta_XY_fixed_beta":0.2786263398772228,"null_dual_over_lapse":1.5890376954994427,"wep_fly":0.038009862404405056,"heavy_dT18_lapse":-2.2175848513938945e-05,"heavy_dT18_dual":9.840977995168032e-06,"ff_wep_dual":0.01101746220148605,"ruler_slope_dual":0.49630346615824733,"ruler_c_local_slope":0.003633502412837562,"bowl_dual":-0.0004422029056977051,"bowl_lapse":-0.000388509438063251,"min_K_all":1.4013580553636784},{"block":14,"cb006_clk_dual":1.396920592938989,"cb006_clk_lapse":1.0234754933565988,"cb006_h6_pass":true,"clk_dual":1.3842855273349222,"clk_lapse":1.0037187398969,"clk_ray_err":0.00030250132382790616,"delta_XY_fixed_beta":0.27897115531825195,"null_dual_over_lapse":1.5920434526338616,"wep_fly":0.036697071572199265,"heavy_dT18_lapse":-2.2547786443283258e-05,"heavy_dT18_dual":8.06575314982183e-06,"ff_wep_dual":0.011026538307432568,"ruler_slope_dual":0.4963019829895326,"ruler_c_local_slope":0.0036350126831328307,"bowl_dual":-0.00043523915769296185,"bowl_lapse":-0.0003816944470007299,"min_K_all":1.4017973582635181},{"block":15,"cb006_clk_dual":1.3970826201380717,"cb006_clk_lapse":1.024704804238415,"cb006_h6_pass":true,"clk_dual":1.3842861870013579,"clk_lapse":1.0038447742642231,"clk_ray_err":0.0003019473152487252,"delta_XY_fixed_beta":0.2822665417075057,"null_dual_over_lapse":1.5988271673301195,"wep_fly":0.03484094249718465,"heavy_dT18_lapse":-2.0942356755426772e-05,"heavy_dT18_dual":1.1437845728323737e-05,"ff_wep_dual":0.01101034834208906,"ruler_slope_dual":0.49630220488153304,"ruler_c_local_slope":0.003634786979590998,"bowl_dual":-0.0004171856573138419,"bowl_lapse":-0.0003676629250552694,"min_K_all":1.4013607078714494}]};
+let tab = 'clocks';
+
+function barRow(label, val, maxVal, color, text) {
+  const w = Math.max(0, Math.min(100, (Math.abs(val) / maxVal) * 100));
+  return `<div class="row"><span class="lbl">${label}</span><div class="track"><div class="fill" style="left:0;width:${w.toFixed(2)}%;background:${color}"></div></div><output>${text}</output></div>`;
+}
+
+function renderClocks() {
+  document.getElementById('question').textContent = 'Did compact matched-barrier clocks crush the CB-006 lapse tidal bias and lock V2 at 16/16?';
+  document.getElementById('unit').textContent = '16 fresh blocks · 5/5 gates PASS · 7/7 Holm PASS (p_Holm = 1.07e-4)';
+  document.getElementById('legend').innerHTML =
+    `<span><i class="dot" style="background:var(--teal)"></i>CB-006B compact dual (1.38429 · 16/16)</span>` +
+    `<span><i class="dot" style="background:var(--blue)"></i>CB-006B compact lapse (1.00362 · 16/16)</span>` +
+    `<span><i class="dot" style="background:var(--red)"></i>CB-006 leaky lapse (1.012–1.186 · 5 misses)</span>`;
+
+  const ag = D.aggregates;
+  const c0 = D.compare_cb006;
+  const uc = D.uniform_clock_control;
+  const ex = D.ledger_extrema;
+
+  const kpis = `<div class="kpis">
+    <div class="kpi"><div class="v">${ag.clk_dual.mean.toFixed(5)}</div><div class="k">CB-006B dual (exact 1.38470 · SD 8e-7)</div></div>
+    <div class="kpi"><div class="v">${ag.clk_lapse.mean.toFixed(5)}</div><div class="k">CB-006B lapse (max 1.0056 vs 1.1861)</div></div>
+    <div class="kpi"><div class="v">43× tighter</div><div class="k">Lapse SD 0.0010 vs 0.0430 in CB-006</div></div>
+    <div class="kpi"><div class="v">16/16 all 7</div><div class="k">V1 PASS · V2 PASS · min K ${ex.min_K_all.toFixed(3)}</div></div>
+  </div>`;
+
+  const W = 700, H = 195, L = 52, R = 18, T = 16, B = 28;
+  const pw = W - L - R, ph = H - T - B;
+  const ymin = 0.91, ymax = 1.46;
+  const xOf = b => L + (b / 15) * pw;
+  const yOf = v => T + ((ymax - Math.max(ymin, Math.min(ymax, v))) / (ymax - ymin)) * ph;
+
+  let svg = `<svg class="chart" style="height:195px" viewBox="0 0 ${W} ${H}" role="img" aria-label="CB-006 vs CB-006B H6 clock split across 16 blocks">`;
+  for (const g of [1.00, 1.06, 1.20, 1.3847]) {
+    const yy = yOf(g).toFixed(1);
+    let st = 'stroke="var(--line)" stroke-width="1"';
+    if (g === 1.06) st = 'stroke="var(--red)" stroke-opacity="0.7" stroke-width="1.2" stroke-dasharray="5 4"';
+    if (g > 1.35) st = 'stroke="var(--teal)" stroke-opacity="0.55" stroke-width="1.2" stroke-dasharray="4 3"';
+    svg += `<line x1="${L}" y1="${yy}" x2="${W-R}" y2="${yy}" ${st}/>`;
+    svg += `<text x="${L-6}" y="${Number(yy)+4}" text-anchor="end" font-size="10.5" fill="${g===1.06?'var(--red)':'var(--sub)'}">${g>1.35?'1.385':g.toFixed(2)}</text>`;
+  }
+  const poly = (key, col, dash='') => {
+    const pts = D.per_block.map(r => `${xOf(r.block).toFixed(1)},${yOf(r[key]).toFixed(1)}`).join(' ');
+    return `<polyline fill="none" stroke="${col}" stroke-width="${dash?'1.8':'2.4'}" ${dash?`stroke-dasharray="${dash}"`:''} points="${pts}"/>` +
+      D.per_block.map(r => `<circle cx="${xOf(r.block).toFixed(1)}" cy="${yOf(r[key]).toFixed(1)}" r="${dash?'3.0':'3.4'}" fill="${col}"/>`).join('');
+  };
+  svg += poly('cb006_clk_lapse', 'var(--red)', '4 3');
+  svg += poly('clk_dual', 'var(--teal)');
+  svg += poly('clk_lapse', 'var(--blue)');
+  svg += `<text x="${L+8}" y="${yOf(1.425).toFixed(1)}" font-size="10.5" font-weight="650" fill="var(--teal)">CB-006B compact dual: 1.38429 ± 0.0000008 (16/16)</text>`;
+  svg += `<text x="${W-R-4}" y="${yOf(1.235).toFixed(1)}" text-anchor="end" font-size="10.5" font-weight="650" fill="var(--red)">CB-006 leaky lapse (5 blocks &gt;1.06)</text>`;
+  svg += `<text x="${L+8}" y="${yOf(0.935).toFixed(1)}" font-size="10.5" font-weight="650" fill="var(--blue)">CB-006B compact lapse: 1.0021–1.0056 (16/16 &lt;&lt; 1.06)</text>`;
+  for (let b = 0; b < 16; b += 3) svg += `<text x="${xOf(b).toFixed(1)}" y="${H-8}" text-anchor="middle" font-size="11" fill="var(--sub)">Blk ${b}</text>`;
+  svg += `<text x="${xOf(15).toFixed(1)}" y="${H-8}" text-anchor="middle" font-size="11" fill="var(--sub)">Blk 15</text></svg>`;
+
+  const cards = `<div class="split">
+    <div class="card">
+      <h3>Zero-Tidal Uniform Control (C99 G6)</h3>
+      ${barRow('<b>Uniform dual</b>', uc.dual.split_ratio, 1.5, 'var(--teal)', uc.dual.split_ratio.toFixed(5))}
+      ${barRow('<b>Uniform lapse</b>', uc.lapse.split_ratio, 1.5, 'var(--blue)', uc.lapse.split_ratio.toFixed(5))}
+      ${barRow('Exact dual pred', D.setup_meta.clock_exact_dual_split_ratio, 1.5, 'var(--purple)', D.setup_meta.clock_exact_dual_split_ratio.toFixed(5))}
+    </div>
+    <div class="card">
+      <h3>Tidal Bias Suppression (CB-006 → 006B)</h3>
+      ${barRow('CB-006 max lapse', c0.cb006_clk_lapse_max - 1.0, 0.20, 'var(--red)', `+${(100*(c0.cb006_clk_lapse_max-1)).toFixed(2)}%`)}
+      ${barRow('<b>006B max lapse</b>', ag.clk_lapse.max - 1.0, 0.20, 'var(--blue)', `+${(100*(ag.clk_lapse.max-1)).toFixed(2)}%`)}
+      ${barRow('Max Rayleigh err', ex.max_clock_rayleigh_err, 0.03, 'var(--teal)', `${(100*ex.max_clock_rayleigh_err).toFixed(3)}%`)}
+    </div>
+  </div>`;
+
+  document.getElementById('plot').innerHTML = kpis + svg + cards;
+  document.getElementById('explain').innerHTML =
+    `<b>V2 = PASS (16/16 on ALL 7 hypotheses H1–H7):</b> Replacing CB-006's leaky shell defect with a tightly confined matched-barrier clock (99.83% single-site weight) cut the living-bowl <code>lapse</code> dispersion by <b>43×</b> (from 1.012–1.186 down to <b>1.0021–1.0056</b>, every block 10× below the locked 6% ceiling) and locked <code>dual</code> onto <b>${ag.clk_dual.mean.toFixed(6)}</b> across all 16 fresh living bowls (0.030% from exact 1.384704; zero-tidal C99 uniform control = <b>${uc.dual.split_ratio.toFixed(5)} / ${uc.lapse.split_ratio.toFixed(5)}</b>, modified Verlet energy drift <b>2.5×10⁻¹²</b>).`;
+}
+
+function renderReplication() {
+  document.getElementById('question').textContent = 'Did every Pillar I & II geometric law replicate cleanly on 16 fresh independent living bowls?';
+  document.getElementById('unit').textContent = 'Disjoint Philox stages 21, 22, 25, 26 · Zero collapses · 5/5 gates PASS';
+  document.getElementById('legend').innerHTML =
+    `<span><i class="dot" style="background:var(--teal)"></i>CB-006B fresh dual (γ=1 · 16/16 LATE)</span>` +
+    `<span><i class="dot" style="background:var(--amber)"></i>CB-006B fresh lapse (γ=0 · 16/16 EARLY)</span>`;
+
+  const ag = D.aggregates;
+  const ex = D.ledger_extrema;
+  const lv = D.flying_controls.live_passage;
+
+  const kpis = `<div class="kpis">
+    <div class="kpi"><div class="v">+${ag.delta_XY_fixed_beta.mean.toFixed(4)}</div><div class="k">H1 3D XY helicity (16/16 · CB-006 +0.2852)</div></div>
+    <div class="kpi"><div class="v">${ag.null_dual_over_lapse.mean.toFixed(3)}×</div><div class="k">H2 null dual/lapse (16/16 · 0.12% Born_dual)</div></div>
+    <div class="kpi"><div class="v">${ag.ruler_slope_dual.mean.toFixed(5)}</div><div class="k">H7 Yukawa ruler (16/16 · 99.27% c_local)</div></div>
+    <div class="kpi"><div class="v">${ex.min_K_all.toFixed(4)}</div><div class="k">Global min K (static ${ex.static_min_K.toFixed(4)} · 0 collapses)</div></div>
+  </div>`;
+
+  const W = 700, H = 195, L = 62, R = 18, T = 16, B = 28;
+  const pw = W - L - R, ph = H - T - B;
+  const ymin = -26, ymax = 18;
+  const xOf = b => L + (b / 15) * pw;
+  const yOf = v => T + ((ymax - Math.max(ymin, Math.min(ymax, v))) / (ymax - ymin)) * ph;
+
+  let svg = `<svg class="chart" style="height:195px" viewBox="0 0 ${W} ${H}" role="img" aria-label="Fresh 16-block H4 opposite-sign massive arrival flip">`;
+  for (const g of [-20, -10, 0, 10]) {
+    const yy = yOf(g).toFixed(1);
+    const st = g === 0 ? 'stroke="var(--ink)" stroke-opacity="0.55" stroke-width="1.3" stroke-dasharray="4 3"' : 'stroke="var(--line)" stroke-width="1"';
+    svg += `<line x1="${L}" y1="${yy}" x2="${W-R}" y2="${yy}" ${st}/>`;
+    svg += `<text x="${L-6}" y="${Number(yy)+4}" text-anchor="end" font-size="10.5" fill="var(--sub)">${g===0?'0':(g>0?`+${g}e-6`:`${g}e-6`)}</text>`;
+  }
+  const ptsD = D.per_block.map(r => `${xOf(r.block).toFixed(1)},${yOf(r.heavy_dT18_dual * 1e6).toFixed(1)}`).join(' ');
+  const ptsL = D.per_block.map(r => `${xOf(r.block).toFixed(1)},${yOf(r.heavy_dT18_lapse * 1e6).toFixed(1)}`).join(' ');
+  svg += `<polyline fill="none" stroke="var(--teal)" stroke-width="2.4" points="${ptsD}"/>`;
+  svg += D.per_block.map(r => `<circle cx="${xOf(r.block).toFixed(1)}" cy="${yOf(r.heavy_dT18_dual * 1e6).toFixed(1)}" r="3.4" fill="var(--teal)"/>`).join('');
+  svg += `<polyline fill="none" stroke="var(--amber)" stroke-width="2.2" points="${ptsL}"/>`;
+  svg += D.per_block.map(r => `<circle cx="${xOf(r.block).toFixed(1)}" cy="${yOf(r.heavy_dT18_lapse * 1e6).toFixed(1)}" r="3.4" fill="var(--amber)"/>`).join('');
+  svg += `<text x="${W-R-4}" y="${yOf(14.5).toFixed(1)}" text-anchor="end" font-size="10.5" font-weight="650" fill="var(--teal)">Dual (γ=1): 16/16 LATE (+1.7 to +11.4 × 10⁻⁶)</text>`;
+  svg += `<text x="${L+8}" y="${yOf(-15.5).toFixed(1)}" font-size="10.5" font-weight="650" fill="var(--amber)">Lapse (γ=0): 16/16 EARLY (−23.7 to −20.9 × 10⁻⁶)</text>`;
+  for (let b = 0; b < 16; b += 3) svg += `<text x="${xOf(b).toFixed(1)}" y="${H-8}" text-anchor="middle" font-size="11" fill="var(--sub)">Blk ${b}</text>`;
+  svg += `<text x="${xOf(15).toFixed(1)}" y="${H-8}" text-anchor="middle" font-size="11" fill="var(--sub)">Blk 15</text></svg>`;
+
+  const gateRows = [
+    ['G1 Engine &amp; Primitives', 'G1_engine_and_primitives', 'Poynting 2.7e-16'],
+    ['G2 Fixed Pts &amp; Stability', 'G2_living_fixed_points_and_stability', `min K ${ex.min_K_all.toFixed(3)}`],
+    ['G3 Calib &amp; Helicity', 'G3_calibration_and_helicity', `iso ${(100*ex.max_val_iso).toFixed(2)}%`],
+    ['G5 Flying Controls', 'G5_flying_probe_controls', 'live late +1.6e-5'],
+    ['G6 Clock &amp; Ruler', 'G6_clock_and_ruler_controls', `Ray ${(100*ex.max_clock_rayleigh_err).toFixed(3)}%`],
+  ].map(([l, k, n]) => `<div class="row" style="grid-template-columns:1fr auto auto"><span class="lbl"><b>${l}</b></span><span class="badge ok">PASS</span><output>${n}</output></div>`).join('');
+
+  const cards = `<div class="split">
+    <div class="card">
+      <h3>Fresh 16-Block Observables (H1–H7)</h3>
+      ${barRow('<b>H3 fly WEP</b>', ag.wep_fly.mean, 0.05, 'var(--teal)', `${(100*ag.wep_fly.mean).toFixed(2)}% / 5%`)}
+      ${barRow('<b>H5 freefall WEP</b>', ag.ff_wep_dual.mean, 0.05, 'var(--blue)', `${(100*ag.ff_wep_dual.mean).toFixed(2)}% / 2%`)}
+      ${barRow('H7 c_local resid', ag.ruler_c_local_slope.mean, 0.01, 'var(--purple)', `${(100*ag.ruler_c_local_slope.mean/0.5).toFixed(2)}% / 2%`)}
+      ${barRow('Live CLR heavy dT', lv.mass_heavy.dT18_live, 5e-5, 'var(--teal)', `+${lv.mass_heavy.dT18_live.toExponential(2)}`)}
+    </div>
+    <div class="card">
+      <h3>Pre-Admission Gates (5/5 PASS)</h3>
+      ${gateRows}
+    </div>
+  </div>`;
+
+  document.getElementById('plot').innerHTML = kpis + svg + cards;
+  document.getElementById('explain').innerHTML =
+    `<b>Complete Pillar I &amp; II Replication:</b> Across 16 brand-new living bowls, every single observable reproduced CB-006 tightly with zero collapses — including live continuing-CLR passage (<code>dK/dt ≠ 0</code>) showing both inward bending and positive late arrival delay on null (<b>+4.62×10⁻⁵</b>) and heavy (<b>+1.59×10⁻⁵</b>) probes (jump-work residual ≤ <b>1.56×10⁻¹⁴</b>). Together with CB-006's already-confirmed Pillar III (<b>V3 = PASS</b>, 16/16), all three CB-006 pillars now pass cleanly.`;
+}
+
+function render() {
+  if (tab === 'clocks') renderClocks();
+  else renderReplication();
+}
+
+document.querySelectorAll('nav button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    tab = btn.dataset.tab;
+    document.querySelectorAll('nav button').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    render();
+  });
+});
+render();
+</script>
+</body>
+</html>

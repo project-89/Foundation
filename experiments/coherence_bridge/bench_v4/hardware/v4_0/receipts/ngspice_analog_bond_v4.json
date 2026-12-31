@@ -1,0 +1,58 @@
+{
+  "schema": "analog-clr-bond-v4.0.3-ngspice-mixed-semiconductor-verification",
+  "model_scope": "Discrete SPICE models (BAV99, 1N4148WS, MMBT3904, MMBT3906) + behavioral IC macromodels (OPA4197 excl. Iq, TLV3202, CD74HC4053, LM13700)",
+  "test1_settled_30ms_and_absorbing": {
+    "settled_30ms_seeded_startup": {
+      "window_ms": [
+        28.0,
+        30.0
+      ],
+      "f0_measured_kHz": 99.5,
+      "v_osc0_vpk": 1.4787,
+      "v_osc1_vpk": 1.5605,
+      "bav99_fft_thd_pct": 0.498,
+      "phase_diff_N1_minus_N0_deg": 0.468,
+      "mean_v_cos_buf_V": 0.9912,
+      "mean_v_k_shad_28to30ms_V": 1.057,
+      "late_drift_26to30ms_pct": 0.0005,
+      "settled_living_K": 2.1139,
+      "error_vs_exact_K_star_pct": 0.452,
+      "bias_mirror_current_excl_opamp_Iq_mA": 0.423,
+      "max_abs_uclr_pin16_current_nA": 0.0,
+      "settled_and_synced": true
+    },
+    "unseeded_CK0_60ms_spontaneous_startup": {
+      "note": "Ideal CliffordCLR has K=0 as an exact zero-inflow fixed point; in mixed SPICE, microscopic diode/OTA leakage perturbs V_K > 0 so after a near-zero early transient (8-10 ms) it spontaneously grows to full equilibrium (~1.057 V) by 58-60 ms with no external seed (SW_FRZ switches buffered V_K_APP and does not charge C_K).",
+      "v_osc0_sustains_8to10ms_vpk": 1.4687,
+      "v_osc1_sustains_8to10ms_vpk": 1.5723,
+      "mean_v_k_shad_8to10ms_V": 2.27e-07,
+      "mean_v_k_shad_28to30ms_V": 0.001886,
+      "mean_v_k_shad_58to60ms_V": 1.0569,
+      "t_cross_1mV_ms": 27.664,
+      "t_cross_1V_ms": 46.857,
+      "oscillators_sustain_early": true,
+      "spontaneous_growth_to_equilibrium": true
+    }
+  },
+  "test2_death_revival_and_switched_freeze": {
+    "death_revival_spice": {
+      "V_K_eq_aligned_V": 1.0534,
+      "K_eq_aligned": 2.1068,
+      "death_90deg_to_5mV_us": 5335.1,
+      "V_K_at_7p5ms_switch_V": 0.000566,
+      "revival_0deg_to_99pct_us": 23381.3
+    },
+    "direct_spice_switched_freeze_dynamic": {
+      "matched_preset_5Hz_V": 0.7396,
+      "matched_preset_500Hz_V": 0.7471,
+      "A_slow_5Hz_live": 0.2673,
+      "A_slow_5Hz_frozen_spice": 0.0706,
+      "R_dyn_slow_5Hz": 3.7871,
+      "A_fast_500Hz_live": 0.0767,
+      "A_fast_500Hz_frozen_spice": 0.0706,
+      "R_dyn_fast_500Hz": 1.0871,
+      "pass_living_rolloff": true
+    }
+  },
+  "elapsed_sec": 369.76
+}

@@ -1,12 +1,12 @@
 {"totals_by_semantic_tier":
- {"unrooted": 310,
-  "standalone_mathematics": 2718,
+ {"unrooted": 403,
+  "standalone_mathematics": 2760,
   "spine_law_strict": 618,
   "spine_conjunction_bundle": 158,
   "scaffold": 39,
   "primitive_mention_only": 51,
-  "eft_interface_bridged": 99,
-  "controller": 130},
+  "eft_interface_bridged": 102,
+  "controller": 163},
  "summary_by_rung":
  [{"total": 3584,
    "rung": 0,
@@ -51,7 +51,18 @@
     "scaffold": 0,
     "primitive_mention_only": 0,
     "eft_interface_bridged": 1,
-    "controller": 0}}],
+    "controller": 0}},
+  {"total": 171,
+   "rung": 4,
+   "by_semantic_tier":
+   {"unrooted": 93,
+    "standalone_mathematics": 42,
+    "spine_law_strict": 0,
+    "spine_conjunction_bundle": 0,
+    "scaffold": 0,
+    "primitive_mention_only": 0,
+    "eft_interface_bridged": 3,
+    "controller": 33}}],
  "spine_conjunction_bundle_nodes":
  [{"total_conjuncts": 4,
    "title":
@@ -8073,7 +8084,7 @@
    "root": "rooted",
    "kind": "proven",
    "decl": "Foundation.Rung0.bareCoupling_does_not_determine_topology"}],
- "node_count": 4123,
+ "node_count": 4294,
  "eft_interface_bridged_nodes":
  [{"total_conjuncts": 21,
    "title":
@@ -8965,4 +8976,30 @@
    "root": "rooted",
    "kind": "proven",
    "decl":
-   "Foundation.Rung3.LivingPeptideCliffordRotorsAndKineticAnnealing.canonical_living_protein_folding_substrate_bridge"}]}
+   "Foundation.Rung3.LivingPeptideCliffordRotorsAndKineticAnnealing.canonical_living_protein_folding_substrate_bridge"},
+  {"total_conjuncts": 1,
+   "title":
+   "CB-001 [lock-introduced] — Equilibrium Jordan F leaves response slope free",
+   "spine_conjuncts": 1,
+   "rung": 4,
+   "root": "unrooted",
+   "kind": "proven",
+   "decl": "Foundation.Rung4.CoherenceBridge.Core.Response.arbitrary_slope"},
+  {"total_conjuncts": 1,
+   "title":
+   "CB-001 [lock-introduced] — Opposite step responses from identical equilibrium",
+   "spine_conjuncts": 1,
+   "rung": 4,
+   "root": "unrooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung4.CoherenceBridge.Core.Response.opposite_step_responses"},
+  {"total_conjuncts": 4,
+   "title":
+   "BridgeAudit [exploratory] — Fixed vs tracking Jordan F(K) fork produces opposite slopes at identical background",
+   "spine_conjuncts": 4,
+   "rung": 4,
+   "root": "unrooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung4.CoherenceBridge.SlabControl.BridgeAudit.canonical_fork"}]}

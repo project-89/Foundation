@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CB-003Y: Interior Support Substitution under 50% and 100% Withdrawal</title>
+<style>
+:root{color-scheme:light dark;--ink:var(--foreground,light-dark(#152c38,#eef3f6));--sub:color-mix(in srgb,var(--ink) 40%,var(--muted-foreground,light-dark(#445a68,#adc0ce)));--line:color-mix(in srgb,var(--ink) 14%,transparent);--dense:var(--chart-2,light-dark(#007a6b,#5eead4));--half:var(--chart-1,light-dark(#2563eb,#93c5fd));--sparse:var(--chart-4,light-dark(#9333ea,#d8b4fe));--ctrl:var(--chart-3,light-dark(#d97706,#fcd34d));--danger:var(--destructive,light-dark(#dc2626,#f87171));--muted:color-mix(in srgb,var(--ink) 45%,transparent)}
+body{max-width:800px;margin:0 auto;color:var(--ink);font:14px/1.45 var(--font-sans,system-ui,-apple-system,sans-serif);font-variant-numeric:tabular-nums}
+header,nav,footer,.head,.legend{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px}
+header{border-bottom:1px solid var(--line);padding-bottom:4px}
+select,button{font:inherit;background:transparent;color:var(--ink);cursor:pointer}
+button{padding:7px 2px;border:0;border-bottom:2px solid transparent;color:var(--sub)}
+button[aria-pressed=true]{font-weight:650;color:var(--ink);border-color:var(--dense)}
+select{font-size:13px;border-radius:6px;border:1px solid var(--line);padding:4px 8px;margin:4px 0}
+option{background:var(--background,Canvas);color:var(--ink)}
+.head{margin:13px 0 6px}
+h2{color:var(--ink);font-size:16px;margin:0}
+.head,footer,aside,.legend{color:var(--sub);font-size:12px}
+#plot{display:grid;gap:7px;margin:8px 0 12px}
+.row{display:grid;grid-template-columns:196px 1fr 94px;align-items:center;gap:10px}
+.lbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lbl b{color:var(--ink);font-weight:630}
+.track{position:relative;height:16px;background:color-mix(in srgb,var(--ink) 7%,transparent);border-radius:3px}
+.fill{position:absolute;top:0;left:0;height:100%;border-radius:3px}
+.fill2{position:absolute;top:0;height:100%;border-radius:0 3px 3px 0}
+.marker{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink);opacity:0.8}
+.bar-ref{position:absolute;top:-3px;bottom:-3px;border-left:1.5px dashed color-mix(in srgb,var(--ink) 55%,transparent)}
+output{text-align:right;font-weight:640;font-size:12.5px;white-space:nowrap}
+.legend{justify-content:flex-start;gap:12px;margin-bottom:4px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+svg.chart{width:100%;height:260px;display:block}
+aside{border-top:1px solid var(--line);padding-top:9px;line-height:1.48}
+footer{font-size:11px;margin-top:9px;padding-top:6px;border-top:1px solid var(--line)}
+[hidden]{display:none!important}
+@media(max-width:540px){.row{grid-template-columns:138px 1fr 72px;font-size:12px}}
+</style>
+</head>
+<body>
+<header>
+<nav aria-label="View">
+<button data-tab="curves" aria-pressed="true">Zero-Support Curves</button>
+<button data-tab="recovery">Both-Wall Survival</button>
+<button data-tab="fidelity">Fidelity &amp; Gauge</button>
+<button data-tab="ledger">Travel &amp; Dissipation</button>
+</nav>
+<select id="metric" aria-label="Metric" hidden>
+<option value="walls">Both walls sustained (/32)</option>
+<option value="mse">Wall MSE × 10⁶ (lower = better)</option>
+<option value="mean_signed">Mean wall drop (× 10³)</option>
+</select>
+</header>
+<section aria-live="polite">
+<div class="head"><h2 id="question"></h2><span id="unit"></span></div>
+<div class="legend" id="legend"></div>
+<div id="plot"></div>
+<aside id="explain"></aside>
+</section>
+<footer><span>32 fresh starts · 768 branches · 307,200 gauge sweeps · 0 detachments</span><span>CB-003Y · Active interior support substitution</span></footer>
+<script>
+const DATA = __DATA__;
+const LABELS = {
+  full_support: 'Full support ref (100% j)',
+  half_off_dense: '50% off · Dense (0..15, B₅₀)',
+  half_off_sparse: '50% off · Sparse (0,1,3, B₅₀)',
+  half_off_dense_distance: '50% off · Nom-dist (~0.29 B₅₀)',
+  half_off_single: '50% off · Single (0, B₅₀)',
+  half_off_sham: '50% off · Untreated (0)',
+  full_off_dense: '100% off (j=0) · Dense (0..15)',
+  full_off_sparse: '100% off (j=0) · Sparse (0,1,3)',
+  full_off_dense_distance: '100% off (j=0) · Nom-dist',
+  full_off_dense_half: '100% off (j=0) · Dense ¼B',
+  full_off_single: '100% off (j=0) · Single (0)',
+  full_off_sham: '100% off (j=0) · Untreated'
+};
+const COLOR = {
+  full_support: 'var(--half)',
+  half_off_dense: 'var(--dense)', full_off_dense: 'var(--dense)',
+  half_off_sparse: 'var(--sparse)', full_off_sparse: 'var(--sparse)',
+  half_off_dense_distance: 'var(--ctrl)', full_off_dense_distance: 'var(--ctrl)',
+  full_off_dense_half: 'var(--half)',
+  half_off_single: 'var(--muted)', full_off_single: 'var(--muted)',
+  half_off_sham: 'var(--danger)', full_off_sham: 'var(--danger)'
+};
+const BAR_ORDER = [
+  'full_support',
+  'half_off_dense','half_off_sparse','half_off_dense_distance','half_off_single','half_off_sham',
+  'full_off_dense','full_off_sparse','full_off_dense_distance','full_off_dense_half','full_off_single','full_off_sham'
+];
+let tab = 'curves';
+const plot = document.getElementById('plot');
+const qEl = document.getElementById('question');
+const uEl = document.getElementById('unit');
+const lEl = document.getElementById('legend');
+const eEl = document.getElementById('explain');
+const mSel = document.getElementById('metric');
+
+function drawCurves() {
+  qEl.textContent = 'Walls stay inside tolerance under zero external support (j = 0), then sag once writes stop';
+  uEl.textContent = 'Mean wall deviation from 0.9575 across updates 1–32';
+  lEl.innerHTML =
+    '<span><i class="dot" style="background:var(--half)"></i>Full support (j=j₀)</span>' +
+    '<span><i class="dot" style="background:var(--dense)"></i>j=0 Dense (writes 0..15, coast 17..32)</span>' +
+    '<span><i class="dot" style="background:var(--sparse)"></i>j=0 Sparse (0,1,3)</span>' +
+    '<span><i class="dot" style="background:var(--ctrl)"></i>j=0 Nom-dist</span>' +
+    '<span><i class="dot" style="background:var(--danger)"></i>j=0 Untreated</span>';
+
+  const W = 720, H = 260, pl = 52, pr = 16, pt = 14, pb = 30;
+  const xMap = t => pl + ((t - 1) / 31) * (W - pl - pr);
+  const yMin = -0.135, yMax = 0.025;
+  const yMap = y => pt + ((yMax - y) / (yMax - yMin)) * (H - pt - pb);
+
+  const series = [
+    {k:'full_support', col:'var(--half)', w:2, dash:''},
+    {k:'full_off_dense', col:'var(--dense)', w:3, dash:''},
+    {k:'full_off_sparse', col:'var(--sparse)', w:2, dash:''},
+    {k:'full_off_dense_distance', col:'var(--ctrl)', w:1.8, dash:'4 3'},
+    {k:'full_off_sham', col:'var(--danger)', w:2.2, dash:''}
+  ];
+
+  let svg = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Wall trajectories over updates 1 to 32">`;
+  // Corridor band [-0.02, +0.02]
+  svg += `<rect x="${pl}" y="${yMap(0.02)}" width="${W-pl-pr}" height="${yMap(-0.02)-yMap(0.02)}" fill="var(--dense)" opacity="0.10"/>`;
+  // Primary scoring window [12, 20]
+  svg += `<rect x="${xMap(12)}" y="${pt}" width="${xMap(20)-xMap(12)}" height="${H-pt-pb}" fill="var(--ink)" opacity="0.045"/>`;
+  // Horizontal grid lines
+  [0.02, 0, -0.02, -0.06, -0.10, -0.13].forEach(y => {
+    const yy = yMap(y);
+    const dash = y === -0.02 || y === 0.02 ? 'stroke-dasharray="4 3" opacity="0.5"' : 'opacity="0.15"';
+    svg += `<line x1="${pl}" x2="${W-pr}" y1="${yy}" y2="${yy}" stroke="var(--ink)" ${dash}/>`;
+    svg += `<text x="${pl-6}" y="${yy+4}" text-anchor="end" font-size="10.5" fill="var(--sub)">${y>=0?'+'+y.toFixed(2):y.toFixed(2)}</text>`;
+  });
+  // Vertical markers: d=7 (j=0 starts -> update 8), d=15 (last write -> update 16), update 20
+  [[8,'j=0'],[16,'writes stop'],[20,'end primary']].forEach(([t, txt]) => {
+    const xx = xMap(t);
+    svg += `<line x1="${xx}" x2="${xx}" y1="${pt}" y2="${H-pb}" stroke="var(--ink)" stroke-dasharray="3 3" opacity="0.35"/>`;
+    svg += `<text x="${xx+3}" y="${pt+11}" font-size="10" fill="var(--sub)">${txt}</text>`;
+  });
+  // X ticks
+  [1, 4, 8, 12, 16, 20, 24, 28, 32].forEach(t => {
+    svg += `<text x="${xMap(t)}" y="${H-10}" text-anchor="middle" font-size="10.5" fill="var(--sub)">${t}</text>`;
+  });
+  // Curves
+  series.forEach(s => {
+    const arr = DATA.trajectories[s.k];
+    const pts = arr.map((y, idx) => `${xMap(idx+1).toFixed(1)},${yMap(y).toFixed(1)}`).join(' ');
+    svg += `<polyline fill="none" stroke="${s.col}" stroke-width="${s.w}" ${s.dash?'stroke-dasharray="'+s.dash+'"':''} points="${pts}"/>`;
+  });
+  svg += `</svg>`;
+  plot.innerHTML = svg;
+  eEl.textContent = 'Under complete support withdrawal (j = 0 from update 8 onward), untreated walls plunge to −0.078 at update 20 (64/64 below 0.90) and −0.129 at update 32. Sustained interior pacing (full_off_dense) holds 29/32 starts inside the ±0.02 corridor through update 20 (0/64 below 0.90), then coasts smoothly downward (−0.018 at 24, −0.039 at 32) once interior writes stop at update 16 — cleanly separating active interior substitution from passive autonomy.';
+}
+
+function render() {
+  mSel.hidden = tab !== 'recovery';
+  plot.innerHTML = '';
+  lEl.innerHTML = '';
+  if (tab === 'curves') {
+    drawCurves();
+    return;
+  }
+  if (tab === 'recovery') {
+    const m = mSel.value;
+    const isMse = m === 'mse', isDrop = m === 'mean_signed';
+    const maxVal = isMse ? 4000 : isDrop ? 0.065 : 32;
+    qEl.textContent = isMse ? 'Wall mean squared error across updates 12–20 (all 12 branches)' :
+      isDrop ? 'Mean downward wall offset from 0.9575 across updates 12–20' :
+      'Sustained both-wall corridor stays across 32 fresh starts (updates 12–20)';
+    uEl.textContent = isMse ? 'Wall MSE × 10⁶ (lower = better)' : isDrop ? 'Absolute drop |Δw| × 10³' : 'Target bar: 24/32';
+    lEl.innerHTML = '<span><i class="dot" style="background:var(--dense)"></i>Dense pacing</span>' +
+      '<span><i class="dot" style="background:var(--sparse)"></i>Strongest sparse (0,1,3)</span>' +
+      '<span><i class="dot" style="background:var(--ctrl)"></i>Nominal-distance</span>' +
+      '<span><i class="dot" style="background:var(--danger)"></i>Untreated withdrawal</span>';
+    BAR_ORDER.forEach(k => {
+      const b = DATA.branches[k];
+      const raw = isMse ? b.mse * 1e6 : isDrop ? Math.abs(b.mean_signed) : b.walls;
+      const pct = Math.min(100, (raw / maxVal) * 100);
+      const txt = isMse ? raw.toFixed(1) : isDrop ? (b.mean_signed*1e3).toFixed(2) : `${b.walls}/32`;
+      const ref = !isMse && !isDrop ? `<span class="bar-ref" style="left:${(24/32)*100}%"></span>` : '';
+      const bold = k === 'half_off_dense' || k === 'full_off_dense';
+      plot.insertAdjacentHTML('beforeend', `<div class="row"><span class="lbl">${bold?'<b>'+LABELS[k]+'</b>':LABELS[k]}</span><div class="track"><div class="fill" style="width:${pct}%;background:${COLOR[k]}"></div>${ref}</div><output>${txt}</output></div>`);
+    });
+    eEl.textContent = 'All four Holm confirmatory tests passed (p_adj ≤ 1.54×10⁻⁸). Half-off dense achieved 32/32 both-wall stays (32.4 vs 182.1 sparse, 1028.6 sham), matching full-support MSE (28.8). Full-off dense (j = 0) achieved 29/32 both-wall stays (66.5 vs 646.0 sparse, 3875.8 sham), while EVERY other full-off arm — including strongest sparse (0,1,3) — scored 0/32.';
+  } else if (tab === 'fidelity') {
+    qEl.textContent = 'Nonlinear SU(5) lift vs executed linear prediction & intrinsic wall gauge gain';
+    uEl.textContent = 'Observed lift vs sham (× 10³) · Linear prediction (tick) · Δc_wall';
+    lEl.innerHTML = '<span><i class="dot" style="background:var(--dense)"></i>Observed paired lift (bars)</span><span><b>|</b> Executed linear prediction (tick)</span>';
+    const keys = ['full_off_dense','full_off_sparse','full_off_dense_distance','full_off_dense_half','full_off_single','half_off_dense','half_off_sparse','half_off_dense_distance'];
+    const maxV = 64;
+    keys.forEach(k => {
+      const f = DATA.fidelity[k];
+      const obs = f.obs_lift_mean * 1e3;
+      const pred = f.pred_lift_mean * 1e3;
+      const pct = (f.ratio_of_means * 100).toFixed(1);
+      const bold = k === 'full_off_dense' || k === 'half_off_dense';
+      plot.insertAdjacentHTML('beforeend', `<div class="row"><span class="lbl">${bold?'<b>'+LABELS[k]+'</b>':LABELS[k]}</span><div class="track"><div class="fill" style="width:${(obs/maxV)*100}%;background:${COLOR[k]}"></div><div class="marker" style="left:${(pred/maxV)*100}%"></div></div><output>${obs.toFixed(1)} (${pct}%)</output></div>`);
+    });
+    eEl.textContent = 'Even at full withdrawal (j = 0, interior ΔK_I = +0.0975, R′ softened −10.0%), dense pacing achieved 91.7% ± 0.8% of executed linear lift (97.3% ± 1.5% at half-off) and a 1.949× ± 0.019× dose ratio vs full_off_dense_half (linear 2.000×). Ordering the interior raised the outer walls’ own gauge alignment c_wall by +0.01234 — directly substituting 85.9% of the vanished external load j = 0.01436.';
+  } else {
+    qEl.textContent = 'Apples-to-apples 20-update dissipation split (D_K vs D_S) and actuator travel';
+    uEl.textContent = 'Post-handoff D_K + D_S (× 10³) · Travel Σ‖ΔS‖ in label';
+    lEl.innerHTML = '<span><i class="dot" style="background:var(--ctrl)"></i>Fast live dissipation (D_K)</span><span><i class="dot" style="background:var(--dense)"></i>Sustained partner loss (D_S)</span>';
+    const keys = ['full_off_dense','full_off_sparse','full_off_single','full_off_dense_distance','full_off_dense_half','half_off_dense','half_off_sparse','half_off_single','half_off_dense_distance'];
+    const maxL = 92;
+    keys.forEach(k => {
+      const l = DATA.branches[k].ledger;
+      const dk = l.post20_dissipation * 1e3;
+      const ds = l.post20_partner_loss * 1e3;
+      const bold = k === 'full_off_dense' || k === 'half_off_dense';
+      plot.insertAdjacentHTML('beforeend', `<div class="row"><span class="lbl">${bold?'<b>'+LABELS[k]+'</b>':LABELS[k]}</span><div class="track"><div class="fill" style="width:${(dk/maxL)*100}%;background:var(--ctrl)"></div><div class="fill2" style="left:${(dk/maxL)*100}%;width:${(ds/maxL)*100}%;background:var(--dense)"></div></div><output>${(dk+ds).toFixed(1)} / ${l.reset_distance.toFixed(2)}</output></div>`);
+    });
+    eEl.textContent = 'Values show total 20-update dissipation (D_K + D_S, ×10³) / actuator travel Σ‖ΔS‖. At identical storage B₁₀₀ = 0.08304, full_off_dense cut fast live dissipation D_K by 26.0% vs sparse (0.02755 vs 0.03721) and 31.2% vs single (0.04007), while purchasing 1.86× more actuator travel than sparse (1.262 vs 0.679). Locking travel to sparse (dense_distance) reversed the win (0/32 vs sparse on full_off MSE, p = 4.7×10⁻¹⁰).';
+  }
+}
+
+document.querySelectorAll('nav button').forEach(b => b.addEventListener('click', () => {
+  tab = b.dataset.tab;
+  document.querySelectorAll('nav button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  render();
+}));
+mSel.addEventListener('change', render);
+render();
+</script>
+</body>
+</html>

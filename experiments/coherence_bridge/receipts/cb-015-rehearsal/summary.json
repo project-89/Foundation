@@ -1,0 +1,270 @@
+{
+  "bundle_file_digests": {
+    "LivingTensionSphereAndMetricBridge.lean": "984c16f900130a61e65324cc79f2cf7af932e371fba4629bbc7c464e43563057",
+    "cb-015.md": "f3da59ff60ae4ca85931e3c051f72d9bf2173a6d639a8f081e4bd97e95d9327c",
+    "receipts/lean-015.log": "c2b33e555ace2e064d8fc97ff4d5d876e76d2c40ea726ce7b25b85af77e7cd05",
+    "tension_metric_engine.py": "b4226e5148fffe9b0d6e1b693bfa1185e7d44e109ce17340b48b41cef4fa8a82",
+    "tension_metric_study.py": "0fe0df4641e1b90fe4a91314e4e9988e63c26f224391fc5a19d5e1b51f2404da"
+  },
+  "c99_source_sha256": "4adddf12af9523ccaf85f77ca35d4ae7359ee126d34a8d4b341dd6cd9e25069a",
+  "clean_git_at_run": false,
+  "evaluation": {
+    "G0_checks": {
+      "g0_all_finite": true,
+      "g0_beam_energy_and_gauge": false,
+      "g0_discrete_laue_support_exact": true,
+      "g0_fluidized_ppn_and_fft": true,
+      "g0_hollow_shell_null": false,
+      "g0_living_bath_collapse_free": true,
+      "g0_skyrmion_full_energy": false,
+      "g0_tension_sphere_benchmark_1d_3d": true,
+      "g0_u_clr_quadrature": true,
+      "g0_wec_dec_all_blocks": true,
+      "g0_wood_s3_sampler": true,
+      "g0_zero_drive_heat_null": false
+    },
+    "G0_global": false,
+    "descriptive_means": {
+      "max_K_all": 10.31977937941393,
+      "max_dE_rel": 0.0002909516149323209,
+      "max_non_tt_L2": 0.011065525623008178,
+      "min_K_all": 5.696206267021047,
+      "p1_ds0_frz": {
+        "mean": -0.07383525973554306,
+        "sd": 0.007222191807345464
+      },
+      "p1_ds0_live": {
+        "mean": -0.10905301238228995,
+        "sd": 0.009277032591987075
+      },
+      "p1_ds_norm_r7_live": {
+        "mean": 0.008402049742011279,
+        "sd": 0.007470252389627553
+      },
+      "p1_gwp_F_b9": {
+        "mean": 0.003758824464370258,
+        "sd": 0.0009247537055311783
+      },
+      "p1_gwp_L_b11": {
+        "mean": 0.0032745450854532324,
+        "sd": 0.0012920223043100998
+      },
+      "p1_gwp_L_b7": {
+        "mean": 0.0070983179515460345,
+        "sd": 0.0016428505520554738
+      },
+      "p1_gwp_L_b9": {
+        "mean": 0.005175776109265537,
+        "sd": 0.0015305503293791488
+      },
+      "p1_gwp_ms1_b9": {
+        "mean": 0.003447587466156452,
+        "sd": 0.0010198552284669204
+      },
+      "p1_gwp_newt_b9": {
+        "mean": 0.002584583769785637,
+        "sd": 0.0007646976481575157
+      },
+      "p1_gwp_yukawa_b9": {
+        "mean": 0.0026655663996742367,
+        "sd": 0.005508494796601059
+      },
+      "p1_light_F_b9": {
+        "mean": 0.003276759059370807,
+        "sd": 0.0008537221907874743
+      },
+      "p1_light_L_b9": {
+        "mean": 0.004497283104899205,
+        "sd": 0.0014275096643519467
+      },
+      "p1_r2_1overr_live": {
+        "mean": 0.9955791617925949,
+        "sd": 0.00549017670739037
+      },
+      "p1_tail_ratio_r8": {
+        "mean": 227.93249771737172,
+        "sd": 418.75215271882274
+      },
+      "p2_J_Q_frz": {
+        "mean": -1.03995298054411,
+        "sd": 0.8585030930066919
+      },
+      "p2_J_Q_live": {
+        "mean": -0.7354905287325794,
+        "sd": 0.8666284244335496
+      },
+      "p2_J_Q_zero_live": {
+        "mean": 0.4262957400853502,
+        "sd": 1.3909893236324913
+      },
+      "p2_P_rev_live": {
+        "mean": -0.3507724060109224,
+        "sd": 0.4133150947298466
+      },
+      "p2_chi_tens_thermal_live": {
+        "mean": 0.06130711272274049,
+        "sd": 0.004311328099020741
+      },
+      "p2_dU_sky_frz": {
+        "mean": -47.28519984262789,
+        "sd": 56.82672806487841
+      },
+      "p2_dU_sky_live": {
+        "mean": -11.3296269193358,
+        "sd": 71.23463535688802
+      },
+      "p2_max_abs_trP_closed": 6.394884621840902e-14,
+      "p2_trP_open_frz": {
+        "mean": 616.4183341917417,
+        "sd": 44.44587683532972
+      },
+      "p2_trP_open_live": {
+        "mean": -792.272840570232,
+        "sd": 113.86356880768318
+      },
+      "p3_D_in_gwp_base_live": {
+        "mean": 0.00015532094444792934,
+        "sd": 7.531372651435734e-07
+      },
+      "p3_D_in_gwp_cool_frz": {
+        "mean": 0.00010081718315256555,
+        "sd": 9.285174060825172e-07
+      },
+      "p3_D_in_gwp_cool_live": {
+        "mean": 8.554214593494081e-05,
+        "sd": 7.552868093774178e-07
+      },
+      "p3_D_in_gwp_dust": {
+        "mean": 0.0010788677107253823,
+        "sd": 0.0
+      },
+      "p3_D_in_gwp_warm_frz": {
+        "mean": 0.00021685880656602778,
+        "sd": 4.699166285468355e-07
+      },
+      "p3_D_in_gwp_warm_live": {
+        "mean": 0.0002545746668941514,
+        "sd": 1.3684144243591923e-06
+      },
+      "p3_ext_base_b9": {
+        "mean": 0.0033670574852019686,
+        "sd": 1.1606683304083184e-07
+      },
+      "p3_ext_cool_b9": {
+        "mean": 0.0033562838626526653,
+        "sd": 1.0982980240814985e-07
+      },
+      "p3_ext_dust_b9": {
+        "mean": 0.00354407946025967,
+        "sd": 0.0
+      },
+      "p3_s_star_base_live": {
+        "mean": 0.5775057761712223,
+        "sd": 0.00020800116584270483
+      },
+      "p3_s_star_cool_frz": {
+        "mean": 0.5920585123955018,
+        "sd": 0.0001564798441834221
+      },
+      "p3_s_star_cool_live": {
+        "mean": 0.5959241710587414,
+        "sd": 0.0001684905520644125
+      },
+      "p3_s_star_warm_frz": {
+        "mean": 0.5584381263395877,
+        "sd": 0.00013201697837759895
+      },
+      "p3_s_star_warm_live": {
+        "mean": 0.5448131360635042,
+        "sd": 0.0005511478253582412
+      }
+    },
+    "hypotheses": {
+      "H1a_p1_yukawa_screening_vs_fluidized_1overr": {
+        "N": 4,
+        "k": 2,
+        "p_holm": 1.0,
+        "p_raw": 0.6875,
+        "pass": false,
+        "subtest_counts": {
+          "far_tail_gt_10x_yukawa": 3,
+          "fluidized_1overr_r2": 3,
+          "living_core_gt_frozen": 3,
+          "yukawa_short_range": 4
+        }
+      },
+      "H1b_p1_true_1overr_far_field_gw_light_lensing": {
+        "N": 4,
+        "k": 0,
+        "p_holm": 1.0,
+        "p_raw": 1.0,
+        "pass": false,
+        "subtest_counts": {
+          "einstein_doubling_and_ms1_degradation": 4,
+          "fluidized_beats_yukawa_15x_at_b9": 0,
+          "living_beats_frozen_gw_and_light": 4,
+          "monotone_far_falloff_and_eq_pol": 2
+        }
+      },
+      "H2a_p2_closed_stress_laue_and_thermodynamic_flux": {
+        "N": 4,
+        "k": 0,
+        "p_holm": 1.0,
+        "p_raw": 1.0,
+        "pass": false,
+        "subtest_counts": {
+          "closed_laue_machine_zero": 4,
+          "heat_flux_and_carnot_living_gt_frozen": 0,
+          "open_trace_nonzero_and_living_amp": 3
+        }
+      },
+      "H2b_p2_skyrmion_tension_skin_and_thermal_tension_gap": {
+        "N": 4,
+        "k": 1,
+        "p_holm": 1.0,
+        "p_raw": 0.9375,
+        "pass": false,
+        "subtest_counts": {
+          "skyrmion_living_energy_and_core_amp": 1,
+          "thermal_cavity_honestly_sub_relativistic": 4
+        }
+      },
+      "H3a_p3_tension_sphere_interior_repulsion_vs_exterior_attraction": {
+        "N": 4,
+        "k": 0,
+        "p_holm": 1.0,
+        "p_raw": 1.0,
+        "pass": false,
+        "subtest_counts": {
+          "exterior_attractive_matches_dust": 0,
+          "hollow_shell_zero_interior_null": 0,
+          "interior_repulsive_gw_light_and_accel": 0
+        }
+      },
+      "H3b_p3_living_cooling_warming_control_of_tension_window": {
+        "N": 4,
+        "k": 0,
+        "p_holm": 1.0,
+        "p_raw": 1.0,
+        "pass": false,
+        "subtest_counts": {
+          "cool_deepens_and_living_beats_frozen": 0,
+          "warm_shrinks_and_living_beats_frozen": 0
+        }
+      }
+    },
+    "verdicts": {
+      "V1_true_1overr_fluidized_metric_vs_yukawa_screening": "FAIL",
+      "V2_closed_living_stress_energy_and_tension_gap": "FAIL",
+      "V3_vilenkin_tolman_tension_sphere_and_living_control": "FAIL"
+    }
+  },
+  "experiment_id": "CB-015",
+  "git_head": "9d8b8ea7617b14572d7d6f5260a170d48224e2df",
+  "mode": "rehearsal",
+  "n_blocks": 4,
+  "namespace": "0xCB159000",
+  "pre_run_bundle_sha256": "9a9c9f6385875e55fb7531be20ae3d182f4fd0d71990315ea4347a3149533ae4",
+  "schema_version": "cb-015-v1.0.0",
+  "total_elapsed_sec": 122.31643986701965
+}

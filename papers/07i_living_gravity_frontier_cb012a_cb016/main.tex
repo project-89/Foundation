@@ -1,0 +1,351 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[margin=0.76in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,array,tabularx}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{caption}
+\makeatletter
+\def\@listi{\leftmargin\leftmargini\parsep 0pt\topsep 2.0pt plus 1pt minus 0.8pt\itemsep 1.0pt plus 0.6pt minus 0.4pt}
+\let\@listI\@listi
+\makeatother
+\usepackage[hyphens]{url}
+\usepackage[numbers,sort&compress]{natbib}
+
+\definecolor{linkblue}{HTML}{1B4965}
+\definecolor{citeblue}{HTML}{2C5F8A}
+\definecolor{urlslate}{HTML}{3D5A80}
+
+\usepackage[
+  colorlinks=true,
+  linkcolor=linkblue,
+  citecolor=citeblue,
+  urlcolor=urlslate,
+  pdftitle={Paper 07I: The Living-Lattice Gravity Frontier (CB-012A--CB-016) — Microscopic Emergence, Fluidized Spin-2, Tension Spheres, Resonant Coupling, and Physical Hardware Realization},
+  pdfauthor={Michael Sharpe}
+]{hyperref}
+
+\makeatletter
+\g@addto@macro\UrlBreaks{\do\_\do\.\do\/\do\-%
+  \do\A\do\B\do\C\do\D\do\E\do\F\do\G\do\H\do\I\do\J\do\K\do\L\do\M%
+  \do\N\do\O\do\P\do\Q\do\R\do\S\do\T\do\U\do\V\do\W\do\X\do\Y\do\Z%
+  \do\0\do\1\do\2\do\3\do\4\do\5\do\6\do\7\do\8\do\9}
+\makeatother
+\DeclareRobustCommand{\codeid}[1]{\texorpdfstring{{\footnotesize\normalfont\ttfamily\def\_{\textunderscore\allowbreak}#1}}{#1}}
+
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\U}{\mathrm{U}}
+\newcommand{\Keq}{K_{\mathrm{eq}}}
+\newcommand{\Kvac}{K_{\mathrm{vac}}}
+\newcommand{\Rzero}{R_0}
+\newcommand{\cLocal}{c_{\mathrm{local}}}
+\newcommand{\etaCLR}{\eta_{\mathrm{CLR}}}
+
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\sgn}{sgn}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{remark}[theorem]{Remark}
+
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parindent}{1.5em}
+\setlength{\parskip}{0.06em}
+\emergencystretch=1.8em
+
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.82}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{5}
+
+\renewcommand{\bibfont}{\footnotesize}
+\setlength{\bibsep}{0pt}
+
+\title{\vspace{-1.4em}\textbf{The Living-Lattice Gravity Frontier (\codeid{CB-012A}--\codeid{CB-016}):\\
+Microscopic Emergence, Fluidized Spin-2, Tension Spheres,\\
+Resonant Coupling, and Physical Hardware Realization}}
+
+\author{
+  Michael Sharpe\\[0.35em]
+  \small\textit{Project 89 / Green Loom Association}\\[0.2em]\footnotesize\textit{Foundation Series Designation: Paper~07I (archival draft ID: Paper~07G; succeeds Paper~07H, archival draft ID~07F)}
+}
+
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Paper~07H~\cite{Sharpe2026Paper07F} synthesized the initial 39-stage Coherence Bridge programme (\codeid{bridge\_audit}, \codeid{CB-001}--\codeid{CB-011}) and mapped every unresolved obstacle onto a dependency-ordered frontier roadmap~\cite{Sharpe2026Blueprint}.
+Here we report the complete execution, dual-model independent certification, formal verification, and physical hardware translation of all eight post-07H milestones (\codeid{CB-012A}, \codeid{CB-012B}, \codeid{CB-013}, \codeid{CB-013B}, \codeid{CB-014}, \codeid{CB-014B}, \codeid{CB-015}, \codeid{CB-016}), bringing the Coherence Bridge programme to 47 preregistered stages backed by 67 standalone Lean~4 proof files (adding 6 new modules and 59 public theorems with $0$ \codeid{sorryAx} under standard axioms only) and a verified dual-track tabletop oscillator bench (\codeid{v4.0.3})—strictly with zero neural networks, zero learned surrogates, and a mandatory living-versus-frozen-bond ($\dot{K}_e \neq 0$ vs.\ $\dot{K}_e = 0$) causal control throughout.
+Every non-passing, split, and scoped verdict is preserved verbatim:
+(i)~\codeid{CB-012A} resolves \codeid{CB-011}'s \codeid{H1c} miss as shared thermal drift (\codeid{DRIFT\_RESOLVED}, $65.6\times$ MSE reduction, $32/32$ blocks within $\pm 15\%$ TOST, $p_{\mathrm{Holm}} = 1.40 \times 10^{-9}$) while leaving \codeid{CB-011}'s registered \codeid{OVERALL = FAIL} intact;
+(ii)~\codeid{CB-012B} passes two-reservoir living heat conduction ($19.8\%$ direct bond heat channel) and cyclic refrigerators/engines (\codeid{V1/V2 PASS}, paying an honest living dissipation tax) while failing unpaired single-snapshot loaded-knot lifting (\codeid{V3 FAIL}, $11/16$, $p_{\mathrm{Holm}} = 0.3152$, \codeid{OVERALL = PARTIAL\_OR\_FAIL});
+(iii)~\codeid{CB-013} derives microscopic bond susceptibility, nonlocal mediation, damping, and mutually consistent internal clocks (\codeid{V1/V2 PASS}) while showing a clean regulator split on static 5D curvature response (\codeid{V3 = NULL\_OR\_REGULATOR\_SPLIT\_UNESTABLISHED}), which \codeid{CB-013B} upgrades to a fully live 5D bulk-plus-wall simulation that falsifies static $\alpha_\perp = 0.50$ by $25.8\times$ and yields \codeid{LIVE\_5D\_LOCKED\_PRESCRIPTION\_POSITIVE\_RESOLVED} strictly within the locked physical-wall prescription (preserving diagnostic splits on alternative operators);
+(iv)~\codeid{CB-014} and \codeid{CB-014B} progress from a constructed Symanzik ADM wave operator to intrinsic microscopic Lebedev-26 bond-spring 7-design isotropy ($1.59\times 10^{-12}\%$ directional Rayleigh birefringence at $q=10^{-6}$, $1.93\times 10^{-12}\%$ diagonalized Schur, vs.\ $96.08\%$ on single-shell FCC), Maxwell viscoelastic shear fluidization, and Cauchy-breaking PPN $\gamma = 1.00005$ (vs.\ Cauchy $0.71434$ and solid $0.13103$) with living $1/r$ lensing amplification ($1.82\times$) and exterior reach ($55\times$--$64\times$), explicitly disclosing an unconstrained luminal breathing mode and three $(\pi,\pi,0)$ checkerboard modes;
+(v)~\codeid{CB-015} proves compact-support Yukawa screening ($m_K = 1.571$) versus fluidized $1/r$ reach ($\ge 106.5\times$ core-matched), living Hilbert stress amplification ($2.45\times$), and separated linearized-GR gravity inside a prescribed WEC+DEC filled tension sphere (outward timelike push alongside weakened inward null bending, with full dynamical support/actuator closure left open);
+(vi)~\codeid{CB-016} proves resonant $Q$-power scaling ($12.12\times$ cut), $78.7\times$ phase-locked tracking recovery, dynamic slow-vs-fast living amplification ($1.569\times \to 1.091\times$) straddling a $Q=15$ parametric threshold, Manley--Rowe three-wave mixing, and converged pulsed memory ($22.7\times$), while an unscored conditional SI projection confirms that high-$Q$ superconducting cavities slash continuous drive watts ($1{,}340.5\times$ wall-plug stored-energy gain over room-temperature copper) yet cannot lower the weak-field conformal stored-energy floor ($1.72 \times 10^{11}\,\mathrm{J/m^3}$ for $1g$); and
+(vii)~Oscillator Bench \codeid{v4.0.3} translates this living physics into 4-layer \codeid{KiCad} prototype starters, native \codeid{OpenSCAD 2026.12.22} diamond-frame STLs, and a mixed discrete-semiconductor plus behavioral-IC \codeid{ngspice-47} verification of a pure-analog two-node reciprocal living bond ($99.5\,\mathrm{kHz}$, $0.498\%$ \codeid{BAV99} THD, $0.468^\circ$ lock, settled $30\,\mathrm{ms}$ $V_K^* = 1.0570\,\mathrm{V}$ matching $K^* = 2.1044$ to $0.45\%$, spontaneous unseeded $C_K(0)=0\,\mathrm{V}$ self-start from microscopic leakage to $1.0569\,\mathrm{V}$ by $58$--$60\,\mathrm{ms}$, $5.335\,\mathrm{ms}$ death, $23.38\,\mathrm{ms}$ revival, and direct SPICE-switched \codeid{FREEZE\_K} roll-off $3.79\times \to 1.09\times$).
+\end{abstract}
+
+\setcounter{tocdepth}{1}
+{\small\setlength{\parskip}{0pt}\renewcommand{\baselinestretch}{0.84}\selectfont\tableofcontents}
+\vspace{0.5em}
+
+% ==============================================================================
+\section{Introduction: Closing the Post-07H Frontier Roadmap}
+\label{sec:intro}
+% ==============================================================================
+
+Paper~07H~\cite{Sharpe2026Paper07F} established a unified baseline across 39 Coherence Bridge stages (\codeid{bridge\_audit} and \codeid{CB-001}--\codeid{CB-011}), 61 Lean~4 formal proof files, and four historical gravity rails.
+Crucially, Paper~07H and its companion Frontier Blueprint~\cite{Sharpe2026Blueprint} refused to conceal seven load-bearing gaps that remained open at \codeid{CB-011}:
+\begin{enumerate}
+  \item \codeid{CB-011}'s free-knot dipole symmetry gate (\codeid{H1c}) failed ($9/16$, $p_{\mathrm{Holm}} = 0.4018$), leaving open whether the miss reflected shared thermal background drift or an intrinsic polarity asymmetry;
+  \item \codeid{CB-011} Pillar~3 held bonds fixed ($W_K \equiv 0$) during two-reservoir calorimetry, leaving full finite-temperature dynamical-$K$ heat transport, cyclic refrigerators/engines, and loaded work extraction untested;
+  \item Bond inertia and elasticity $(\mu_K, \kappa_K, \kappa_R)$ were inserted phenomenologically rather than derived microscopically from $\SU(2)$ spin dynamics, and the 5D curvature-response sign split across competing normalizations remained unresolved;
+  \item \codeid{CB-010}'s FCC quadrupole waves carried a rigid-crystal $q = 0$ mass gap and single-shell 3-design birefringence rather than gapless, isotropic spin-2 propagation and a long-range $1/r$ Newtonian/PPN potential;
+  \item No benchmark connected living-lattice Hilbert stress and boundary heat flow to separated linearized-GR timelike ($\Phi$) versus null ($\Phi+\Psi$) trajectories inside a Vilenkin--Tolman tension sphere~\cite{Vilenkin1981,Tolman1930};
+  \item Continuous-wave resonance, phased arrays, parametric lasing, harmonic mixing, pulsed memory, and real-world SI cryogenic energy bounds had not been tested on the living lattice; and
+  \item The physical tabletop oscillator bench (\codeid{v3.3}) lacked audited 4-layer PCB layouts, a continuous-time pure-analog living-bond realization, digital-vs-analog settling benchmarks, and reconciled \codeid{SIM12}/\codeid{CB-016} torsion-pendulum systematics.
+\end{enumerate}
+
+Every study in the resulting eight-milestone campaign (\codeid{CB-012A}--\codeid{CB-016}) was executed under the same strict living-lattice law,
+\begin{equation}
+  \dot{K}_e \;=\; \etaCLR\!\left[\, c_e\, R_G(K_e) \;-\; \frac{2 K_e}{r_e} \,\right],
+  \qquad
+  r_{\mathrm{eff}} \;=\; c_e\, r_e,
+  \qquad
+  \mathcal{C} \;=\; I_\phi \cdot \rho,
+  \label{eq:clr_living}
+\end{equation}
+paired at every operating point with an open-loop comparator (frozen-$K$ or one-way feed-forward) initialized under common random numbers (CRN), preregistered on a clean Git lock prior to confirmatory execution, verified by bit-exact C99 replay on selected confirmatory blocks and stage-99 checks (with full $16/16$ block replay on \codeid{CB-016}), and independently certified post-run by two distinct external models (\codeid{claude-opus-5-5} and \codeid{gpt-6.3-astra}) with zero unresolved \codeid{P0}/\codeid{P1} defects.
+
+\begin{remark}[Strict Three-Tier Epistemic Separation]
+Throughout this manuscript, every claim remains pinned strictly to one of three tiers~\cite{Sharpe2026Blueprint}: \textbf{Tier~1} (machine-checked conditional Lean~4 theorems), \textbf{Tier~2} (preregistered behavior inside simulated living substrates or classical $\eta_c \equiv 0$ electronic hardware), and \textbf{Tier~3} (conditional physical identification with laboratory or vacuum gravitation, where $\eta_c$ is completely unmeasured and could be zero).
+Every retired pathway cataloged in Paper~07H---including ``bond depletion = negative mass'' energy wording, RF Portal~5 force forecasts, net free-work extraction (\codeid{Calc TL}), reactionless thrust, static closed-bubble far-field antigravity, and rigid $334\,\mathrm{fm}$ vacuum crystals---remains permanently retired.
+\end{remark}
+
+% ==============================================================================
+\section{Dipole Symmetry Resolution and Multi-Reservoir Living Thermodynamics (\codeid{CB-012A}, \codeid{CB-012B})}
+\label{sec:cb012}
+% ==============================================================================
+
+\subsection{\codeid{CB-012A}: CRN Zero-Drive Subtraction Resolves \codeid{CB-011}'s Dipole Drift}
+
+In \codeid{CB-011}, near-field cooling push and warming pull showed $+0.8750$ cross-polarity correlation across worlds, causing the unsubtracted conjunction \codeid{H1c} to fail ($9/16$, $p_{\mathrm{Holm}} = 0.4018$).
+\codeid{CB-012A} tested this mechanism on $N = 32$ fresh independent living-lattice blocks (disjoint namespace \codeid{0xCB12A000}) by pairing every cooling ($d_{+,r,b}$) and warming ($d_{-,r,b}$) arm with a CRN-matched zero-drive arm ($d_{0,r,b}$) at both near ($r = n$, $t = 3.20$) and far ($r = f$, $t = 5.00$) ranges, defining corrected displacements $x_{\pm,r,b} = d_{\pm,r,b} - d_{0,r,b}$, near residual $r_{\mathrm{dip},b} = x_{+,n,b} + x_{-,n,b}$, and signed normalized residual $s_b = r_{\mathrm{dip},b} / \max(|x_{+,n,b}|, |x_{-,n,b}|)$.
+
+The preregistered verdict returned \textbf{\codeid{DRIFT\_RESOLVED}} ($14/14$ \codeid{G0} integrity checks pass; $\min K_{\mathrm{live}} = 0.6019 > 0.40$, $\max\text{First-Law err} = 7.49 \times 10^{-12}$, Skyrmion charge $B = -1 \to -1$ on $320/320$ flights):
+\begin{itemize}
+  \item \textbf{Cooling push \& warming pull (\codeid{G1}, \codeid{G2}):} $x_{+,n} = +0.3935 \pm 0.0032$ and $x_{-,n} = -0.3938 \pm 0.0027$ ($32/32$, exact Wilcoxon $W = 528/528$, $p_{\mathrm{Holm}} = 1.397 \times 10^{-9}$ each).
+  \item \textbf{Near/far amplification (\codeid{G3}):} Corrected far displacements $+0.1091 \pm 0.0003$ and $-0.1089 \pm 0.0003$ yield near/far ratios $3.608\times$ ($+$) and $3.618\times$ ($-$) ($32/32 > 1.5\times$, $p_{\mathrm{Holm}} = 1.397 \times 10^{-9}$).
+  \item \textbf{Signed symmetry TOST (\codeid{G4}) \& null intrinsic bias (\codeid{G6}):} Mean $r_{\mathrm{dip}} = -0.00026 \pm 0.00304$ and $s_b = -0.00093 \pm 0.00750$ (95\% CI $[-1.62\%, +1.44\%]$, mean $|s_b| = 3.48\%$, $\max|s_b| = 10.20\% < 15\%$ on $32/32$, TOST $p_{\mathrm{Holm}} = 1.397 \times 10^{-9}$); two-sided intrinsic-asymmetry test \codeid{G6} finds no bias ($\mathrm{med}(s_b) = +0.00432$, $p_{\mathrm{Holm}} = 0.9632$).
+  \item \textbf{Shared-drift causal attribution (\codeid{G5a}, \codeid{G5b}):} Raw drive displacements correlate tightly with undriven drift ($r_+ = +0.9630$, $r_- = +0.9770$; IUT Fisher-$z$ $p_{\mathrm{Holm}} = 3.621 \times 10^{-14}$), and squared-residual reduction passes on Wilcoxon $W = 515/528$ ($p_{\mathrm{Holm}} = 4.098 \times 10^{-8}$), yielding a descriptive \textbf{$65.6\times$ MSE reduction} ($61.3\times$ variance, $8.10\times$ RMSE; Figure~\ref{fig:fig1}a).
+  \item \textbf{Provenance \& controls:} The retained unsubtracted \codeid{CB-011} \codeid{H1c} companion fails on cue ($16/32$, $p = 0.5700$), confirming why \codeid{CB-011} missed without altering \codeid{CB-011}'s archived \codeid{OVERALL = FAIL}. Descriptive living-over-feed-forward gain is $2.361\times$ ($+$) / $2.359\times$ ($-$), while the direct frozen-$K$ null yields $\max|K - \Keq| = 2.89 \times 10^{-15}$.
+\end{itemize}
+
+\subsection{\codeid{CB-012B}: Multi-Reservoir Living Calorimetry, Cyclic Machines, and an Honest \codeid{V3} Failure}
+
+\codeid{CB-012B} (\codeid{v2.0.1}, $N = 16$, $18/18$ \codeid{G0} pass, paired with 20 new Lean~4 theorems in \codeid{LivingBondThermodynamics.lean}) lifted \codeid{CB-011}'s frozen-$K$ calorimetry clamp to fully dynamical multi-reservoir $(q, K)$ thermodynamics across three pillars, recording \textbf{\codeid{V1 = PASS}}, \textbf{\codeid{V2 = PASS}}, \textbf{\codeid{V3 = FAIL}}, and \textbf{\codeid{OVERALL = PARTIAL\_OR\_FAIL}}:
+
+\begin{itemize}
+  \item \textbf{Pillar~1 (NESS living heat conduction, \codeid{V1 PASS}, $4/4$ Holm $p_{\mathrm{Holm}} = 1.831 \times 10^{-4}$):} At $L = 24$ ($\delta = +0.10$), living bonds amplify core stiffness contrast by \textbf{$1.814 \pm 0.099\times$} over one-way feed-forward ($+0.04863$ vs.\ $+0.02744$; frozen $= 0$) with $65.7\times$ near/far core leverage. Crucially, dynamical bond elasticity opens a direct bond heat channel $J_Q^{(K)} = +0.1664 \pm 0.0222$ representing \textbf{$19.8\%$} of total heat flux $J_Q^{\mathrm{tot}} = +0.8408 \pm 0.0386$ (vanishing on frozen-$K$ and at $\kappa_K = 0$ in \codeid{CB13\_MICRO}), with strictly positive steady entropy production $\Sigma_{\mathrm{flow}} = +0.1934$ ($+$) / $+0.2292$ ($-$) on $16/16$ worlds.
+  \item \textbf{Pillar~2 (Microscopic cyclic machines \& zero free work, \codeid{V2 PASS}, $4/4$ Holm):} On $L = 8$ cyclic baths, the living refrigerator ($\delta = 0.06$, $\mathrm{COP}_C = 16.67$) achieves $\mathrm{COP} = 5.685 \pm 0.111 > 1$ on $16/16$ worlds ($Q_c = 156.24$, $W_{\mathrm{maint}} = 27.55$), while the living thermal engine ($\delta = 0.35$, $\eta_C = 0.2593$) extracts $W_{\mathrm{load}} = +45.49 \pm 0.26$ ($+3.0\%$ over frozen $\Keq$ in $14/16$ worlds, $p_{\mathrm{Holm}} = 8.362 \times 10^{-3}$; $+29.1\%$ over $K_{\mathrm{mid}}$ in $16/16$; $+6.0\%$ in $16/16$ under \codeid{CB13\_MICRO}). Matched rescaled refrigerate-then-surf closure recovers $16.91 \pm 0.32\%$ of maintenance work (frozen $36.25\%$, $16/16$ strictly below $100\%$, endpoint identity error $\le 1.33 \times 10^{-12}$), and a three-bath engine satisfies the multi-bath Second Law with $+51.70$ margin. \emph{Honest dissipation tax:} living bond lag lowers cyclic $\mathrm{COP}$ ($5.69$ vs.\ $9.01$), lowers engine efficiency ($0.1107$ vs.\ $0.1573$), beats frozen $Q_c$ in only $3/16$ worlds, and yields $-6.2\%$ less work ($0/16$) in the three-bath cycle.
+  \item \textbf{Pillar~3 (Quenched-landscape knot loading \& cloaking, \codeid{V3 FAIL}):} Active cloaking passes unanimously (\codeid{H3d}: $76.2 \pm 2.9\%$ suppression, $16/16$, $p_{\mathrm{Holm}} = 1.831 \times 10^{-4}$), and free surfing passes ($+0.3759$, $98.7\times$ median near/far leverage). However, \emph{unpaired} loaded-knot lifting against $F = 0.45$ clears the preregistered $0.015$ threshold in only \textbf{$11/16$ worlds} ($W_{\mathrm{load}} = +0.0854 \pm 0.0243$, $p_{\mathrm{Holm}} = 0.3152$), failing \codeid{H3a}--\codeid{H3c} and locking \codeid{OVERALL = PARTIAL\_OR\_FAIL}. Mechanically, near-critical finite-box background slope noise ($W_{\mathrm{near00}} = -0.0436 \pm 0.0222$, $\pm 0.09$ scatter) swamps raw single-snapshot totals; an explicitly non-scoring post-hoc paired difference $W_{\mathrm{live}} - W_{\mathrm{near00}} = +0.1290 \pm 0.0071$ is positive in $16/16$ worlds ($r = 0.957$, removing $91\%$ of variance), confirming the same CRN lesson learned in \codeid{CB-012A} without overturning \codeid{V3 = FAIL}.
+\end{itemize}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_frontier_living_vs_frozen.pdf}
+  \caption{\textbf{Drift resolution, live 5D vertical decoupling, and causal living amplification across \codeid{CB-012A}--\codeid{CB-016}.} (a)~\codeid{CB-012A} CRN zero-drive subtraction collapses raw dipole scatter ($d_+ + d_-$) by $65.6\times$ in MSE across all 32 worlds. (b)~\codeid{CB-013B} live 5D bulk-plus-wall equilibration falsifies static $\alpha_\perp = 0.50$ by $25.8\times$ on coherent hypercubic drives ($\alpha_\perp = 0.0194$) while the frozen-bulk control reproduces $0.5000$. (c)~Causal living-over-comparator ratios across the frontier, distinguishing one-way feed-forward (\codeid{1-way FF} in \codeid{CB-012A}/\codeid{CB-012B}) from open-loop frozen-$K$ (\codeid{frz} in \codeid{CB-014}--\codeid{CB-016}), including the slow-period ($P=400$, $1.569\times$) to fast-period ($P=24$, $1.091\times$) roll-off in \codeid{CB-016}.}
+  \label{fig:fig1}
+\end{figure}
+
+% ==============================================================================
+\section{Microscopic Susceptibility, Clocks, and Live 5D Sign Resolution (\codeid{CB-013}, \codeid{CB-013B})}
+\label{sec:cb013}
+% ==============================================================================
+
+\subsection{\codeid{CB-013}: First-Principles Bond Susceptibility, Clocks, and Static Normalization Split}
+
+\codeid{CB-013} (\codeid{v2.0.0}, $N = 16$, $19/19$ \codeid{G0} pass) removed phenomenological bare $(\kappa_K, \mu_K)$ and derived the dynamic bond susceptibility $\chi_K(\omega, q)$ directly from $\SU(2)$ spin dynamics coupled to \codeid{CliffordCLR} (\codeid{V1 PASS}, \codeid{V2 PASS}, \codeid{V3 = NULL\_OR\_REGULATOR\_SPLIT\_UNESTABLISHED}):
+\begin{itemize}
+  \item \textbf{Microscopic susceptibility \& nonlocal mediation (\codeid{V1 PASS}):} With zero bare $\kappa_K, \mu_K$, live $\chi_K$ matches 1-loop theory to $2.30\%$ ($\tan\phi_K$ $6.36\%$, finite-$\omega$ $\chi_{\mathrm{spin}}^R$ $3.27\%$, ring-down $\Gamma_K^{\mathrm{decay}}$ $1.19\%$, HWHM $2.29\%$), and live nonlocal two-body mediation across an unforced exterior ($h_B \equiv 0$) yields $+1.606 \times 10^{-3}$ vs.\ 1-loop $+1.545 \times 10^{-3}$ ($+3.97\%$, $15/16 < 10\%$, $p_{\mathrm{Holm}} = 5.188 \times 10^{-4}$; uncoupled and frozen controls $= 0.0$). Classical warm CLR is strongly overdamped in-band ($\mu_K^{\mathrm{cl,pair}} = +4.45 \times 10^{-4}$, dissipative curvature $-0.03134$); cubic FDT gives $\kappa_K^{\mathrm{band}} = 0.003155$ ($+9.49\%$), while FCC quadrupole $\kappa_{R,+}^{\mathrm{band}} = 4.994 \times 10^{-6}$ ($-1.73\%$, $15/16$ ordered against $\kappa_{R,\times}$).
+  \item \textbf{Internal physical clocks (\codeid{V2 PASS}, $16/16$, $p_{\mathrm{Holm}} = 1.526 \times 10^{-4}$):} Inside 3D living $\SU(2)$ bowls ($\min K = 1.2462$), cavity dual-metric splitting ($Z = s$: $1.38267$) separates cleanly from frozen-$Z$ ($2.41147$), nonlinear $S^3$ geodesic clocks agree to $0.99780 \pm 0.00003$, operational local speed obeys $\cLocal = 0.999947$, and coordinate light slowing doubles cleanly to $2.0235 \pm 0.0008$.
+  \item \textbf{Static 5D sign split (\codeid{V3 = NULL\_OR\_REGULATOR\_SPLIT\_UNESTABLISHED}):} Using a static fixed-$K_7$ bulk slab, equal-energy coherent vs.\ scrambled drives ($3.30 \times 10^{-14}$ match, $2.81\times$--$3.03\times$ response ratio) gave unanimous \textbf{positive} curvature slopes under EP-normalized $M = K\Omega^4$ ($+4.11\times 10^{-5}$ to $+3.74\times 10^{-4}$, $16/16$) and unanimous \textbf{negative} slopes under \codeid{P2-canonical} ($-6.52\times 10^{-6}$ to $-1.27\times 10^{-4}$, $16/16$) and bare-coordinate $M = \Omega^4$ ($4/4$), proving that static bulk-wall normalization leaves the sign undetermined.
+\end{itemize}
+
+\subsection{\codeid{CB-013B}: Live 5D Dynamical Bulk-Plus-Wall Equilibrium and Scoped Sign Resolution}
+
+\codeid{CB-013B} (\codeid{v2.0.0}, $N = 16$, $20/20$ \codeid{G0} pass, 6 new Lean~4 theorems in \codeid{Living5DBulkWall.lean}) eliminated the frozen bulk altogether and simulated a fully dynamical 5D bulk-plus-wall living lattice on both 4-diamond $\times [0..5]$ ($r_w = 6, r_\perp = 6.5, r_b = 7$) and 4D-hypercubic $\times [0..5]$ ($r_w = 9, r_\perp = 9.5, r_b = 10$) geometries (\codeid{V1 PASS}, \codeid{V2 PASS\_INSTRUMENT\_CONSISTENCY}, \codeid{V3 = LIVE\_5D\_LOCKED\_PRESCRIPTION\_POSITIVE\_RESOLVED}):
+\begin{itemize}
+  \item \textbf{Three-tier live hierarchy \& falsification of static $\alpha_\perp = 0.50$:} Both lattices equilibrate into the exact hierarchy $K_{\mathrm{wall}} < K_{\perp 01} < K_{\mathrm{bulk}}$ ($1.984 < 2.321 < 2.639$ diamond, max 1-loop err $0.500\%$; $3.749 < 4.017 < 4.287$ hypercubic, err $0.075\%$; preserved under MALA-CLR thermal bonds). On live coherent wall drives, vertical bond response collapses to $\alpha_\perp = 0.04584$ (diamond) and \textbf{$0.01937$ (hypercubic)}---falsifying \codeid{CB-013}'s static $\alpha_\perp = 0.50$ assumption by \textbf{$25.8\times$} while the frozen-bulk control reproduces $0.500000 \pm 10^{-15}$ (Figure~\ref{fig:fig1}b).
+  \item \textbf{5D instrument consistency (\codeid{V2}):} Horizontal and vertical Yukawa profiles match to $3.3 \times 10^{-15}$, rest-clock ratio $0.938896$ ($\le 1.24 \times 10^{-7}$ err), $\cLocal = 0.9999996$, light-slowing ratio $1.94048$ ($< 2$ because $Z_{\mathrm{liv}}(0) \neq s_\parallel(0)$), and Kaluza--Klein mode $\omega_{\mathrm{KK}1} = 0.49348$ ($\le 2.54 \times 10^{-7}$).
+  \item \textbf{Scoped positive resolution \& preserved diagnostic splits (\codeid{V3}):} Under CRN-paired frozen-all-$K$ difference-in-differences (removing $\sim 45\%$ raw shift), all three primary physical-wall operators (\codeid{micro\_H\_Z\_phys}, \codeid{bare\_clock}, \codeid{ep}) return unanimous \textbf{positive} slopes across \codeid{coh\_vs\_scram}, \codeid{heat}, and \codeid{plaq5d} ($16/16$, $p_{\mathrm{Holm}} = 1.068 \times 10^{-4}$; e.g., \codeid{micro\_H\_Z\_phys} $+4.616 \times 10^{-4}$ HK / $+1.803 \times 10^{-4}$ PV, with exact $\det Z$ cancellation proven in Lean). Crucially, four diagnostic comparators remain honestly disclosed: \codeid{cov\_5d} splits (HK $+$, PV $-$ on heat/plaq5d), \codeid{micro\_H\_Z\_meanclk} splits (HK $-$, PV $+$ on coh/plaq5d), \codeid{bare\_coord} is negative ($16/16$) but fails the $L_5 = 1$ diffeomorphism control ($3.80 \times 10^{-4}$ vs.\ $9.54 \times 10^{-11}$), and \codeid{p2\_can} stays negative ($-1.77 \times 10^{-6}$, $18\times$ smaller than frozen-bulk). Thus \codeid{CB-013B}'s positive verdict is strictly scoped to the locked physical-wall prescription ($\tau_{\mathrm{UV}} = 1, M_1 = 1$, $L_5 = 6$) and does not settle physical vacuum sign at Tier~3.
+\end{itemize}
+
+% ==============================================================================
+\section{Gapless Isotropic Spin-2 and Intrinsic \texorpdfstring{$1/r$}{1/r} Emergence (\codeid{CB-014}, \codeid{CB-014B})}
+\label{sec:cb014}
+% ==============================================================================
+
+\subsection{\codeid{CB-014}: Two-Stage Constructed Gauge-Invariant ADM Waves and Living Control}
+
+\codeid{CB-014} (\codeid{v2.0.0}, $N = 16$, $12/12 + 10/10$ \codeid{G0} pass, $6/6$ Holm $16/16$, $p_{\mathrm{Holm}} = 9.155 \times 10^{-5}$, 8 new Lean~4 theorems in \codeid{GaplessSpin2LivingGravity.lean}) established Stage~1 gapless isotropic spin-2 propagation on a 26-neighbor Lebedev-26 living lattice ($r = 26$, $\bar{K} = 8.7620$, exact shell ordering $K_{\mathrm{SC}} > K_{\mathrm{FCC}} > K_{\mathrm{BCC}} = 8.8920 > 8.6733 > 8.5658$ on $16/16$ worlds) via a staggered Symanzik ADM wave operator: pure-gauge residual $4.35 \times 10^{-14}$, Bianchi $2.13 \times 10^{-14}$, ghost-free DeWitt $\gamma = -1/2$ ratio $1.000000000000$ (vs.\ broken $\gamma = 0$ ghost $7.2215$), 6-direction anisotropy shrinking $4.94\times$ ($1.0939\% \to 0.2213\%$ for $L = 32 \to 48$), and $L = 48$ birefringence $8.38 \times 10^{-14}$.
+Stage~2 confirmed unanimous living-over-frozen amplification across every active-control observable: cooling anti-bowls ($1.393\times$--$1.394\times$, $Z=s$ doubling $2.05\times$), full-energy Skyrmion bowls ($1.614\times$--$1.617\times$), zero-knob $R_{\mathrm{rms}}/\sqrt{3}$ blind cloaking ($95.78\% / 95.66\% / 96.12\%$ suppression across $\mathrm{gw}_+, \mathrm{gw}_\times$, light, with $1.41\times$ living over-cool repulsive flip), free $B=-1$ Skyrmion surfing ($1.463\times$ displacement, $1.483\times$ momentum), outer-shell monopole deficit ($2.334\times$ at $\gamma = 1.00$), and prescribed TT wave heating ($1.50\times \to 1.61\times$ with $4.82\times$ $A_2/A_1$ quadratic scaling).
+Because Stage~1 used a constructed ADM operator and disclosed $16.95\%$ unnormalized bond-spring birefringence, \codeid{CB-014B} was launched to derive spin-2 and $1/r$ gravity intrinsically from microscopic bond springs.
+
+\subsection{\codeid{CB-014B}: Intrinsic 7-Design Bond Springs, Maxwell Fluidization, and Cauchy-Breaking PPN \texorpdfstring{$\gamma = 1$}{gamma = 1}}
+
+\codeid{CB-014B} (\codeid{v2.0.1}, $L = 24$, $N = 16$, $13/13$ \codeid{G0} pass, $5/5$ Holm $16/16$, $p_{\mathrm{Holm}} = 7.629 \times 10^{-5}$, 8 new Lean~4 theorems in \codeid{IntrinsicFluidizedSpin2Emergence.lean}) eliminated the constructed ADM operator and proved four intrinsic microscopic mechanisms (\codeid{V1/V2/V3 PASS}):
+\begin{enumerate}
+  \item \textbf{Lebedev-26 7-design isotropy collapses birefringence by 14 orders of magnitude:} Balancing SC, FCC, and BCC shells with per-direction weights $(1/21,\, 4/105,\, 9/280)$ (shell sums $2/7,\, 16/35,\, 9/35$) forms an exact spherical 7-design (verified in Lean~4) and collapses $(1,1,0)$ directional Rayleigh birefringence at $q = 10^{-6}$ from $96.08\%$ (single-shell FCC), $50.08\%$ (SC+FCC 4-design), and $17.23\%$ (unnormalized \codeid{CB-014}) to $0.622\%$ (raw living $K_{\mathrm{eq}3}$) and \textbf{$1.59 \times 10^{-12}\%$} (shell-normalized 7-design; diagonalized Schur eigenvalue birefringence $1.93 \times 10^{-12}\%$; Figure~\ref{fig:fig2}a). Integrating out free vertex displacements $u_i$ produces an exact $O(q^2)$ pure-gauge null space (gauge-to-TT ratio shrinks $22.32\times$ to $3.24 \times 10^{-8}$ at $q = 10^{-4}$ vs.\ $2.689$ pinned).
+  \item \textbf{Real-time Maxwell viscoelastic shear fluidization collapses the solid mass gap:} Replacing frozen shear springs with a real-time 3D ETD-linear Maxwell viscoelastic stress law~\cite{Maxwell1867Viscoelastic} collapses the solid shear-gapped frequency ($\omega = 1.3733$) continuously onto the gapless fluidized branch ($\omega = 0.3686$, energy retention $96.32\%$ at $\gamma_f = 800$, vs.\ $0.0014\%$ damped at $\gamma_f = 2$ and $99.9998\%$ in the $m_s^2 = 0$ limit).
+  \item \textbf{Cauchy-breaking volumetric coupling selects exact Einstein PPN $\gamma = 1$:} Purely central springs obey the Cauchy relation ($\beta_{\mathrm{vol}} = 11/60$), locking PPN $\gamma = 5/7 = 0.71429$ (measured $0.71434 \pm 4.5 \times 10^{-6}$), while solid shear traps $\gamma = 0.13103$. Adding a non-central cell-volume term tuned to $\beta_{\mathrm{vol}}^* = 22/175$ yields exact $1/r$ potentials ($R^2 = 0.99950$ on $r \in [3,9]$, $2{,}473\times$ median reach over Yukawa $m_K = 1.534$ at $r = 7$) and \textbf{$\gamma_{\mathrm{PPN}} = 1.00005 \pm 4.4 \times 10^{-6}$}.
+  \item \textbf{Living control of intrinsic bond-spring spin-2 lensing (\codeid{V3 PASS}):} Living feedback amplifies core excess energy ($1.831\times$), static far-field $\Phi(7)$ ($1.832\times$ warm / $1.792\times$ Skyrmion), repulsive anti-bowl deflections ($1.301\times / 1.286\times$ with $2.039\times / 1.973\times$ Einstein doubling), and far-field ($b = 7.5$) $1/r$ lensing ($1.823\times / 1.822\times$, polarization match $0.32\%$, radial-excision reach \textbf{$55.1\times / 64.5\times$}, final TT purity $84.0\%$--$86.0\%$, $\mathrm{TrT} < 0.9\%$).
+\end{enumerate}
+
+\textbf{Explicit \codeid{CB-014B} scope boundaries:} The unconstrained real-time wave evolution omits static lapse $\Phi$, permitting a luminal transverse-trace breathing mode ($c_{\mathrm{TrT}} = c_{\mathrm{TT}} = 1.000$ at $\beta_{\mathrm{vol}}^*$) plus three isolated $(\pi,\pi,0)$ zone-edge checkerboard null modes; real-time Maxwell fluidization ran on uniform $s \equiv 1$ while inhomogeneous curved worlds ran in the fluidized $m_s^2 = 0$ limit; and discrete topological bond reconnection remains open.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_fluidized_spin2_and_tension.pdf}
+  \caption{\textbf{Intrinsic spin-2 isotropy, separated tension-sphere gravity, and living dynamic passband ignition.} (a)~\codeid{CB-014B} directional Rayleigh birefringence along $(1,1,0)$ at $q = 10^{-6}$ drops from $96.08\%$ (FCC) to $1.59 \times 10^{-12}\%$ on shell-normalized Lebedev-26 7-design springs ($1.93 \times 10^{-12}\%$ diagonalized Schur). (b)~\codeid{CB-015} separated linearized-GR potentials inside the WEC+DEC filled tension sphere push slow massive particles outward ($\Delta r_{\mathrm{tl}} > 0$) while bending light and GWs inward ($D_{\mathrm{gw}+} > 0$, weakened below dust); the hollow-shell control runs timelike $\Delta r_{\mathrm{tl}}$ only ($D_{\mathrm{gw}+}$ unmeasured, marked N/A). (c)~\codeid{CB-016} measured 3D bath swing $A(\omega)$ straddles the $Q=15$ parametric threshold $h_{\mathrm{th}} = 2/15$ in the slow passband ($P=400$), where executed PDE runs confirm living ignition and frozen decay, while fast-beat ($P=24$) non-ignition is an \emph{a-fortiori} inference from the sub-threshold control.}
+  \label{fig:fig2}
+\end{figure}
+
+% ==============================================================================
+\section{Tension-Sphere Metric Bridge and Resonant Amplification (\codeid{CB-015}, \codeid{CB-016})}
+\label{sec:cb015_016}
+% ==============================================================================
+
+\subsection{\codeid{CB-015}: Yukawa Screening, Pure-Lattice Hilbert Stress, and Separated Tension-Sphere Gravity}
+
+\codeid{CB-015} (\codeid{v2.0.2}, $L = 32$, $N = 16$, $14/14$ \codeid{G0} pass, $5/5$ Holm $16/16$, $p_{\mathrm{Holm}} = 7.629 \times 10^{-5}$, 9 new Lean~4 theorems in \codeid{LivingTensionSphereAndMetricBridge.lean}) confronted three critical questions (\codeid{V1/V2/V3 PASS}):
+\begin{itemize}
+  \item \textbf{Compact Yukawa screening vs.\ fluidized $1/r$ (\codeid{V1 PASS}):} A compact warm patch produces strictly Yukawa-screened stiffness perturbations ($m_K = 1.571 \pm 0.168$, $R^2 = 0.9969$, $|\Delta s(7)/\Delta s(0)| = 3.25 \times 10^{-5}$), whereas coupling pure-lattice excess energy ($\Delta U_{\mathrm{live}} / \Delta U_{\mathrm{frz}} = 1.876\times$) into the fluidized $1/r$ kernel produces $1.871\times$ stronger far-field $\mathrm{gw}_+$/$\mathrm{gw}_\times$/light lensing at $b = 9$ and \textbf{$\ge 106.5\times$} core-matched reach over Yukawa ($63.5\times$ raw).
+  \item \textbf{Pure-lattice Hilbert stress \& boundary heat flux (\codeid{V2 PASS}):} Without any hand-added $+T$, living feedback amplifies open Hilbert pressure trace by \textbf{$2.450\times$} ($-2225.8$ vs.\ $-908.5$; conditional static support closure residual $2.09 \times 10^{-13}$) and Skyrmion excess energy by $37.42\times$ ($70.45$ vs.\ $1.883$), while direct boundary heat current flows honestly ($J_{\mathrm{cross}}(4.5) = +13.55$ living vs.\ $+13.22$ frozen, zero-drive null $1.8\%$--$2.1\%$). Crucially, mild thermal gradients yield bond-gradient tension ratio $\chi_{\mathrm{grad}} = 0.1727 < 0.50$ ($16/16$), confirming they sit far below relativistic tension ($\chi > 1$).
+  \item \textbf{Prescribed WEC+DEC filled tension sphere (\codeid{V3 PASS}):} For the weak-field tension sphere ($\rho = 1$, $p_r = -(1-r^2)^2$, $p_t = -(1-r^2)(1-3r^2)$, $100\%$ WEC+DEC across $96/96$ configurations, exact $m_{\mathrm{act}}(1/2) = -11/384$ to $3.47 \times 10^{-18}$), separated linearized-GR potentials $(\Phi, \Psi)$ cleanly push slow massive particles \textbf{outward} ($\Delta r_{\mathrm{tl}} = +0.03829$ vs.\ dust $-0.04779$ and hollow shell $-4.55 \times 10^{-4}$) while bending full-transit light and gravitational waves \textbf{inward} at weakened strength ($D_{\mathrm{gw}+} = +0.01600$ vs.\ dust $+0.01801$, $0.888\times$; far exterior $b = 10.5$ matches dust to $0.367\%$; Figure~\ref{fig:fig2}b). Living constitutive modulation shifts $s_*$, $\Delta r_{\mathrm{tl}}$, and $D_{\mathrm{gw/light}}$ by \textbf{$1.39\times$--$1.44\times$} (cool) and \textbf{$1.92\times$--$2.16\times$} (warm) over open-loop controls. \emph{Preserved boundary:} the tension sphere is prescribed (not spontaneously self-formed) and Pillar~2's support closure is static, leaving full dynamical support rest-mass, actuator, and reservoir tensor closure open.
+\end{itemize}
+
+\subsection{\codeid{CB-016}: Resonant, Parametric, Harmonic, and Pulsed Amplification + Conditional SI Energy Floor}
+
+\codeid{CB-016} (\codeid{v2.0.2}, $N = 16$, $10/10$ \codeid{G0} pass, $4/4$ Holm $16/16$, $p_{\mathrm{Holm}} = 6.104 \times 10^{-5}$, 8 new Lean~4 theorems in \codeid{ResonantCouplingEnergyBridge.lean}) tested wave-resonance and laser-like coherent mechanisms alongside an explicitly unscored conditional SI energy projection (\codeid{V1 PASS}, \codeid{V2 PASS}, \codeid{P3 = CONDITIONAL\_PROJECTION}):
+\begin{itemize}
+  \item \textbf{Continuous $Q$-buildup, phased arrays, and living tracking (\codeid{V1 PASS}):} Matched-energy continuous drive power drops inversely with $Q$ ($P(Q=120)/P(Q=10) = 0.08251$, a \textbf{$12.12\times$} reduction, $\alpha_E = 0.9969$), beating off-resonance ($756.1\times$) and scrambled timing ($75.5\times$). An 8-emitter phased array yields $8.79\times$ equal-amplitude gain and $3.79\times$ equal-absorbed-power spatial focusing while obeying the universal $Q/\omega$ efficiency ceiling ($0.8338$). Cooling a living cavity shifts its resonance further than a frozen twin ($R_\chi = 1.417$ at 160 sweeps, equilibrating to $1.488$ at 960), dropping untracked $Q = 60$ energy further ($0.0325$ vs.\ $0.0628$), while phase-locked frequency tracking recovers \textbf{$78.73\times$} ($93.4\%$ of vacuum).
+  \item \textbf{Dynamic gain--bandwidth roll-off, conditional parametric ignition, harmonic mixing, and pulsed memory (\codeid{V2 PASS}):} Driving the live 3D bath sinusoidally ($\delta\beta = 0.12$) produces \textbf{$R_{\mathrm{dyn,slow}} = 1.5694\times$} ($A_{\mathrm{live}} = 0.1747$ vs.\ $A_{\mathrm{frz}} = 0.1113$, lags $-66.3^\circ$ vs.\ $-41.5^\circ$) at slow period $P_{\mathrm{osc}} = 400$, rolling off $14.7\times$ to $A_{\mathrm{fast}} = 0.01191$ ($R_{\mathrm{dyn,fast}} = 1.0909\times$) at $P_{\mathrm{osc}} = 24$ (Figure~\ref{fig:fig2}c). In the conditional two-stage stiffness-channel transfer ($Q = 15$, $h_{\mathrm{th}} = 2/15 = 0.1333$ placed between $A_{\mathrm{frz}}$ and $A_{\mathrm{live}}$), executed PDE runs confirm that the slow living branch ignites to stationary oscillation ($E = 200.36$, balance $0.9985$) while the slow frozen twin decays to $4.26 \times 10^{-13}$ (fast-beat $P_{\mathrm{osc}} = 24$ non-ignition is an \emph{a-fortiori} inference from the sub-threshold control; an explicit common-factor control scaling stiffness and reciprocal inertia equally confirms \textbf{zero} parametric instability at $9.59 \times 10^{-9}$). Separately, Stage~99 verifies closed-system three-wave Manley--Rowe conservation to $1.64 \times 10^{-12}$ (RK4), while the open pumped two-tone sum-frequency mixing arm achieves $333.2\times$ selectivity and $2.453\times$ living-over-frozen gain (tracking $R_{\mathrm{dyn,slow}}^2 = 2.463$). Converged 400-epoch weak pulsing accumulates \textbf{$22.67\times$} single-pulse shift (honestly saturating at $0.940\times$ equal-mean DC), with $1.549\times$ living gain and $+24.3\%$ longer 80-epoch truncated memory ($53.81$ vs.\ $43.28$ epochs).
+  \item \textbf{Unscored conditional SI energy walls (\codeid{P3}):} Conditional on the weak-field conformal-scalar floor $u_{\mathrm{grad}} \ge 3 a^2 / (8\pi G)$, a macroscopic $1g$ acceleration across $1\,\mathrm{m^3}$ requires \textbf{$U = 1.720 \times 10^{11}\,\mathrm{J}$} regardless of $Q$ (high $Q$ slashes continuous drive watts by $Q\times$, never stored energy; Figure~\ref{fig:fig3}a). By contrast, a quench-safe $1\,\mathrm{L}$ Nb SRF cavity ($1.3\,\mathrm{GHz}$, $Q = 2\times 10^{10}$, $B_{\mathrm{pk}} = 0.15\,\mathrm{T}$, $2\,\mathrm{K}$~\cite{Grassellino2017SRF}) stores \textbf{$2.238\,\mathrm{J}$} on $0.914\,\mathrm{W}$ RF / $681.9\,\mathrm{W}$ cryogenic wall-plug power---\textbf{$1{,}340.5\times$} more stored energy per wall-plug watt than room-temperature copper ($0.00167\,\mathrm{J}$), opening an optimistic energy-budget probe floor $\eta_{c,\mathrm{floor}} = 7.99 \times 10^{-21}$ for $10^{-13}\,\mathrm{m/s^2}$ torsion metrology~\cite{Wagner2012EotWash} (while omitting coupling geometry and modulation-bandwidth matching).
+\end{itemize}
+
+% ==============================================================================
+\section{Formal Verification Ledger: Six New Lean~4 Modules (59 Public Theorems)}
+\label{sec:lean}
+% ==============================================================================
+
+Every post-07H physics block is paired with a standalone Lean~4~\cite{MouraUllrich2021} companion module compiled under \codeid{-DwarningAsError=true} and independently recompiled byte-identically during post-run certification.
+Across all six new modules (Table~\ref{tab:lean}), \textbf{59/59 public theorems} and 5 helper lemmas verify with \textbf{$0$ \codeid{sorryAx}} and depend strictly on standard Lean axioms \{\codeid{propext}, \codeid{Classical.choice}, \codeid{Quot.sound}\}, raising the cumulative Coherence Bridge formal corpus from 61 modules (514 declarations in Paper~07H) to \textbf{67 Lean~4 files (578 public theorem/lemma declarations)}.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{\textbf{Six new Lean~4 formal proof modules accompanying \codeid{CB-012B}--\codeid{CB-016}.} Every declaration checks with $0$ \codeid{sorryAx} under \codeid{-DwarningAsError=true} and standard axioms only.}
+\label{tab:lean}
+\begin{tabularx}{\textwidth}{@{}l l c >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Study} & \textbf{Lean~4 Module} & \textbf{Pub.\ Thms} & \textbf{Verified Conditional Content \& Premise Boundary} \\
+\midrule
+\codeid{CB-012B} & \codeid{LivingBondThermodynamics.lean} & 20 & Joint two-reservoir Clausius, NESS Second Law, cloak refrigeration Carnot ceiling $\mathrm{COP} \le \mathrm{COP}_{\mathrm{Carnot}} = T_c/(T_h-T_c)$ ($\mathrm{COP}_{\mathrm{Carnot}}>1 \iff T_h < 2T_c$), multi-bath surfing work bound, zero free work in refrigerate-then-surf closure, CLR gradient-flow mobility positivity. \\
+\codeid{CB-013B} & \codeid{Living5DBulkWall.lean} & 6 & Three-tier 5D hierarchy $K_w < K_\perp < K_b$, spurious 4D bare-coordinate slope, Einstein--Hilbert sign flip, positive decoupled physical-wall slope, PV $\det Z$ cancellation, 5D operational light-cone isotropy (pinned to Foundation Rung~31 \codeid{6de15df7c}). \\
+\codeid{CB-014} & \codeid{GaplessSpin2LivingGravity.lean} & 8 (+2 lem.) & Lebedev-26 living $\SU(2)$ equilibrium, 3D spherical-design separation (FCC vs.\ dual vs.\ Lebedev-26), doubler-free staggered Symanzik, discrete Einstein gauge invariance \& Bianchi, DeWitt $\gamma=-1/2$ ghost obstruction, Isaacson TT scaling, curved GW/light universality. \\
+\codeid{CB-014B} & \codeid{IntrinsicFluidizedSpin2Emergence.lean} & 8 & Exact Lebedev-26 directed-bond 7-design isotropy, Schur positivity, Cauchy-breaking $\gamma_{\mathrm{PPN}}=5/7 \to 1$, solid shear mass-gap obstruction, Maxwell viscoelastic stability/dissipation/gap collapse, shell birefringence separation, Einstein doubling. \\
+\codeid{CB-015} & \codeid{LivingTensionSphereAndMetricBridge.lean} & 9 (+3 lem.) & Filled tension-sphere WEC+DEC \& exact $m_{\mathrm{act}}(1/2)=-11/384$, critical threshold dichotomy, living-modulated Laue closure, hollow-shell zero interior active source, discrete Laue support/Derrick virial, Yukawa vs.\ $1/r$ bound, separated optical vs.\ timelike GR potentials. \\
+\codeid{CB-016} & \codeid{ResonantCouplingEnergyBridge.lean} & 8 & Resonant $Q$-power reduction \& array focusing, parametric laser threshold \& gain clamp, Manley--Rowe three-wave conservation, pulsed CLR accumulation \& gain--bandwidth roll-off (under assumed conserved GBW), conditional Einstein-frame energy floor \& $Z$ lower bound, cryogenic Carnot wall-plug factor, kinematic $(qa)^2$ suppression. \\
+\midrule
+\textbf{Total} & \textbf{6 new modules (67 cumulative)} & \textbf{59 (+5 lem.)} & \textbf{0 \codeid{sorryAx}; strictly standard axioms \{\codeid{propext}, \codeid{Classical.choice}, \codeid{Quot.sound}\}.} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ==============================================================================
+\section{Physical Hardware Realization: Tested Oscillator Bench \codeid{v4.0.3}}
+\label{sec:hardware}
+% ==============================================================================
+
+To translate living-lattice physics (\codeid{CliffordCLR} + $\SU(2)/\SO(3)$ + mandatory hardware \codeid{FREEZE\_K} paired controls) onto a physical workbench without speculative assumptions ($\eta_c \equiv 0$) while honestly framing laboratory torsion-pendulum bounds, we co-engineered and verified the dual-track Oscillator Bench \codeid{v4.0.3}~\cite{Sharpe2026BenchV4} (upgrading \codeid{v3.3} across two bounded independent engineering audit rounds with \codeid{gpt-6.3-astra}):
+
+\begin{enumerate}
+  \item \textbf{Track~1 — 916/924~MHz RF Diamond Bench (\codeid{rf\_node\_v4} + \codeid{motherboard\_v4}):}
+    Corrects \codeid{v3.3}'s invalid \codeid{RP2040} \codeid{GP0/1} SPI0 pinout, upgrades to dual \codeid{RP2350} Pico~2 MCUs (with \codeid{B5819W} \codeid{SOD-123} Schottky OR-ing into \codeid{VSYS}) + dual \codeid{AD7924BRUZ} $1\,\mathrm{MSPS}$ ADCs (\codeid{REF3025} $2.500\,\mathrm{V}$ ref; exact 524-sample / 262-stride coherent Goertzel at $79{,}995.115\,\mathrm{Hz/ch}$, $-200\,\mathrm{dB}$ inter-bin leakage), and ships a verified 3rd-order \codeid{ADF4351} loop filter ($C_1=680\,\mathrm{pF}, R_1=2.00\,\mathrm{k}\Omega, C_2=13\,\mathrm{nF}, R_2=1.80\,\mathrm{k}\Omega, C_3=180\,\mathrm{pF}$; $\mathrm{PM} = 59.32^\circ$ nominal, $\ge 56.00^\circ$ and $\le 88.2\,\mu\mathrm{s}$ across 128 extreme corners; $\ge 55.93^\circ$ / $\le 88.4\,\mu\mathrm{s}$ across Astra's 6,528 sampled-model sweep).
+    On JLCPCB 4-layer \codeid{JLC04161H-7628} ($50\,\Omega$ CPWG $0.310/0.200\,\mathrm{mm}$), a 5th-order $0402$ $2f$ LPF ($4.0\,\mathrm{pF}/10\,\mathrm{nH}/7.2\,\mathrm{pF}/10\,\mathrm{nH}/4.0\,\mathrm{pF}$) delivers $0.537\,\mathrm{dB}$ IL at $924\,\mathrm{MHz}$ and $31.91\,\mathrm{dB}$ rejection at $1848\,\mathrm{MHz}$ ($\ge 30.86\,\mathrm{dB}$ across 32 $\pm 2\%$ corners).
+    An analytical 8-color diamond comb ($\mathrm{color} = ((c_1 \oplus c_3)\,\&\,1) + 2((c_2 \oplus c_3)\,\&\,1) + 7b$) separates all 1st-neighbor beats (bins 4--10) from 2nd-neighbor beats (bins 1--3) across $L = 2, 4, 8$ (explicitly accounting for open-boundary physical bond counts $20 / 208 / 1{,}856$ vs.\ periodic $32 / 256 / 2{,}048$, and distant $\ge 3$-hop color reuse suppressed via $1/r^3$ falloff).
+    Four 3D-printable diamond-frame modes (\codeid{phase0\_bond}, \codeid{phase1\_star}, \codeid{phase2\_L2}, \codeid{phase2\_rod}) compiled and exported cleanly to binary STLs in native \codeid{OpenSCAD 2026.12.22} ($0$ warnings; $1{,}384$--$8{,}880$ triangles; exact $2.03\,\mathrm{mm}$ outer-corner strut clearance plus a dedicated $9.4 \times 3.8\,\mathrm{mm}$ cradle floor cutout clearing all through-hole \codeid{M50-3500642} \codeid{J1} pins, which use Harwin's recommended $0.65\,\mathrm{mm}$ PCB drills in $1.00\,\mathrm{mm}$ pads).
+  \item \textbf{Track~2 — Mixed-Model \codeid{ngspice-47} Verified Pure-Analog Living Bond (\codeid{analog\_clr\_bond\_v4}):}
+    Stripping microcontrollers out of the fast loop completely, a BJT differential pair inside an \codeid{LM13700} OTA reproduces the exact $\U(1)$ Bessel response via $\tilde{R}(K) = 0.842048\tanh(K/1.684096)$ ($\max|\mathrm{err}| = 0.00319$, exact $47.2523^\circ$ bond-death angle, exact $K^* = 2.1044$).
+    Using discrete semiconductor SPICE models (\codeid{BAV99}, low-leakage \codeid{SOD-323} \codeid{1N4148WS} clamps replacing leaky \codeid{BAT54} Schottkys, \codeid{MMBT3904}, and Early-compensated \codeid{MMBT3906} PNP bias mirrors) paired with datasheet-calibrated behavioral IC macromodels (\codeid{OPA4197} excluding $\sim 1\,\mathrm{mA/ch}$ quiescent supply current, \codeid{TLV3202}, \codeid{CD74HC4053}, and \codeid{LM13700} $2V_T$ $\tanh$ OTA) at the exact Rev~4.0.3 passive values ($R_{\mathrm{ECLR}} = 110\,\mathrm{k}\Omega$, $R_{\mathrm{DIV2}} = 6.49\,\mathrm{k}\Omega$, $100\,\mathrm{k}\Omega/4.7\,\mathrm{nF}$ LPF), \codeid{ngspice-47} verified every living-bond signature across $30\,\mathrm{ms}$ settled transients (Figure~\ref{fig:fig3}b): self-starting $99.5\,\mathrm{kHz}$ oscillation ($1.48/1.56\,\mathrm{V_{pk}}$, \textbf{$0.498\%$ \codeid{BAV99} FFT THD}), mutual phase lock to \textbf{$0.468^\circ$}, settled $28$--$30\,\mathrm{ms}$ equilibrium \textbf{$V_K^* = 1.0570\,\mathrm{V}$ ($K^* = 2.1139$, $0.45\%$ vs.\ $2.1044$, late drift $0.0005\%$)}, zero unused \codeid{U\_CLR} pin~16 leakage ($0.0\,\mathrm{nA}$), and extended $60\,\mathrm{ms}$ unseeded $C_K(0) = 0\,\mathrm{V}$ startup (while ideal \codeid{CliffordCLR} has $K = 0$ as an exact zero-inflow fixed point, microscopic diode/OTA leakage in mixed SPICE leaves $V_K = 2.27 \times 10^{-7}\,\mathrm{V}$ at $8$--$10\,\mathrm{ms}$ while oscillators sustain at $1.47/1.57\,\mathrm{V_{pk}}$, then drives spontaneous growth across $1\,\mathrm{mV}$ at $27.7\,\mathrm{ms}$ and $1.0\,\mathrm{V}$ at $46.9\,\mathrm{ms}$ to the full equilibrium $1.0569\,\mathrm{V}$ at $58$--$60\,\mathrm{ms}$ without requiring an external seed).
+    Compared against the analog $\tanh$ ODE comparator (and exact Bessel $I_1/I_0$ ODE), mixed SPICE yields $90^\circ$ bond death in \textbf{$5.335\,\mathrm{ms}$} ($\tanh$ ODE $5.342\,\mathrm{ms}$, Bessel $5.349\,\mathrm{ms}$), $0^\circ$ revival in \textbf{$23.38\,\mathrm{ms}$} ($\tanh$ ODE $22.53\,\mathrm{ms}$, Bessel $22.89\,\mathrm{ms}$), and direct SPICE-switched \codeid{FREEZE\_K} ($0$ vs.\ $1$ via \codeid{CD74HC4053}) slow-to-fast gain roll-off \textbf{$3.787\times \to 1.087\times$} ($\tanh$ ODE $3.613\times \to 1.085\times$, Bessel slow $3.694\times$).
+    Full vendor transistor-level op-amp SPICE and physical single-bond bench bring-up remain required before scaling beyond one bond.
+  \item \textbf{Honest analog-vs-digital settling speed \& torsion metrology:}
+    Measured Apple M1 Max benchmarks (31-run medians, Astra co-design; Figure~\ref{fig:fig3}c) show single-core C ($29 / 355 / 5{,}568\,\mu\mathrm{s}$ at $N = 16 / 128 / 1{,}024$) and Metal GPU ($923 / 1{,}199 / 2{,}860\,\mu\mathrm{s}$) outrun $100\,\mathrm{kHz}$ analog ODE settling ($1{,}520 / 2{,}580 / 5{,}040\,\mu\mathrm{s}$) at small $N$, crossing over near $N \sim 1{,}024$, whereas $10\,\mathrm{MHz}$ analog settling scales to $\sim 15$--$50\,\mu\mathrm{s}$ in parallel---while random-start bipartite Ising optimization still traps in local minima ($5/16$ global optimum at $N=16$, $0/16$ at $N=128, 1{,}024$).
+    On Tier-3 metrology, a $25\,\mu\mathrm{m}\times 500\,\mathrm{mm}$ tungsten optical torsion pendulum ($\kappa = 1.1965 \times 10^{-8}\,\mathrm{N\cdot m/rad}$, $T_0 = 413.8\,\mathrm{s}$, \codeid{S5980} QPD at $10\,\mathrm{mHz}$, target sham floor $10^{-10}$--$10^{-9}\,\mathrm{N}$ with 7-arm null battery) strictly serves as an empirical upper bound and unclosed-convention falsification instrument, because \codeid{SIM12} energy-closed $L=8$ PCB loop forces sit at $10^{-34}$--$10^{-27}\,\mathrm{N}$ ($U_{\mathrm{EM}} = 3.10 \times 10^{-10}\,\mathrm{J}$).
+  \item \textbf{Honest pre-fab PCB status:} All three 4-layer \codeid{KiCad} starter boards pass automated $0.127\,\mathrm{mm}$ geometric copper-clearance DRC, $0.00\,\mathrm{mm}$ schematic pin-wire coincidence, SMD paste, and BOM/CPL parity checks ($0$ errors), but remain placed, critical-path-routed \emph{prototype starters} requiring final low-speed ratsnest routing and native \codeid{KiCad} ERC/DRC sign-off before fabrication.
+\end{enumerate}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_energy_budget_and_bench_v4.pdf}
+  \caption{\textbf{Conditional SI energy walls, mixed-model \codeid{ngspice-47} verification, and analog-vs-digital settling speed.} (a)~\codeid{CB-016} conditional SI projection separating stored EM energy $U$, accepted RF drive power ($1.024\,\mathrm{W}$ for $L=8$ RF bench; $0.914\,\mathrm{W}$ for $1\,\mathrm{L}$ Nb SRF), and cavity cryogenic wall-plug power ($681.9\,\mathrm{W}$ for room Cu and $1\,\mathrm{L}$ Nb SRF): Nb SRF gains $1{,}340.5\times$ stored energy per wall-plug watt over copper, yet macroscopic $1g/1\,\mathrm{m^3}$ still demands $1.72 \times 10^{11}\,\mathrm{J}$. (b)~Bench \codeid{v4.0.3} settled $30\,\mathrm{ms}$ mixed discrete-semiconductor plus behavioral-IC \codeid{ngspice-47} simulation of \codeid{analog\_clr\_bond\_v4} compared against the analog $\tanh$ ODE comparator ($0.45\%$ on $K^*$, $0.13\%$ on death, $+3.8\%$ on revival, and $+4.8\%$/$+0.18\%$ on direct SPICE-switched \codeid{FREEZE\_K} slow/fast dynamic gain; exact Bessel $I_1/I_0$ ODE gives $5.349\,\mathrm{ms}$, $22.89\,\mathrm{ms}$, and $3.694\times$ slow gain; $0.498\%$ \codeid{BAV99} THD). (c)~Parallel analog settling speed vs.\ measured Apple M1 Max single-core C and Metal GPU across $N = 16, 128, 1{,}024$.}
+  \label{fig:fig3}
+\end{figure}
+
+% ==============================================================================
+\section{Unified Master Receipt Ledger and Open Frontier}
+\label{sec:ledger}
+% ==============================================================================
+
+Table~\ref{tab:master} archives the locked provenance, official preregistered verdicts, Lean~4 companions, and independent dual-model certification status of all eight post-07H milestones plus Oscillator Bench \codeid{v4.0.3}.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{\textbf{Unified post-07H certification ledger (\codeid{CB-012A}--\codeid{CB-016} and Bench \codeid{v4.0.3}).} All eight computational milestones were locked on clean Git commits, bit-exact replayed on selected confirmatory blocks and stage-99 checks (full $16/16$ replay on \codeid{CB-016}), and certified with $0$ \codeid{P0} / $0$ \codeid{P1} defects by both \codeid{claude-opus-5-5} and \codeid{gpt-6.3-astra}.}
+\label{tab:master}
+\begin{tabularx}{\textwidth}{@{}l l l l >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{ID} & \textbf{Locked / Archive SHA} & \textbf{Official Verdict} & \textbf{Holm / Lean} & \textbf{Primary Certified Result \& Preserved Boundary} \\
+\midrule
+\codeid{CB-012A} & \codeid{c13abf0b} / \codeid{979a6401} & \codeid{DRIFT\_RESOLVED} & $6/7$ ($G_6$ null) / --- & $65.6\times$ MSE reduction, $32/32$ TOST $<15\%$ ($95\%$ CI $\pm 1.6\%$); \codeid{CB-011} \codeid{FAIL} preserved. \\
+\codeid{CB-012B} & \codeid{3d2b03bb} / \codeid{f466f230} & \codeid{PARTIAL\_OR\_FAIL} & $9/12$ / 20 thms & \codeid{V1/V2 PASS} ($19.8\%$ bond heat, $\mathrm{COP}=5.69$, $+3\%$ engine work, living dissipation tax); \textbf{\codeid{V3 FAIL}} ($11/16$, $p_{\mathrm{Holm}}=0.315$). \\
+\codeid{CB-013} & \codeid{4f484934} / \codeid{be41b7fb} & \codeid{V1/V2 PASS; V3 SPLIT} & $10/10$ / --- & Live $\chi_K$ ($2.3\%$), nonlocal mediation ($4.0\%$), clocks ($0.9978$); static 5D sign splits (\codeid{EP+} vs.\ \codeid{P2-can-}). \\
+\codeid{CB-013B} & \codeid{68eb2e40} / \codeid{db94252a} & \codeid{V3 POS\_RESOLVED}* & $7/7$ / 6 thms & Live 5D bulk falsifies static $\alpha_\perp=0.50$ by $25.8\times$; *scoped to locked physical-wall prescription (splits on \codeid{cov\_5d}/\codeid{meanclk}). \\
+\codeid{CB-014} & \codeid{c97c9dd1} / \codeid{78c7409d} & \codeid{V1/V2 PASS} & $6/6$ / 8 thms & Effective Symanzik ADM ($0.22\%$ aniso); living control $1.39\times$--$2.33\times$, $95.8\%$ zero-knob blind cloak. \\
+\codeid{CB-014B} & \codeid{de0e6984} / \codeid{595d84a9} & \codeid{V1/V2/V3 PASS} & $5/5$ / 8 thms & Intrinsic 7-design ($1.59\times 10^{-12}\%$ Rayleigh / $1.93\times 10^{-12}\%$ diag.\ biref), Maxwell fluidization, $\gamma_{\mathrm{PPN}}=1.00005$, $55\times$--$64\times$ reach; luminal \codeid{TrT} open. \\
+\codeid{CB-015} & \codeid{d304189c} / \codeid{9cac1e7f} & \codeid{V1/V2/V3 PASS} & $5/5$ / 9 thms & Yukawa $m_K=1.571$ vs.\ $1/r$ ($\ge 106.5\times$), $2.45\times$ Hilbert stress, WEC+DEC tension sphere (outward matter, inward light); dyn.\ support open. \\
+\codeid{CB-016} & \codeid{2d6d2b55} / \codeid{630bf477} & \codeid{V1/V2 PASS; P3 COND.} & $4/4$ / 8 thms & $12.1\times$ $Q$-cut, $78.7\times$ tracking, $1.569\times$ slow passband ignition, $22.7\times$ pulse memory; $1.72\times 10^{11}\,\mathrm{J/m^3}$ floor vs.\ $1{,}340.5\times$ SRF gain. \\
+\codeid{Bench v4} & \codeid{75ac9e66} (+v4.0.3) & \codeid{MIXED SPICE / STL} & 3/3 Cu-DRC & Mixed \codeid{ngspice-47} ($30\,\mathrm{ms}$ $K^*=2.1139$, $0.498\%$ THD, $3.79\times \to 1.09\times$); \codeid{OpenSCAD} 4 STLs ($2.03\,\mathrm{mm}$ + \codeid{J1} cutout); KiCad starters pending routing. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Honest Open Frontier (\codeid{CB-017}+).}
+With every milestone of the December~2026 Frontier Blueprint executed and formally audited, six well-defined open problems remain for future work:
+(1)~replacing continuum Maxwell viscoelastic relaxation with discrete topological graph reconnection (bond flips) on inhomogeneous living backgrounds while removing the unconstrained luminal \codeid{TrT} breathing mode via full dynamical lapse-shift constraints;
+(2)~testing whether a fully coupled 3D living lattice can dynamically self-organize and sustain an anisotropic tension shell without prescribing $(p_r, p_t)$ by hand, including complete dynamical support rest-mass, actuator, and reservoir stress-energy closure;
+(3)~coupled real-time bath-plus-cavity PDE simulations removing \codeid{CB-016}'s two-stage stiffness-channel assumption;
+(4)~nonlinear 4D general relativity beyond weak-field linearized potentials (where Schoen--Yau--Witten positive-mass bounds govern asymptotic exterior mass~\cite{SchoenYau1979,Witten1981});
+(5)~completing low-speed ratsnest routing, native \codeid{KiCad} ERC/DRC, and physical Phase~0 bring-up of the \codeid{v4.0.3} oscillator bench (including Tier-A living acoustic/piezoelectric or YIG~\cite{Neumann2009YIG} analog-gravity wave-bending hardware at $\eta_c \equiv 0$); and
+(6)~determining empirically, via blind Tier-C cryogenic SRF or atom-interferometry metrology, whether physical vacuum coupling $\eta_c$ is nonzero at all.
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}

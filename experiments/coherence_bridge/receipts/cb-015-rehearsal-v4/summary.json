@@ -1,0 +1,286 @@
+{
+  "bundle_file_digests": {
+    "LivingTensionSphereAndMetricBridge.lean": "984c16f900130a61e65324cc79f2cf7af932e371fba4629bbc7c464e43563057",
+    "cb-015.md": "03ad62e2e04d08169849ef80b8dd6f866ae0af9e1d2b5998c13195bc2cbbab11",
+    "receipts/lean-015.log": "c2b33e555ace2e064d8fc97ff4d5d876e76d2c40ea726ce7b25b85af77e7cd05",
+    "tension_metric_engine.py": "5e872fd9bf86b282d958f9b80e4da3569d33fe8e80b42aaca4b093586be74868",
+    "tension_metric_study.py": "3e85c2a40e37b2825b1c074c512adee35d7b7123c992c2f4f2aff695cc1c1eb7"
+  },
+  "c99_source_sha256": "f2f5d96ee1da4946ff9077ec7e6f24972eec6c9154ecd5dfe11f65396671f658",
+  "clean_git_at_run": false,
+  "evaluation": {
+    "G0_checks": {
+      "g0_all_finite": true,
+      "g0_beam_energy_and_gauge": true,
+      "g0_discrete_laue_support_exact": true,
+      "g0_fluidized_ppn_and_fft": true,
+      "g0_hollow_shell_null": true,
+      "g0_living_bath_collapse_free": true,
+      "g0_skyrmion_full_energy": true,
+      "g0_tension_sphere_benchmark_1d_3d": true,
+      "g0_u_clr_quadrature": true,
+      "g0_wec_dec_all_blocks": true,
+      "g0_wood_s3_sampler": true,
+      "g0_zero_drive_heat_null": true
+    },
+    "G0_global": true,
+    "descriptive_means": {
+      "max_K_all": 10.395115518219166,
+      "max_dE_rel": 4.255584751621905e-05,
+      "max_non_tt_L2": 0.02175006805476382,
+      "min_K_all": 4.981796946292416,
+      "p1_ds0_frz": {
+        "mean": -0.08312812961768992,
+        "sd": 0.0026813005689871132
+      },
+      "p1_ds0_live": {
+        "mean": -0.13245750134534037,
+        "sd": 0.007261929143909629
+      },
+      "p1_ds_norm_r7_live": {
+        "mean": 0.00038053539457623707,
+        "sd": 5.40029834424489e-05
+      },
+      "p1_gwp_F_b9": {
+        "mean": 0.012927340393096823,
+        "sd": 4.732351631797433e-05
+      },
+      "p1_gwp_L_b11": {
+        "mean": 0.012245915216870028,
+        "sd": 9.610763749836732e-05
+      },
+      "p1_gwp_L_b7": {
+        "mean": 0.026700110193663668,
+        "sd": 0.0002148295883123653
+      },
+      "p1_gwp_L_b9": {
+        "mean": 0.017772120705151627,
+        "sd": 0.0001388036752752351
+      },
+      "p1_gwp_ms1_b9": {
+        "mean": 0.011846025564195806,
+        "sd": 9.267759849984766e-05
+      },
+      "p1_gwp_newt_b9": {
+        "mean": 0.008883245389260596,
+        "sd": 6.95498429217109e-05
+      },
+      "p1_gwp_yukawa_b9": {
+        "mean": 0.0008057494422294732,
+        "sd": 4.8913241181375175e-05
+      },
+      "p1_light_F_b9": {
+        "mean": 0.012625949234877086,
+        "sd": 4.577838695328848e-05
+      },
+      "p1_light_L_b9": {
+        "mean": 0.017354802558054286,
+        "sd": 0.0001353642089260528
+      },
+      "p1_r2_1overr_live": {
+        "mean": 0.9992689486347591,
+        "sd": 4.0281931296829804e-05
+      },
+      "p1_tail_ratio_r8": {
+        "mean": 2264.159112184978,
+        "sd": 237.57310623327314
+      },
+      "p2_J_Q_cool_frz": {
+        "mean": 25.835060280482377,
+        "sd": 0.6476551890935223
+      },
+      "p2_J_Q_cool_live": {
+        "mean": 26.81648834681306,
+        "sd": 0.5847626845275978
+      },
+      "p2_J_Q_warm_frz": {
+        "mean": 61.263676679831136,
+        "sd": 1.113420668177043
+      },
+      "p2_J_Q_warm_live": {
+        "mean": 67.16657515029297,
+        "sd": 1.0199950009372802
+      },
+      "p2_J_Q_zero_cool": {
+        "mean": 0.9400180806497794,
+        "sd": 0.8216223686591425
+      },
+      "p2_J_Q_zero_warm": {
+        "mean": 1.1518578779839022,
+        "sd": 1.158437893194717
+      },
+      "p2_P_rev_frz": {
+        "mean": 21.056056231695727,
+        "sd": 0.28800657934414736
+      },
+      "p2_P_rev_live": {
+        "mean": 22.60869635168686,
+        "sd": 0.11977362170275159
+      },
+      "p2_chi_tens_thermal_live": {
+        "mean": 0.21739031591671465,
+        "sd": 0.00142782167270439
+      },
+      "p2_dU_sky_frz": {
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "p2_dU_sky_live": {
+        "mean": 65.81007430621251,
+        "sd": 0.28028661189155624
+      },
+      "p2_max_abs_trP_closed": 2.091660178393795e-13,
+      "p2_trP_open_frz": {
+        "mean": 933.158227246437,
+        "sd": 6.594881345265188
+      },
+      "p2_trP_open_live": {
+        "mean": -3124.015248530495,
+        "sd": 21.16389469776132
+      },
+      "p3_D_in_gwp_base_live": {
+        "mean": -0.0015822426108381765,
+        "sd": 7.078681165552966e-06
+      },
+      "p3_D_in_gwp_cool_frz": {
+        "mean": -0.0018660688079473724,
+        "sd": 3.159594882188942e-06
+      },
+      "p3_D_in_gwp_cool_live": {
+        "mean": -0.001959134096707025,
+        "sd": 4.796724506519871e-06
+      },
+      "p3_D_in_gwp_dust": {
+        "mean": 0.002729941327920038,
+        "sd": 0.0
+      },
+      "p3_D_in_gwp_warm_frz": {
+        "mean": -0.0012476606359355974,
+        "sd": 5.212700991627158e-06
+      },
+      "p3_D_in_gwp_warm_live": {
+        "mean": -0.0009738775617774372,
+        "sd": 1.544512445867315e-05
+      },
+      "p3_ext_base_b105": {
+        "mean": 0.01566714808889871,
+        "sd": 7.824441084330537e-08
+      },
+      "p3_ext_cool_b105": {
+        "mean": 0.0156609939507689,
+        "sd": 6.224203984282344e-08
+      },
+      "p3_ext_dust_b105": {
+        "mean": 0.015776976113474724,
+        "sd": 0.0
+      },
+      "p3_s_star_base_live": {
+        "mean": 0.5954896761268843,
+        "sd": 0.00013282788927824015
+      },
+      "p3_s_star_cool_frz": {
+        "mean": 0.6082027318874446,
+        "sd": 0.00013329223228794368
+      },
+      "p3_s_star_cool_live": {
+        "mean": 0.6123528630975628,
+        "sd": 6.836178020836935e-05
+      },
+      "p3_s_star_warm_frz": {
+        "mean": 0.5795254837289545,
+        "sd": 0.00013264094355636323
+      },
+      "p3_s_star_warm_live": {
+        "mean": 0.5650944911287514,
+        "sd": 0.0005649884501802091
+      }
+    },
+    "hypotheses": {
+      "H1a_p1_yukawa_screening_vs_fluidized_1overr": {
+        "N": 4,
+        "k": 4,
+        "p_holm": 0.375,
+        "p_raw": 0.0625,
+        "pass": false,
+        "subtest_counts": {
+          "far_tail_gt_10x_yukawa": 4,
+          "fluidized_1overr_r2": 4,
+          "living_core_gt_frozen": 4,
+          "yukawa_short_range": 4
+        }
+      },
+      "H1b_p1_true_1overr_far_field_gw_light_lensing": {
+        "N": 4,
+        "k": 4,
+        "p_holm": 0.375,
+        "p_raw": 0.0625,
+        "pass": false,
+        "subtest_counts": {
+          "einstein_doubling_and_ms1_degradation": 4,
+          "fluidized_beats_yukawa_15x_at_b9": 4,
+          "living_beats_frozen_gw_and_light": 4,
+          "monotone_far_falloff_and_eq_pol": 4
+        }
+      },
+      "H2a_p2_closed_stress_laue_and_thermodynamic_flux": {
+        "N": 4,
+        "k": 4,
+        "p_holm": 0.375,
+        "p_raw": 0.0625,
+        "pass": false,
+        "subtest_counts": {
+          "closed_laue_machine_zero": 4,
+          "heat_flux_and_carnot_living_gt_frozen": 4,
+          "open_trace_nonzero_and_living_clr_shift": 4
+        }
+      },
+      "H2b_p2_skyrmion_tension_skin_and_thermal_tension_gap": {
+        "N": 4,
+        "k": 4,
+        "p_holm": 0.375,
+        "p_raw": 0.0625,
+        "pass": false,
+        "subtest_counts": {
+          "skyrmion_living_energy_and_core_amp": 4,
+          "thermal_cavity_honestly_sub_relativistic": 4
+        }
+      },
+      "H3a_p3_tension_sphere_interior_repulsion_vs_exterior_attraction": {
+        "N": 4,
+        "k": 4,
+        "p_holm": 0.375,
+        "p_raw": 0.0625,
+        "pass": false,
+        "subtest_counts": {
+          "exterior_attractive_matches_dust": 4,
+          "hollow_shell_zero_interior_null": 4,
+          "interior_repulsive_gw_light_and_accel": 4
+        }
+      },
+      "H3b_p3_living_cooling_warming_control_of_tension_window": {
+        "N": 4,
+        "k": 4,
+        "p_holm": 0.375,
+        "p_raw": 0.0625,
+        "pass": false,
+        "subtest_counts": {
+          "cool_deepens_and_living_beats_frozen": 4,
+          "warm_shrinks_and_living_beats_frozen": 4
+        }
+      }
+    },
+    "verdicts": {
+      "V1_true_1overr_fluidized_metric_vs_yukawa_screening": "FAIL",
+      "V2_closed_living_stress_energy_and_tension_gap": "FAIL",
+      "V3_vilenkin_tolman_tension_sphere_and_living_control": "FAIL"
+    }
+  },
+  "experiment_id": "CB-015",
+  "git_head": "9d8b8ea7617b14572d7d6f5260a170d48224e2df",
+  "mode": "rehearsal",
+  "n_blocks": 4,
+  "namespace": "0xCB159000",
+  "pre_run_bundle_sha256": "2b469eadaea7d0c0f39bd764971220be8fbddeff4b200c3013423b7f8c8b8791",
+  "schema_version": "cb-015-v1.3.0",
+  "total_elapsed_sec": 165.6283619403839
+}

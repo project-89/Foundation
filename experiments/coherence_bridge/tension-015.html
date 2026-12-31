@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>CB-015 Confirmatory Dashboard</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+    color: var(--foreground, #111827);
+  }
+  .wrap {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+  @media (max-width: 560px) {
+    .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .kpi {
+    background: var(--card, rgba(128,128,128,0.08));
+    border: 1px solid var(--border, rgba(128,128,128,0.25));
+    border-radius: var(--radius, 10px);
+    padding: 12px 14px;
+  }
+  .kpi-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted-foreground, #6b7280);
+    margin-bottom: 4px;
+  }
+  .kpi-val {
+    font-family: var(--font-mono, ui-monospace, SFMono-Regular, monospace);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--foreground, #111827);
+  }
+  .kpi-sub {
+    font-size: 11px;
+    color: var(--muted-foreground, #6b7280);
+    margin-top: 2px;
+  }
+  .badge-pass {
+    color: var(--success, #16a34a);
+    font-weight: 700;
+  }
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .tab-btn {
+    appearance: none;
+    border: 1px solid var(--border, rgba(128,128,128,0.3));
+    background: var(--secondary, rgba(128,128,128,0.1));
+    color: var(--secondary-foreground, var(--foreground, #111827));
+    border-radius: var(--radius, 8px);
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+  }
+  .tab-btn.active {
+    background: var(--primary, #2563eb);
+    color: var(--primary-foreground, #ffffff);
+    border-color: var(--primary, #2563eb);
+  }
+  .panel {
+    background: var(--card, rgba(128,128,128,0.06));
+    border: 1px solid var(--border, rgba(128,128,128,0.22));
+    border-radius: var(--radius, 10px);
+    padding: 16px;
+  }
+  .panel-title {
+    font-size: 14px;
+    font-weight: 700;
+    margin: 0 0 4px 0;
+  }
+  .panel-desc {
+    font-size: 12px;
+    color: var(--muted-foreground, #6b7280);
+    margin: 0 0 12px 0;
+    line-height: 1.45;
+  }
+  .two-col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  @media (max-width: 620px) {
+    .two-col { grid-template-columns: 1fr; }
+  }
+  .chart-box {
+    width: 100%;
+    height: 235px;
+  }
+  .chart-box-tall {
+    width: 100%;
+    height: 255px;
+  }
+  svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    overflow: visible;
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 8px;
+    font-size: 11px;
+    color: var(--muted-foreground, #6b7280);
+  }
+  .leg-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .swatch {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    display: inline-block;
+  }
+  .tbl-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 8px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+  th, td {
+    text-align: left;
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--border, rgba(128,128,128,0.2));
+    white-space: nowrap;
+  }
+  th {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--muted-foreground, #6b7280);
+  }
+  td.num, th.num {
+    text-align: right;
+    font-family: var(--font-mono, ui-monospace, SFMono-Regular, monospace);
+  }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kpi-row">
+    <div class="kpi">
+      <div class="kpi-label">Confirmatory Verdicts</div>
+      <div class="kpi-val"><span class="badge-pass">3/3 PASS</span></div>
+      <div class="kpi-sub">16/16 on all 5 Holm tests</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Fluidized vs. Yukawa</div>
+      <div class="kpi-val">63.5× / ≥106×</div>
+      <div class="kpi-sub">Raw / core-matched at b = 9</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Timelike Interior Push</div>
+      <div class="kpi-val">+0.0383</div>
+      <div class="kpi-sub">Outward (Dust −0.0478, Hol −0.0005)</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Null Full-Transit (GR)</div>
+      <div class="kpi-val">0.888× Dust</div>
+      <div class="kpi-sub">Inward (+0.0160 vs +0.0180)</div>
+    </div>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="p3" type="button">Pillar 3 · GR Timelike vs. Null</button>
+    <button class="tab-btn" data-tab="p1" type="button">Pillar 1 · Yukawa vs. 1/r Reach</button>
+    <button class="tab-btn" data-tab="p2" type="button">Pillar 2 · Pure Stress &amp; Feedback</button>
+  </div>
+
+  <!-- TAB 1: PILLAR 3 -->
+  <div class="panel" id="tab-p3">
+    <h3 class="panel-title">Separated Linearized-GR Potentials Inside the WEC+DEC Tension Sphere</h3>
+    <p class="panel-desc">
+      Time curvature Φ is sourced by energy plus pressure trace (ρ + Tr P), pushing slow massive particles outward inside the prescribed tension sphere, while space curvature Ψ is sourced by energy alone (ρ), keeping full-transit light and gravitational waves bent inward yet weaker than matched dust. Living cooling/warming modulates both further than the open-loop twin across all 16 worlds.
+    </p>
+    <div class="two-col">
+      <div>
+        <div class="kpi-label" style="margin-bottom:6px;">Timelike Geodesic Release at r₀ = 2.5 (Δr &gt; 0 Outward)</div>
+        <div class="chart-box" id="chart-p3-tl"></div>
+      </div>
+      <div>
+        <div class="kpi-label" style="margin-bottom:6px;">Full-Transit Null Bending at b = 2.5 (Inward &gt; 0, ×10³)</div>
+        <div class="chart-box" id="chart-p3-null"></div>
+      </div>
+    </div>
+    <div class="legend">
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-1, #2563eb)"></span>Living (dK/dt ≠ 0)</span>
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-2, #0ea5e9)"></span>Open-Loop Twin (K → spin cut)</span>
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-4, #f59e0b)"></span>Matched Dust (α = 0)</span>
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-3, #10b981)"></span>WEC+DEC Hollow Shell</span>
+    </div>
+  </div>
+
+  <!-- TAB 2: PILLAR 1 -->
+  <div class="panel hidden" id="tab-p1">
+    <h3 class="panel-title">Nonlocal Yukawa Screening vs. Living-Amplified 1/r Far-Field Lensing (N = 16)</h3>
+    <p class="panel-desc">
+      Outside the compact-support warm core (r ≥ 2.5, zero drive), living bond stiffness decays exponentially with screening mass m_K = 1.571 ± 0.168 (R² = 0.9969). Coupling pure excess lattice energy to the open-space 1/r potential yields far-field lensing 1.871× stronger in living than open-loop frozen across all 16 worlds, with staggered gw× matching gw+ to 0.15%.
+    </p>
+    <div class="two-col">
+      <div>
+        <div class="kpi-label" style="margin-bottom:6px;">Per-World Far-Field gw+ Bending at b = 9 (×10³, 16 Worlds)</div>
+        <div class="chart-box-tall" id="chart-p1-worlds"></div>
+      </div>
+      <div>
+        <div class="kpi-label" style="margin-bottom:6px;">Far-Field Reach &amp; Universality at b = 7, 9, 11 (×10³)</div>
+        <div class="chart-box-tall" id="chart-p1-bars"></div>
+      </div>
+    </div>
+    <div class="legend">
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-1, #2563eb)"></span>Fluidized Living (1/r)</span>
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-2, #0ea5e9)"></span>Fluidized Open-Loop Twin</span>
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-5, #ef4444)"></span>Screened Yukawa K-Bowl</span>
+    </div>
+  </div>
+
+  <!-- TAB 3: PILLAR 2 -->
+  <div class="panel hidden" id="tab-p2">
+    <h3 class="panel-title">Pure-Lattice Closed-Loop Feedback Ratios &amp; Honest Thermodynamic Audit (N = 16)</h3>
+    <p class="panel-desc">
+      Zero hand-added thermostat terms, exact endpoint-spin First Law (max residual 1.20×10⁻⁸), and direct antisymmetric boundary heat current J_cross without bond-sink routing. Every registered living-vs-open-loop gain holds in 16/16 worlds, while pure bond-gradient tension stays honestly sub-relativistic (χ_grad = 0.173 &lt; 0.50).
+    </p>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Observable (16-World Confirmatory Mean ± SD)</th>
+            <th class="num">Living</th>
+            <th class="num">Open-Loop Twin</th>
+            <th class="num">Gain / Note</th>
+            <th class="num">Worlds</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>P1 Core Energy Excess ΔU_p1</td>
+            <td class="num">40.28 ± 1.40</td>
+            <td class="num">21.48 ± 0.52</td>
+            <td class="num">1.876×</td>
+            <td class="num"><span class="badge-pass">16/16</span></td>
+          </tr>
+          <tr>
+            <td>P1 Far-Field gw+ / light at b = 9 (×10³)</td>
+            <td class="num">12.77 / 12.47</td>
+            <td class="num">6.83 / 6.67</td>
+            <td class="num">1.871×</td>
+            <td class="num"><span class="badge-pass">16/16</span></td>
+          </tr>
+          <tr>
+            <td>P2 Pure Hilbert Pressure Trace TrP_open</td>
+            <td class="num">−2225.8 ± 32.0</td>
+            <td class="num">−908.5 ± 4.6</td>
+            <td class="num">2.450×</td>
+            <td class="num"><span class="badge-pass">16/16</span></td>
+          </tr>
+          <tr>
+            <td>P2 Direct Boundary Heat J_cross (r = 4.5)</td>
+            <td class="num">+13.55 ± 1.18</td>
+            <td class="num">+13.22 ± 1.04</td>
+            <td class="num">1.025× (honest)</td>
+            <td class="num"><span class="badge-pass">16/16</span></td>
+          </tr>
+          <tr>
+            <td>P2 Ideal 2-Bath Carnot Work Equiv. P_rev</td>
+            <td class="num">+2.85 ± 0.25</td>
+            <td class="num">+2.78 ± 0.22</td>
+            <td class="num">(4/19)·J_cross</td>
+            <td class="num"><span class="badge-pass">16/16</span></td>
+          </tr>
+          <tr>
+            <td>P2 Skyrmion Absorbed Energy ΔU_sky</td>
+            <td class="num">70.45 ± 1.11</td>
+            <td class="num">1.88 ± 0.12</td>
+            <td class="num">37.42×</td>
+            <td class="num"><span class="badge-pass">16/16</span></td>
+          </tr>
+          <tr>
+            <td>P2 Bond-Gradient Tension Ratio χ_grad</td>
+            <td class="num">0.173 ± 0.012</td>
+            <td class="num">—</td>
+            <td class="num">&lt; 0.50 (sub-rel.)</td>
+            <td class="num"><span class="badge-pass">16/16</span></td>
+          </tr>
+          <tr>
+            <td>P3 Living Shift Gain: Cool / Warm (Δr_tl)</td>
+            <td class="num">+0.00829 / −0.01452</td>
+            <td class="num">+0.00596 / −0.00701</td>
+            <td class="num">1.39× / 2.07×</td>
+            <td class="num"><span class="badge-pass">16/16</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const C1 = 'var(--chart-1, #2563eb)';
+  const C2 = 'var(--chart-2, #0ea5e9)';
+  const C3 = 'var(--chart-3, #10b981)';
+  const C4 = 'var(--chart-4, #f59e0b)';
+  const C5 = 'var(--chart-5, #ef4444)';
+  const FG = 'var(--foreground, #111827)';
+  const MF = 'var(--muted-foreground, #6b7280)';
+  const BD = 'var(--border, rgba(128,128,128,0.28))';
+
+  function svgEl(tag, attrs, text) {
+    const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    for (const [k, v] of Object.entries(attrs || {})) el.setAttribute(k, String(v));
+    if (text !== undefined) el.textContent = text;
+    return el;
+  }
+
+  // 1. Pillar 3 Timelike Geodesic Horizontal Diverging Bar Chart
+  function drawP3Timelike() {
+    const box = document.getElementById('chart-p3-tl');
+    box.innerHTML = '';
+    const W = 330, H = 235;
+    const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}` });
+    const rows = [
+      { label: 'Cool (Live)', val: +0.04658, col: C1 },
+      { label: 'Cool (Open)', val: +0.04425, col: C2 },
+      { label: 'Base (Live)', val: +0.03829, col: C1 },
+      { label: 'Warm (Open)', val: +0.03127, col: C2 },
+      { label: 'Warm (Live)', val: +0.02377, col: C1 },
+      { label: 'Hollow (WEC)', val: -0.000455, col: C3 },
+      { label: 'Dust (α = 0)', val: -0.04779, col: C4 },
+    ];
+    const xMin = -0.055, xMax = 0.055;
+    const padL = 86, padR = 48, padT = 12, padB = 26;
+    const plotW = W - padL - padR, plotH = H - padT - padB;
+    const sx = v => padL + ((v - xMin) / (xMax - xMin)) * plotW;
+    const x0 = sx(0);
+
+    // Gridlines
+    [-0.04, -0.02, 0, 0.02, 0.04].forEach(t => {
+      const x = sx(t);
+      svg.appendChild(svgEl('line', {
+        x1: x, y1: padT, x2: x, y2: H - padB,
+        stroke: t === 0 ? FG : BD, 'stroke-width': t === 0 ? 1.2 : 0.7,
+        'stroke-dasharray': t === 0 ? '' : '3,3'
+      }));
+      svg.appendChild(svgEl('text', {
+        x: x, y: H - 8, 'text-anchor': 'middle', fill: MF, 'font-size': 10
+      }, t === 0 ? '0' : (t > 0 ? `+${t.toFixed(2)}` : t.toFixed(2))));
+    });
+
+    const rowH = plotH / rows.length;
+    rows.forEach((r, idx) => {
+      const cy = padT + (idx + 0.5) * rowH;
+      const bh = rowH * 0.62;
+      svg.appendChild(svgEl('text', {
+        x: padL - 6, y: cy + 3.5, 'text-anchor': 'end', fill: FG, 'font-size': 10.5
+      }, r.label));
+      const x1 = Math.min(x0, sx(r.val));
+      const bw = Math.max(2, Math.abs(sx(r.val) - x0));
+      svg.appendChild(svgEl('rect', {
+        x: x1, y: cy - bh / 2, width: bw, height: bh, rx: 3, fill: r.col, opacity: 0.9
+      }));
+      // Put positive values to the right of the bar, and negative values to the right of the 0 axis (never overlapping row labels!)
+      const txtX = r.val >= 0 ? sx(r.val) + 4 : x0 + 5;
+      svg.appendChild(svgEl('text', {
+        x: txtX, y: cy + 3.5, 'text-anchor': 'start',
+        fill: MF, 'font-size': 9.5, 'font-family': 'var(--font-mono, monospace)'
+      }, (r.val >= 0 ? '+' : '') + r.val.toFixed(4)));
+    });
+    box.appendChild(svg);
+  }
+
+  // 2. Pillar 3 Full-Transit Null Focusing Comparison (GW+ and Light, x10^3)
+  function drawP3Null() {
+    const box = document.getElementById('chart-p3-null');
+    box.innerHTML = '';
+    const W = 330, H = 235;
+    const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}` });
+    const items = [
+      { label: 'Cool L', gw: 15.866, lt: 15.125, col: C1 },
+      { label: 'Cool F', gw: 15.907, lt: 15.160, col: C2 },
+      { label: 'Base L', gw: 16.002, lt: 15.240, col: C1 },
+      { label: 'Warm F', gw: 16.102, lt: 15.324, col: C2 },
+      { label: 'Warm L', gw: 16.195, lt: 15.401, col: C1 },
+      { label: 'Dust',   gw: 18.012, lt: 16.964, col: C4 },
+    ];
+    const yMin = 14.5, yMax = 18.5;
+    const padL = 36, padR = 10, padT = 16, padB = 34;
+    const plotW = W - padL - padR, plotH = H - padT - padB;
+    const sy = v => padT + ((yMax - v) / (yMax - yMin)) * plotH;
+
+    [15, 16, 17, 18].forEach(t => {
+      const y = sy(t);
+      svg.appendChild(svgEl('line', {
+        x1: padL, y1: y, x2: W - padR, y2: y, stroke: BD, 'stroke-width': 0.7, 'stroke-dasharray': '3,3'
+      }));
+      svg.appendChild(svgEl('text', {
+        x: padL - 5, y: y + 3.5, 'text-anchor': 'end', fill: MF, 'font-size': 10
+      }, String(t)));
+    });
+
+    const grpW = plotW / items.length;
+    items.forEach((it, i) => {
+      const gx = padL + i * grpW;
+      const bw = grpW * 0.34;
+      const yGw = sy(it.gw), yLt = sy(it.lt), yBot = sy(yMin);
+      svg.appendChild(svgEl('rect', {
+        x: gx + grpW * 0.13, y: yGw, width: bw, height: yBot - yGw, rx: 2.5, fill: it.col, opacity: 0.92
+      }));
+      svg.appendChild(svgEl('rect', {
+        x: gx + grpW * 0.52, y: yLt, width: bw, height: yBot - yLt, rx: 2.5, fill: it.col, opacity: 0.45
+      }));
+      svg.appendChild(svgEl('text', {
+        x: gx + grpW * 0.5, y: H - 14, 'text-anchor': 'middle', fill: FG, 'font-size': 10
+      }, it.label));
+    });
+    svg.appendChild(svgEl('text', {
+      x: W - padR, y: 11, 'text-anchor': 'end', fill: MF, 'font-size': 9.5
+    }, 'Solid: gw+  |  Faded: light (all inward > 0)'));
+    box.appendChild(svg);
+  }
+
+  // 3. Pillar 1 Per-World L vs F (16 worlds)
+  function drawP1Worlds() {
+    const box = document.getElementById('chart-p1-worlds');
+    box.innerHTML = '';
+    const W = 330, H = 255;
+    const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}` });
+    const live = [13.14,13.185,12.041,12.814,12.894,13.58,12.902,13.024,12.917,13.029,12.725,12.197,12.029,13.177,12.026,12.715];
+    const frz  = [6.75,6.949,6.931,6.834,6.774,6.894,7.174,6.589,6.817,6.889,6.697,6.579,6.52,7.158,6.944,6.734];
+    const yMin = 0, yMax = 15;
+    const padL = 32, padR = 10, padT = 16, padB = 28;
+    const plotW = W - padL - padR, plotH = H - padT - padB;
+    const sx = i => padL + (i / 15) * plotW;
+    const sy = v => padT + ((yMax - v) / (yMax - yMin)) * plotH;
+
+    [0, 5, 10, 15].forEach(t => {
+      const y = sy(t);
+      svg.appendChild(svgEl('line', {
+        x1: padL, y1: y, x2: W - padR, y2: y, stroke: BD, 'stroke-width': 0.7, 'stroke-dasharray': t ? '3,3' : ''
+      }));
+      svg.appendChild(svgEl('text', {
+        x: padL - 5, y: y + 3.5, 'text-anchor': 'end', fill: MF, 'font-size': 10
+      }, String(t)));
+    });
+    [1, 4, 8, 12, 16].forEach(w => {
+      svg.appendChild(svgEl('text', {
+        x: sx(w - 1), y: H - 8, 'text-anchor': 'middle', fill: MF, 'font-size': 10
+      }, `W${w}`));
+    });
+
+    function poly(arr, col) {
+      const pts = arr.map((v, i) => `${sx(i).toFixed(1)},${sy(v).toFixed(1)}`).join(' ');
+      svg.appendChild(svgEl('polyline', { fill: 'none', stroke: col, 'stroke-width': 2, points: pts }));
+      arr.forEach((v, i) => {
+        svg.appendChild(svgEl('circle', { cx: sx(i), cy: sy(v), r: 2.8, fill: col }));
+      });
+    }
+    poly(live, C1);
+    poly(frz, C2);
+    // Yukawa baseline (~0.20)
+    const yYuk = sy(0.201);
+    svg.appendChild(svgEl('line', {
+      x1: padL, y1: yYuk, x2: W - padR, y2: yYuk, stroke: C5, 'stroke-width': 1.8, 'stroke-dasharray': '4,2'
+    }));
+    svg.appendChild(svgEl('text', {
+      x: W - padR, y: yYuk - 5, 'text-anchor': 'end', fill: C5, 'font-size': 9.5
+    }, 'Yukawa K-bowl: 0.201'));
+    svg.appendChild(svgEl('text', {
+      x: W - padR, y: sy(13.8), 'text-anchor': 'end', fill: C1, 'font-size': 10, 'font-weight': 700
+    }, 'Living 1.871× Open-Loop (16/16)'));
+    box.appendChild(svg);
+  }
+
+  // 4. Pillar 1 Far-Field Bars (b=7, b=9 gw+/gw×/light/F/Yukawa, b=11)
+  function drawP1Bars() {
+    const box = document.getElementById('chart-p1-bars');
+    box.innerHTML = '';
+    const W = 330, H = 255;
+    const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}` });
+    const rows = [
+      { label: 'b=7 gw+ (L)',    val: 19.568, col: C1 },
+      { label: 'b=9 gw+ (L)',    val: 12.775, col: C1 },
+      { label: 'b=9 gw× (L)',    val: 12.794, col: C1 },
+      { label: 'b=9 light (L)',  val: 12.470, col: C3 },
+      { label: 'b=11 gw+ (L)',   val:  8.764, col: C1 },
+      { label: 'b=9 gw+ (Open)', val:  6.827, col: C2 },
+      { label: 'b=9 Yukawa',     val:  0.201, col: C5 },
+    ];
+    const xMax = 22.0;
+    const padL = 94, padR = 44, padT = 12, padB = 26;
+    const plotW = W - padL - padR, plotH = H - padT - padB;
+    const sx = v => padL + (v / xMax) * plotW;
+
+    [0, 5, 10, 15, 20].forEach(t => {
+      const x = sx(t);
+      svg.appendChild(svgEl('line', {
+        x1: x, y1: padT, x2: x, y2: H - padB, stroke: BD, 'stroke-width': 0.7, 'stroke-dasharray': t ? '3,3' : ''
+      }));
+      svg.appendChild(svgEl('text', {
+        x: x, y: H - 8, 'text-anchor': 'middle', fill: MF, 'font-size': 10
+      }, String(t)));
+    });
+
+    const rowH = plotH / rows.length;
+    rows.forEach((r, idx) => {
+      const cy = padT + (idx + 0.5) * rowH;
+      const bh = rowH * 0.62;
+      svg.appendChild(svgEl('text', {
+        x: padL - 6, y: cy + 3.5, 'text-anchor': 'end', fill: FG, 'font-size': 10.5
+      }, r.label));
+      const bw = Math.max(2, sx(r.val) - padL);
+      svg.appendChild(svgEl('rect', {
+        x: padL, y: cy - bh / 2, width: bw, height: bh, rx: 3, fill: r.col, opacity: 0.9
+      }));
+      svg.appendChild(svgEl('text', {
+        x: padL + bw + 4, y: cy + 3.5, 'text-anchor': 'start',
+        fill: MF, 'font-size': 9.5, 'font-family': 'var(--font-mono, monospace)'
+      }, r.val.toFixed(2)));
+    });
+    box.appendChild(svg);
+  }
+
+  drawP3Timelike();
+  drawP3Null();
+  drawP1Worlds();
+  drawP1Bars();
+
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.getAttribute('data-tab');
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+      ['p3', 'p1', 'p2'].forEach(id => {
+        document.getElementById('tab-' + id).classList.toggle('hidden', id !== target);
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

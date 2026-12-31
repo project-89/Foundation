@@ -1,0 +1,135 @@
+{
+  "code_bundle_sha256": "9b456c15da70fca100035150d4e7ef8edcb64ad0b52eb12010a119d35d8061e0",
+  "experiment": "CB-007",
+  "g4_euler_fd_autopsy": {
+    "conclusion": "All 64/64 active feedback-ON runs passed euler_err <= 6.485e-8 < 1e-7 and jump_err <= 6.95e-13. Only 4/16 fb_off baseline runs exceeded 1e-7 (max 1.415e-7, jump_err <= 8.37e-16) due to IEEE-754 cancellation in the eps=1e-6 centered FD probe over 41,472 bonds; exact degree-1 homogeneity holds to ~1e-15.",
+    "eps_sweep": [
+      {
+        "c_seq_noise_scale": 2.260478958097155e-07,
+        "eps": 1e-07,
+        "numpy_fd_err": 2.0046974914472666e-10
+      },
+      {
+        "c_seq_noise_scale": 2.2604789580971552e-08,
+        "eps": 1e-06,
+        "numpy_fd_err": 1.637089001484309e-11
+      },
+      {
+        "c_seq_noise_scale": 2.260478958097155e-09,
+        "eps": 1e-05,
+        "numpy_fd_err": 1.9149919646312135e-12
+      },
+      {
+        "c_seq_noise_scale": 2.2604789580971549e-10,
+        "eps": 0.0001,
+        "numpy_fd_err": 4.692431431413089e-13
+      },
+      {
+        "c_seq_noise_scale": 2.260478958097155e-11,
+        "eps": 0.001,
+        "numpy_fd_err": 3.556186482216944e-14
+      }
+    ],
+    "exact_homogeneity_rel_err": 1.4456042610637983e-16,
+    "fb_off_over_1e7": [
+      {
+        "block_id": 2,
+        "euler_err": 1.3111706066798305e-07,
+        "jump_err": 2.639298923424645e-16
+      },
+      {
+        "block_id": 4,
+        "euler_err": 1.3791139394432108e-07,
+        "jump_err": 6.730945201172153e-16
+      },
+      {
+        "block_id": 8,
+        "euler_err": 1.4152540108308945e-07,
+        "jump_err": 8.37154128409187e-16
+      },
+      {
+        "block_id": 9,
+        "euler_err": 1.0993897854563404e-07,
+        "jump_err": 2.651910590696672e-16
+      }
+    ],
+    "max_euler_by_run": {
+      "fb_off": 1.4152540108308945e-07,
+      "rad_frz": 3.183598504036735e-08,
+      "rad_liv": 6.485267345389275e-08,
+      "rest_frz": 8.521641038165711e-09,
+      "rest_liv": 6.7129700128862016e-09
+    },
+    "max_jump_by_run": {
+      "fb_off": 8.37154128409187e-16,
+      "rad_frz": 6.946995452047256e-13,
+      "rad_liv": 4.721843381575445e-13,
+      "rest_frz": 4.4438352637897605e-13,
+      "rest_liv": 5.006099068763786e-13
+    },
+    "n_active_fb_on_pass": 64,
+    "n_active_fb_on_total": 64
+  },
+  "g5_live_passage_autopsy": {
+    "block_00_pct_above_ens_mean": 8.820700442339668,
+    "block_00_rank_deepest": 1,
+    "block_00_ref_deflect": 3.455936399083183e-05,
+    "block_00_z_score": 1.7473536145725959,
+    "conclusion": "Block 00 randomly drew the single deepest 400-epoch O_h-averaged bowl of all 16 blocks (rank #1/16, +8.82% above the 16-block mean, z = +1.75). More fundamentally, a single un-averaged, non-O_h-symmetrized live thermal realization K(t) carries genuine O(30-50%) local thermal-dipole fluctuations along b=3.4 around the 400-epoch average (4-block range 0.62x to 1.52x), while averaging cleanly toward the ensemble bowl (4-block live mean = 95.56% of the 16-block mean; locked block-00 live run = 99.69% of the 16-block mean, within 0.31%), with jump_err <= 1.63e-14 and min_K >= 1.4036 on every live run.",
+    "ensemble_16_cv_pct": 5.04803399196173,
+    "ensemble_16_max_deflect": 3.455936399083183e-05,
+    "ensemble_16_mean_deflect": 3.1758078977945606e-05,
+    "ensemble_16_min_deflect": 2.8811987179556916e-05,
+    "ensemble_16_sd_deflect": 1.6031586220007464e-06,
+    "g5_live0_deflect": 3.1658894984995214e-05,
+    "g5_live0_over_block00": 0.9160728476772293,
+    "g5_live0_over_ens_mean": 0.9968768894044482,
+    "live_4block_mean_deflect": 3.0346454187994666e-05,
+    "live_4block_mean_over_ens16": 0.9555506870887486,
+    "live_4block_mean_over_ref4": 0.9492607406072666,
+    "live_4block_rows": [
+      {
+        "block_id": 0,
+        "block_ref_deflect": 3.455936399083183e-05,
+        "jump_err": 1.6308106942175033e-14,
+        "live_deflect": 3.1658894984995214e-05,
+        "live_over_block_ref": 0.9160728476772293,
+        "live_over_ens_mean": 0.9968768894044482,
+        "min_K_live": 1.4060353948431281,
+        "norm_err": 1.6431300764452317e-14
+      },
+      {
+        "block_id": 1,
+        "block_ref_deflect": 3.161304773776585e-05,
+        "jump_err": 9.257427043913038e-15,
+        "live_deflect": 2.349892431554581e-05,
+        "live_over_block_ref": 0.743329922204031,
+        "live_over_ens_mean": 0.7399353195092384,
+        "min_K_live": 1.4072451891807012,
+        "norm_err": 1.687538997430238e-14
+      },
+      {
+        "block_id": 2,
+        "block_ref_deflect": 3.0469362250617103e-05,
+        "jump_err": 6.431439721088207e-15,
+        "live_deflect": 1.882122704756914e-05,
+        "live_over_block_ref": 0.6177099111153188,
+        "live_over_ens_mean": 0.5926437509220737,
+        "min_K_live": 1.4074614093540332,
+        "norm_err": 1.709743457922741e-14
+      },
+      {
+        "block_id": 3,
+        "block_ref_deflect": 3.123227743718005e-05,
+        "jump_err": 1.1409374925794064e-14,
+        "live_deflect": 4.740677040386849e-05,
+        "live_over_block_ref": 1.5178774746485098,
+        "live_over_ens_mean": 1.4927467885192336,
+        "min_K_live": 1.4035854314341154,
+        "norm_err": 1.7319479184152442e-14
+      }
+    ]
+  },
+  "kind": "post_lock_followup_diagnostics",
+  "locked_git_head": "4e7e4d4bae7b3d863761f2646f6730acf781b5c9"
+}

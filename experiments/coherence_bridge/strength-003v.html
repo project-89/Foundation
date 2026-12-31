@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adaptive correction strength and sustained recovery</title>
+<style>
+:root{color-scheme:light dark;--ink:var(--foreground,light-dark(#152c38,#eef3f6));--sub:color-mix(in srgb,var(--ink) 30%,var(--muted-foreground,light-dark(#445a68,#adc0ce)));--line:color-mix(in srgb,var(--ink) 14%,transparent);--live:var(--chart-2,light-dark(#007a6b,#67dbc6));--memory:var(--chart-1,light-dark(#2e59bc,#98baff));--repeat:var(--chart-4,light-dark(#8651ae,#c9a4ec))}
+body{max-width:800px;margin:0 auto;color:var(--ink);font:14px/1.4 var(--font-sans,system-ui,sans-serif);font-variant-numeric:tabular-nums}
+header,nav,footer,.head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:5px 16px}
+header{border-bottom:1px solid var(--line)}
+select,button{font:inherit;background:transparent;color:var(--ink);cursor:pointer}
+button{padding:7px 0;border:0;border-bottom:2px solid transparent;color:var(--sub)}
+button[aria-pressed=true]{font-weight:650;color:var(--ink);border-color:var(--live)}
+select{font-size:13px;border-radius:6px;border:1px solid var(--line);padding:4px;margin:4px 0}
+option{background:var(--background,Canvas);color:var(--ink)}
+.head{margin:13px 0 5px}
+h2{color:var(--ink);font-size:16px;margin:0}.head,footer,aside{color:var(--sub);font-size:12px}
+#plot{display:grid;height:200px;align-items:center}
+.row{display:grid;grid-template-columns:150px 1fr 58px;align-items:center;gap:8px}
+.range{position:absolute;top:5px;height:3px}.dot{position:absolute;top:1px;width:11px;height:11px;border-radius:50%;transform:translateX(-50%)}.track{position:relative;height:13px;background:color-mix(in srgb,var(--ink) 6%,transparent);border-radius:2px}
+.fill{height:100%;border-radius:2px}
+output{text-align:right;font-weight:630;font-size:13px}
+aside{border-top:1px solid var(--line);padding-top:9px}
+footer{font-size:11px;margin-top:9px}
+[hidden]{display:none!important}
+@media(max-width:485px){.row{grid-template-columns:114px 1fr 46px;gap:5px;font-size:12px}header,.head,footer{gap:3px 9px}.track{height:13px}}
+</style>
+</head>
+<body>
+<header>
+<nav aria-label="Comparison">
+<button data-tab="recovery">Recovery</button>
+<button data-tab="budget">Pulse strength</button>
+</nav>
+<select id="score" aria-label="Recovery measure">
+<option value="walls">Both walls throughout</option>
+<option value="mean">Center throughout</option>
+<option value="first">Both at first check</option>
+<option value="last">Both at last check</option>
+<option value="mse">Wall error</option>
+</select>
+<select id="pulse" aria-label="Correction time" hidden>
+<option value="0">Immediately</option>
+<option value="1">After 4 updates</option>
+<option value="2">After 8 updates</option>
+</select>
+</header>
+<section aria-live="polite">
+<div class="head"><h2 id="question"></h2><span id="unit"></span></div>
+<div id="plot"></div>
+<aside id="explain"></aside>
+</section>
+<footer><span>32 starts · Opposite pushes · Two releases</span><span>CB-003V · Supported simulation</span></footer>
+<script>
+const d={"allocations":{"adaptive":{"max":[0.6287845640018006,0.3659541743115894,0.4522757457737452],"mean":[0.46915270215153115,0.31557367990959573,0.21527361793887323],"min":[0.26566179985487903,0.2628891224892508,0.08145863991976504],"q10":[0.3652074089131768,0.28530579192463146,0.12524658662878463],"q90":[0.5696778021114185,0.3438926507698016,0.3242798084146316]},"early":{"max":[0.5,0.3333333333333333,0.16666666666666666],"mean":[0.5,0.33333333333333354,0.16666666666666677],"min":[0.5,0.3333333333333333,0.16666666666666666],"q10":[0.5,0.3333333333333333,0.16666666666666666],"q90":[0.5,0.3333333333333333,0.16666666666666666]},"equal":{"max":[0.3333333333333333,0.3333333333333333,0.3333333333333333],"mean":[0.33333333333333354,0.33333333333333354,0.33333333333333354],"min":[0.3333333333333333,0.3333333333333333,0.3333333333333333],"q10":[0.3333333333333333,0.3333333333333333,0.3333333333333333],"q90":[0.3333333333333333,0.3333333333333333,0.3333333333333333]},"sham":{"max":[0.0,0.0,0.0],"mean":[0.0,0.0,0.0],"min":[0.0,0.0,0.0],"q10":[0.0,0.0,0.0],"q90":[0.0,0.0,0.0]},"single":{"max":[1.0,0.0,0.0],"mean":[1.0,0.0,0.0],"min":[1.0,0.0,0.0],"q10":[1.0,0.0,0.0],"q90":[1.0,0.0,0.0]},"swap":{"max":[0.6287845640018006,0.3659541743115894,0.4522757457737452],"mean":[0.46915270215153115,0.3155736799095957,0.21527361793887326],"min":[0.26566179985487903,0.2628891224892508,0.08145863991976504],"q10":[0.3652074089131768,0.28530579192463146,0.12524658662878463],"q90":[0.5696778021114185,0.3438926507698016,0.3242798084146316]}},"policies":{"adaptive":{"batch_joint":[[8,6],[8,6],[8,8],[7,8]],"by_update":[19,18,18,18,18,18,18,18,17],"first_mse":0.0001829343744577607,"instant":[19,21,22,23,23,24,24,25,25],"joint":[31,28],"legacy_target":true,"mean":24,"mse":0.00014749766629476813,"peak":0.020090013269921908,"peak_mean":0.018332813340775956,"per_sign":[[31,32],[30,30]],"walls":17},"early":{"batch_joint":[[8,6],[8,7],[8,8],[8,8]],"by_update":[19,18,17,17,17,17,17,17,17],"first_mse":0.00018025215437580922,"instant":[19,22,24,23,23,24,26,27,26],"joint":[32,29],"legacy_target":false,"mean":23,"mse":0.00014366937508752373,"peak":0.019983027201378626,"peak_mean":0.018389481514961864,"per_sign":[[32,32],[30,31]],"walls":17},"equal":{"batch_joint":[[7,7],[8,6],[8,8],[8,8]],"by_update":[20,19,18,18,18,18,18,18,18],"first_mse":0.00019184946134781565,"instant":[20,23,23,23,24,24,25,26,26],"joint":[31,29],"legacy_target":true,"mean":24,"mse":0.00014789710710315346,"peak":0.02036048451704246,"peak_mean":0.018632873893215912,"per_sign":[[31,32],[31,30]],"walls":18},"sham":{"batch_joint":[[7,6],[7,5],[6,6],[6,6]],"by_update":[7,4,3,3,3,3,3,3,3],"first_mse":0.00026914971337578856,"instant":[7,10,8,6,8,11,12,14,13],"joint":[26,23],"legacy_target":false,"mean":10,"mse":0.0002446753061886367,"peak":0.02385932323244633,"peak_mean":0.022243153993478985,"per_sign":[[28,30],[25,30]],"walls":3},"single":{"batch_joint":[[8,6],[8,6],[8,8],[8,7]],"by_update":[12,11,11,11,11,11,11,11,10],"first_mse":0.00020895785392305137,"instant":[12,13,14,15,15,17,19,20,22],"joint":[32,27],"legacy_target":false,"mean":18,"mse":0.0001814317745935482,"peak":0.02191672902086328,"peak_mean":0.020211497385150476,"per_sign":[[32,32],[28,31]],"walls":10},"swap":{"batch_joint":[[8,6],[8,5],[8,8],[8,8]],"by_update":[18,16,16,16,15,15,15,15,15],"first_mse":0.00018523703735013613,"instant":[18,17,18,19,17,19,24,25,25],"joint":[32,27],"legacy_target":false,"mean":20,"mse":0.00014871772326883697,"peak":0.020702983255292445,"peak_mean":0.018972213890055222,"per_sign":[[32,32],[29,30]],"walls":15}}};
+const el=id=>document.getElementById(id);
+const policies=[['adaptive','Adaptive','live'],['swap','Sizes exchanged','memory'],['early','Fixed early','repeat'],['equal','Equal shares','repeat'],['single','All at once','sub'],['sham','No correction','sub']];
+let tab='recovery';
+function draw(){
+ const budget=tab==='budget',metric=el('score').value,when=Number(el('pulse').value);
+ const mse=metric==='mse',center=metric==='mean';
+ el('score').hidden=budget;el('pulse').hidden=!budget;
+ const titles={walls:'Did both walls stay in range?',mean:'Did the center stay in range?',first:'Were both walls back in time?',last:'Were both walls in range at the end?',mse:'How far from home?'};
+ el('question').textContent=budget?'Share of the full allowance':titles[metric];
+ el('unit').textContent=budget?'Mean and 10th–90th percentile range':mse?'Mean squared error × 10⁶ · Lower is better':'Starts out of 32 · Higher is better';
+ const scale=mse?Math.max(...policies.map(([k])=>d.policies[k].mse)):32;
+ el('plot').innerHTML=policies.map(([key,label,color])=>{
+   const p=d.policies[key],a=d.allocations[key],ink='var(--'+color+')';
+   const value=metric==='first'?p.instant[0]:metric==='last'?p.instant.at(-1):p[metric];
+   const text=budget?(a.mean[when]*100).toFixed(1)+'%':mse?(value*1e6).toFixed(2):String(value);
+   const low=a.q10[when]*100,high=a.q90[when]*100;
+   const chart=budget?'<div class="range" style="background:'+ink+';left:'+low+'%;width:'+(high-low)+'%"></div><div class="dot" style="background:'+ink+';left:'+a.mean[when]*100+'%"></div>':'<div class="fill" style="background:'+ink+';width:'+(100*value/scale)+'%"></div>';
+   const tip=budget?'Range from '+low.toFixed(1)+'% to '+high.toFixed(1)+'%':'';
+   return '<div class="row" title="'+tip+'"><span>'+label+'</span><div class="track">'+chart+'</div><output>'+text+'</output></div>';
+ }).join('');
+ el('explain').textContent=budget?'Dots show average shares across 128 linked paths. Each exchange uses the other release’s correction size and its own aim. Across releases, this preserves the full distribution of adaptive sizes.':mse?'Each start contributes 72 wall measurements over updates 12 to 20. All active schedules add the same total lag storage.':center?'The center is the average of both walls. It must stay in range at every check for both pushes and both releases. The reliability rule requires at least 24 starts and separate final checks.':'Each start has to pass for both pushes and both releases. A sustained recovery requires both walls inside the fixed range at every check from update 12 through 20.';
+ document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===tab)));
+}
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;draw()});
+el('score').onchange=el('pulse').onchange=draw;
+draw();
+</script>
+</body>
+</html>

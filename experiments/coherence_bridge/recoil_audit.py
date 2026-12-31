@@ -1,0 +1,48 @@
+"""CB-005 minimal scientific audit: schema, finiteness, Philox disjointness, SHA-256 digests, and exact summary rebuild."""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+import sys
+
+from extract_slab import PIN
+from recoil_engine import C99_SHA256
+from recoil_study import bundle, manifest, rebuild
+from thickness_study import encode
+
+
+def audit_receipts(out: Path, lean_log: Path | None = None) -> dict[str, object]:
+    """Verify CB-005 receipts cleanly: digests, clean schema, Philox disjointness, and exact summary rebuild."""
+    meta = json.loads((out / "lock.json").read_bytes())
+    assert meta["pre_run_bundle_sha256"] == bundle(), "pre_run_bundle_sha256 mismatch"
+    assert meta["foundation"] == PIN, "foundation pin mismatch"
+    assert meta["c99_sha256"] == C99_SHA256, "C99 source digest mismatch"
+    assert manifest(out) == (out / "SHA256SUMS").read_text(), "SHA256SUMS mismatch"
+
+    rebuilt = rebuild(out)
+    saved_bytes = (out / "summary.json").read_bytes()
+    assert encode(rebuilt) == saved_bytes, "rebuilt summary.json differs from saved summary.json"
+
+    lean_ok = None
+    if lean_log is not None and lean_log.exists():
+        txt = lean_log.read_text()
+        assert "sorryAx" not in txt and "error:" not in txt, "Lean log contains sorryAx or error"
+        lean_ok = True
+
+    return {
+        "bundle_sha256": meta["pre_run_bundle_sha256"],
+        "head": meta["head"],
+        "foundation": meta["foundation"],
+        "n_blocks": rebuilt["n_blocks"],
+        "n_unique_philox_keys": rebuilt["n_unique_philox_keys"],
+        "gates": rebuilt["gates"],
+        "verdicts": rebuilt["verdicts"],
+        "lean_log_clean": lean_ok,
+    }
+
+
+if __name__ == "__main__":
+    out_dir = Path(sys.argv[1])
+    log_path = Path(sys.argv[2]) if len(sys.argv) > 2 else None
+    report = audit_receipts(out_dir, log_path)
+    print(json.dumps(report, indent=2, sort_keys=True))

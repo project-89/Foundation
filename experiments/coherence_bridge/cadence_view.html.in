@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CB-003X: Sustained Pacing vs Sparse Bursts</title>
+<style>
+:root{color-scheme:light dark;--ink:var(--foreground,light-dark(#152c38,#eef3f6));--sub:color-mix(in srgb,var(--ink) 40%,var(--muted-foreground,light-dark(#445a68,#adc0ce)));--line:color-mix(in srgb,var(--ink) 14%,transparent);--dense:var(--chart-2,light-dark(#007a6b,#5eead4));--half:var(--chart-1,light-dark(#2563eb,#93c5fd));--sparse:var(--chart-4,light-dark(#9333ea,#d8b4fe));--ctrl:var(--chart-3,light-dark(#d97706,#fcd34d));--muted:color-mix(in srgb,var(--ink) 45%,transparent)}
+body{max-width:800px;margin:0 auto;color:var(--ink);font:14px/1.45 var(--font-sans,system-ui,-apple-system,sans-serif);font-variant-numeric:tabular-nums}
+header,nav,footer,.head,.legend{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px}
+header{border-bottom:1px solid var(--line);padding-bottom:4px}
+select,button{font:inherit;background:transparent;color:var(--ink);cursor:pointer}
+button{padding:7px 2px;border:0;border-bottom:2px solid transparent;color:var(--sub)}
+button[aria-pressed=true]{font-weight:650;color:var(--ink);border-color:var(--dense)}
+select{font-size:13px;border-radius:6px;border:1px solid var(--line);padding:4px 8px;margin:4px 0}
+option{background:var(--background,Canvas);color:var(--ink)}
+.head{margin:14px 0 8px}
+h2{color:var(--ink);font-size:16px;margin:0}
+.head,footer,aside,.legend{color:var(--sub);font-size:12px}
+#plot{display:grid;gap:9px;margin:10px 0 14px}
+.row{display:grid;grid-template-columns:182px 1fr 94px;align-items:center;gap:10px}
+.lbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lbl b{color:var(--ink);font-weight:620}
+.track{position:relative;height:18px;background:color-mix(in srgb,var(--ink) 7%,transparent);border-radius:3px;overflow:visible}
+.fill{position:absolute;top:0;left:0;height:100%;border-radius:3px}
+.fill2{position:absolute;top:0;height:100%;border-radius:0 3px 3px 0}
+.marker{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink);opacity:0.75}
+.bar-ref{position:absolute;top:-4px;bottom:-4px;border-left:1.5px dashed color-mix(in srgb,var(--ink) 55%,transparent)}
+output{text-align:right;font-weight:640;font-size:13px;white-space:nowrap}
+.legend{justify-content:flex-start;gap:14px;margin-bottom:6px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+aside{border-top:1px solid var(--line);padding-top:10px;line-height:1.5}
+footer{font-size:11px;margin-top:10px;padding-top:6px;border-top:1px solid var(--line)}
+[hidden]{display:none!important}
+@media(max-width:520px){.row{grid-template-columns:122px 1fr 66px;font-size:12px}}
+</style>
+</head>
+<body>
+<header>
+<nav aria-label="View">
+<button data-tab="recovery" aria-pressed="true">Recovery</button>
+<button data-tab="theory">Theory vs Observed</button>
+<button data-tab="budget">Storage vs Travel</button>
+<button data-tab="dissipation">Dissipation Split</button>
+</nav>
+<select id="metric" aria-label="Recovery metric">
+<option value="walls">Both walls sustained (/32)</option>
+<option value="mean">Center sustained (/32)</option>
+<option value="mse">Wall MSE (lower is better)</option>
+<option value="paths_held">Individual histories held (/128)</option>
+</select>
+</header>
+<section aria-live="polite">
+<div class="head"><h2 id="question"></h2><span id="unit"></span></div>
+<div class="legend" id="legend"></div>
+<div id="plot"></div>
+<aside id="explain"></aside>
+</section>
+<footer><span>32 fresh starts · 1,152 living trajectories · 393,216 gauge sweeps</span><span>CB-003X · Externally supported slab</span></footer>
+<script>
+const DATA = __DATA__;
+const ORDER = ['dense','dense_plan','dense_live','dense_half','w_f6','sparse','dense_distance','single','sham'];
+const LABELS = {
+  dense: 'Dense (11 writes, B)',
+  dense_plan: 'Dense plan (rollout, B)',
+  dense_live: 'Dense live (rollout, B)',
+  dense_half: 'Dense half (11 writes, B/2)',
+  w_f6: 'CB-003W f6 (3 writes, B)',
+  sparse: 'Sparse opt (3 writes, B)',
+  dense_distance: 'Nominal-dist (11, ~0.38B)',
+  single: 'Single burst (1 write, B)',
+  sham: 'No correction (0)'
+};
+const COLOR = {
+  dense: 'var(--dense)', dense_plan: 'var(--dense)', dense_live: 'var(--dense)',
+  dense_half: 'var(--half)', w_f6: 'var(--sparse)', sparse: 'var(--sparse)',
+  dense_distance: 'var(--ctrl)', single: 'var(--muted)', sham: 'var(--muted)'
+};
+let tab = 'recovery';
+const plot = document.getElementById('plot');
+const qEl = document.getElementById('question');
+const uEl = document.getElementById('unit');
+const lEl = document.getElementById('legend');
+const eEl = document.getElementById('explain');
+const mSel = document.getElementById('metric');
+
+function render() {
+  mSel.hidden = tab !== 'recovery';
+  plot.innerHTML = '';
+  lEl.innerHTML = '';
+  if (tab === 'recovery') {
+    const m = mSel.value;
+    const isMse = m === 'mse';
+    const maxVal = m === 'walls' || m === 'mean' ? 32 : m === 'paths_held' ? 128 : 230;
+    const refLine = m === 'walls' || m === 'mean' ? 24 : null;
+    qEl.textContent = isMse ? 'How close do both walls stay to home (updates 12–20)?' :
+      m === 'walls' ? 'How many fresh starts keep BOTH walls inside tolerance throughout?' :
+      m === 'mean' ? 'How many fresh starts keep the midpoint inside tolerance throughout?' :
+      'How many of 128 shocked histories keep both walls inside tolerance?';
+    uEl.textContent = isMse ? 'Wall MSE × 10⁶ (lower = better)' : `Target bar: ${refLine ? '24/32' : '128 max'}`;
+    lEl.innerHTML = '<span><i class="dot" style="background:var(--dense)"></i>Dense full B</span>' +
+      '<span><i class="dot" style="background:var(--half)"></i>Dense half B/2</span>' +
+      '<span><i class="dot" style="background:var(--sparse)"></i>3-write sparse / W-f6</span>' +
+      '<span><i class="dot" style="background:var(--ctrl)"></i>Nominal-distance control</span>';
+    ORDER.forEach(a => {
+      const p = DATA.policies[a];
+      const val = isMse ? p.mse * 1e6 : p[m];
+      const pct = Math.min(100, (val / maxVal) * 100);
+      const txt = isMse ? val.toFixed(1) : (m === 'paths_held' ? `${val}/128` : `${val}/32`);
+      const refHtml = refLine ? `<span class="bar-ref" style="left:${(refLine/maxVal)*100}%" title="24/32 target"></span>` : '';
+      plot.insertAdjacentHTML('beforeend', `<div class="row"><span class="lbl">${a==='dense'?'<b>'+LABELS[a]+'</b>':LABELS[a]}</span><div class="track"><div class="fill" style="width:${pct}%;background:${COLOR[a]}"></div>${refHtml}</div><output>${txt}</output></div>`);
+    });
+    eEl.textContent = 'Gentle 11-write pacing (dense) cut wall MSE by 31.8% vs matched sparse (Holm p = 1.5e-5) and 30.8% vs CB-003W best w_f6 (Holm p = 9.7e-5), hitting 28/32 both-wall stays (12–0 over sparse, Holm p = 0.0020) and 32/32 perfect center stays. Half-budget dense (B/2) tied full-budget w_f6 on stays and scored lower mean MSE (131.4 vs 137.2), while live rollout steering showed no advantage over planned steering.';
+  } else if (tab === 'theory') {
+    qEl.textContent = 'Predicted carryover response vs actual nonlinear living-lattice shift';
+    uEl.textContent = 'Mean directional midpoint shift (updates 12–20, × 10³)';
+    lEl.innerHTML = '<span><i class="dot" style="background:var(--dense)"></i>Observed mean shift (bars)</span><span><b>|</b> Frozen P-model carryover prediction (tick)</span>';
+    const maxV = 6.2;
+    ORDER.filter(a => a !== 'sham').forEach(a => {
+      const d = DATA.directional[a];
+      const obs = d.obs_win_mean * 1e3;
+      const pred = d.pred_win * 1e3;
+      const ratio = (d.ratio_win * 100).toFixed(1);
+      plot.insertAdjacentHTML('beforeend', `<div class="row"><span class="lbl">${a==='dense'?'<b>'+LABELS[a]+'</b>':LABELS[a]}</span><div class="track"><div class="fill" style="width:${(obs/maxV)*100}%;background:${COLOR[a]}"></div><div class="marker" style="left:${(pred/maxV)*100}%" title="Predicted ${pred.toFixed(2)}"></div></div><output>${obs.toFixed(2)} (${ratio}%)</output></div>`);
+    });
+    eEl.textContent = 'Frozen P-only carryover theory (CadencePulse.lean) predicted dense would deliver +5.80×10⁻³ mean window shift; the real nonlinear SU(5) living lattice delivered +5.65×10⁻³ (97.4% fidelity, vs 86.4% for a single violent burst). The nominal-distance control dropped to +3.18×10⁻³, below sparse (+3.38×10⁻³), matching the distance-bound reversal.';
+  } else if (tab === 'budget') {
+    qEl.textContent = 'Same storage budget purchases more actuator travel at lower peak stress';
+    uEl.textContent = 'Mean actuator travel Σ‖ΔS‖ (bar) · Peak lag ‖L‖ in label';
+    lEl.innerHTML = '<span><i class="dot" style="background:var(--dense)"></i>Total actuator distance Σ‖ΔS‖</span>';
+    const maxD = 0.125;
+    ORDER.filter(a => a !== 'sham').forEach(a => {
+      const l = DATA.policies[a].ledger;
+      plot.insertAdjacentHTML('beforeend', `<div class="row"><span class="lbl">${a==='dense'?'<b>'+LABELS[a]+'</b>':LABELS[a]}</span><div class="track"><div class="fill" style="width:${(l.reset_distance/maxD)*100}%;background:${COLOR[a]}"></div></div><output>${l.reset_distance.toFixed(4)} / ${l.peak_lag.toFixed(3)}</output></div>`);
+    });
+    eEl.textContent = 'Values show mean actuator travel Σ‖ΔS‖ / peak interior lag ‖L‖. At identical storage budget B = 0.0008, dense moves the actuator 1.70× farther than sparse (0.1139 vs 0.0672) and 2.85× farther than single (0.0400) while cutting peak interior lag stress by 44% vs sparse and 63% vs single. Locking travel to 0.0677 (dense_distance) uses only 37.7% of B and erases the MSE advantage over sparse (139.1 vs 139.2).';
+  } else {
+    qEl.textContent = 'Post-shock energy loss splits between fast live dissipation and partner exchange';
+    uEl.textContent = 'Post-shock dissipation + partner loss (× 10⁴)';
+    lEl.innerHTML = '<span><i class="dot" style="background:var(--ctrl)"></i>Fast live-coordinate dissipation (D_K)</span><span><i class="dot" style="background:var(--dense)"></i>Sustained partner exchange loss (D_S)</span>';
+    const maxL = 12.5;
+    ORDER.forEach(a => {
+      const l = DATA.policies[a].ledger;
+      const dk = l.post_dissipation * 1e4;
+      const ds = l.post_partner_loss * 1e4;
+      const tot = dk + ds;
+      plot.insertAdjacentHTML('beforeend', `<div class="row"><span class="lbl">${a==='dense'?'<b>'+LABELS[a]+'</b>':LABELS[a]}</span><div class="track"><div class="fill" style="width:${(dk/maxL)*100}%;background:var(--ctrl)"></div><div class="fill2" style="left:${(dk/maxL)*100}%;width:${(ds/maxL)*100}%;background:var(--dense)"></div></div><output>${dk.toFixed(2)} + ${ds.toFixed(2)}</output></div>`);
+    });
+    eEl.textContent = 'Total post-shock dissipation (D_K + D_S) stays virtually constant across full-budget arms (11.39–11.46×10⁻⁴), with identical ordinary drive work. Dense pacing redistributes loss out of violent fast live-coordinate motion (-17.7% vs single; -13.8% vs sparse, 29/3 starts) into sustained elastic partner exchange (+18.2% vs single).';
+  }
+}
+
+document.querySelectorAll('nav button').forEach(b => b.addEventListener('click', () => {
+  tab = b.dataset.tab;
+  document.querySelectorAll('nav button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  render();
+}));
+mSel.addEventListener('change', render);
+render();
+</script>
+</body>
+</html>

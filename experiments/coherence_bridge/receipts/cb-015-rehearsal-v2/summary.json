@@ -1,0 +1,270 @@
+{
+  "bundle_file_digests": {
+    "LivingTensionSphereAndMetricBridge.lean": "984c16f900130a61e65324cc79f2cf7af932e371fba4629bbc7c464e43563057",
+    "cb-015.md": "724249766019505b8cfa068fd2fa96a05fcbbda310bad8b1f5f4883f1eb19a6a",
+    "receipts/lean-015.log": "c2b33e555ace2e064d8fc97ff4d5d876e76d2c40ea726ce7b25b85af77e7cd05",
+    "tension_metric_engine.py": "0de823c363f093c5b7cff167cfee6b235f31a0310f13b44051ba7b67cbcabd46",
+    "tension_metric_study.py": "508ee0d82a1eb4dee615e7ff0b2528ce35e95d6c52d90c23e11a622f80b847c6"
+  },
+  "c99_source_sha256": "9d7877e7db8bc735f81765822ec508ec7679d198dc145a3bbe2146b2c32ae455",
+  "clean_git_at_run": false,
+  "evaluation": {
+    "G0_checks": {
+      "g0_all_finite": true,
+      "g0_beam_energy_and_gauge": true,
+      "g0_discrete_laue_support_exact": true,
+      "g0_fluidized_ppn_and_fft": true,
+      "g0_hollow_shell_null": true,
+      "g0_living_bath_collapse_free": true,
+      "g0_skyrmion_full_energy": true,
+      "g0_tension_sphere_benchmark_1d_3d": true,
+      "g0_u_clr_quadrature": true,
+      "g0_wec_dec_all_blocks": true,
+      "g0_wood_s3_sampler": true,
+      "g0_zero_drive_heat_null": false
+    },
+    "G0_global": false,
+    "descriptive_means": {
+      "max_K_all": 10.296265084221353,
+      "max_dE_rel": 9.039234271320443e-05,
+      "max_non_tt_L2": 0.010981883898683056,
+      "min_K_all": 5.7501334975378855,
+      "p1_ds0_frz": {
+        "mean": -0.08469632167766428,
+        "sd": 0.0007078155273749102
+      },
+      "p1_ds0_live": {
+        "mean": -0.12364089033038561,
+        "sd": 0.0076302590584101165
+      },
+      "p1_ds_norm_r7_live": {
+        "mean": 0.00037334693972040987,
+        "sd": 4.894468621907803e-05
+      },
+      "p1_gwp_F_b9": {
+        "mean": 0.004921875516136664,
+        "sd": 4.246465714625055e-05
+      },
+      "p1_gwp_L_b11": {
+        "mean": 0.00503183796518316,
+        "sd": 6.856180217413111e-05
+      },
+      "p1_gwp_L_b7": {
+        "mean": 0.007932266058986332,
+        "sd": 0.00010255431389319088
+      },
+      "p1_gwp_L_b9": {
+        "mean": 0.006610924833383079,
+        "sd": 8.770857407462376e-05
+      },
+      "p1_gwp_ms1_b9": {
+        "mean": 0.0043974619013855765,
+        "sd": 5.821448051646941e-05
+      },
+      "p1_gwp_newt_b9": {
+        "mean": 0.0032944099337288363,
+        "sd": 4.356399368040704e-05
+      },
+      "p1_gwp_yukawa_b9": {
+        "mean": 0.0026214129296001543,
+        "sd": 6.0479137213866356e-05
+      },
+      "p1_light_F_b9": {
+        "mean": 0.004391148983953214,
+        "sd": 3.7075096661962404e-05
+      },
+      "p1_light_L_b9": {
+        "mean": 0.005899301995703706,
+        "sd": 7.747082496550424e-05
+      },
+      "p1_r2_1overr_live": {
+        "mean": 0.9993434016838163,
+        "sd": 5.329863562234635e-05
+      },
+      "p1_tail_ratio_r8": {
+        "mean": 2290.5274884109613,
+        "sd": 139.22791394643698
+      },
+      "p2_J_Q_frz": {
+        "mean": 19.466663145632054,
+        "sd": 2.0322362887677308
+      },
+      "p2_J_Q_live": {
+        "mean": 19.90076584036116,
+        "sd": 2.0698446347566573
+      },
+      "p2_J_Q_zero_live": {
+        "mean": 1.4033296685551546,
+        "sd": 2.6277446075105346
+      },
+      "p2_P_rev_live": {
+        "mean": 9.491134477710705,
+        "sd": 0.9871566719608666
+      },
+      "p2_chi_tens_thermal_live": {
+        "mean": 0.08466639867167977,
+        "sd": 0.0004608062050459846
+      },
+      "p2_dU_sky_frz": {
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "p2_dU_sky_live": {
+        "mean": 60.01696939582489,
+        "sd": 0.7551240423910978
+      },
+      "p2_max_abs_trP_closed": 1.6209256159527285e-13,
+      "p2_trP_open_frz": {
+        "mean": 518.9881948602435,
+        "sd": 4.26402074531129
+      },
+      "p2_trP_open_live": {
+        "mean": -1180.9834364847184,
+        "sd": 18.4756374220316
+      },
+      "p3_D_in_gwp_base_live": {
+        "mean": -0.00030550108569815106,
+        "sd": 6.50293013752165e-06
+      },
+      "p3_D_in_gwp_cool_frz": {
+        "mean": -0.0005491607805992197,
+        "sd": 4.83147988011734e-06
+      },
+      "p3_D_in_gwp_cool_live": {
+        "mean": -0.0006130057005591417,
+        "sd": 4.457909990121904e-06
+      },
+      "p3_D_in_gwp_dust": {
+        "mean": 0.003613819727307855,
+        "sd": 0.0
+      },
+      "p3_D_in_gwp_warm_frz": {
+        "mean": -2.7533251888812016e-05,
+        "sd": 5.812400609621138e-06
+      },
+      "p3_D_in_gwp_warm_live": {
+        "mean": 0.00015248082222961074,
+        "sd": 1.16151623428105e-05
+      },
+      "p3_ext_base_b10": {
+        "mean": 0.011468219254668066,
+        "sd": 3.4555923367702105e-07
+      },
+      "p3_ext_cool_b10": {
+        "mean": 0.011442409322281534,
+        "sd": 2.4743888487220595e-07
+      },
+      "p3_ext_dust_b10": {
+        "mean": 0.011883247297502331,
+        "sd": 0.0
+      },
+      "p3_s_star_base_live": {
+        "mean": 0.5954693970054975,
+        "sd": 0.00027073619548244256
+      },
+      "p3_s_star_cool_frz": {
+        "mean": 0.6090921587809023,
+        "sd": 0.00016260613453584414
+      },
+      "p3_s_star_cool_live": {
+        "mean": 0.6125235998903313,
+        "sd": 0.0001627807247142013
+      },
+      "p3_s_star_warm_frz": {
+        "mean": 0.5783071145197404,
+        "sd": 0.00026905715633425214
+      },
+      "p3_s_star_warm_live": {
+        "mean": 0.5656836456023974,
+        "sd": 0.0006914375482230687
+      }
+    },
+    "hypotheses": {
+      "H1a_p1_yukawa_screening_vs_fluidized_1overr": {
+        "N": 4,
+        "k": 4,
+        "p_holm": 0.375,
+        "p_raw": 0.0625,
+        "pass": false,
+        "subtest_counts": {
+          "far_tail_gt_10x_yukawa": 4,
+          "fluidized_1overr_r2": 4,
+          "living_core_gt_frozen": 4,
+          "yukawa_short_range": 4
+        }
+      },
+      "H1b_p1_true_1overr_far_field_gw_light_lensing": {
+        "N": 4,
+        "k": 0,
+        "p_holm": 1.0,
+        "p_raw": 1.0,
+        "pass": false,
+        "subtest_counts": {
+          "einstein_doubling_and_ms1_degradation": 4,
+          "fluidized_beats_yukawa_15x_at_b9": 0,
+          "living_beats_frozen_gw_and_light": 4,
+          "monotone_far_falloff_and_eq_pol": 4
+        }
+      },
+      "H2a_p2_closed_stress_laue_and_thermodynamic_flux": {
+        "N": 4,
+        "k": 0,
+        "p_holm": 1.0,
+        "p_raw": 1.0,
+        "pass": false,
+        "subtest_counts": {
+          "closed_laue_machine_zero": 4,
+          "heat_flux_and_carnot_living_gt_frozen": 0,
+          "open_trace_nonzero_and_living_clr_shift": 4
+        }
+      },
+      "H2b_p2_skyrmion_tension_skin_and_thermal_tension_gap": {
+        "N": 4,
+        "k": 4,
+        "p_holm": 0.375,
+        "p_raw": 0.0625,
+        "pass": false,
+        "subtest_counts": {
+          "skyrmion_living_energy_and_core_amp": 4,
+          "thermal_cavity_honestly_sub_relativistic": 4
+        }
+      },
+      "H3a_p3_tension_sphere_interior_repulsion_vs_exterior_attraction": {
+        "N": 4,
+        "k": 0,
+        "p_holm": 1.0,
+        "p_raw": 1.0,
+        "pass": false,
+        "subtest_counts": {
+          "exterior_attractive_matches_dust": 0,
+          "hollow_shell_zero_interior_null": 4,
+          "interior_repulsive_gw_light_and_accel": 0
+        }
+      },
+      "H3b_p3_living_cooling_warming_control_of_tension_window": {
+        "N": 4,
+        "k": 0,
+        "p_holm": 1.0,
+        "p_raw": 1.0,
+        "pass": false,
+        "subtest_counts": {
+          "cool_deepens_and_living_beats_frozen": 0,
+          "warm_shrinks_and_living_beats_frozen": 0
+        }
+      }
+    },
+    "verdicts": {
+      "V1_true_1overr_fluidized_metric_vs_yukawa_screening": "FAIL",
+      "V2_closed_living_stress_energy_and_tension_gap": "FAIL",
+      "V3_vilenkin_tolman_tension_sphere_and_living_control": "FAIL"
+    }
+  },
+  "experiment_id": "CB-015",
+  "git_head": "9d8b8ea7617b14572d7d6f5260a170d48224e2df",
+  "mode": "rehearsal",
+  "n_blocks": 4,
+  "namespace": "0xCB159000",
+  "pre_run_bundle_sha256": "e9ad3f1ab7db3a654afcd73beffda1ca2a6867be2c62ab6988c62f1b71af077d",
+  "schema_version": "cb-015-v1.1.0",
+  "total_elapsed_sec": 153.85290908813477
+}

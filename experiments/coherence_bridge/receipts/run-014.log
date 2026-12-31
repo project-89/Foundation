@@ -1,0 +1,47 @@
+[CB-014 v2] mode=confirmatory out_dir=cb-014 workers=8 bundle_sha=624db2256f46fc39 clean_git=True
+[CB-014 v2] Phase 1: Running Stage 99 (Stage 1 deterministic controls)...
+[CB-014 v2] Phase 1 Stage 99 done (74.6s) | aniso L32=1.094% -> L48=0.221% | matched 6-dir sym light=0.0000% | DeWitt H_ratio=1.000000 vs broken=7.22
+[CB-014 v2] Stage 1 Block 06/16 done (29.3s) | K_near=8.763 K_far=10.721 minK=7.45 fp_err=0.0001
+[CB-014 v2] Stage 1 Block 05/16 done (29.7s) | K_near=8.763 K_far=10.723 minK=7.47 fp_err=0.0001
+[CB-014 v2] Stage 1 Block 02/16 done (29.9s) | K_near=8.765 K_far=10.722 minK=7.59 fp_err=0.0002
+[CB-014 v2] Stage 1 Block 01/16 done (30.1s) | K_near=8.762 K_far=10.722 minK=7.43 fp_err=0.0000
+[CB-014 v2] Stage 1 Block 04/16 done (30.0s) | K_near=8.764 K_far=10.721 minK=7.53 fp_err=0.0002
+[CB-014 v2] Stage 1 Block 08/16 done (30.0s) | K_near=8.762 K_far=10.722 minK=7.46 fp_err=0.0000
+[CB-014 v2] Stage 1 Block 07/16 done (30.0s) | K_near=8.763 K_far=10.721 minK=7.26 fp_err=0.0001
+[CB-014 v2] Stage 1 Block 03/16 done (30.2s) | K_near=8.760 K_far=10.722 minK=7.44 fp_err=0.0001
+[CB-014 v2] Stage 1 Block 09/16 done (29.6s) | K_near=8.760 K_far=10.721 minK=7.46 fp_err=0.0001
+[CB-014 v2] Stage 1 Block 10/16 done (29.4s) | K_near=8.758 K_far=10.722 minK=7.52 fp_err=0.0000
+[CB-014 v2] Stage 1 Block 14/16 done (29.3s) | K_near=8.763 K_far=10.723 minK=7.47 fp_err=0.0001
+[CB-014 v2] Stage 1 Block 16/16 done (29.2s) | K_near=8.760 K_far=10.723 minK=7.46 fp_err=0.0001
+[CB-014 v2] Stage 1 Block 13/16 done (29.4s) | K_near=8.761 K_far=10.720 minK=7.43 fp_err=0.0001
+[CB-014 v2] Stage 1 Block 11/16 done (29.6s) | K_near=8.760 K_far=10.722 minK=7.44 fp_err=0.0000
+[CB-014 v2] Stage 1 Block 12/16 done (29.6s) | K_near=8.764 K_far=10.722 minK=7.42 fp_err=0.0000
+[CB-014 v2] Stage 1 Block 15/16 done (29.9s) | K_near=8.764 K_far=10.721 minK=7.54 fp_err=0.0001
+[CB-014 v2] PHASE 1 ADMISSION DECISION: G0_stage1=True | H1a p_raw=1.526e-05 p_s1_cons=9.155e-05 | V1=PASS
+[CB-014 v2] Stage 1 ADMITTED (V1=PASS). Launching Phase 2 (Stage 2)...
+[CB-014 v2] Phase 2: Running Stage 99 (Stage 2 controls + live-thermal gauge test)...
+[CB-014 v2] Phase 2 Stage 99 done (33.2s) | gauge_diff(0.04/0.005)=(4.16e-17/5.55e-17) | nonTT(unif/anti)=(0.0180/0.0511) | Sky full-E err=5.60e-14
+[CB-014 v2] Stage 2 Block 03/16 done (231.5s) | anti(L/F)=(-0.0346/-0.0250) sky/clk/ovc=(+0.0345/+0.0017/-0.0220) surf(L/F)=(-0.902/-0.622) tt2/1=4.71x
+[CB-014 v2] Stage 2 Block 07/16 done (232.5s) | anti(L/F)=(-0.0342/-0.0246) sky/clk/ovc=(+0.0339/+0.0015/-0.0219) surf(L/F)=(-0.903/-0.621) tt2/1=4.63x
+[CB-014 v2] Stage 2 Block 06/16 done (232.9s) | anti(L/F)=(-0.0335/-0.0242) sky/clk/ovc=(+0.0325/+0.0014/-0.0214) surf(L/F)=(-0.898/-0.619) tt2/1=4.80x
+[CB-014 v2] Stage 2 Block 01/16 done (233.4s) | anti(L/F)=(-0.0350/-0.0250) sky/clk/ovc=(+0.0346/+0.0013/-0.0224) surf(L/F)=(-0.905/-0.618) tt2/1=4.80x
+[CB-014 v2] Stage 2 Block 04/16 done (233.4s) | anti(L/F)=(-0.0346/-0.0243) sky/clk/ovc=(+0.0340/+0.0015/-0.0223) surf(L/F)=(-0.902/-0.613) tt2/1=4.74x
+[CB-014 v2] Stage 2 Block 08/16 done (233.7s) | anti(L/F)=(-0.0352/-0.0252) sky/clk/ovc=(+0.0355/+0.0017/-0.0226) surf(L/F)=(-0.909/-0.622) tt2/1=4.82x
+[CB-014 v2] Stage 2 Block 05/16 done (234.5s) | anti(L/F)=(-0.0343/-0.0244) sky/clk/ovc=(+0.0337/+0.0010/-0.0220) surf(L/F)=(-0.907/-0.618) tt2/1=4.62x
+[CB-014 v2] Stage 2 Block 02/16 done (234.7s) | anti(L/F)=(-0.0344/-0.0246) sky/clk/ovc=(+0.0341/+0.0014/-0.0220) surf(L/F)=(-0.915/-0.625) tt2/1=4.76x
+[CB-014 v2] Stage 2 Block 09/16 done (217.9s) | anti(L/F)=(-0.0338/-0.0247) sky/clk/ovc=(+0.0330/+0.0012/-0.0219) surf(L/F)=(-0.905/-0.625) tt2/1=4.84x
+[CB-014 v2] Stage 2 Block 11/16 done (217.6s) | anti(L/F)=(-0.0344/-0.0247) sky/clk/ovc=(+0.0348/+0.0017/-0.0218) surf(L/F)=(-0.899/-0.614) tt2/1=4.84x
+[CB-014 v2] Stage 2 Block 10/16 done (218.1s) | anti(L/F)=(-0.0340/-0.0236) sky/clk/ovc=(+0.0341/+0.0014/-0.0220) surf(L/F)=(-0.903/-0.619) tt2/1=5.01x
+[CB-014 v2] Stage 2 Block 16/16 done (216.6s) | anti(L/F)=(-0.0349/-0.0250) sky/clk/ovc=(+0.0347/+0.0014/-0.0225) surf(L/F)=(-0.933/-0.620) tt2/1=4.99x
+[CB-014 v2] Stage 2 Block 12/16 done (218.1s) | anti(L/F)=(-0.0345/-0.0249) sky/clk/ovc=(+0.0346/+0.0012/-0.0221) surf(L/F)=(-0.901/-0.616) tt2/1=5.01x
+[CB-014 v2] Stage 2 Block 15/16 done (217.0s) | anti(L/F)=(-0.0343/-0.0252) sky/clk/ovc=(+0.0347/+0.0014/-0.0220) surf(L/F)=(-0.901/-0.618) tt2/1=4.79x
+[CB-014 v2] Stage 2 Block 13/16 done (218.7s) | anti(L/F)=(-0.0339/-0.0247) sky/clk/ovc=(+0.0341/+0.0015/-0.0216) surf(L/F)=(-0.904/-0.622) tt2/1=4.95x
+[CB-014 v2] Stage 2 Block 14/16 done (218.3s) | anti(L/F)=(-0.0343/-0.0249) sky/clk/ovc=(+0.0353/+0.0017/-0.0219) surf(L/F)=(-0.917/-0.627) tt2/1=4.85x
+
+[CB-014 v2] COMPLETE in 622.9s | G0_stage1=True G0_stage2=True stage2_executed=True | Verdicts={'V1_stage1_gapless_isotropic_spin2': 'PASS', 'V2_stage2_living_spin2_control_and_backreaction': 'PASS'}
+  H1a_s1_lebedev26_living_equilibrium_and_order: p_raw=1.526e-05 p_holm=9.155e-05 passed=True
+  H2a_s2_living_antibowl_and_einstein_doubling_gw_light: p_raw=1.526e-05 p_holm=9.155e-05 passed=True
+  H2b_s2_blind_skyrmion_cloaking_and_overcool_inversion: p_raw=1.526e-05 p_holm=9.155e-05 passed=True
+  H2c_s2_free_skyrmion_surfing_living_over_frozen: p_raw=1.526e-05 p_holm=9.155e-05 passed=True
+  H2d_s2_outer_shell_shielding_and_stiffness_deficit_budget: p_raw=1.526e-05 p_holm=9.155e-05 passed=True
+  H2e_s2_prescribed_tt_energy_heating_and_scaling: p_raw=1.526e-05 p_holm=9.155e-05 passed=True

@@ -1,0 +1,25 @@
+[CB-015 cb-015-v2.0.2 confirmatory] L=32, N=16, ns=0xCB150000, head=d304189cbced, clean=True
+  [stage99] 32.81s | dr_in TS=+0.03829 DU=-0.04779 HOL=-0.00045 | D_full_gwp TS=+0.01600 DU=+0.01801 | hol_WEC_DEC=True
+  [block 01/16] 312.2s | mK=1.39 | p1_b9 L/F=0.0131/0.0068 | Jcross L/F=13.77/13.60 | dr_tl b/c/w=+0.0381/+0.0465/+0.0231
+  [block 02/16] 311.8s | mK=1.57 | p1_b9 L/F=0.0132/0.0069 | Jcross L/F=13.98/13.94 | dr_tl b/c/w=+0.0383/+0.0465/+0.0237
+  [block 03/16] 312.2s | mK=1.54 | p1_b9 L/F=0.0120/0.0069 | Jcross L/F=14.96/14.48 | dr_tl b/c/w=+0.0382/+0.0465/+0.0236
+  [block 04/16] 313.2s | mK=1.68 | p1_b9 L/F=0.0128/0.0068 | Jcross L/F=11.15/11.38 | dr_tl b/c/w=+0.0382/+0.0465/+0.0236
+  [block 05/16] 311.3s | mK=1.52 | p1_b9 L/F=0.0129/0.0068 | Jcross L/F=14.74/14.20 | dr_tl b/c/w=+0.0383/+0.0466/+0.0236
+  [block 06/16] 311.6s | mK=1.61 | p1_b9 L/F=0.0136/0.0069 | Jcross L/F=13.92/13.44 | dr_tl b/c/w=+0.0382/+0.0465/+0.0235
+  [block 07/16] 311.7s | mK=1.55 | p1_b9 L/F=0.0129/0.0072 | Jcross L/F=14.31/13.52 | dr_tl b/c/w=+0.0383/+0.0466/+0.0241
+  [block 08/16] 313.8s | mK=1.57 | p1_b9 L/F=0.0130/0.0066 | Jcross L/F=12.53/12.34 | dr_tl b/c/w=+0.0382/+0.0465/+0.0239
+  [block 09/16] 302.7s | mK=1.96 | p1_b9 L/F=0.0129/0.0068 | Jcross L/F=14.84/13.81 | dr_tl b/c/w=+0.0383/+0.0466/+0.0237
+  [block 10/16] 303.1s | mK=1.49 | p1_b9 L/F=0.0130/0.0069 | Jcross L/F=13.04/12.41 | dr_tl b/c/w=+0.0384/+0.0467/+0.0239
+  [block 11/16] 303.2s | mK=1.63 | p1_b9 L/F=0.0127/0.0067 | Jcross L/F=12.21/11.99 | dr_tl b/c/w=+0.0383/+0.0466/+0.0237
+  [block 12/16] 302.6s | mK=1.39 | p1_b9 L/F=0.0122/0.0066 | Jcross L/F=12.13/11.82 | dr_tl b/c/w=+0.0385/+0.0467/+0.0241
+  [block 13/16] 303.0s | mK=1.64 | p1_b9 L/F=0.0120/0.0065 | Jcross L/F=14.78/14.95 | dr_tl b/c/w=+0.0383/+0.0466/+0.0240
+  [block 14/16] 302.9s | mK=1.44 | p1_b9 L/F=0.0132/0.0072 | Jcross L/F=14.44/13.90 | dr_tl b/c/w=+0.0383/+0.0466/+0.0235
+  [block 15/16] 303.0s | mK=1.30 | p1_b9 L/F=0.0120/0.0069 | Jcross L/F=13.69/13.38 | dr_tl b/c/w=+0.0385/+0.0467/+0.0243
+  [block 16/16] 302.8s | mK=1.86 | p1_b9 L/F=0.0127/0.0067 | Jcross L/F=12.28/12.39 | dr_tl b/c/w=+0.0384/+0.0466/+0.0239
+
+[CB-015 cb-015-v2.0.2 confirmatory COMPLETE] 659.3s | G0=True | Verdicts={'V1_p1_yukawa_screening_and_living_1overr_amplification': 'PASS', 'V2_p2_living_hilbert_stress_heat_flux_and_skyrmion_feedback': 'PASS', 'V3_p3_living_control_of_gr_timelike_repulsion_and_null_weakening': 'PASS'}
+  H1a_p1_nonlocal_yukawa_screening_and_living_core_amp: 16/16 p_raw=1.526e-05 p_holm=7.629e-05 sub={'living_beats_openloop_core_stiffness_and_energy': 16, 'source_free_nonlocal_yukawa_screening': 16, 'fluidized_tail_gt_10x_yukawa_at_r8': 16}
+  H1b_p1_living_amplification_of_1overr_far_field_lensing: 16/16 p_raw=1.526e-05 p_holm=7.629e-05 sub={'monotone_far_falloff_and_eq_pol': 16, 'fluidized_beats_yukawa_15x_gw_and_light': 16, 'living_beats_openloop_gw_and_light_130': 16}
+  H2a_p2_living_hilbert_stress_and_direct_boundary_heat_flux: 16/16 p_raw=1.526e-05 p_holm=7.629e-05 sub={'living_amplifies_negative_hilbert_stress': 16, 'positive_direct_boundary_heat_and_carnot_power': 16}
+  H2b_p2_skyrmion_living_feedback_and_bond_gradient_tension_ratio: 16/16 p_raw=1.526e-05 p_holm=7.629e-05 sub={'skyrmion_living_beats_openloop_energy_and_stiffness': 16, 'bond_gradient_tension_honestly_sub_relativistic': 16}
+  H3_p3_living_control_of_gr_timelike_repulsion_and_null_weakening: 16/16 p_raw=1.526e-05 p_holm=7.629e-05 sub={'cool_expands_timelike_and_weakens_null_living_gt_openloop': 16, 'warm_shrinks_timelike_and_strengthens_null_living_gt_openloop': 16}

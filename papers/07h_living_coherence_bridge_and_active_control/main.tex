@@ -1,0 +1,445 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[margin=0.76in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,array,tabularx}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{caption}
+\makeatletter
+\def\@listi{\leftmargin\leftmargini\parsep 0pt\topsep 2.0pt plus 1pt minus 0.8pt\itemsep 1.0pt plus 0.6pt minus 0.4pt}
+\let\@listI\@listi
+\makeatother
+\usepackage[hyphens]{url}
+\usepackage[numbers,sort&compress]{natbib}
+
+\definecolor{linkblue}{HTML}{1B4965}
+\definecolor{citeblue}{HTML}{2C5F8A}
+\definecolor{urlslate}{HTML}{3D5A80}
+
+\usepackage[
+  colorlinks=true,
+  linkcolor=linkblue,
+  citecolor=citeblue,
+  urlcolor=urlslate,
+  pdftitle={Paper 07H: Living-Lattice Emergent Gravity, Active Coherence Control, and Thermodynamic Recoil — The 39-Stage Coherence Bridge Synthesis},
+  pdfauthor={Michael Sharpe}
+]{hyperref}
+
+\makeatletter
+\g@addto@macro\UrlBreaks{\do\_\do\.\do\/\do\-%
+  \do\A\do\B\do\C\do\D\do\E\do\F\do\G\do\H\do\I\do\J\do\K\do\L\do\M%
+  \do\N\do\O\do\P\do\Q\do\R\do\S\do\T\do\U\do\V\do\W\do\X\do\Y\do\Z%
+  \do\0\do\1\do\2\do\3\do\4\do\5\do\6\do\7\do\8\do\9}
+\makeatother
+\DeclareRobustCommand{\codeid}[1]{\texorpdfstring{{\footnotesize\normalfont\ttfamily\def\_{\textunderscore\allowbreak}#1}}{#1}}
+
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Spin}{\mathrm{Spin}}
+\newcommand{\U}{\mathrm{U}}
+\newcommand{\Keq}{K_{\mathrm{eq}}}
+\newcommand{\Kvac}{K_{\mathrm{vac}}}
+\newcommand{\KBKT}{K_{\mathrm{BKT}}}
+\newcommand{\Rzero}{R_0}
+\newcommand{\cLocal}{c_{\mathrm{local}}}
+\newcommand{\etaCLR}{\eta_{\mathrm{CLR}}}
+
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\sgn}{sgn}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parindent}{1.5em}
+\setlength{\parskip}{0.06em}
+\emergencystretch=1.8em
+
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.82}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{5}
+
+\renewcommand{\bibfont}{\footnotesize}
+\setlength{\bibsep}{0pt}
+
+\title{\vspace{-1.4em}\textbf{Living-Lattice Emergent Gravity, Active Coherence Control, and Thermodynamic Recoil: The 39-Stage Coherence Bridge Synthesis}}
+
+\author{
+  Michael Sharpe\\[0.35em]
+  \small\textit{Project 89 / Green Loom Association}\\[0.2em]\footnotesize\textit{Foundation Series Designation: Paper~07H (archival draft ID: Paper~07F; Coherence Bridge Phases~I--III)}
+}
+
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+When bond couplings $K_e(t)$ on an oscillator lattice co-evolve dynamically with local alignment ($\dot{K}_e \neq 0$, a \emph{living lattice}), what aspects of emergent gravity, active field control, recoil closure, and non-equilibrium calorimetry actually survive adversarial falsification---and what breaks?
+We present the unified synthesis of the 39-stage Coherence Bridge programme (\codeid{bridge\_audit} and \codeid{CB-001}--\codeid{CB-011}), reconciled against the historical walk-counting and bench papers (Paper~I, Paper~II, \codeid{T1}, \codeid{SIM12}), the 4D simplicial-gravity archive (Paper~07, Paper~07B, Modules~34 and~47), and the unmerged perturbative companion branch (Paper~07E, commit \codeid{253b0a54b}).
+Every claim is grounded in bit-exact deterministic/stochastic receipts (zero neural networks, zero learned surrogates) and all 61 standalone Lean~4 proof files (514 public theorem/lemma declarations, 124 registered Rung~4 \codeid{NodeMeta} entries, $0$ \codeid{sorryAx}, $0$ false \codeid{.rooted} claims, $63/63$ strict \codeid{-DwarningAsError=true}) ported onto an isolated Foundation Rung~4 branch (\codeid{feat/coherence-bridge-rung4-unification}).
+First, we confront a central physical non-equivalence head-on via a Channel-and-Sign Reconciliation Table: in Coherence Bridge, matter softens $K$ and probes move toward softer bonds (so local cooling $\delta K > 0$ repels), whereas in \codeid{T1} Channel~G (kept open at Tier~3) equilibrium matter raises $K$ and a $K$-depletion repels, and in \codeid{T1} Channel~N / Module~34 / \codeid{EXP-LP-021} bond energy $U = -K R_0(K)$ enters Poisson/Einstein by assumption; \codeid{bridge\_audit} and \codeid{Response.lean} prove that static equilibrium fits cannot decide the physical sign.
+Second, across Phases~I--III (\codeid{CB-001}--\codeid{CB-011}), we preserve every negative result and integrity hold verbatim: \codeid{CB-003X} composite pacing fails ($p_{\mathrm{Holm}} = 0.0602$); \codeid{CB-003Z} passes $9/9$ Holm differential tests while failing its registered \codeid{grad\_reversal}, \codeid{persistence}, \codeid{shock\_recovery}, and \codeid{probe\_readiness} verdicts (\codeid{core\_physics\_passed = False}); \codeid{CB-005}/\codeid{005B}, \codeid{CB-007}, and \codeid{CB-008} pass $7/9$ gates with $2/9$ holds (yielding $0$ admitted composite verdicts); \codeid{CB-006} original \codeid{V2} fails on wide-clock tidal bias ($p_{\mathrm{Holm}} = 0.1051$) before compact-clock confirmation in \codeid{CB-006B} ($7/7$ Holm); and \codeid{CB-011} records registered \codeid{OVERALL = FAIL} ($4/4$ gates, $14/15$ Holm, \codeid{V2/V3 PASS}, \codeid{V1/H1c} miss $9/16$, $p_{\mathrm{Holm}} = 0.4018$).
+Within those explicit boundaries, the living $\SU(2) \cong S^3$ substrate demonstrates cooling anti-bowls ($4.30\times$), distinct blind cloaking observables ($99.70\%$ ray deflection in \codeid{CB-009}, $89.12\%$ inertia contrast in \codeid{CB-010}, $92.94\%$ free-knot displacement in \codeid{CB-011}) with repulsive flips, z-directed FCC quadrupole propagation ($v_{\mathrm{gw}} = 1.22862$ with exact $F'_{12}/\mu_K$ gap disclosure), strictly separated closed canonical recoil ($48{,}977\times$ thermally grown stochastic vs.\ $1.0000\times$ frozen-$K$ kill-switch; $57{,}157\times \to 2{,}066{,}583\times$ deterministic $L = 24 \to 32$), and fixed-background two-reservoir Wood $S^3$ calorimetry ($7.47 \times 10^{-12}$ First Law, $6.62 \times 10^{-13}$ Clausius, strict Second Law on both polarities---explicitly not a completed continuously operating heat engine).
+\end{abstract}
+
+\setcounter{tocdepth}{1}
+{\small\setlength{\parskip}{0pt}\renewcommand{\baselinestretch}{0.83}\selectfont\tableofcontents}
+\clearpage
+
+% ==============================================================================
+\section{Introduction, Living-Lattice Principle, and Four-Rail Context}
+\label{sec:intro}
+% ==============================================================================
+
+Standard lattice field theories treat link or bond couplings $K_e$ as externally dialed static constants ($\dot{K}_e = 0$).
+Across the Coherence Lattice programme~\cite{Sharpe2026Archive,Sharpe2026Paper07A,Sharpe2026Paper07B,Sharpe2026Paper07C,Sharpe2026Paper07D}, the microscopic substrate is instead \emph{living}: every bond stiffness $K_e(t) \ge 0$ co-evolves with local oscillator alignment under alignment-coupled Coherence-Lattice Relaxation (\codeid{CliffordCLR}),
+\begin{equation}
+  \dot{K}_e \;=\; \etaCLR\!\left[\, c_e\, R_G(K_e) \;-\; \frac{2 K_e}{r_e} \,\right],
+  \qquad
+  r_{\mathrm{eff}} \;=\; c_e\, r_e,
+  \qquad
+  \mathcal{C} \;=\; I_\phi \cdot \rho,
+  \label{eq:clr_master}
+\end{equation}
+where $\etaCLR > 0$ is the relaxation rate, $c_e \in [0,1]$ is the local gauge- or rotation-invariant alignment factor on bond $e$, $R_G(K_e)$ is the exact compact-group single-link expectation~\cite{Amos1974,BrowerRossiTan1981} (e.g., $R_0(K) = I_1(K)/I_0(K)$ for $\U(1)$ and $R_{\SU(2)}(K) = I_2(2K)/I_1(2K)$ for $\SU(2) \cong S^3$), $r_e$ is the effective coordination number, and $\mathcal{C}$ is Coherence Capital.
+Throughout this work, static or frozen lattices ($\dot{K}_e = 0$, $c_e \equiv 1$, or fixed background $K$) enter strictly as baseline controls and causal kill-switches.
+No neural networks, black-box surrogates, or fitted machine-learning models appear anywhere in the derivations, simulations, or formal proofs.
+
+\paragraph{Purpose of Paper~07F and the Four-Rail Gravity Ecosystem.}
+Independent research tracks within the Coherence Lattice ecosystem have approached emergent gravitation from four complementary directions that have never previously been reconciled in a single audited manuscript (Table~\ref{tab:four_rails}).
+Paper~07F occupies the clean, collision-free slot alongside the locked quartet Papers~07A--07D~\cite{Sharpe2026Paper07A,Sharpe2026Paper07B,Sharpe2026Paper07C,Sharpe2026Paper07D} and the unmerged perturbative companion branch Paper~07E~\cite{Sharpe2026Paper07EUnmerged}.
+Its mandate is threefold: (i)~reconcile the historical walk-counting, bench, and sign-adjudication corpus (Paper~I~\cite{Sharpe2026PaperI}, Paper~II~\cite{Sharpe2026PaperII}, \codeid{T1}~\cite{Sharpe2026T1}, \codeid{SIM12}~\cite{Sharpe2026SIM12}, \codeid{bridge\_audit}~\cite{Sharpe2026BridgeAudit}) against modern living-lattice dynamics without erasing archived claims or hiding sign discrepancies; (ii)~synthesize all 39 stages of the Coherence Bridge campaign (\codeid{bridge\_audit} plus \codeid{CB-001} through \codeid{CB-011}) with exact per-study verdicts, integrity holds, and separated observables; and (iii)~bind every mathematical statement to the 61 standalone Lean~4 proof files~\cite{MouraUllrich2021} ported into Foundation Rung~4 (\codeid{Foundation/Rung4\_Gravity\_DynK/CoherenceBridge/}).
+
+\begin{table}[htbp]
+\centering
+\caption{The four gravitational research tracks across the Coherence Lattice ecosystem and their explicit epistemic boundaries. Paper~07E is cited strictly by branch SHA (\codeid{253b0a54b}) with zero cross-branch imports or declaration citations from Paper~07F.}
+\label{tab:four_rails}
+\scriptsize
+\renewcommand{\arraystretch}{1.04}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{} p{2.4cm} p{3.2cm} X p{2.9cm} @{}}
+\toprule
+\textbf{Rail / Source} & \textbf{Substrate \& Method} & \textbf{Primary Findings Retained} & \textbf{Honest Boundaries / Caveats} \\
+\midrule
+\textbf{Rail~1:} Paper~II, Bench, \codeid{T1}, \codeid{SIM12}~\cite{Sharpe2026PaperII,Sharpe2026T1,Sharpe2026SIM12} & Static/BKT diamond ($z=4$), walk counting, RF bench audit & Walk count $z^2+z+1=21$; independent $4/15$ TT angular factor; \codeid{T1} energy excess $\Delta U = +0.191422\,E_0/\text{bond}$ & One-$\alpha$-per-walk asserted; $z/R_0$ and $4/9$ search-found; \codeid{bench\_sim\_1}, $334\,\mathrm{fm}$, and RF Portal~5 retired; \codeid{T1} Ch.~G kept open (Tier~3) \\
+\textbf{Rail~2:} Paper~07 Archive, Paper~07B, Mods.~34 \& 47~\cite{Sharpe2026Archive,Sharpe2026Paper07B} & 4D simplicial CDT (\codeid{EXP-LP-020..084}), Regge $R^2$, 5D DWF & Rigid single-shell 6-design birefringence no-go \& fluidization (Paper~07 \S2, Mod.~47); living 4D CDT \codeid{L\_Align\_57} $8/8$ coupling convergence & Route~\#2 demoted to unequilibrated candidate; Bochner white-noise falsified; QRC horizon-limited; Lorentzian unitarity open \\
+\textbf{Rail~3:} Paper~07E (\emph{unmerged branch} \codeid{253b0a54b})~\cite{Sharpe2026Paper07EUnmerged} & Living oscillators, fluid-EFT, Delaunay fluids (\codeid{EXP-LP-106B..112}, Mods.~106--112) & Diffusive-flux $1/r$ reach; fluid-EFT $\gamma=+1$; 4D Symanzik two-point $\gamma_{\mathrm{PPN}}^{4\mathrm{D}}=0.9855$; conditional unimodular $\Lambda$ decoupling & \emph{Unmerged local branch} (not on \codeid{473996dcf}); ``Scoped pass (Shapiro \& 3C open)''; block-0 static-bath $\dot{K}=0$ ablation matches fluid-EFT $\gamma=+1$ within $0.03\text{--}0.20\%$; \codeid{LivFlu}$\approx$\codeid{FrozFlu} ($p=0.590/0.947$); no error bar on $\gamma_{\mathrm{PPN}}^{4\mathrm{D}}$ \\
+\textbf{Rail~4:} \textbf{Paper~07F} (this work; \codeid{bridge\_audit}, \codeid{CB-001}--\codeid{CB-011}) & 3D living $\U(1)$, $\Spin(3)$, $\SU(2)\!\cong\!S^3$ Skyrmions, FCC spin-2, 61 Lean~4 files & Cooling anti-bowls ($4.30\times$); blind cloaking ($99.70\%$ / $89.12\%$ / $92.94\%$); z-directed FCC $+/\times$; closed canonical recoil; fixed-$K$ two-reservoir calorimetry & Opposite force sign vs.\ \codeid{T1} Ch.~G; \codeid{CB-005/005B/007/008} $2/9$ gate holds; \codeid{CB-006 V2 FAIL}; \codeid{CB-011 OVERALL = FAIL} ($14/15$, \codeid{H1c}); phenomenological $(\mu_K,\kappa_K)$; FCC gap $F'_{12}/\mu_K > 0$; not a continuous engine \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Notation and Disambiguation.}
+Table~\ref{tab:concepts} defines all recurring symbols before use and disambiguates overloaded letters across the four rails.
+
+\begin{table}[htbp]
+\centering
+\caption{Concepts, symbols, and disambiguation across the Coherence Bridge and companion gravity tracks.}
+\label{tab:concepts}
+\scriptsize
+\renewcommand{\arraystretch}{0.95}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{Symbol / Term} & \textbf{Definition and Disambiguation} \\
+\midrule
+$K_e(t),\;\Keq,\;\delta K$ & Living bond stiffness on edge $e$, its uniform equilibrium value, and local shift $\delta K = K - \Keq$ ($\delta K < 0$ softened bowl; $\delta K > 0$ cooled/stiffened anti-bowl). \\
+$c_e,\;r_e,\;\etaCLR$ & Local alignment factor $c_e \in [0,1]$, link coordination $r_e$ ($r=6$ cubic, $r=12$ FCC), and CLR rate $\etaCLR > 0$ (distinct from vacuum-coupling parameter $\eta_c$). \\
+$R_G(K),\;F_{12}(K)$ & Exact compact-group single-bond expectation: $R_0(K) = I_1(K)/I_0(K)$ for $\U(1)$ and $R_{\SU(2)}(K) = I_2(2K)/I_1(2K)$ for $\SU(2)\!\cong\!S^3$; the FCC inverse-response function in \codeid{CB-010} is $F_{12}(K) = K/[6\,R_{\SU(2)}(K)]$ (distinct from the CLR drift $c_e R_G(K) - 2K/r_e$). \\
+$\eta_c$ & Unknown physical coupling strength between laboratory matter/fields and a putative physical vacuum lattice (zero in all kinematic analog experiments; never conflated with $\etaCLR$). \\
+$\gamma$ (PPN / metric) & Spatial-curvature vs.\ lapse ratio in weak-field optical/probe bending; in \codeid{CB-004}, $\gamma=0$ is a pure-lapse optical benchmark while \codeid{CB-006B}/\codeid{007}/\codeid{008} generate dual spatial+lapse metric response. \\
+$\delta_{\mathrm{XY}},\;\delta_{\SU(2)}$ & Microscopic thermal helicity/stiffness contrast ratios ($< 1$ at fixed $\beta$, e.g.\ $\delta_{\mathrm{XY}} = 0.2856$ in \codeid{CB-006B}, $\delta_{\SU(2)} = 0.3213$ in \codeid{CB-008}). \\
+$\mu_K,\;\kappa_K,\;\kappa_R$ & Phenomenological bond-inertia mass $\mu_K$, scalar gradient stiffness $\kappa_K$, and FCC quadrupole gradient stiffness $\kappa_R$ (microscopic derivation deferred to \codeid{CB-013}). \\
+$B \in \mathbb{Z}$ & Discrete degree / baryon number of an $\SU(2)\!\cong\!S^3$ Skyrmion soliton ($B = -1$ verified everywhere in \codeid{CB-008}--\codeid{011}). \\
+$J_Q,\;P_{\mathrm{rev}},\;\Sigma$ & Two-reservoir steady heat current, minimum reversible refrigeration power $P_{\mathrm{rev}} = T_h\Sigma = (T_h/T_c - 1) J_Q$ (matching \codeid{CB-011} ratio $P_{\mathrm{rev}}/J_Q = 0.06$), and entropy production rate in fixed-$K$ Wood $S^3$ calorimetry (\codeid{CB-011} Stage~3B). \\
+\codeid{LP(K\_+0.06)} & Low-pass-filtered ($|m| \le 3$) thermally grown living background prepared under fractional inverse-temperature increase $\beta_C = \beta_H(1 + \delta)$ ($\delta = +0.06$), paired with an externally supported frozen-$K$ kill-switch in \codeid{CB-011} Pillar~2. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ==============================================================================
+\section{Historical Adjudication and Channel-and-Sign Reconciliation}
+\label{sec:history_reconciliation}
+% ==============================================================================
+
+Before synthesizing \codeid{CB-001}--\codeid{CB-011}, we establish an exact accounting of what survives from the earlier gravity and bench literature, what has been permanently retired, and where distinct models within the ecosystem genuinely disagree on physical force signs.
+
+\subsection{Surviving Findings and Explicit Retirements from Paper~I, Paper~II, and Bench}
+
+\begin{itemize}
+  \item \textbf{Paper~II walk counting (retained with exact seam disclosure)~\cite{Sharpe2026PaperII}:} On a $z=4$ diamond graph, length-$\le 2$ walks with backtracking number $z^2 + z + 1 = 21$ (an exact combinatorial count), and the transverse-traceless (TT) spin-2 angular projection factor $4/15$ is derived independently. By contrast, assigning one factor of $\alpha$ per walk is an asserted seam, and the remaining prefactors $z/R_0$ and $4/9$ were search-found (\codeid{DERIVED\_AS\_CONVENTION}); the hexagon-plaquette alternative was falsified.
+  \item \textbf{Legacy \codeid{bench\_sim\_1} and Definition~2.1 (retired):} The quoted $10^{-29}$ ``scalar contamination'' floor in \codeid{coherence\_lattice\_bench/paper.tex} was an algebraic constant-trace tautology on a trace-only (non-transverse) projection, and the $r^{-1.91}$ peak-over-time amplitude fit cannot establish a massless Newtonian $1/r^2$ spin-2 Green's function.
+  \item \textbf{Three-measurement $v_t/v_p$ reconciliation:} Three distinct velocity ratios circulated in early reports---$0.9551$ (measured phase-front ratio), $0.2197$ (nominal spin-wave speed denominator), and $0.028$ (\codeid{EXP-LT-204})---spanning two denominator conventions across three inequivalent measurements rather than a single universal speed ratio.
+  \item \textbf{Rigid $334\,\mathrm{fm}$ lattice cutoff (retired):} \codeid{coherence\_lattice\_alpha/paper.tex} (Eq.~(6.2), line~1135 at \codeid{11faea0d0}, line~1144 post-banner) wrote $h = \frac{\sqrt{3}}{2}\lambda_C = 334\,\mathrm{fm}$, and \codeid{coherence\_lattice\_bench/paper.tex} (line~305 at \codeid{11faea0d0}, line~319 post-banner) wrote $h_{\mathrm{lat}} = 334\,\mathrm{fm}$. As shown in \codeid{EXP-LP-020} and Paper~07 \S1~\cite{Sharpe2026Archive}, a rigid crystal at $h = 334\,\mathrm{fm}$ is excluded by Fermi-LAT~\cite{FermiLAT2009} and LHAASO~\cite{LHAASO2024} Lorentz-invariance-violation bounds by factors of $4.48 \times 10^{14}$ along $[111]$ and $2.93 \times 10^{14}$ along $[100]$.
+  \item \textbf{Rigid single-shell crystal spin-2 birefringence no-go (Paper~07 \S2, Mod.~47, \codeid{EXP-LP-042/043/045}):} A rigid single-shell cubic or diamond crystal fails the spherical 6-design condition needed for isotropic spin-2 propagation, forcing birefringence (dual-shell cancellation and dynamical fluidization are analyzed in Paper~07 Archive \S2 and Foundation Module~47 \codeid{SimplexProjectorAndLiquidCrystalGravity}~\cite{Sharpe2026Archive}, not in Paper~07B).
+  \item \textbf{``Depletion = negative mass'' energy wording and net free-work extraction (retired; refrigeration $\mathrm{COP} > 1$ preserved):} \codeid{T1} (\codeid{bench\_calc\_20}) proved across three independent energy functionals (four bookkeepings: XY internal energy $U = -K R_0(K)$, Gibbs free energy $-\ln(2\pi I_0(K))$, transfer-matrix energy $-\ln I_0(K)$, and the CLR Lyapunov potential) that depleting bonds from $\KBKT$ to $K_{\mathrm{in}} = 0.0566$ ($\delta K = 0.582$) is an \emph{energy excess} $\Delta U = +0.191422\,E_0/\text{bond} = +0.11295\,\mathrm{MeV}/\text{bond} > 0$, permanently retiring the ``mass deficit'' wording of \codeid{bench\_calc\_17} and the vacuum-energy extraction premise of \codeid{Calc~TL} (net free-work extraction / perpetual motion). We explicitly do \emph{not} retire refrigeration or heat-pump coefficients of performance $\mathrm{COP} > 1$, which are thermodynamically permitted when moving heat between reservoirs.
+  \item \textbf{RF Portal~5 cavity force forecasts (retired):} \codeid{SIM12} (\codeid{bench\_sim\_12}) exposed a $\sim 19$-order mismatch between the corpus susceptibility chain and energy conservation, giving an energy-closed $0\,\mathrm{dBm}$ phase ceiling $\delta\theta \approx 1.7 \times 10^{-11}\,\mathrm{rad}$ ($10^{-11}$ bond deflation). Independently, \codeid{bridge\_audit}~\cite{Sharpe2026BridgeAudit} showed that for the Jordan-frame metric action $F \approx 1 - \varphi^2/M_m^2$ ($M_m = 15\,\mathrm{TeV}$), the leading correction $Z - 1$ in the Einstein-frame kinetic normalization $Z = F^{-1} + \frac{3}{2}\bar{M}_{\mathrm{Pl}}^2 (F'/F)^2$ reaches unity near $\varphi \approx 0.03772\,\mathrm{eV}$ ($Z \approx 2$) and climbs to $Z \approx 24{,}109\text{--}190{,}552$ at the previously quoted $5.86\text{--}16.46\,\mathrm{eV}$ amplitudes \emph{if the quadratic expansion holds}; transforming potential, source, and probe together is mandatory (simply dividing the old acceleration by $Z$ is also incorrect).
+  \item \textbf{Additional archive retirements carried forward:} Lossless black-hole echo mirror cores (\codeid{EXP-LP-024/026}) and bare unimodular sequestering without boundary closure (Paper~07 appendix~\cite{Sharpe2026Archive}), together with Bochner white-noise directional QRC and equilibrated Route~\#2 claims (Paper~07B~\cite{Sharpe2026Paper07B}), remain retired.
+\end{itemize}
+
+\subsection{Mandatory Channel-and-Sign Reconciliation Table}
+
+A critical finding of our cross-corpus audit is that the ecosystem contains \emph{three distinct gravitational response channels} that do \emph{not} share a single universal sign for $\delta K$: conflating them creates direct sign contradictions.
+Table~\ref{tab:channel_sign} states each channel's exact assumptions, matter response, and active-perturbation sign side-by-side.
+
+\begin{table}[htbp]
+\centering
+\caption{Channel-and-Sign Reconciliation Table across Coherence Bridge, \codeid{T1} Channel~G, and \codeid{T1} Channel~N / Module~34 / \codeid{EXP-LP-021}. These three mechanisms are physically inequivalent; equilibrium fits alone cannot decide which (if any) maps onto physical vacuum gravity.}
+\label{tab:channel_sign}
+\scriptsize
+\renewcommand{\arraystretch}{1.05}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{} p{2.7cm} p{2.5cm} p{2.8cm} p{2.7cm} X @{}}
+\toprule
+\textbf{Channel / Track} & \textbf{Matter Effect on $K$} & \textbf{Probe Motion in $\nabla K$} & \textbf{Active Repulsive Sign} & \textbf{Derivation Basis \& Epistemic Status} \\
+\midrule
+\textbf{1. Coherence Bridge} (wave / Skyrmion kinetic-stiffness channel; \codeid{CB-004}--\codeid{011}) & Matter/heat \emph{softens} bonds ($\delta K < 0$, bowl) via lowered local alignment $c_e$ & Probes/knots move toward \emph{lower} $K$ (softer wave speed / reduced gradient energy) & Local \emph{cooling / stiffening} ($\delta K > 0$, anti-bowl) \textbf{repels} & Confirmed inside simulated 3D living $\U(1)$, $\Spin(3)$, and $\SU(2)\!\cong\!S^3$ substrates (\codeid{CB-006B}--\codeid{011}); physical $\eta_c$ open (Tier~3) \\
+\textbf{2. \codeid{T1} Channel~G} (direct $K$-metric coupling; \codeid{T1} \S3.3, harness Tests~9--10) & Canon equilibrium matter \emph{raises} $K$ ($\delta K > 0$, concentration) & Test body bound more strongly at high $K$: schematic $\Phi \propto -\eta_c\,\delta K / \Kvac$ & Externally driven $K$-\emph{depletion} ($\delta K < 0$, $K$-well) \textbf{repels} & Model-internal sign committed in \codeid{T1} (magnitude $\propto \eta_c$); \textbf{explicitly kept OPEN at Tier~3} (not retired; note \codeid{T1} uses ``two-sided'' for Channel~C) \\
+\textbf{3. \codeid{T1} Channel~N / Mod.~34 / \codeid{EXP-LP-021}} (prescribed energy-source channel) & Depleting bonds raises bond energy $U = -K R_0(K)$ ($\Delta U > 0$) & Standard Newtonian / linearized GR attraction toward positive $\rho + \sum p_i/c^2$ & Requires negative Tolman active mass $\rho + \sum p_i/c^2 < 0$ (planar tension wall) & Bond-energy monotonicity proved in Mod.~34 (bond term only); Poisson/Einstein source law inserted by assumption (\codeid{EXP-LP-021} normalized potentials to $0.085$; lattice Vilenkin wall stress tensor never derived, \codeid{T1} \S4(b), \codeid{bridge\_audit:182--183}) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Formal Equilibrium Sign Indeterminacy (\codeid{bridge\_audit} and \codeid{Response.lean}).}
+Both \codeid{bridge\_audit} (\codeid{BridgeAudit.lean}) and \codeid{CB-001} (\codeid{Response.lean}) prove rigorously that matching the equilibrium gravitational coefficient at a single background $K_5$ leaves the linear response slope $\partial F/\partial K$ completely undetermined: evaluating the Jordan coefficient $\alpha(K_5)$ at fixed background gives $F = 1 + \alpha(K_5) K R_0(K)$ with positive slope $P = +0.106356$, whereas tracking $\alpha(K) = (1 - R_0(K)^2)/(4K)$ locally gives $F = 1 + (R_0 - R_0^3)/4$ with negative slope $D = -0.00272844$ at $K_5 = 1.474270$ (turning at $u_\star = 1/\sqrt{3}$, $K_\star = 1.426190$, a concrete Bessel instance of the least-coupling principle~\cite{DamourPolyakov1994}).
+Consequently, the signed curvature-response discriminating calculation specified in \codeid{bridge-audit.md} (lines~96--106)---measuring the linear change of an independently normalized curvature observable under weak, equal-energy phase-scrambled vs.\ coherent alignment drives as amplitude vanishes and volume grows---remains an explicit prerequisite before claiming that any two rails share a common physical force law.
+
+% ==============================================================================
+\section{Phase~I: Clocks, Spectral Branches, and Active Living-Slab Pacing (\codeid{CB-001}--\codeid{CB-003Z})}
+\label{sec:phase1}
+% ==============================================================================
+
+Phase~I tested whether a living coupled-oscillator slab admits a clean single-channel linear response, a second light scalar branch, or reliable active wall-driven interior steering across 28 sequential milestones (\codeid{CB-001} through \codeid{CB-003Z}).
+Its overarching scientific lesson is negative-to-constructive: naive linear extrapolation, extra-scalar claims, and burst-only boundary drives fail strict controls, revealing the exact architectural constraints that shaped Phases~II--III.
+
+\begin{enumerate}
+  \item \textbf{Response indeterminacy and clock-shift ambiguity (\codeid{CB-001}, \codeid{CB-002}):} \codeid{CB-001} passed $6/6$ gates with verdict \codeid{NO\_COMMON\_SLOPE\_AT\_TESTED\_SETTINGS}, confirming empirically that equilibrium fits leave the response slope underdetermined (\codeid{Response.lean}). \codeid{CB-002} established the log-secant shift $w - a$ (\codeid{Clock.ratio\_log\_secant}) and separate continuum regulated curvature readout prediction $2(w-a)$, while recording registered negative decisions \codeid{NOT\_ROBUST\_ACROSS\_REGULATORS} and \codeid{UNRESOLVED\_CONTROLS\_OR\_GEOMETRY}.
+  \item \textbf{Absence of an extra light scalar branch and static stiffness screen (\codeid{CB-003}--\codeid{CB-003E}):} \codeid{CB-003} ($8/8$ gates) returned \codeid{PROPAGATING\_RESPONSE\_ON\_EXISTING\_PHASE\_BRANCH}, finding no separate light scalar pole beyond the existing phase mode. \codeid{CB-003B} quantified Gaussian pair thresholds, \codeid{CB-003C} screened slow-mode weight (\codeid{BELOW\_SLOW\_WEIGHT\_SCREEN}), and \codeid{CB-003E} measured static restoring-stiffness cancellation at $58.53\%$ (max sensitivity $64.59\%$, \codeid{BELOW\_SCREEN} vs.\ the $99\%$ target).
+  \item \textbf{Finite-duration survival bracket (\codeid{CB-003F}--\codeid{CB-003H}):} Probing deeper alignment perturbations bracketed finite-duration survival cleanly on slab thickness $N \in [11, 12]$, while leaving the exact stationary fold threshold and real-time dynamical spectrum open.
+  \item \textbf{Boundary-drive corridor diagnostics (\codeid{CB-003I}--\codeid{CB-003W}):} Fifteen iterative corridor studies diagnosed why single-shot and reactive wall schedules drop out of safe operating windows. Across the scored reliability gates, \codeid{CB-003J} failed both reliability rules (even as sub-controls passed in \codeid{003I}/\codeid{003J}), \codeid{CB-003Q} passed its primary check with \codeid{tracking.passed = False}, \codeid{CB-003R} passed, and \codeid{CB-003M}, \codeid{003O}, \codeid{003P}, and \codeid{003S}--\codeid{003W} explicitly recorded \codeid{passed = False} due to wall overshoots, soft-side lag, or post-pulse rebound.
+  \item \textbf{Pacing vs.\ actuator distance and zero-current sweeps (\codeid{CB-003X}--\codeid{CB-003Z}):}
+    \begin{itemize}
+      \item \codeid{CB-003X} achieved $28/32$ both-wall survival for dense pacing (and $31/32$ MSE wins over single burst, $p = 1.54 \times 10^{-8}$), yet its \emph{registered composite pacing verdict failed} (\codeid{pacing\_passed = False}, \codeid{passed = False}) because \codeid{dense\_half} vs.\ \codeid{single} missed Holm significance ($p_{\mathrm{Holm}} = 0.0602$), registered live-vs-planned feedback scored $14/32$ ($p_{\mathrm{Holm}} = 1.0$), and diagnostic live-vs-dense scored $12/32$ ($p = 0.215$).
+      \item \codeid{CB-003Y} enforced exact zero mean boundary current ($j \equiv 0$) and lifted full-sweep survival to $29/32$.
+      \item \codeid{CB-003Z} passed $9/9$ integrity checks and $9/9$ Holm differential tests (spanning signed gradients, trickle-vs-coast MSE, and shock attenuation; signed interior contrast $\Delta K_{\mathrm{int}} = 0.1156 \pm 0.0002$, leakage $4.9 \times 10^{-5}$), \textbf{but FAILED its registered \codeid{grad\_reversal\_passed}, \codeid{persistence\_passed}, \codeid{shock\_recovery\_passed}, and \codeid{probe\_readiness\_passed} verdicts (\codeid{core\_physics\_passed = False})}: center-stay survival reached only $2/32$ (\codeid{grad\_plus}) and $1/32$ (\codeid{grad\_minus}) vs.\ the $24/32$ requirement, with mean minimum wall $0.9082$---terminating Phase~I's 1D/slab programme as a registered operational failure.
+    \end{itemize}
+\end{enumerate}
+
+% ==============================================================================
+\section{Phase~II: 3D Living-Lattice Gravity, Recoil, Spatial Curvature, and Microscopic \texorpdfstring{$\Spin(3)$}{Spin(3)} Inertia (\codeid{CB-004}--\codeid{CB-007})}
+\label{sec:phase2}
+% ==============================================================================
+
+Phase~II moved from 1D driven slabs to full 3D periodic living lattices ($L = 24, 32$) with paired frozen-$K$ controls, symplectic Yoshida~4~\cite{Yoshida1990} closed-system checks (\codeid{CB-005}--\codeid{008}), and Holm-Bonferroni~\cite{Holm1979} multi-block inference across $N = 16$ independent blocks.
+Unless stated otherwise, inline uncertainties quote standard errors ($\mathrm{SE} = \mathrm{SD}/\sqrt{16}$, whereas \codeid{CB-006B} raw summary logs $\mathrm{SD}$ directly as noted), and plotted figure error bars show $\pm 1.96\,\mathrm{SE}$.
+Figure~\ref{fig:ladder} summarizes the quantitative progression across Phases~II and~III.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_living_gravity_ladder.pdf}
+  \caption{The 3D living-lattice emergent-gravity ladder (\codeid{CB-006B}--\codeid{CB-008}). \textbf{(A)}~Living-inertia null-wave bending ratios (distinct baseline ratios per bar: \codeid{CB-006B} dual/lapse $1.592\times$; \codeid{CB-007} $\Spin(3)$ bilayer living/frozen $1.591\times$ and cubic AFM null/matched $1.604\times$; \codeid{CB-008} $\SU(2)\!\cong\!S^3$ \codeid{EXT6} star $1.73\times$ living/frozen, $1.82\times$ cubic/minimal-KG and $B=-1$ Skyrmion $b=7$ $1.95\times$ living/frozen, $2.21\times$ cubic/minimal-KG; \codeid{CB-007/008} retain $2/9$ gate holds keeping composite verdicts \codeid{False}). \textbf{(B)}~\codeid{CB-006B} opposite-sign massive transit flip at fixed impact parameter $b = 3.4$ across downstream detector planes $x_{\mathrm{det}} = 12, 18$: arrival shift $\Delta T$ flips from early ($-2.33, -2.26 \times 10^{-5}$, pure lapse $\gamma=0$) to late ($+0.70, +0.79 \times 10^{-5}$, living inertia $\gamma=1$; $16/16$ blocks). Inset shows cross-study Yukawa ruler $\cLocal = 0.999972$ from \codeid{CB-007}/\codeid{008} (\codeid{CB-006B} reports local-speed slope $0.003634$). \textbf{(C)}~Unpinned Tolman active-mass ratios: \codeid{CB-006} radiation/heavy wall-free packet (\codeid{act\_wf\_*}, $1.92\times$ dual vs.\ $1.00\times$ lapse; distinct bound-clock ratios are $1.403\times$ vs.\ $0.998\times$), \codeid{CB-007} $\Spin(3)$ ($2.04\times$ vs.\ $0.98\times$ frozen), and \codeid{CB-008} $\SU(2)$ ($2.04\times$ rad/clk, $2.25\times$ rad/Skyrmion matching analytic prediction, and $0.89\times$ $H_{K4}$ quartic falsifier).}
+  \label{fig:ladder}
+\end{figure}
+
+\subsection{\codeid{CB-004}: 3D Living-Lattice Optical Universality and Pure-Lapse Benchmark}
+
+\codeid{CB-004} passed all $9/9$ integrity gates and $10/10$ Holm tests (\codeid{material\_universality = True}, \codeid{effective\_geometry\_and\_directional\_stress = True}, \codeid{open\_system\_live\_clr\_exchange = True}; closed-system recoil explicitly deferred).
+Under living 3D \codeid{CliffordCLR} around a localized source, massive wavepackets of distinct bare masses experience universal acceleration within a single probe family: the ratio $R_P$ is $2.6333 \pm 0.0092$ (heavy) and $2.6070 \pm 0.0059$ (light), matching the finite-packet $\gamma = 0$ scalar Born forward model ($2.6380$, $2.6113$) to $0.33\%$ and $0.32\%$ relative error while rejecting the $\gamma = 1$ GR curve ($1.8159$) by $45.0\%$ and $43.6\%$ (raw unmodeled effective parameter fits give $\gamma_{\mathrm{cont}} = 0.2320 \pm 0.0069$ heavy and $0.2518 \pm 0.0046$ light; $\gamma_{\mathrm{disc}} = 0.2326, 0.2494$).
+Physical clocks eliminate the $2.7472\times$ fixed-clock artifact down to $1.24\%$ mismatch.
+Two scope boundaries are explicit: WEP compared two masses from a single probe family, and without spatial metric inertia, pure optical stiffness gives $\gamma = 0$ rather than GR's $\gamma = 1$.
+
+\subsection{\codeid{CB-005} and \codeid{CB-005B}: Recoil Closure, Gate Holds, and the \texorpdfstring{$t=0.96$}{t=0.96} Spinodal Discovery}
+
+\codeid{CB-005} and its companion run \codeid{CB-005B} tested unpinned two-body wakes and closed-system Yoshida~4 recoil.
+Crucially, both runs passed only $7/9$ integrity gates and incurred \textbf{$2/9$ gate holds} (\codeid{G3\_susceptibility\_calibration\_validation} and \codeid{G4\_launch\_norm\_euler\_and\_jump\_work}, giving \codeid{all\_integrity\_gates\_passed = False}), which automatically forced all three registered composite verdicts to \codeid{False} even though all $10/10$ individual Holm $p$-values fell below $0.011$ (\codeid{CB-005}) and $0.0021$ (\codeid{CB-005B}).
+The audit of those holds uncovered a genuine physical phenomenon: near operating coordinate $t = \beta \Keq = 0.96$ (e.g., \codeid{CB-005B} block~0: $0.723102 \times 1.327613 = 0.96$), the living 3D lattice undergoes rare thermal spinodal collapse; post-lock barrier sweeps established stability gains of $\sim 7\times$ at $t = 1.02$ and $\sim 34\times$ at $t = 1.10$, motivating higher-$t$ operating points that were empirically collapse-free over tested windows (with spinodal margins re-checked per study, as in \codeid{CB-011}'s pre-run audit).
+The registered scope tags explicitly record \codeid{LOW\_UMKLAPP\_SPECTRAL\_CLOSURE} and \codeid{EFFECTIVE\_FREE\_ENERGY\_CLOSED\_MICROSCOPIC\_SPIN\_INERTIA\_OPEN}.
+
+\subsection{\codeid{CB-006} and \codeid{CB-006B}: Spatial Metric Curvature, Original \codeid{V2} Failure, and Compact-Clock Confirmation}
+
+\codeid{CB-006} introduced constitutive living spatial inertia alongside microscopic 3D XY helicity audits.
+It passed all $9/9$ integrity gates, \codeid{V1} (microscopic XY helicity), and \codeid{V3} (unpinned Tolman active coupling and closed 3-flow recoil: $82{,}817\times$ closure gain, $1.9999$ unequal recoil ratio), \textbf{but its original \codeid{V2} verdict FAILED} ($9/10$ Holm): hypothesis \codeid{H6\_coord\_cavity\_clock\_split} reached only $11/16$ blocks ($p_{\mathrm{Holm}} = 0.1051$) because the wide cavity clock suffered tidal gradient bias across the bowl.
+We retain \codeid{CB-006}'s \codeid{V2 = FAIL} permanently and report \codeid{CB-006B} separately as its targeted follow-up: replacing the wide cavity with a compact cavity clock passed $5/5$ integrity gates, $7/7$ Holm tests (all $p_{\mathrm{Holm}} = 1.07 \times 10^{-4}$), and both \codeid{V1 = PASS} and \codeid{V2 = PASS}.
+Specifically, \codeid{CB-006B} established: (i)~at $t = \beta\Keq = 1.04$, fixed-$\beta$ thermal XY helicity yields partial contrast $\delta_{\mathrm{XY}} = 0.2856 \pm 0.0072$ ($\mathrm{SD}$, $< 1$; $0.3944$ along the equilibrium path); (ii)~constitutive living spatial inertia produces $1.592\times$ ($1.59\times$) bending amplification with opposite-sign early$\to$late massive transit flip and physical Yukawa ruler scaling (local-speed slope $0.003634$); and (iii)~compact cavity clocks cleanly separate dual metric ($1.3843 \pm 8 \times 10^{-7}$ $\mathrm{SD}$) from pure lapse ($1.0036 \pm 0.0010$ $\mathrm{SD}$).
+
+\subsection{\codeid{CB-007}: Microscopic \texorpdfstring{$\Spin(3)$}{Spin(3)} Stiffness--Inertia Reciprocity (with \texorpdfstring{$2/9$}{2/9} Gate Holds)}
+
+\codeid{CB-007} removed the constitutive inertia assumption of \codeid{CB-006B} by deriving reciprocal stiffness and inertia microscopically from a zero-parameter $\Spin(3)$ antiferromagnet (\codeid{MicroscopicInertia.lean}).
+Across $16$ blocks, all $9/9$ Holm tests passed ($p_{\mathrm{Holm}} = 1.37 \times 10^{-4}$): living/frozen amplification $1.591 \pm 0.003$, null-over-matched $\Spin(3)$ AFM contrast $1.6037 \pm 0.0046$, local light speed $\cLocal = 0.9999717 \pm 1.6 \times 10^{-7}$ ($L=32$), clock slope $0.49900$, closed two-body recoil closure gain $27{,}138\times$ (recoil ratio $1.9997$), and an honest full-Brillouin-zone Umklapp stress test (\codeid{H8b}) reducing closure gain to $252.6\times$ (Umklapp drift ratio $27.74\times$).
+However, \textbf{\codeid{CB-007} passed $7/9$ integrity gates and incurred $2/9$ holds (\codeid{G4}, \codeid{G5})}, so \textbf{all seven registered composite verdicts (\codeid{V1\_bilayer} through \codeid{V3b\_thermal}) remain \codeid{False}} in \codeid{summary.json}; the deterministic domain-wall and Skyrmion subchecks (\codeid{deterministic.json}) are reported strictly as unpromoted diagnostics.
+
+% ==============================================================================
+\section{Phase~III: Unified \texorpdfstring{$\SU(2) \cong S^3$}{SU(2) = S3} Substrate, Active Control, FCC Spin-2, and Free-Body Knot Surfing (\codeid{CB-008}--\codeid{CB-011})}
+\label{sec:phase3}
+% ==============================================================================
+
+Phase~III unified the living substrate on $\SU(2) \cong S^3$ (supporting topologically conserved $B = -1$ Skyrmion matter~\cite{Skyrme1961,Skyrme1962}) and tested four high-stakes hypotheses: Skyrmion self-lensing (\codeid{CB-008}), active cooling anti-bowls and blind cloaking (\codeid{CB-009}), FCC spin-2 quadrupoles and single-field unification (\codeid{CB-010}), and free-body knot surfing with closed recoil and non-equilibrium calorimetry (\codeid{CB-011}).
+
+\subsection{\codeid{CB-008}: Unified \texorpdfstring{$\SU(2) \cong S^3$}{SU(2) = S3} Skyrmion Self-Lensing (with \texorpdfstring{$2/9$}{2/9} Gate Holds)}
+
+\codeid{CB-008} placed living thermal baths, $B=-1$ $\SU(2)$ Skyrmions, and coadjoint probes on the same $\SU(2)\!\cong\!S^3$ algebra (\codeid{UnifiedSU2Substrate.lean}), while keeping the thermal-bath, soliton, and probe arrays dynamically separate in the simulation architecture (an important boundary that \codeid{CB-010} later closed for single-field cloaking).
+All $9/9$ Holm tests rejected the null ($p_{\mathrm{Holm}} = 1.37 \times 10^{-4}$): fixed-$\beta$ $\SU(2)$ helicity contrast $\delta_{\SU(2)} = 0.3213$, Skyrmion self-lensing $1.9528\times$ (living/frozen) and $2.2135\times$ (cubic/minimal-KG), radiation-over-Skyrmion active ratio $2.2500\times$ (matching analytic prediction $2.2519\times$), the $H_{K4}$ quartic Skyrme-term falsifier $0.8854\times$ (matching prediction $0.8873\times$), and closed recoil gains of $64.9\mathrm{k}\times$ (min $42.3\mathrm{k}\times$) and $20.3\mathrm{M}\times$ (min $18.7\mathrm{M}\times$).
+Yet \textbf{\codeid{CB-008} passed $7/9$ integrity gates with $2/9$ holds (\codeid{G2\_su2\_calib\_equilib} and \codeid{G4\_active\_tolman\_ctrl})}, keeping \textbf{all $4/4$ registered composite verdicts (\codeid{V1}--\codeid{V4}) strictly \codeid{False}} (\codeid{secondary\_pass = True} recorded as non-admitted diagnostics only).
+
+\subsection{\codeid{CB-009}: Active Cooling Anti-Bowls, Blind Ray Cloaking, and Sustained Pacing}
+
+\codeid{CB-009} passed all \textbf{$4/4$ of its own integrity gates, $11/11$ Holm tests ($p_{\mathrm{Holm}} \le 6.1 \times 10^{-5}$), and $3/3$ pillar verdicts} independently (without retesting or retroactively clearing \codeid{CB-008}'s \codeid{G2}/\codeid{G4} gates; Figure~\ref{fig:cloak_spin2}A,B).
+Three mechanisms were established under the Coherence Bridge kinetic-stiffness channel (Table~\ref{tab:channel_sign}):
+\begin{enumerate}
+  \item \textbf{Cooling anti-bowl repulsion:} Locally lowering the bath temperature stiffens bonds ($\delta K > 0$, opposite to a matter bowl) via \codeid{su2CubicEq\_antiBowl\_of\_cooling} (\codeid{ActiveGravityControl.lean}, assuming cooling increases alignment with positive settled equilibria and $2/3 < c_{\mathrm{eq}} < c_{\mathrm{cool}}$), yielding $4.299\times$ near-over-far living amplification, repulsive deflection ($1.626\times$ bilayer, $1.653\times$ cubic full; $1.722\times / 1.801\times$ exterior-6), constitutive blueshift ($\omega_{\mathrm{ratio}} = 1.0145$), and $\cLocal = 1.00013$.
+  \item \textbf{Blind Skyrmion ray-deflection cloaking and outer-shell monopole budget:} Surrounding a gravitating $B=-1$ Skyrmion with a cooling core suppresses far-field \textbf{ray deflection} by \textbf{$99.70\%$} (\codeid{cloak\_suppression\_frac} $= 0.99696$; $99.62\text{--}99.78\%$ across tapers), while over-cooling flips the deflection cleanly to \textbf{$-0.5037\times$} (net repulsion). A balanced dipole with zero \emph{imposed} monopole steers bidirectionally with $0.173\%$ antisymmetry error ($1.925\times$ living/frozen) while exhibiting a strictly positive measured nonlinear even stiffness deficit ($+1.86497$ across all blocks). Crucially, in the periodic-box inhomogeneous Gibbs equilibrium with a fixed outer warm sink, the box-integrated stiffness deficit increases by \textbf{$+18.0\%$} (\codeid{monopole\_excess\_over\_sky} $= 1.1801$; balanced shell $0.9976$): local cloaking redistributes rather than erases the global budget. We note explicitly that \codeid{CB-009}'s shell test is an inhomogeneous Gibbs equilibrium with fixed source temperatures, and that \codeid{ActiveGravityControl.lean} proves \codeid{carnot\_closed\_monopole\_excess} conditionally under positive linear heat-to-monopole coupling and the Clausius inequality, while the separate theorem \codeid{strictConcave\_symmetric\_deficit\_pos} proves positive dipole stiffness deficit assuming strict concavity.
+  \item \textbf{Sustained 3D living pacing:} Under matched $L^2$ drive budget across $700$ live CLR steps ($1.25 \times 10^{10}$ slice evaluations, $0$ bracket failures, $0.0$ exact history replay error), sustained pacing outperforms the best of the three registered burst schedules by \textbf{$3.121\times$} (full window) and \textbf{$2.147\times$} (transit window), matching the Cauchy--Schwarz $\sqrt{M}$ ratio to $1.0033\times$.
+\end{enumerate}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_active_cloaking_spin2_monopole.pdf}
+  \caption{Active coherence control, distinct cloaking observables, and FCC spin-2 propagation (\codeid{CB-009}--\codeid{CB-011}). \textbf{(A)}~Strict separation of three distinct blind cloaking observables: $99.70\%$ ray-deflection suppression (\codeid{CB-009}, over-cool $-0.50\times$ flip), $89.12\%$ single-field inertia-contrast suppression (\codeid{CB-010}, over-cool $-0.34\times$ flip), and $92.94\%$ free-$B=-1$-knot displacement suppression (\codeid{CB-011}, over-cool $-0.58\times$ flip). \textbf{(B)}~\codeid{CB-009} periodic-box inhomogeneous Gibbs shell budget ($+18.0\%$ stiffness-deficit excess) and sustained $L^2$ pacing leverage ($3.121\times$ / $2.147\times$). \textbf{(C)}~\codeid{CB-010} FCC $r=12$ spherical 3-design quadrupole propagation along the tested z-directed geometry ($v_+ = v_\times = 1.22862$; $O(h^2)$ trace backreaction strictly negative at $-5.392\times 10^{-8}$ equal-energy and $-2.696\times 10^{-8}$ equal-$h$; exact dispersion $\mu_K\omega^2 = F'_{12}(\Keq) + 4\kappa_R\sin^2(q/2)$ remains gapped at $q=0$ by $F'_{12}/\mu_K$).}
+  \label{fig:cloak_spin2}
+\end{figure}
+
+\subsection{\codeid{CB-010}: FCC Quadrupole Chains, Nonlinear Trace Backreaction, and Single-Field Unification}
+
+\codeid{CB-010} passed \textbf{$4/4$ gates, $15/15$ Holm tests, and $3/3$ pillar verdicts (\codeid{overall\_verdict = PASS})} (Figure~\ref{fig:cloak_spin2}a,c), while exposing two precise structural boundaries that distinguish it from full massless general relativity:
+\begin{enumerate}
+  \item \textbf{Pillar~1 bare thermal FCC spectra vs.\ Pillar~2 z-directed quadrupole propagation:} The 12-bond FCC shell forms a spherical 3-design yielding orthogonal (non-unit-norm) $+$ and $\times$ tensor polarizations with LIGO-like four-arm detector amplitudes $5.160$ ($+$) vs.\ $5.238$ ($\times$, ratio $0.9854$). In Pillar~1, the bare thermal quadrupole spectra $D_+(q)$ and $D_\times(q)$ vary by only $1.04\%$ and $1.34\%$ across sampled wavevectors---explicitly confirming the absence of appreciable bare thermal quadrupole dispersion prior to adding phenomenological gradient stiffness $\kappa_R$---while paired thermal even trace shifts measure $\mathrm{tr}_{\mathrm{even}} = -4.59 \times 10^{-4}$ ($+$) and $-3.62 \times 10^{-4}$ ($\times$). In Pillar~2, along the tested \textbf{z-directed propagation geometry} ($z_1 = 12 \to z_2 = 24$), both polarizations travel at identical first-passage speed $v_{\mathrm{gw},+} = v_{\mathrm{gw},\times} = 1.22862$ (while four in-plane detector arms independently resolve polarization response; all-direction speed equality across oblique wavevectors remains open).
+  \item \textbf{Exact dispersion and gap disclosure:} With the FCC inverse-response function $F_{12}(K) = K/[6\,R_{\SU(2)}(K)]$, the phenomenological quadrupole chain obeys
+    \begin{equation}
+      \mu_K \omega^2 \;=\; F'_{12}(\Keq) \;+\; 4\,\kappa_R\,\sin^2(q/2),
+      \label{eq:fcc_disp}
+    \end{equation}
+    where $F'_{12}(\Keq) = 0.15557 > 0$ creates a genuine $q = 0$ mass gap $m_{\mathrm{gap}}^2 = F'_{12}(\Keq)/\mu_K$ and $\kappa_R$ is a phenomenological gradient stiffness (distinct from Foundation's variable-edge Regge stiffness). Closing $F'_{12}/\mu_K \to 0$ with gauge invariance is deferred to \codeid{CB-014}.
+  \item \textbf{Pillar~2 propagating-wave trace backreaction and Pillar~3 single-field cloaking:} Under Pillar~2's propagating-wave Isaacson~\cite{Isaacson1968} stress test, free-flight $+$/$\times$ quadrupole waves produce strictly negative global trace backreaction ($\mathrm{tr}_{\mathrm{glob}} = -5.392 \times 10^{-8}$ at equal energy for $+$ and $\times$, and $-2.696 \times 10^{-8}$ at equal strain $h$ for $\times$; Figure~\ref{fig:cloak_spin2}C), satisfying quadratic amplitude scaling ($1.000034$), equal-energy $+/\times$ universality ($0.999989$), and $4.0016\times$ $\Delta t$-halving convergence. In Pillar~3, placing the Skyrmion and probe on a \emph{single} shared $\SU(2)\!\cong\!S^3$ field yields $1.909\times$ living/frozen lensing, $76.04\%$ ray-level suppression (over-cooling to $-0.8588\times$), and \textbf{$89.12\%$ inertia-contrast blind cloaking} (\codeid{arm3b\_delta\_inertia\_cloak\_supp\_pct} $= 89.121\%$, flipping cleanly to $-0.3366\times$ under over-cooling).
+\end{enumerate}
+
+\subsection{\codeid{CB-011}: Free-Body Knot Surfing, Separated Recoil Closure, and Fixed-\texorpdfstring{$K$}{K} Two-Reservoir Calorimetry}
+
+\codeid{CB-011} is the culmination of the 39-stage campaign and an exemplary test of scientific reporting discipline: \textbf{$4/4$ integrity gates PASS, $14/15$ Holm tests PASS, \codeid{V2 = PASS}, \codeid{V3 = PASS}, \codeid{V1 = FAIL}, and registered \codeid{OVERALL = FAIL}} (Figure~\ref{fig:surfing}).
+We report all three pillars with their exact receipts and boundaries:
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_free_surfing_recoil_calorimetry.pdf}
+  \caption{Free-body Skyrmion surfing, strictly separated recoil closure, and fixed-$K$ two-reservoir calorimetry (\codeid{CB-011}, registered \codeid{OVERALL = FAIL} $[14/15]$ due to \codeid{V1/H1c}). \textbf{(A)}~Free $B=-1$ Skyrmion displacements across anti-bowl ($+0.2951$, $3.12\times$ near/far), warm bowl ($-0.4875$), blind cloak ($92.94\%$ suppression $\to +0.2163$ flip, $-0.58\times$), and the honest \codeid{H1c} per-block dipole miss ($9/16$, $p_{\mathrm{Holm}} = 0.4018$). \textbf{(B)}~Strictly separated closed canonical recoil: thermally grown \codeid{LP(K\_+0.06)} stochastic closure ($48{,}977\times$ vs.\ $1.0000\times$ frozen-$K$ kill-switch) plotted separately from deterministic analytic refinement ($57{,}157\times$ at $L=24 \to 2{,}066{,}583\times$ at $L=32$). \textbf{(C)}~Stage~3B fixed-background ($W_K \equiv 0$) Wood $S^3$ two-reservoir calorimetry ($7.47\times 10^{-12}$ First Law, $6.62\times 10^{-13}$ Clausius, strict Second Law on both polarities, $1.874\times$ living/clamped gain, and $9.18\times\text{--}9.93\times$ squared-response-per-relative-heat-flux leverage).}
+  \label{fig:surfing}
+\end{figure}
+
+\begin{enumerate}
+  \item \textbf{Pillar~1 (\codeid{V1\_free\_knot\_surfing = FAIL}, $4/5$ Holm):} An unpinned topological $B = -1$ Skyrmion surfs freely down a living thermal stiffness gradient while maintaining exact integer topology ($B = -1$ everywhere): cooling anti-bowl repulsion $\Delta y = +0.2951 \pm 0.0020$ ($3.116\times$ near/far displacement, $3.121\times$ momentum; \codeid{H1a}, \codeid{H1b} $16/16$), warm attraction $\Delta y = -0.4875 \pm 0.0075$, two-mass common repulsion ($1.195\times$ med/heavy; \codeid{H1d} $16/16$), and \textbf{$92.94\%$ free-displacement blind cloaking} ($\Delta y_{\mathrm{sky}} = -0.3725 \to -0.0262$, flipping to $+0.2163$ under over-cooling; \codeid{H1e} $16/16$). However, \textbf{\codeid{H1c\_living\_dipole\_bidirectional\_surfing} FAILED ($9/16$ blocks, $p_{\mathrm{Holm}} = 0.4018$, $\Delta y_+ = +0.4040$, $\Delta y_- = -0.3811$, per-block asymmetry $0.2731$)} because stochastic thermal fluctuations in the unsubtracted single-block background shifted both dipole arms together ($+0.8750$ cross-polarity correlation, motivating preregistered zero-drive subtraction in \codeid{CB-012A}).
+  \item \textbf{Pillar~2 (\codeid{V2\_closed\_surfing\_recoil = PASS}, $5/5$ Holm):} In the closed canonical Hamiltonian $H(q, p, K, \Pi)$ integrated by a five-stage, three-way \textbf{second-order Strang splitting} ($\Delta t$-halving convergence ratio $4.000005 \approx 2^2$, shift equivariance $1.48 \times 10^{-12}$, $S^3$ norm drift $2.22 \times 10^{-16}$), we keep two recoil comparisons strictly separate:
+    \begin{itemize}
+      \item \emph{Low-pass-filtered ($|m| \le 3$) thermally grown stochastic background (\codeid{LP(K\_+0.06)}):} The living approximate spectral quasimomentum closure gain reaches \textbf{$48{,}977\times$} (\codeid{H2d} $16/16$), whereas the paired frozen-$K$ comparator (which carries external static support) drops to \textbf{$1.0000\times$} (\codeid{H2c} $16/16$)---matching the conditional continuum momentum-balance theorem (\codeid{SurfingThermodynamics.lean}) and demonstrating that soliton recoil is transferred into the dynamical bond field $(K, \Pi)$ rather than appearing as uncompensated thrust.
+      \item \emph{Deterministic analytic continuum refinement:} On analytic profiles, approximate spectral quasimomentum closure tightens from \textbf{$57{,}157\times$} at $L = 24$ (residual $1.75 \times 10^{-5}$) to \textbf{$2{,}066{,}583\times$} at $L = 32$ (residual $4.84 \times 10^{-7}$, shrinking $36.2\times$ as $L$ increases, with $119{,}728\times$ on the base dipole and $53.4\mathrm{k}\text{--}59.5\mathrm{k}\times$ across $\kappa_K \in [0.25, 1.00]$).
+    \end{itemize}
+  \item \textbf{Pillar~3 (\codeid{V3\_noneq\_heat\_engine = PASS}, $5/5$ Holm; strict physical scoping):} Pillar~3 executes a two-stage protocol that must \emph{not} be overstated as a continuously operating heat engine:
+    \begin{itemize}
+      \item \emph{Stage~3A (finite-$T$ spin sampling + deterministic CLR bond relaxation):} Pairs finite-temperature stochastic $\SU(2)$ spin sampling ($\beta_C = \beta_H(1+\delta)$) with noise-free deterministic living CLR bond relaxation ($\Delta H_{\mathrm{joint}} = -81.71$, $W_K = -81.61$, $\Delta U_{\mathrm{CLR}} = -0.0975$ per CLR epoch at near $\delta = +0.06$).
+      \item \emph{Stage~3B (fixed-background two-reservoir calorimetry, $W_K \equiv 0$):} Holding the living-prepared $K$ field fixed, Wood~\cite{Wood1994} $S^3$ Gibbs sampling between two reservoirs at distinct inverse temperatures ($\beta_C = \beta_H(1+\delta)$) measures exact per-sweep energy conservation (First Law residual $7.47 \times 10^{-12}$), exact Clausius rearrangement ($6.62 \times 10^{-13}$), zero equilibrium-null current ($J_Q \approx 0$ within null bound $0.0875$), reversible refrigeration power $P_{\mathrm{rev}} = T_h\Sigma = (T_h/T_c - 1) J_Q$ ($J_Q = 0.307205$, $P_{\mathrm{rev}} = 0.018432$, ratio $0.06$), and strictly positive entropy production on both cooling and warming polarities ($\Sigma_{+6} = 0.04444$, $\Sigma_{-6} = 0.06275$, \codeid{H3a} $16/16$). Living preparation enhances core stiffness response by \textbf{$1.874\times$} over a clamped uniform-$K$ control (\codeid{live\_over\_ff\_n6} $= 1.8742$), and the near-over-far \textbf{squared-response-per-relative-heat-flux leverage ratio} reaches \textbf{$9.18\times$} (\codeid{L\_core\_near\_over\_far} $= 9.175$) and \textbf{$9.93\times$} (\codeid{L\_dy\_near\_over\_far} $= 9.931$)---explicitly a quadratic-response-to-flux scaling figure of merit, \emph{not} an energy gain or net load-work cycle. Full coupled finite-$T$ multi-reservoir thermodynamics with dynamical $K$ maintenance work is deferred to \codeid{CB-012B}.
+    \end{itemize}
+\end{enumerate}
+
+% ==============================================================================
+\section{Verified Foundation Rung~4 Lean~4 Backbone and 39-Stage Campaign Ledger}
+\label{sec:lean_ledger}
+% ==============================================================================
+
+All 61 standalone Lean~4 proof files authored across \codeid{bridge\_audit} and \codeid{CB-001}--\codeid{CB-011} have been ported verbatim (with namespace normalization and 5 verified redundant imports pruned) into canonical Foundation Rung~4 on isolated local branch \codeid{feat/coherence-bridge-rung4-unification} (base \codeid{origin/main @ 473996dcf}) under the Mode~B Clearinghouse Protocol (\codeid{docs/COHERENCE\_BRIDGE\_CLEARINGHOUSE\_HANDOFF.md} and \codeid{docs/COHERENCE\_BRIDGE\_DECLARATION\_MAP.md}).
+Table~\ref{tab:lean_summary} summarizes the machine-verified formal inventory; note that steward deduplication onto \codeid{lean/steward-main-sync} may subsequently rename or merge overlapping lemmas in \codeid{Core/}.
+
+\begin{table}[htbp]
+\centering
+\caption{Verified Foundation Rung~4 Lean~4 integration summary (\codeid{feat/coherence-bridge-rung4-unification}, base \codeid{473996dcf}). Exhaustive \codeid{\#print axioms} verification across all 514 public declarations confirmed $0$ \codeid{sorryAx} and standard axioms only (\codeid{propext}, \codeid{Classical.choice}, \codeid{Quot.sound}; log SHA-256 \codeid{8c5be26f2c19...}).}
+\label{tab:lean_summary}
+\scriptsize
+\renewcommand{\arraystretch}{1.04}
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}p{2.1cm} r >{\raggedright\arraybackslash}p{2.7cm} r r >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{Rung~4 Subdirectory} & \textbf{Clearinghouse \S3 Role} & \textbf{Files} & \textbf{Provenance Split} & \textbf{Pub / Priv} & \textbf{Nodes} & \textbf{Honest Semantic Tiers (\codeid{bridge\_audit.json})} \\
+\midrule
+\codeid{CoherenceBridge/\allowbreak Core/} & Trunk-intake candidates & 18 & 17 lock, 1 post-lock (\codeid{Feedback}) & 248 / 1 & 77 & \codeid{unrooted}, \codeid{standalone\_mathematics}, \codeid{eft\_interface\_bridged} (2) \\
+\codeid{CoherenceBridge/\allowbreak SlabControl/} & Keep-local (CB-001..003Z + Audit) & 43 & 26 lock, 16 post-lock, 1 exploratory & 266 / 13 & 47 & \codeid{unrooted}, \codeid{controller} (33), \codeid{standalone\_mathematics}, \codeid{eft\_interface\_bridged} (1) \\
+\midrule
+\textbf{Total Rung~4 (\codeid{CoherenceBridge})} & \textbf{61 mods + 2 aggregators} & \textbf{61} & \textbf{43 lock + 17 post-lock + 1 expl.} & \textbf{514 / 14} & \textbf{124} & \textbf{73 \codeid{unrooted}, 33 \codeid{controller}, 15 \codeid{math}, 3 \codeid{eft\_bridged}, 0 \codeid{spine\_law\_strict}, 0 false \codeid{.rooted}} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Key Verified \codeid{Core/} Theorem Families (18 Trunk-Intake Candidates).}
+Every theorem below compiles cleanly under \codeid{lake env lean -DwarningAsError=true} ($63/63$ PASS, with a dedicated Core-only aggregator \codeid{CoherenceBridgeCore.lean}) inside the 679-module Foundation build ($3{,}762$ total \codeid{NodeMeta} entries: $3{,}761$ proven + $1$ assumed \codeid{K\_BKT}):
+\begin{itemize}
+  \item \emph{Sign indeterminacy \& living-slab laws:} \codeid{Core.Response} (\codeid{arbitrary\_slope}, \codeid{opposite\_step\_responses}), \codeid{Core.Clock} (\codeid{ratio\_log\_secant} proving $w-a$; $2(w-a)$ is the separate regulated continuum readout), \codeid{Core.Dispersion}, \codeid{Core.Slab}, \codeid{Core.WallBound}, \codeid{Core.Feedback} (post-lock), \codeid{Core.TwoChannel}, \codeid{Core.Storage}, \codeid{Core.TransferClock}, \codeid{Core.Stiffness}.
+  \item \emph{3D metric, recoil \& microscopic inertia:} \codeid{Core.UniversalityMetric} (\codeid{CB-004} pure-lapse optical universality), \codeid{Core.RecoilBalance} (\codeid{CB-005} exact skew-adjoint kinetic cancellation \codeid{spectral\_momentum\_dot\_eq\_potential\_residual}), \codeid{Core.SpatialMetric} (\codeid{CB-006} dual spatial+lapse bending \& Yukawa ruler), \codeid{Core.MicroscopicInertia} (\codeid{CB-007} $\Spin(3)$ AFM stiffness--inertia reciprocity and dimer-parameter-free cubic massive $\gamma = 1 + D/(6J)$, reducing to $\gamma=1$ at $D=0$).
+  \item \emph{Unified $\SU(2)$, active control, FCC spin-2 \& calorimetry:} \codeid{Core.UnifiedSU2Substrate} (\codeid{CB-008} Weyl angular integral $I_1(2K)/K$, exact $2:1$ active ratio assuming Derrick balance $E_2 - E_4 + 3 E_0 = 0$, \& $H_{K4}$ scaling), \codeid{Core.ActiveGravityControl} (\codeid{CB-009} conditional cooling anti-bowl \codeid{su2CubicEq\_antiBowl\_of\_cooling} assuming $2/3 < c_{\mathrm{eq}} < c_{\mathrm{cool}}$, \codeid{carnot\_closed\_monopole\_excess} assuming positive linear heat-to-monopole coupling and the Clausius inequality, KL/Jeffreys drive response, Cauchy--Schwarz $L^1/L^2$ pacing, and the separate \codeid{strictConcave\_symmetric\_deficit\_pos} dipole-deficit theorem assuming strict concavity), \codeid{Core.Spin2SingleField} (\codeid{CB-010} 6-to-6 FCC metric bijection, orthogonal unequal-norm mode basis, mode-energy identities, and conditional Jensen strict sign inequality $\langle K\rangle < \Keq$ assuming averaged restoring-force balance $\sum_i w_i F(K_i) = F(\Keq)$, strict convexity, strict monotonicity, positive normalized weights, positive stiffnesses, and nonconstant samples; spherical 3-design and lattice dispersion Eq.~\eqref{eq:fcc_disp} reside in the model setup rather than standalone Lean theorems), and \codeid{Core.SurfingThermodynamics} (\codeid{CB-011} conditional total-momentum balance, fixed-$K$ two-reservoir Clausius identities, Second-Law nonnegativity assuming nonnegative conductance [strict positivity for positive conductance and $\beta_C \neq \beta_H$], and quadratic-response-to-flux leverage).
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Complete 39-stage Coherence Bridge campaign ledger (\codeid{bridge\_audit} + \codeid{CB-001}--\codeid{CB-011}), preserving every registered pass, operational miss, integrity hold, and overall failure verbatim from raw receipts.}
+\label{tab:39_campaign}
+\scriptsize
+\renewcommand{\arraystretch}{0.97}
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{2.0cm} >{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{Milestones} & \textbf{Lean Modules} & \textbf{Registered Verdict / Gates} & \textbf{Key Receipt-Verified Outcome \& Honest Caveat} \\
+\midrule
+\codeid{bridge\_audit} (1) & \codeid{BridgeAudit} (expl.) & Exploratory audit (9/9 SHA-256) & Proved Jordan sign fork ($P>0$ vs.\ $D<0$) \& turning-point existence ($3R_0^2=1$); exploratory \codeid{bridge\_checks.json} numerics $P=+0.1064$, $D=-0.00273$; retired RF Portal~5 ($Z \approx 2.4\times 10^4\text{--}1.9\times 10^5$ if quadratic holds); $1.72\times 10^{11}\,\mathrm{J/m^3}$/g action-conditional floor \\
+\codeid{CB-001}--\codeid{002} (2) & \codeid{Response}, \codeid{Clock} + 2 (4) & \codeid{CB-001}: 6/6 (\codeid{NO\_COMMON\_SLOPE}); \codeid{002}: \codeid{NOT\_ROBUST} / \codeid{UNRESOLVED} & Confirmed equilibrium slope indeterminacy; $w-a$ log-secant vs.\ $2(w-a)$ continuum readout; \codeid{CB-002} regulator/geometry unresolved \\
+\codeid{CB-003}--\codeid{003E} (5) & \codeid{Dispersion}, \codeid{Slab}, \codeid{Stiffness}, \codeid{Storage}, \codeid{TransferClock} + 6 (11) & \codeid{003}: 8/8; \codeid{003B}: 7/7; \codeid{003C/E}: \codeid{BELOW\_SCREEN} & No extra light scalar pole; \codeid{003C} slow-mode screen; \codeid{003E} static restoring-stiffness cancellation $58.53\%$ (max $64.59\%$) vs.\ $99\%$ \\
+\codeid{CB-003F}--\codeid{003H} (3) & \codeid{LoadWindow}, \codeid{SoftSide} + 4 (6) & Finite-duration thickness $N \in [11, 12]$ & Established finite-duration slab-thickness bracket; stationary fold and real-time spectrum remain open \\
+\codeid{CB-003I}--\codeid{003W} (15) & 28 \codeid{SlabControl} corridor modules & \codeid{003R}: \codeid{PASS}; \codeid{003Q}: \codeid{tracking FAIL}; \codeid{003J/M/O/P/S--W}: \codeid{FAIL} & Diagnosed burst overshoot, soft-side lag, and post-pulse rebound across 15 corridor studies (\codeid{003J} failed both reliability rules) \\
+\codeid{CB-003X}--\codeid{003Z} (3) & \codeid{CadencePulse}, \codeid{SupportHandoff}, \codeid{SteadyGradient} (3) & \codeid{003X}: \codeid{FAIL} ($p_{\mathrm{Holm}}=0.0602$); \codeid{003Y}: $29/32$; \codeid{003Z}: 9/9 Holm, \codeid{core\_physics FAIL} & Dense pacing $28/32$ both-wall but composite failed; $j\equiv 0$ lifted sweep to $29/32$; \codeid{003Z} failed \codeid{grad\_reversal} ($2/32, 1/32$ vs.\ $24$), \codeid{persistence}, \codeid{shock\_recovery}, and \codeid{probe\_readiness} \\
+\codeid{CB-004} (1) & \codeid{UniversalityMetric} & \textbf{9/9 gates, 10/10 Holm PASS} & 3D optical WEP (single family); $\gamma=0$ forward model $0.32\text{--}0.33\%$ error (raw $\gamma\approx 0.23\text{--}0.25$); recoil deferred \\
+\codeid{CB-005}, \codeid{005B} (2) & \codeid{RecoilBalance} & \textbf{7/9 gates, 2/9 HOLD} (\codeid{G3, G4}); 0/3 verdicts & Exposed rare $t=\beta\Keq=0.96$ spinodal collapse (post-lock barrier $\sim 7\times$ at $t=1.02$, $\sim 34\times$ at $t=1.10$); all 10/10 raw Holm $<0.011$ but unadmitted \\
+\codeid{CB-006} (1) & \codeid{SpatialMetric} & \textbf{9/9 gates, 9/10 Holm; V1/V3 PASS, V2 FAIL} & Original \codeid{V2} failed \codeid{H6} ($11/16$, $p_{\mathrm{Holm}}=0.1051$, wide-clock tidal bias); closed 3-flow recoil $82.8\mathrm{k}\times$ \\
+\codeid{CB-006B} (1) & \codeid{SpatialMetric} & \textbf{5/5 gates, 7/7 Holm; V1/V2 PASS} & Compact clock confirmed $1.384\times$ dual vs.\ $1.004\times$ lapse; $\delta_{\mathrm{XY}}=0.2856<1$; $1.59\times$ ($1.592\times$) bending; early$\to$late flip \\
+\codeid{CB-007} (1) & \codeid{MicroscopicInertia} & \textbf{7/9 gates, 2/9 HOLD} (\codeid{G4, G5}); 0/7 verdicts & Zero-parameter $\Spin(3)$ AFM $1.604\times$, $\cLocal=0.999972$; $27.1\mathrm{k}\times$ two-body closure, $252.6\times$ full-BZ thermal closure ($27.74\times$ drift ratio); all composite verdicts \codeid{False} \\
+\codeid{CB-008} (1) & \codeid{UnifiedSU2Substrate} & \textbf{7/9 gates, 2/9 HOLD} (\codeid{G2, G4}); 0/4 verdicts & $\SU(2)\!\cong\!S^3$ Skyrmion lensing $1.953\times$/$2.214\times$, $\mathrm{rad}/\mathrm{sky}=2.250\times$, $H_{K4}=0.885\times$, separate arrays; all composite verdicts \codeid{False} \\
+\codeid{CB-009} (1) & \codeid{ActiveGravityControl} & \textbf{4/4 gates, 11/11 Holm, 3/3 pillars PASS} & Cooling anti-bowl $4.30\times$; $99.70\%$ ray cloaking $\to -0.504\times$ flip; $+18.0\%$ periodic-box Gibbs shell budget; $3.12\times$/$2.15\times$ pacing \\
+\codeid{CB-010} (1) & \codeid{Spin2SingleField} & \textbf{4/4 gates, 15/15 Holm, 3/3 pillars PASS} & Flat bare thermal $D_{+/\times}$ ($1.04\text{--}1.34\%$); z-directed $v_{\mathrm{gw}}=1.22862$ (gapped by $F'_{12}/\mu_K$); negative P2 free-flight trace; single-field $89.12\%$ inertia-contrast cloaking \\
+\codeid{CB-011} (1) & \codeid{Surfing\-Thermodynamics} & \textbf{4/4 gates, 14/15 Holm; V2/V3 PASS, V1/OVERALL FAIL} & Free $B=-1$ surfing $+0.2951$, $92.94\%$ displacement cloak, \codeid{H1c} miss ($9/16$, $p=0.4018$); Strang-2 $48.98\mathrm{k}\times$ LP stochastic vs.\ $1.0000\times$ frozen recoil; $57.2\mathrm{k}\to 2.07\mathrm{M}\times$ det.; Stage~3B fixed-$K$ calorimetry ($7.47\times 10^{-12}$ First Law, $1.874\times$ living gain) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ==============================================================================
+\section{Falsification Ledger, Open Frontiers, and Reproducibility Index}
+\label{sec:discussion}
+% ==============================================================================
+
+\paragraph{Complete Falsification and Scope Ledger.}
+No claim in this synthesis survives outside its stated premises.
+Across all four rails, the following pathways are \textbf{permanently retired}: (1)~rigid $334\,\mathrm{fm}$ vacuum crystals (\codeid{EXP-LP-020}); (2)~rigid single-shell crystal spin-2 gravity (Paper~07 \S2, Mod.~47); (3)~\codeid{bench\_sim\_1}'s $10^{-29}$ constant-trace tautology and peak-over-time Newtonian inference; (4)~``bond depletion = negative mass'' energy wording (\codeid{T1}); (5)~RF Portal~5 cavity force forecasts (\codeid{SIM12}, \codeid{bridge\_audit}); (6)~net free-work extraction / perpetual motion (\codeid{Calc~TL}, while preserving refrigeration $\mathrm{COP} > 1$); (7)~reactionless thrust (\codeid{CB-011} Pillar~2 frozen-$K$ kill-switch); (8)~static closed-bubble far-field antigravity (Mod.~34 Tolman--Laue / Schoen--Yau--Witten positive-mass theorem~\cite{Tolman1930,Vilenkin1981,SchoenYau1979,Witten1981}); (9)~lossless black-hole mirror echoes and bare unimodular sequestering (Paper~07 appendix); and (10)~Bochner white-noise directional QRC and equilibrated Route~\#2 claims (Paper~07B).
+Meanwhile, \textbf{\codeid{T1} Channel~G} remains explicitly open at Tier~3 pending the \codeid{bridge\_audit} signed curvature-response test, and unmerged companion branch \textbf{Paper~07E} (\codeid{253b0a54b}) retains its own ``Scoped pass (Shapiro \& 3C open)'' caveats (including its block-0 static-bath $\dot{K}=0$ ablation matching fluid-EFT $\gamma=+1$ within $0.03\text{--}0.20\%$, \codeid{LivFlu}$\approx$\codeid{FrozFlu}, conditional unimodular $\Lambda$ decoupling, and no error bar on $\gamma_{\mathrm{PPN}}^{4\mathrm{D}}=0.9855$).
+
+\paragraph{Dependency-Ordered Open Frontier (\codeid{CB-012A}--\codeid{CB-015}).}
+Five dependency-ordered experiments---detailed with full statistical gates, thermodynamic bounds, and Tier~A/B/C hardware/metrology boundaries in the companion \emph{Repulsive Gravity Frontier Blueprint} (\codeid{docs/REPULSIVE\_GRAVITY\_FRONTIER\_BLUEPRINT\_2026-12-20.md})---define the path forward:
+(i)~\textbf{\codeid{CB-012A}} (independent): preregistered matched zero-drive arms for both dipole regimes (\codeid{sub\_tag} $= 3, 4$) testing whether shared-background subtraction resolves \codeid{CB-011}'s \codeid{H1c} miss while retaining the unsubtracted score;
+(ii)~\textbf{\codeid{CB-013}} (microscopic prerequisite): deriving frequency- and wavevector-dependent bond response $\chi_K(\omega, q)$, damping, and physical clocks microscopically from $\SU(2)$ dynamics to replace phenomenological $(\mu_K, \kappa_K, \kappa_R)$ and execute \codeid{bridge\_audit}'s non-circular model-internal signed curvature-response discriminating test;
+(iii)~\textbf{\codeid{CB-012B}} (finite-$T$ multi-reservoir living-$K$ thermodynamics): coupling distinct regional baths $T_c < T_h$ to dynamical $(q, K)$ fields (with paired frozen-$K$ controls) to bound continuous cloak refrigeration power $P_{\mathrm{cloak}} \ge Q_c(T_h/T_c - 1)$ separately from net surfing work $W_{\mathrm{load}} - W_{\mathrm{maint}} \le Q_h(1 - T_c/T_h)$;
+(iv)~\textbf{\codeid{CB-014}} (two-stage gapless spin-2): first closing the $F'_{12}/\mu_K$ gap with gauge constraints, positive spectral residues, and all-direction $c_{\mathrm{gw}} = c$ (bridging Paper~07 \S2 / Mod.~47 fluidization and~\cite{Sharpe2026Paper07EUnmerged}), and only afterward extending active control; and
+(v)~\textbf{\codeid{CB-015}} (non-equilibrium Vilenkin--Tolman window \& physical realization): starting from \codeid{bridge\_audit}'s filled tension-sphere benchmark (outward interior, attractive exterior) under the positive-mass theorem as null criterion, while cleanly separating Tier~A classical kinematic analog hardware ($\eta_c = 0$, including thermal-gradient skyrmion transport~\cite{KongZang2013,Lin2014SkyrmionThermal} and analogue gravity~\cite{Unruh1981,BarceloLiberatiVisser2011}) from Tier~B/C blind, equal-heat vacuum metrology.
+
+\paragraph{Reproducibility and Cryptographic Provenance Index.}
+All three publication figures in this paper are regenerated deterministically via \codeid{generate\_figures\_07f.py} from the bundled SHA-256-verified snapshot \codeid{data/cb\_paper07f\_snapshot.json} (matching all $14/14$ raw \codeid{CB-004}--\codeid{011} JSON receipts in \codeid{wayfaring} commit \codeid{11faea0d0}; tables are transcribed directly from the verified raw receipts across all 39 stages, including \codeid{CB-001}--\codeid{003Z} and exploratory \codeid{bridge\_audit} archived in \codeid{wayfaring} commit \codeid{7f4a3e71c}, $9/9$ SHA-256 OK; \codeid{coherence\_bridge/SHA256SUMS} $855/855$ OK).
+The unified Rung~4 Lean~4 corpus (61 modules, 514 public theorem/lemma declarations, 124 \codeid{NodeMeta} nodes, $3{,}762$ total Foundation nodes) resides on local branch \codeid{feat/coherence-bridge-rung4-unification} atop canonical Foundation \codeid{origin/main @ 473996dcf} (Lean commits \codeid{1697d6978}, \codeid{34c0cbf29}, \codeid{0323d7508}; Clearinghouse Mode~B handoff \& on-branch 514-axiom receipt at \codeid{04522b28e}), and this authoritative manuscript is mirrored byte-identically (with \codeid{SHA256SUMS}) into \codeid{wayfaring/papers/publication/coherence\_lattice\_gravity/paper\_07f\_unified\_living\_gravity/} while leaving legacy Paper~II (\codeid{paper.tex}) untouched at its original path.
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}

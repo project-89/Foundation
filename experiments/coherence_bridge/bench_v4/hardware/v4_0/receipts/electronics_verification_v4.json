@@ -1,0 +1,309 @@
+{
+  "schema": "coherence-lattice-bench-v4.0-reconciled-verification-r2",
+  "pll_loop_filter": {
+    "components": {
+      "C1_pF": 680.0,
+      "R1_kOhm": 2.0,
+      "C2_nF": 13.0,
+      "C2_pop": "10 nF || 3.0 nF C0G",
+      "R2_kOhm": 1.8,
+      "C3_pF": 180.0,
+      "RSET_kOhm": 5.1
+    },
+    "registers": {
+      "dev_916p250MHz": {
+        "R": 4,
+        "PFD_MHz": 2.5,
+        "INT": 366,
+        "FRAC_base": 2047,
+        "MOD": 4094,
+        "RF_div": 4,
+        "feedback": "DIVIDED",
+        "R4_DB9": 0
+      },
+      "pump_923p967MHz_W": {
+        "R": 4,
+        "PFD_MHz": 2.5,
+        "INT": 369,
+        "FRAC_base": 2402,
+        "MOD": 4094,
+        "RF_div": 4,
+        "feedback": "DIVIDED",
+        "R4_DB9": 0
+      },
+      "phase_write_rule": "R1 is double-buffered (write R1 then R0); PHASE_ADJUST=1 is RELATIVE (transmit modular increment)"
+    },
+    "nominal_sweep": {
+      "916.250MHz_dev": {
+        "Kvco_30MHz_V": {
+          "fc_kHz": 16.09,
+          "phase_margin_deg": 58.07,
+          "t_settle_1pct_us": 82.9,
+          "t_settle_0p1pct_us": 139.0,
+          "overshoot_pct": 22.41
+        },
+        "Kvco_40MHz_V": {
+          "fc_kHz": 20.75,
+          "phase_margin_deg": 59.32,
+          "t_settle_1pct_us": 79.5,
+          "t_settle_0p1pct_us": 109.4,
+          "overshoot_pct": 19.77
+        },
+        "Kvco_55MHz_V": {
+          "fc_kHz": 27.5,
+          "phase_margin_deg": 58.77,
+          "t_settle_1pct_us": 76.1,
+          "t_settle_0p1pct_us": 119.9,
+          "overshoot_pct": 17.89
+        }
+      },
+      "923.967MHz_W_pump": {
+        "Kvco_30MHz_V": {
+          "fc_kHz": 15.99,
+          "phase_margin_deg": 58.02,
+          "t_settle_1pct_us": 83.0,
+          "t_settle_0p1pct_us": 140.0,
+          "overshoot_pct": 22.49
+        },
+        "Kvco_40MHz_V": {
+          "fc_kHz": 20.58,
+          "phase_margin_deg": 59.31,
+          "t_settle_1pct_us": 79.6,
+          "t_settle_0p1pct_us": 108.8,
+          "overshoot_pct": 19.83
+        },
+        "Kvco_55MHz_V": {
+          "fc_kHz": 27.33,
+          "phase_margin_deg": 58.8,
+          "t_settle_1pct_us": 76.2,
+          "t_settle_0p1pct_us": 119.8,
+          "overshoot_pct": 17.92
+        }
+      }
+    },
+    "corner_128_extreme_dev_carrier": {
+      "min_phase_margin_deg": 56.0,
+      "max_1pct_settling_us": 88.2,
+      "pass_pm_ge_50deg": true,
+      "pass_settle_le_100us": true
+    }
+  },
+  "rf_stackup_and_2f_lpf": {
+    "stackup": "JLCPCB JLC04161H-7628 (4L, 1.6mm, 1oz outer=35um, L1-L2 prepreg h=0.2104mm, er=4.6)",
+    "rf50_cpwg_er4p6_mm": {
+      "width": 0.31,
+      "gap": 0.2,
+      "stitch_pitch_max": 1.5,
+      "via_pad": 0.45,
+      "via_drill": 0.2
+    },
+    "rf50_microstrip_er4p6_mm": 0.359,
+    "lpf_2f_components": {
+      "C1_pF": 4.0,
+      "L1_nH": 10.0,
+      "C2_pF": 7.2,
+      "L2_nH": 10.0,
+      "C3_pF": 4.0
+    },
+    "lpf_nominal": {
+      "916.25MHz": {
+        "IL_dB": 0.525,
+        "S11_dB": -26.63
+      },
+      "923.97MHz": {
+        "IL_dB": 0.537,
+        "S11_dB": -28.51
+      },
+      "1832.50MHz": {
+        "IL_dB": 31.472,
+        "S11_dB": -0.06
+      },
+      "1847.93MHz": {
+        "IL_dB": 31.908,
+        "S11_dB": -0.06
+      },
+      "2771.90MHz": {
+        "IL_dB": 51.717,
+        "S11_dB": -0.02
+      }
+    },
+    "lpf_32_corners_pm2pct": {
+      "worst_IL_924MHz_dB": 0.573,
+      "worst_rejection_1848MHz_dB": 30.86,
+      "pass_il_lt_0p6dB": true,
+      "pass_rej_gt_30dB": true
+    }
+  },
+  "if_ad7924_and_comb": {
+    "ad7924_timing": {
+      "window_ms": 6.5504,
+      "stride_ms": 3.2752,
+      "N_samples_win": 524,
+      "N_samples_stride": 262,
+      "fs_per_ch_Hz": 79995.115,
+      "fs_agg_4ch_ksps": 319.98,
+      "max_interbin_leakage_dB": -200.0,
+      "vref_V": 2.5,
+      "recommended_if_midrail_V": 1.25
+    },
+    "diamond_8color_comb": {
+      "L2": {
+        "N_nodes": 16,
+        "n_undirected_bonds_pbc": 32,
+        "n_undirected_bonds_open_physical_frame": 20,
+        "nn_bins": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "n2_bins": [
+          1,
+          2,
+          3
+        ],
+        "nn_pairwise_distinct": true,
+        "zero_nn_n2_collision": true,
+        "open_directed_nn_sharing_freq_with_3plus_hop": "40/40",
+        "max_nn_IF_Hz": 6106.5
+      },
+      "L4": {
+        "N_nodes": 128,
+        "n_undirected_bonds_pbc": 256,
+        "n_undirected_bonds_open_physical_frame": 208,
+        "nn_bins": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "n2_bins": [
+          1,
+          2,
+          3
+        ],
+        "nn_pairwise_distinct": true,
+        "zero_nn_n2_collision": true,
+        "open_directed_nn_sharing_freq_with_3plus_hop": "416/416",
+        "max_nn_IF_Hz": 6106.5
+      },
+      "L8": {
+        "N_nodes": 1024,
+        "n_undirected_bonds_pbc": 2048,
+        "n_undirected_bonds_open_physical_frame": 1856,
+        "nn_bins": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "n2_bins": [
+          1,
+          2,
+          3
+        ],
+        "nn_pairwise_distinct": true,
+        "zero_nn_n2_collision": true,
+        "open_directed_nn_sharing_freq_with_3plus_hop": "3712/3712",
+        "max_nn_IF_Hz": 6106.5
+      }
+    },
+    "mcp6002_if_chain": {
+      "midband_gain_linear": 35.44,
+      "f_3db_low_Hz": 98.3,
+      "f_3db_high_Hz": 8278.4,
+      "gain_at_611Hz": 35.3,
+      "gain_at_6106Hz_max_comb": 28.63
+    }
+  },
+  "track2_analog_bond": {
+    "analog_clr_law": {
+      "R_tilde": "0.842048 * tanh(K / 1.684096)",
+      "K_star_exact_c1": 2.1044,
+      "K_star_analog_c1": 2.1044,
+      "K_eq_c0p85": 1.5026,
+      "V_K_aligned_c1_V": 1.0522,
+      "V_K_matched_c0p85_V": 0.7513,
+      "max_abs_error_0_to_2p11": 0.00319,
+      "death_angle_deg": 47.2523,
+      "eta_phys_s_inv": 2946.5
+    },
+    "behavioral_cubic_alc_2node_dop853": {
+      "model_scope": "Idealized behavioral cubic-ALC & exact-multiplier ODE (physical BAV99/4053 THD requires SPICE/bench check)",
+      "f0_kHz": 100.0,
+      "window_ms": [
+        7.0,
+        8.0
+      ],
+      "final_norm_amp": 1.00002,
+      "final_phase_diff_rad": 3.617e-09,
+      "mean_living_K_7to8ms": 1.99302,
+      "behavioral_fft_thd_pct": 0.298
+    },
+    "single_bond_death_revival": {
+      "death_90deg_to_0p01_us": 5342.0,
+      "K_at_7p5ms_switch": 0.001156,
+      "revival_0deg_to_99pct_us": 22532.0
+    },
+    "dynamic_passband_vs_stopband_matched_preset": {
+      "preset_V_K_V": 0.7513,
+      "A_slow_5Hz_live": 0.2551,
+      "A_slow_5Hz_frozen": 0.0706,
+      "R_dyn_slow": 3.6134,
+      "A_fast_500Hz_live": 0.0766,
+      "A_fast_500Hz_frozen": 0.0706,
+      "R_dyn_fast": 1.0852
+    },
+    "parametric_Q15_coupon_50_periods": {
+      "h_th_2_over_Q": 0.13333,
+      "gain_h_0p1747_living": 316.54,
+      "gain_h_0p1113_frozen": 0.01498,
+      "gain_h_0p01191_fast": 2.239e-09,
+      "gain_common_mode_h_0p1747": 8.112e-10
+    }
+  },
+  "torsion_metrology": {
+    "pendulum": {
+      "kappa_Nm_rad": 1.1965e-08,
+      "I_tot_kg_m2": 5.19e-05,
+      "T0_s": 413.82,
+      "dF_dx_at_10mHz_N_per_m": 1.929e-06,
+      "spot_disp_for_1e_10N_um": 51.83,
+      "thermal_noise_10mHz_N_rtHz": 3.523e-14,
+      "commissioned_target_1000s_N": "1e-10 to 1e-9 (in-situ powered sham)"
+    },
+    "reconciled_energy_budget_scales": {
+      "L2_16nodes": {
+        "N_nodes": 16,
+        "U_em_SIM12_J": 4.844e-12,
+        "V_array_L": 3.08,
+        "eta_floor_1L_at_1e_10N": 36.923,
+        "eta_floor_Varr_at_1e_10N": 113.69
+      },
+      "L4_128nodes": {
+        "N_nodes": 128,
+        "U_em_SIM12_J": 3.875e-11,
+        "V_array_L": 24.63,
+        "eta_floor_1L_at_1e_10N": 4.615,
+        "eta_floor_Varr_at_1e_10N": 113.69
+      },
+      "L8_1024nodes": {
+        "N_nodes": 1024,
+        "U_em_SIM12_J": 3.1e-10,
+        "V_array_L": 197.07,
+        "eta_floor_1L_at_1e_10N": 0.577,
+        "eta_floor_Varr_at_1e_10N": 113.69
+      }
+    }
+  },
+  "elapsed_sec": 1.823
+}

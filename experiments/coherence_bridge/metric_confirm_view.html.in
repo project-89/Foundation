@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CB-006B: Clean Pillar I &amp; II Confirmation with Compact Cavity Clocks</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light dark;--ink:var(--foreground,light-dark(#152c38,#eef3f6));--sub:color-mix(in srgb,var(--ink) 52%,var(--muted-foreground,light-dark(#445a68,#adc0ce)));--line:color-mix(in srgb,var(--ink) 14%,transparent);--teal:var(--chart-2,light-dark(#007a6b,#5eead4));--blue:var(--chart-1,light-dark(#2563eb,#93c5fd));--purple:var(--chart-4,light-dark(#7c3aed,#c4b5fd));--amber:var(--chart-3,light-dark(#d97706,#fcd34d));--red:var(--destructive,light-dark(#dc2626,#f87171));--muted:color-mix(in srgb,var(--ink) 40%,transparent)}
+body{margin:0;color:var(--ink);font:13.5px/1.45 var(--font-sans,system-ui,-apple-system,sans-serif);font-variant-numeric:tabular-nums}
+nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:4px 16px;width:100%}
+header,footer,.head,.legend{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px}
+header{border-bottom:1px solid var(--line);padding-bottom:4px}
+button{font:inherit;background:transparent;color:var(--sub);cursor:pointer;padding:6px 2px;border:0;border-bottom:2px solid transparent}
+button[aria-pressed=true]{font-weight:650;color:var(--ink);border-color:var(--teal)}
+.head{margin:11px 0 6px}
+h2{color:var(--ink);font-size:15.5px;margin:0}
+.head,footer,aside,.legend{color:var(--sub);font-size:12px}
+#plot{display:grid;gap:10px;margin:8px 0 11px}
+.row{display:grid;grid-template-columns:156px minmax(48px,1fr) 96px;align-items:center;gap:7px}
+.split .row{grid-template-columns:116px minmax(42px,1fr) 74px;gap:6px}
+.card .row + .row{margin-top:7px}
+.lbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}
+.lbl b{color:var(--ink);font-weight:630}
+.track{position:relative;height:13px;background:color-mix(in srgb,var(--ink) 8%,transparent);border-radius:3px;overflow:hidden}
+.fill{position:absolute;top:0;height:100%;border-radius:3px}
+output{text-align:right;font-weight:640;font-size:11.5px;white-space:nowrap}
+.legend{justify-content:flex-start;gap:6px 12px;margin-bottom:4px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+svg.chart{width:100%;height:200px;display:block}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card{border:1px solid var(--line);border-radius:var(--radius,8px);padding:10px 12px;min-width:0}
+.card h3{margin:0 0 8px;font-size:12.5px;color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:2px 0}
+.kpi{border:1px solid var(--line);border-radius:var(--radius,7px);padding:8px 9px;min-width:0}
+.kpi .v{font-size:14px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi .k{font-size:11px;color:var(--sub);margin-top:2px;line-height:1.3}
+.badge{display:inline-block;padding:1px 5px;border-radius:4px;font-size:10.5px;font-weight:650}
+.ok{background:color-mix(in srgb,var(--teal) 16%,transparent);color:var(--teal)}
+aside{border-top:1px solid var(--line);padding-top:8px;line-height:1.46}
+footer{font-size:11px;margin-top:8px;padding-top:6px;border-top:1px solid var(--line)}
+@media(max-width:600px){.row,.split .row{grid-template-columns:104px minmax(36px,1fr) 70px;font-size:11.5px}.split{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header>
+<nav aria-label="View">
+<button data-tab="clocks" aria-pressed="true">H6 Compact Clocks (CB-006 vs 006B)</button>
+<button data-tab="replication">Fresh 16/16 Replication (H1–H7)</button>
+</nav>
+</header>
+<section aria-live="polite">
+<div class="head"><h2 id="question"></h2><span id="unit"></span></div>
+<div class="legend" id="legend"></div>
+<div id="plot"></div>
+<aside id="explain"></aside>
+</section>
+<footer><span>CB-006B (stages 21, 22, 25, 26 · 16 fresh blocks) · 5/5 gates PASS · 7/7 Holm PASS (all 16/16) · V1 PASS · V2 PASS</span><span>CB-006B · V2 Confirmation</span></footer>
+<script>
+const D = __DATA__;
+let tab = 'clocks';
+
+function barRow(label, val, maxVal, color, text) {
+  const w = Math.max(0, Math.min(100, (Math.abs(val) / maxVal) * 100));
+  return `<div class="row"><span class="lbl">${label}</span><div class="track"><div class="fill" style="left:0;width:${w.toFixed(2)}%;background:${color}"></div></div><output>${text}</output></div>`;
+}
+
+function renderClocks() {
+  document.getElementById('question').textContent = 'Did compact matched-barrier clocks crush the CB-006 lapse tidal bias and lock V2 at 16/16?';
+  document.getElementById('unit').textContent = '16 fresh blocks · 5/5 gates PASS · 7/7 Holm PASS (p_Holm = 1.07e-4)';
+  document.getElementById('legend').innerHTML =
+    `<span><i class="dot" style="background:var(--teal)"></i>CB-006B compact dual (1.38429 · 16/16)</span>` +
+    `<span><i class="dot" style="background:var(--blue)"></i>CB-006B compact lapse (1.00362 · 16/16)</span>` +
+    `<span><i class="dot" style="background:var(--red)"></i>CB-006 leaky lapse (1.012–1.186 · 5 misses)</span>`;
+
+  const ag = D.aggregates;
+  const c0 = D.compare_cb006;
+  const uc = D.uniform_clock_control;
+  const ex = D.ledger_extrema;
+
+  const kpis = `<div class="kpis">
+    <div class="kpi"><div class="v">${ag.clk_dual.mean.toFixed(5)}</div><div class="k">CB-006B dual (exact 1.38470 · SD 8e-7)</div></div>
+    <div class="kpi"><div class="v">${ag.clk_lapse.mean.toFixed(5)}</div><div class="k">CB-006B lapse (max 1.0056 vs 1.1861)</div></div>
+    <div class="kpi"><div class="v">43× tighter</div><div class="k">Lapse SD 0.0010 vs 0.0430 in CB-006</div></div>
+    <div class="kpi"><div class="v">16/16 all 7</div><div class="k">V1 PASS · V2 PASS · min K ${ex.min_K_all.toFixed(3)}</div></div>
+  </div>`;
+
+  const W = 700, H = 195, L = 52, R = 18, T = 16, B = 28;
+  const pw = W - L - R, ph = H - T - B;
+  const ymin = 0.91, ymax = 1.46;
+  const xOf = b => L + (b / 15) * pw;
+  const yOf = v => T + ((ymax - Math.max(ymin, Math.min(ymax, v))) / (ymax - ymin)) * ph;
+
+  let svg = `<svg class="chart" style="height:195px" viewBox="0 0 ${W} ${H}" role="img" aria-label="CB-006 vs CB-006B H6 clock split across 16 blocks">`;
+  for (const g of [1.00, 1.06, 1.20, 1.3847]) {
+    const yy = yOf(g).toFixed(1);
+    let st = 'stroke="var(--line)" stroke-width="1"';
+    if (g === 1.06) st = 'stroke="var(--red)" stroke-opacity="0.7" stroke-width="1.2" stroke-dasharray="5 4"';
+    if (g > 1.35) st = 'stroke="var(--teal)" stroke-opacity="0.55" stroke-width="1.2" stroke-dasharray="4 3"';
+    svg += `<line x1="${L}" y1="${yy}" x2="${W-R}" y2="${yy}" ${st}/>`;
+    svg += `<text x="${L-6}" y="${Number(yy)+4}" text-anchor="end" font-size="10.5" fill="${g===1.06?'var(--red)':'var(--sub)'}">${g>1.35?'1.385':g.toFixed(2)}</text>`;
+  }
+  const poly = (key, col, dash='') => {
+    const pts = D.per_block.map(r => `${xOf(r.block).toFixed(1)},${yOf(r[key]).toFixed(1)}`).join(' ');
+    return `<polyline fill="none" stroke="${col}" stroke-width="${dash?'1.8':'2.4'}" ${dash?`stroke-dasharray="${dash}"`:''} points="${pts}"/>` +
+      D.per_block.map(r => `<circle cx="${xOf(r.block).toFixed(1)}" cy="${yOf(r[key]).toFixed(1)}" r="${dash?'3.0':'3.4'}" fill="${col}"/>`).join('');
+  };
+  svg += poly('cb006_clk_lapse', 'var(--red)', '4 3');
+  svg += poly('clk_dual', 'var(--teal)');
+  svg += poly('clk_lapse', 'var(--blue)');
+  svg += `<text x="${L+8}" y="${yOf(1.425).toFixed(1)}" font-size="10.5" font-weight="650" fill="var(--teal)">CB-006B compact dual: 1.38429 ± 0.0000008 (16/16)</text>`;
+  svg += `<text x="${W-R-4}" y="${yOf(1.235).toFixed(1)}" text-anchor="end" font-size="10.5" font-weight="650" fill="var(--red)">CB-006 leaky lapse (5 blocks &gt;1.06)</text>`;
+  svg += `<text x="${L+8}" y="${yOf(0.935).toFixed(1)}" font-size="10.5" font-weight="650" fill="var(--blue)">CB-006B compact lapse: 1.0021–1.0056 (16/16 &lt;&lt; 1.06)</text>`;
+  for (let b = 0; b < 16; b += 3) svg += `<text x="${xOf(b).toFixed(1)}" y="${H-8}" text-anchor="middle" font-size="11" fill="var(--sub)">Blk ${b}</text>`;
+  svg += `<text x="${xOf(15).toFixed(1)}" y="${H-8}" text-anchor="middle" font-size="11" fill="var(--sub)">Blk 15</text></svg>`;
+
+  const cards = `<div class="split">
+    <div class="card">
+      <h3>Zero-Tidal Uniform Control (C99 G6)</h3>
+      ${barRow('<b>Uniform dual</b>', uc.dual.split_ratio, 1.5, 'var(--teal)', uc.dual.split_ratio.toFixed(5))}
+      ${barRow('<b>Uniform lapse</b>', uc.lapse.split_ratio, 1.5, 'var(--blue)', uc.lapse.split_ratio.toFixed(5))}
+      ${barRow('Exact dual pred', D.setup_meta.clock_exact_dual_split_ratio, 1.5, 'var(--purple)', D.setup_meta.clock_exact_dual_split_ratio.toFixed(5))}
+    </div>
+    <div class="card">
+      <h3>Tidal Bias Suppression (CB-006 → 006B)</h3>
+      ${barRow('CB-006 max lapse', c0.cb006_clk_lapse_max - 1.0, 0.20, 'var(--red)', `+${(100*(c0.cb006_clk_lapse_max-1)).toFixed(2)}%`)}
+      ${barRow('<b>006B max lapse</b>', ag.clk_lapse.max - 1.0, 0.20, 'var(--blue)', `+${(100*(ag.clk_lapse.max-1)).toFixed(2)}%`)}
+      ${barRow('Max Rayleigh err', ex.max_clock_rayleigh_err, 0.03, 'var(--teal)', `${(100*ex.max_clock_rayleigh_err).toFixed(3)}%`)}
+    </div>
+  </div>`;
+
+  document.getElementById('plot').innerHTML = kpis + svg + cards;
+  document.getElementById('explain').innerHTML =
+    `<b>V2 = PASS (16/16 on ALL 7 hypotheses H1–H7):</b> Replacing CB-006's leaky shell defect with a tightly confined matched-barrier clock (99.83% single-site weight) cut the living-bowl <code>lapse</code> dispersion by <b>43×</b> (from 1.012–1.186 down to <b>1.0021–1.0056</b>, every block 10× below the locked 6% ceiling) and locked <code>dual</code> onto <b>${ag.clk_dual.mean.toFixed(6)}</b> across all 16 fresh living bowls (0.030% from exact 1.384704; zero-tidal C99 uniform control = <b>${uc.dual.split_ratio.toFixed(5)} / ${uc.lapse.split_ratio.toFixed(5)}</b>, modified Verlet energy drift <b>2.5×10⁻¹²</b>).`;
+}
+
+function renderReplication() {
+  document.getElementById('question').textContent = 'Did every Pillar I & II geometric law replicate cleanly on 16 fresh independent living bowls?';
+  document.getElementById('unit').textContent = 'Disjoint Philox stages 21, 22, 25, 26 · Zero collapses · 5/5 gates PASS';
+  document.getElementById('legend').innerHTML =
+    `<span><i class="dot" style="background:var(--teal)"></i>CB-006B fresh dual (γ=1 · 16/16 LATE)</span>` +
+    `<span><i class="dot" style="background:var(--amber)"></i>CB-006B fresh lapse (γ=0 · 16/16 EARLY)</span>`;
+
+  const ag = D.aggregates;
+  const ex = D.ledger_extrema;
+  const lv = D.flying_controls.live_passage;
+
+  const kpis = `<div class="kpis">
+    <div class="kpi"><div class="v">+${ag.delta_XY_fixed_beta.mean.toFixed(4)}</div><div class="k">H1 3D XY helicity (16/16 · CB-006 +0.2852)</div></div>
+    <div class="kpi"><div class="v">${ag.null_dual_over_lapse.mean.toFixed(3)}×</div><div class="k">H2 null dual/lapse (16/16 · 0.12% Born_dual)</div></div>
+    <div class="kpi"><div class="v">${ag.ruler_slope_dual.mean.toFixed(5)}</div><div class="k">H7 Yukawa ruler (16/16 · 99.27% c_local)</div></div>
+    <div class="kpi"><div class="v">${ex.min_K_all.toFixed(4)}</div><div class="k">Global min K (static ${ex.static_min_K.toFixed(4)} · 0 collapses)</div></div>
+  </div>`;
+
+  const W = 700, H = 195, L = 62, R = 18, T = 16, B = 28;
+  const pw = W - L - R, ph = H - T - B;
+  const ymin = -26, ymax = 18;
+  const xOf = b => L + (b / 15) * pw;
+  const yOf = v => T + ((ymax - Math.max(ymin, Math.min(ymax, v))) / (ymax - ymin)) * ph;
+
+  let svg = `<svg class="chart" style="height:195px" viewBox="0 0 ${W} ${H}" role="img" aria-label="Fresh 16-block H4 opposite-sign massive arrival flip">`;
+  for (const g of [-20, -10, 0, 10]) {
+    const yy = yOf(g).toFixed(1);
+    const st = g === 0 ? 'stroke="var(--ink)" stroke-opacity="0.55" stroke-width="1.3" stroke-dasharray="4 3"' : 'stroke="var(--line)" stroke-width="1"';
+    svg += `<line x1="${L}" y1="${yy}" x2="${W-R}" y2="${yy}" ${st}/>`;
+    svg += `<text x="${L-6}" y="${Number(yy)+4}" text-anchor="end" font-size="10.5" fill="var(--sub)">${g===0?'0':(g>0?`+${g}e-6`:`${g}e-6`)}</text>`;
+  }
+  const ptsD = D.per_block.map(r => `${xOf(r.block).toFixed(1)},${yOf(r.heavy_dT18_dual * 1e6).toFixed(1)}`).join(' ');
+  const ptsL = D.per_block.map(r => `${xOf(r.block).toFixed(1)},${yOf(r.heavy_dT18_lapse * 1e6).toFixed(1)}`).join(' ');
+  svg += `<polyline fill="none" stroke="var(--teal)" stroke-width="2.4" points="${ptsD}"/>`;
+  svg += D.per_block.map(r => `<circle cx="${xOf(r.block).toFixed(1)}" cy="${yOf(r.heavy_dT18_dual * 1e6).toFixed(1)}" r="3.4" fill="var(--teal)"/>`).join('');
+  svg += `<polyline fill="none" stroke="var(--amber)" stroke-width="2.2" points="${ptsL}"/>`;
+  svg += D.per_block.map(r => `<circle cx="${xOf(r.block).toFixed(1)}" cy="${yOf(r.heavy_dT18_lapse * 1e6).toFixed(1)}" r="3.4" fill="var(--amber)"/>`).join('');
+  svg += `<text x="${W-R-4}" y="${yOf(14.5).toFixed(1)}" text-anchor="end" font-size="10.5" font-weight="650" fill="var(--teal)">Dual (γ=1): 16/16 LATE (+1.7 to +11.4 × 10⁻⁶)</text>`;
+  svg += `<text x="${L+8}" y="${yOf(-15.5).toFixed(1)}" font-size="10.5" font-weight="650" fill="var(--amber)">Lapse (γ=0): 16/16 EARLY (−23.7 to −20.9 × 10⁻⁶)</text>`;
+  for (let b = 0; b < 16; b += 3) svg += `<text x="${xOf(b).toFixed(1)}" y="${H-8}" text-anchor="middle" font-size="11" fill="var(--sub)">Blk ${b}</text>`;
+  svg += `<text x="${xOf(15).toFixed(1)}" y="${H-8}" text-anchor="middle" font-size="11" fill="var(--sub)">Blk 15</text></svg>`;
+
+  const gateRows = [
+    ['G1 Engine &amp; Primitives', 'G1_engine_and_primitives', 'Poynting 2.7e-16'],
+    ['G2 Fixed Pts &amp; Stability', 'G2_living_fixed_points_and_stability', `min K ${ex.min_K_all.toFixed(3)}`],
+    ['G3 Calib &amp; Helicity', 'G3_calibration_and_helicity', `iso ${(100*ex.max_val_iso).toFixed(2)}%`],
+    ['G5 Flying Controls', 'G5_flying_probe_controls', 'live late +1.6e-5'],
+    ['G6 Clock &amp; Ruler', 'G6_clock_and_ruler_controls', `Ray ${(100*ex.max_clock_rayleigh_err).toFixed(3)}%`],
+  ].map(([l, k, n]) => `<div class="row" style="grid-template-columns:1fr auto auto"><span class="lbl"><b>${l}</b></span><span class="badge ok">PASS</span><output>${n}</output></div>`).join('');
+
+  const cards = `<div class="split">
+    <div class="card">
+      <h3>Fresh 16-Block Observables (H1–H7)</h3>
+      ${barRow('<b>H3 fly WEP</b>', ag.wep_fly.mean, 0.05, 'var(--teal)', `${(100*ag.wep_fly.mean).toFixed(2)}% / 5%`)}
+      ${barRow('<b>H5 freefall WEP</b>', ag.ff_wep_dual.mean, 0.05, 'var(--blue)', `${(100*ag.ff_wep_dual.mean).toFixed(2)}% / 2%`)}
+      ${barRow('H7 c_local resid', ag.ruler_c_local_slope.mean, 0.01, 'var(--purple)', `${(100*ag.ruler_c_local_slope.mean/0.5).toFixed(2)}% / 2%`)}
+      ${barRow('Live CLR heavy dT', lv.mass_heavy.dT18_live, 5e-5, 'var(--teal)', `+${lv.mass_heavy.dT18_live.toExponential(2)}`)}
+    </div>
+    <div class="card">
+      <h3>Pre-Admission Gates (5/5 PASS)</h3>
+      ${gateRows}
+    </div>
+  </div>`;
+
+  document.getElementById('plot').innerHTML = kpis + svg + cards;
+  document.getElementById('explain').innerHTML =
+    `<b>Complete Pillar I &amp; II Replication:</b> Across 16 brand-new living bowls, every single observable reproduced CB-006 tightly with zero collapses — including live continuing-CLR passage (<code>dK/dt ≠ 0</code>) showing both inward bending and positive late arrival delay on null (<b>+4.62×10⁻⁵</b>) and heavy (<b>+1.59×10⁻⁵</b>) probes (jump-work residual ≤ <b>1.56×10⁻¹⁴</b>). Together with CB-006's already-confirmed Pillar III (<b>V3 = PASS</b>, 16/16), all three CB-006 pillars now pass cleanly.`;
+}
+
+function render() {
+  if (tab === 'clocks') renderClocks();
+  else renderReplication();
+}
+
+document.querySelectorAll('nav button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    tab = btn.dataset.tab;
+    document.querySelectorAll('nav button').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    render();
+  });
+});
+render();
+</script>
+</body>
+</html>

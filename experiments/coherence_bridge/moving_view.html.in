@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wall recovery and the living interior · CB-003Q</title>
+<style>
+:root{color-scheme:light dark;--ink:var(--foreground,light-dark(#182a32,#edf3f1));--note:color-mix(in srgb,var(--ink) 32%,var(--muted-foreground,light-dark(#57686d,#b4c2c6)));--rule:var(--border,light-dark(#d1dddc,#3c484e));--a:var(--chart-1,light-dark(#007467,#51d8c8));--b:var(--chart-2,light-dark(#7955ad,#c6afff));--c:var(--chart-3,light-dark(#b55516,#f2b65a))}
+*{box-sizing:border-box}body{margin:0 auto;max-width:790px;color:var(--ink);font:14px/1.45 var(--font-sans,system-ui,sans-serif);font-variant-numeric:tabular-nums}
+nav,.legend,.controls{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+nav{gap:3px 15px;border-bottom:1px solid var(--rule)}
+button,select{font:inherit;color:var(--ink);border:1px solid color-mix(in srgb,var(--ink) 24%,var(--rule));background:transparent}
+button{border:none;padding:7px 0;cursor:pointer;color:var(--note);border-bottom:2px solid transparent}
+button[aria-pressed=true]{border-bottom-color:var(--a);color:var(--ink);font-weight:650}
+select{border-radius:6px;padding:4px 6px} option{background:var(--background,Canvas);color:var(--ink)}
+.legend,.controls,small{font-size:12px;color:var(--note)}
+i{display:inline-block;height:9px;width:9px;border-radius:2px;background:var(--a);margin-right:6px}
+i.b,.fill.b{background:var(--b)}i.c{background:var(--c)}
+h2{font-size:16px;line-height:1.25;margin:16px 0 6px}p{margin:6px 0 13px}
+.row{display:grid;grid-template-columns:minmax(98px,28%) 1fr 53px;align-items:center;column-gap:10px;font-size:13px}
+.pair{display:grid;gap:3px}.track{height:11px;background:color-mix(in srgb,var(--rule) 38%,transparent);border-radius:2px;position:relative}
+.fill{height:100%;background:var(--a);border-radius:2px}
+.output{text-align:right;font-size:12px;line-height:1.22}
+#bars{height:192px;display:grid;gap:5px;margin:8px 0}
+#plot{width:100%;height:194px;display:block}
+#plot text{fill:var(--note);font:11px var(--font-sans,system-ui,sans-serif)}
+#caption{display:block;border-top:1px solid var(--rule);padding:9px 0 3px}
+#foot{padding:10px 0 0;display:flex;justify-content:space-between;gap:9px;flex-wrap:wrap;font-size:11px;color:var(--note)}
+[hidden]{display:none!important}
+@media(max-width:480px){nav{gap:1px 12px;font-size:12px}.row{font-size:12px;column-gap:6px}.controls{gap:4px 8px}}
+</style>
+<nav aria-label="Comparison">
+<button data-page="forecast">Forecast</button>
+<button data-page="relation">Moving target</button>
+<button data-page="held" aria-pressed="true">Recovery</button>
+<button data-page="history">History</button>
+<button data-page="trace">Trajectories</button>
+</nav>
+<h2 id="question"></h2>
+<p id="intro"></p>
+<div id="comparison">
+<div class="legend"><span><i></i>Full averaging</span><span><i class="b"></i>With elastic partner</span></div>
+<div id="bars"></div>
+</div>
+<div id="explorer" hidden>
+<div class="controls">
+<select aria-label="Motion rule" id="mode"><option value="elastic">Elastic</option><option value="full">Averaging</option></select>
+<select aria-label="Preparation" id="start"></select>
+<select aria-label="Independent release" id="repeat"><option value="0">A</option><option value="1">B</option></select>
+<select aria-label="Push" id="arm"><option value="0">Down</option><option value="1">Unpushed</option><option value="2">Up</option></select>
+<select aria-label="Readout" id="wall"><option value="2">Mean</option><option value="0">Left wall</option><option value="1">Right wall</option></select>
+</div>
+<svg id="plot" role="img" aria-label="Offset at each late update"></svg>
+<div class="legend"><span><i></i>Observed</span><span><i class="b"></i>Interior forecast</span><span><i class="c"></i>Moving target</span><span>Dashed · constant forecast</span></div>
+</div>
+<small id="caption"></small>
+<div id="foot"><span>CB-003Q · 32 fresh starts · 2 independent releases per push</span><span>Supported simulation · model units</span></div>
+<script>
+const data=/*INSERT_DATA*/null;
+const el=id=>document.getElementById(id);
+const modes=['full','elastic'];
+const copy={
+forecast:['Can the interior predict later wall motion?','Typical forecast error 8 updates ahead. Lower is better.','Both walls, both push directions and unpushed copies. The swap uses the other release’s interior while keeping the current wall state. Bars show root mean squared error.'],
+relation:['Where do the unpushed walls end up?','Distance from the proposed resting position to the later wall position. Lower is better.','Only unpushed copies. The moving target uses earlier interior readings, with no wall positions as inputs. The calibrated target uses the same external load. Bars show root mean squared error.'],
+held:['How many starts stayed in range?','Both push directions must pass every late check in both releases. Higher is better.','The original rule uses the fixed mark and the wall average. Checking each wall can expose hidden escapes. The moving reference changes how we score the same motion. It supplies no steering or extra stability.'],
+history:['Does the interior add to wall history?', 'Exploratory check. Predict the difference in the next movements of two releases using their recent wall positions, with or without the interior.', 'Both calculations use coefficients fitted on the previous experiment only. Bars show root mean squared error for release differences. This outcome differs from the main forecast. Lower is better.'],
+trace:['Did the walls and the prediction move together?','Distance above or below the original mark, in units of the allowed deviation.','The shaded strip is the fixed recovery range. Example · Start 2, elastic, A, down. The left wall slips out at update 30 while the average stays in range. One trace cannot decide the full score.']
+};
+let page='held';
+function graph(){
+ const p=el('plot'),w=p.clientWidth,h=194,x=i=>36+(w-53)*i/8;
+ if(!w)return;
+ const series=data[el('mode').value].traces[el('start').value][el('repeat').value][el('arm').value];
+ const side=+el('wall').value;
+ const rows=series.map(s=>s[0].map((v,j)=>(side===2?(v+s[1][j])/2:s[side][j])/20000));
+ const a=Math.max(1.3,Math.max(...rows.flat().map(Math.abs))*1.12),y=v=>86-73*v/a;
+ let svg='<rect x="36" width="'+(w-53)+'" y="'+y(1)+'" height="'+(y(-1)-y(1))+'" fill="var(--a)" opacity=".08"/>';
+ for(let v of [-1,0,1])svg+='<path d="M36 '+y(v)+' H'+(w-17)+'" stroke="var(--rule)"/><text x="28" y="'+(4+y(v))+'" text-anchor="end">'+(v===1?'+1':v)+'</text>';
+ rows.forEach((_,i)=>{svg+='<text x="'+x(i)+'" y="180" text-anchor="middle">'+(24+i)+'</text>'});
+ for(let j of [3,1,2,0]){
+   const c=['var(--a)','var(--c)','var(--b)','var(--note)'][j];
+   svg+='<polyline points="'+rows.map((r,i)=>x(i)+','+y(r[j])).join(' ')+'" fill="none" stroke="'+c+'" stroke-width="'+(j===0?2.6:1.8)+'" stroke-dasharray="'+(j===3?'3 4':'none')+'"/>';
+   if(!j)rows.forEach((r,i)=>{svg+='<circle r="2.8" fill="'+c+'" cx="'+x(i)+'" cy="'+y(r[j])+'"><title>Update '+(i+24)+' · '+r[j].toFixed(3)+'</title></circle>'});
+ }
+ p.innerHTML=svg;
+}
+function draw(){
+ if(!data)return;
+ const [q,intro,foot]=copy[page];
+ el('question').textContent=q;el('intro').textContent=intro;el('caption').textContent=foot;
+ document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(page===b.dataset.page)));
+ el('comparison').hidden=page==='trace';el('explorer').hidden=page!=='trace';
+ if(page==='trace'){graph();return}
+ const stay=page==='held',memory=page==='history';
+ const labels=memory?['History only','Add interior','Unpushed · history','Unpushed · add interior']:stay?['Fixed · mean','Fixed · each wall','Moving · mean','Moving · each wall']:['Own interior','Swapped interior','Calibrated constant',page==='forecast'?'Last position':'Original mark'];
+ const vals=modes.map(m=>{let d=data[m][page];if(memory)return ['all','unpushed'].flatMap(k=>[Math.sqrt(d[k].both.wall_mse),Math.sqrt(d[k].both.augmented_mse)]);return stay?[d.fixed.mean,d.fixed.walls,d.own.mean,d.own.walls]:[d.own,d.swap,d.constant,d[page==='forecast'?'persist':'fixed']].map(Math.sqrt)});
+ const max=stay?32:Math.max(...vals.flat())*1.03;
+ el('bars').innerHTML=labels.map((l,j)=>'<div class="row"><span>'+l+'</span><div class="pair">'+vals.map((v,i)=>'<div class="track"><div class="fill '+(i?'b':'')+'" style="width:'+v[j]*100/max+'%"></div></div>').join('')+'</div><div class="output">'+vals.map((v,i)=>'<div style="color:var(--'+(i?'b':'a')+')">'+(stay?v[j]+' / 32':v[j].toFixed(5))+'</div>').join('')+'</div></div>').join('');
+}
+for(let i=0;i<32;i++)el('start').add(new Option('Start '+(i+1),i));
+el('start').value='1';
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>{page=b.dataset.page;draw()});
+document.querySelectorAll('select').forEach(s=>s.onchange=graph);
+window.addEventListener('resize',()=>{if(page==='trace')graph()});
+draw();
+</script>
+</html>

@@ -1,0 +1,19 @@
+cubature 10 matched08
+cubature 10 matched16
+cubature 10 inverse_gap
+cubature 10 period
+cubature 14 matched08
+cubature 14 matched16
+cubature 14 inverse_gap
+cubature 14 period
+matched08 0.5 COMPATIBLE_UNDER_ASSUMED_CLOCK
+matched08 0.0 COMPATIBLE_UNDER_ASSUMED_CLOCK
+matched16 0.5 COMPATIBLE_UNDER_ASSUMED_CLOCK
+matched16 0.0 NOT_ROBUST_ACROSS_REGULATORS
+inverse_gap 0.5 UNRESOLVED_CONTROLS_OR_GEOMETRY
+period 0.5 COMPATIBLE_PROPER_TIME_ONLY
+Summary recomputed from both studies. Bundle matches.
+lock.json: OK
+raw.json: OK
+summary.json: OK
+All four files identical on second run

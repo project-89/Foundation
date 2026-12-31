@@ -1,0 +1,90 @@
+<!doctype html><html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CB-003R · Stored state and wall motion</title>
+<style>
+:root{color-scheme:light dark;--ink:var(--foreground,light-dark(#142432,#eee));--sub:color-mix(in srgb,var(--ink) 25%,var(--muted-foreground,light-dark(#455a66,#b5c0c8)));--rule:color-mix(in srgb,var(--ink) 14%,var(--border,light-dark(#dae0e3,#273038)));--blue:var(--chart-1,light-dark(#1759c1,#88aaff));--jade:var(--chart-2,light-dark(#007e72,#58d0c4));--violet:var(--chart-4,light-dark(#7548a3,#d4aaff))}
+body{max-width:800px;margin:0 auto;color:var(--ink);font:14px/1.45 var(--font-sans,system-ui,sans-serif);font-variant-numeric:tabular-nums}
+button{color:var(--sub);font:inherit;border:0;border-bottom:2px solid transparent;background:transparent;cursor:pointer;padding:7px 0}
+button[aria-pressed=true]{color:var(--ink);font-weight:650;border-bottom-color:var(--blue)}
+nav,#keys,footer{display:flex;flex-wrap:wrap;gap:6px 17px;align-items:center}
+nav{border-bottom:1px solid var(--rule)}
+h2{font-size:16px;line-height:1.2;margin:14px 0 6px}p{margin:5px 0 10px}
+#keys,aside,footer{font-size:12px;color:var(--sub)}
+i{width:16px;display:inline-block;vertical-align:middle;margin-right:6px;border-bottom:3px solid}
+svg{width:100%;height:222px;display:block}
+svg text{font:11px var(--font-sans,system-ui,sans-serif);fill:var(--sub)}
+aside{border-top:1px solid var(--rule);padding-top:9px}
+footer{justify-content:space-between;margin-top:10px;font-size:11px}
+[hidden]{display:none!important}
+#bars{height:222px;display:grid;align-items:center}
+.row{display:grid;grid-template-columns:minmax(84px,26%) 1fr 45px;align-items:center;gap:9px}
+.track{height:12px;background:color-mix(in srgb,var(--rule) 38%,transparent);border-radius:2px;overflow:hidden;margin:4px 0}
+.track div{height:100%}.row span:last-child{text-align:right;font-size:12px;line-height:1.35}
+@media(max-width:450px){nav{font-size:13px;gap:4px 13px}.row{font-size:12px;gap:6px}}
+</style>
+<nav aria-label="Measure">
+<button data-tab="response">Wall response</button>
+<button data-tab="memory">Memory</button>
+<button data-tab="recovery">Recovery</button>
+</nav>
+<h2 id="q"></h2><p id="note"></p>
+<div id="keys"></div>
+<svg id="plot" role="img"></svg><div id="bars" hidden></div>
+<aside id="explain"></aside>
+<footer><span>CB-003R · Supported simulation</span><span>32 starting states · 4 matched histories per start</span></footer>
+<script>
+const d={"direct":[1.0,0.21517685362937633,0.046301078337838045,0.009962920356383265,0.0021437898552466154,0.00046129395589454287,9.925978202763603e-05,2.1358407588644437e-05,4.5958349434583045e-06,9.889173029333008e-07,2.1279211374483644e-07,4.578793751275827e-08,9.852504328173816e-09,2.120030881706254e-09,4.561815747226643e-10,9.815971593251714e-11,2.1121698827512398e-11],"prior_norm":{"mean":0.001524663145478763,"median":0.001372207975714818,"peak":0.004553958285889959},"absolute_projection":{"mean":0.0012269650347941966,"median":0.0010289491619331894,"peak":0.004523353498157362},"radius":{"mean":0.04003653672610537,"median":0.04002353091988644,"peak":0.04025839708768378},"checks":{"residual":4.577935253102794e-15,"state_error":6.661338147750939e-16,"source_error":3.410605131648481e-13,"jump_error":9.107298248878237e-18,"history_error":2.6645352591003757e-15,"min_motion":3.182834020432068e-05},"accounts":{"sham":{"align_work":-0.15564461100792754,"correction":-6.276050879842965e-06,"cost":-0.16517818265321005,"dissipation":0.0004030846644009079,"partner_loss":0.00014448904916196617,"rate_work":0.000542982435745695,"source_in":0.003419175875844975,"source_net":-0.0005880706611124264,"source_out":0.004007246536957406,"storage_change":1.6847730626640633e-06,"weighted":0.008945500984170091,"added":0.0,"terminal":1.6847730626640633e-06},"up":{"align_work":0.07266136128352095,"correction":-4.390499542870682e-05,"cost":0.06413429169084675,"dissipation":0.0007756206558802798,"partner_loss":0.0005869503014010024,"rate_work":0.0005202662320418423,"source_in":0.003784854138615038,"source_net":9.80733288742739e-05,"source_out":0.0036867808097407785,"storage_change":-0.0007983997298107324,"weighted":0.008625142921548458,"added":0.0008,"terminal":1.6002701892674874e-06},"down":{"align_work":-0.3914641401256085,"correction":-4.418552521712211e-05,"cost":-0.40142803473266675,"dissipation":0.000782120900170044,"partner_loss":0.0005819847480075914,"rate_work":0.0005215491862935898,"source_in":0.0031218558795029984,"source_net":-0.0013051038203578495,"source_out":0.004426959699860872,"storage_change":-0.000798370936666923,"weighted":0.008658790786700364,"added":0.0008,"terminal":1.629063333077012e-06},"weak_up":{"align_work":-0.15778025409321134,"correction":-4.399460841034443e-05,"cost":-0.1671850230575072,"dissipation":0.0007858499769856661,"partner_loss":0.0005931053072847795,"rate_work":0.0005367759730335408,"source_in":0.0034050115643396222,"source_net":-0.0005464836273928646,"source_out":0.003951495191732505,"storage_change":-0.000798184702826561,"weighted":0.008858285336902964,"added":0.0008000000000000003,"terminal":1.8152971734393518e-06},"weak_down":{"align_work":-0.16729221482802387,"correction":-4.3911690412388596e-05,"cost":-0.17659480185589788,"dissipation":0.0007840033286585262,"partner_loss":0.0005945997571268147,"rate_work":0.0005365221427535732,"source_in":0.0034760360157165496,"source_net":-0.000449795969059243,"source_out":0.0039258319847758315,"storage_change":-0.000798169252619379,"weighted":0.008852791058814726,"added":0.0008000000000000003,"terminal":1.8307473806212597e-06}},"impulse":[0.001598939245812649,-3.290261177446915e-05],"lag":[5.278143023172688e-05,-2.5237795067841427e-06],"measured":{"slow":[[1.0,0.49513046176203424,0.44018739398795037,0.4130615372744387,0.38931851358061803,0.37020856061106894,0.3531761931010301,0.3341513759842305,0.3166805086788988,0.2999690511000348,0.28218848876702807,0.2671842978804475,0.2549509082429056,0.24234047343700849,0.22846518136564753,0.21666732545779424,0.20632160048711556],[1.0,0.49489128607909527,0.4199383853002517,0.3678620761052703,0.32271327431845537,0.28302652482550583,0.24839354807006978,0.21797667636249363,0.19130318161797277,0.16801496127980717,0.1476115499215701,0.12963583275010582,0.11404250053130893,0.10022203395678915,0.08794828990036742,0.07654167823948702,0.06638022504834994]],"live":[[0.0,0.4186129119092178,0.4198806200409598,0.39655950204752755,0.37440238172526885,0.3588079820726793,0.3423118170201188,0.32132263787967447,0.3059602937147274,0.2891390539469062,0.2704509931407134,0.2582458560419711,0.24742732907263515,0.233959245438985,0.219282503633039,0.20961956247957236,0.1997715580898737],[0.0,0.4180789776100198,0.3820298311758062,0.3357975423866224,0.29461744644437254,0.25829583593336064,0.2268914604958268,0.19900919841681924,0.17471314758672604,0.15354190662119235,0.13490704823207067,0.11842654979858576,0.10438768848562324,0.09156070586719912,0.0802886372750004,0.06928123571660366,0.060072702021220066]],"history":[[0.0,0.2799536081326578,0.39388631565011334,0.40309861691805576,0.3871747237253713,0.36974726665517405,0.35307693331900086,0.33413001757664174,0.31667591284395535,0.29996806218273137,0.28218827597491464,0.2671842520925091,0.25495089839040186,0.24234047131697722,0.22846518090946608,0.21666732535963473,0.20632160046599363],[0.0,0.2797144324497195,0.3736373069624132,0.35789915574888703,0.32056948446321,0.28256523086961116,0.24829428828804218,0.21795531795490472,0.19129858578303033,0.16801397236250393,0.1476113371294566,0.1296357869621683,0.11404249067880458,0.10022203183675829,0.08794828944418613,0.07654167814132666,0.0663802250272279]],"walls":[[0.0,0.0,0.00037732800536878107,0.00065278987960027,0.0008735368881361825,0.001148622271378105,0.0013582535320045583,0.0014912591469371217,0.001651720676044376,0.0017845134827329892,0.0018330707320940616,0.00198515859783099,0.002089293629474213,0.0022026731247018786,0.0022554244453954243,0.002338376693784019,0.0024443250737798245],[0.0,0.0,-5.969900909281404e-06,4.599914748051924e-06,2.3790451312833338e-05,1.1930895079990435e-05,2.128680644872586e-05,-4.141508127172063e-05,-3.542639128125487e-05,-3.7902477267386884e-06,-5.872834544737738e-05,-7.59728619714546e-05,-0.0001210233859901494,-0.00016767447450303456,-0.00022256001056086805,-0.00016989123321211187,-0.00016605464262002133]]},"predicted":[[0.0,0.0,0.0003552032998252629,0.0006209052982022278,0.0008570770595336053,0.001072594439312641,0.001269544333776961,0.0014493401425374817,0.0016132539917111542,0.0017624629488097881,0.0018980584392148236,0.002021052641357154,0.0021323842567704658,0.002232923847655322,0.0023234787835924166,0.0024047978269071445,0.002477575383387465],[0.0,0.0,4.800171314112372e-07,2.897299592651829e-07,-7.927154919296673e-08,-5.987209411037367e-07,-1.2394017841127721e-06,-1.972923059938056e-06,-2.774748746542117e-06,-3.6240931704742437e-06,-4.50346366159333e-06,-5.398225375885652e-06,-6.296216990998526e-06,-7.187413779689656e-06,-8.063632633297926e-06,-8.918274060844338e-06,-9.746096752627741e-06]],"starts":[[0.0002063021060675907,-0.0008311855121328135],[0.0029731466427870695,-0.0001662678787164376],[0.0021304778263340485,-5.007222853661841e-05],[0.0021763031431390398,4.299526419788979e-05],[0.0027800314782590943,-8.481209542361007e-05],[0.0006710350959197517,0.0004245698289588387],[0.0005299078967573589,0.0001541982459804872],[0.0009209980416112623,-0.00013211023184889897],[0.0009700627859302313,-0.00044381011598326053],[0.0019067849855141858,-6.669163089680075e-05],[0.0012004560052785718,-0.0008900364340053077],[0.001620166494616146,-0.0007153228487090657],[0.0013417865084956113,0.00027585009508555164],[0.0014129509193992335,0.000587974261631409],[0.0012948586841266055,1.7797200225710963e-05],[0.0011428377608587864,8.228627710656772e-05],[0.0017933992334503088,-0.00027900122583527504],[0.0024608415853016943,0.00026039212114727095],[0.0017783403346674845,-0.00016710920466055795],[0.0023059606599698246,-0.00018224011907345267],[0.0011825149102113186,-0.0002533243155063841],[0.0022527994794640377,-0.00032885349772864003],[0.0009703176800357344,-0.00038925550049084823],[0.0009826724967292033,5.2422354146368366e-05],[0.0014834263558100025,-9.138140926569921e-05],[0.001529363150804805,-7.186358605082432e-06],[0.0013722270737623818,0.0008912006975618988],[0.0025974057534579043,-4.517983745178783e-05],[0.002311490715846201,7.81749936844961e-06],[0.0018686847005084106,0.00033311499517415383],[0.0022962157961381596,-0.0002107074526677341],[0.0023912953321679753,0.0010702845359535224]],"chosen_up":64,"policies":{"sham":{"batch_joint":[[8,7],[8,8],[6,8],[7,7]],"by_update":[20,18,18,18,17,16,16,16,16],"joint":[29,30],"legacy_target":true,"mean":25,"peak":0.020269896910385825,"peak_mean":0.018473463662689434,"per_sign":[[29,32],[30,32]],"walls":16},"correct":{"batch_joint":[[8,8],[8,8],[8,8],[8,8]],"by_update":[26,26,25,25,25,24,24,24,24],"joint":[32,32],"legacy_target":true,"mean":30,"peak":0.017617065962578036,"peak_mean":0.01596641359629043,"per_sign":[[32,32],[32,32]],"walls":24},"opposite":{"batch_joint":[[7,6],[7,7],[5,8],[6,5]],"by_update":[15,14,11,11,10,10,10,10,10],"joint":[25,26],"legacy_target":false,"mean":16,"peak":0.021951381711767175,"peak_mean":0.020335408763263597,"per_sign":[[25,32],[27,31]],"walls":10},"weak":{"batch_joint":[[8,7],[8,7],[6,8],[8,7]],"by_update":[20,20,20,19,19,18,15,15,15],"joint":[30,29],"legacy_target":false,"mean":22,"peak":0.020259166817911792,"peak_mean":0.018244791757883388,"per_sign":[[30,32],[30,31]],"walls":15}}};
+const $=id=>document.getElementById(id);
+const colors=['var(--blue)','var(--jade)','var(--violet)'];
+const notes={
+response:['How far did the walls move in response?','Mean wall shift from opposite writes, in thousandths of a coupling unit.',['Broad pattern','Alternating control','Predicted broad response'],'Each point is half the difference between the positive and negative writes, averaged over starts. The dotted line marks the planned test time. Both patterns add the same amount to storage.'],
+memory:['Where does the stored signal go?','Share of the original broad pattern in the slow partners.',['Total remaining','Direct carry','From intervening motion'],'Direct carry is the part left if the visible path is held fixed. The other part comes from subsequent motion of the live couplings. The curves measure pattern amplitude. The dashed and blue lines overlap as the direct trace fades.'],
+recovery:['Did the correction help the walls stay in range?','Starts passing every late check in both releases and push directions.',['Each wall','Wall average'],'The correction aims against the initial error at the time of the write. The alternating control uses the same sign rule. The unchanged branch receives no write. Higher counts mean more reliable recovery.']
+};
+let tab='response';
+function lines(){
+ const svg=$('plot'),width=svg.clientWidth,mem=tab==='memory';
+ if(!width)return;
+ const curves=mem?[d.measured.slow[0],d.direct,d.measured.history[0]]:[d.measured.walls[0],d.measured.walls[1],d.predicted[0]];
+ const vals=curves.map(c=>c.map(v=>v*(mem?100:1000)));
+ const a=Math.min(0,...vals.flat()),b=Math.max(.01,...vals.flat()),raw=(b-a)/4,step=Math.pow(10,Math.floor(Math.log10(raw)));
+ const gap=mem?25:step*[1,1.5,2,2.5,4,5,6,8,10].find(v=>v*step>=raw);
+ const low=mem?0:Math.floor(a/gap)*gap,high=mem?100:Math.ceil(b/gap)*gap;
+ const x=i=>44+(width-64)*i/16,y=v=>172-149*(v-low)/(high-low);
+ let html='';
+ for(let j=0;j<=Math.round((high-low)/gap);j++){
+   const v=low+j*gap,yy=y(v);
+   html+='<path d="M44 '+yy+' H'+(width-20)+'" stroke="var(--rule)" stroke-width="'+(Math.abs(v)<1e-8?1.5:.7)+'"/><text x="37" y="'+(yy+4)+'" text-anchor="end">'+(mem?v+'%':Number(v.toFixed(3)))+'</text>';
+ }
+ for(let i=0;i<=16;i+=width>480?2:4)html+='<text text-anchor="middle" x="'+x(i)+'" y="190">'+i+'</text>';
+ html+='<text text-anchor="middle" x="'+x(8)+'" y="210">Updates after the write</text>';
+ if(!mem)html+='<path d="M'+x(8)+' 16 V174" stroke="var(--sub)" stroke-dasharray="2 3"/>';
+ for(let j of (mem?[0,1,2]:[2,1,0])){
+  const points=vals[j].map((v,i)=>x(i)+','+y(v)).join(' ');
+  html+='<polyline fill="none" stroke="'+colors[j]+'" stroke-width="'+(j===0?2.6:2)+'" points="'+points+'" stroke-linejoin="round" stroke-dasharray="'+(j===2?'6 4':'none')+'"/>';
+  vals[j].forEach((v,i)=>{
+   let r=!mem&&i===8?4:2;
+   html+='<circle cx="'+x(i)+'" cy="'+y(v)+'" r="'+r+'" fill="'+colors[j]+'"><title>'+notes[tab][2][j]+' · update '+i+' · '+v.toFixed(mem?3:4)+(mem?'%':'')+'</title></circle>'
+  });
+ }
+ svg.innerHTML=html;svg.setAttribute('aria-label',notes[tab][0]+' '+notes[tab][1]);
+}
+function draw(){
+ if(!d)return;
+ const info=notes[tab],hold=tab==='recovery';
+ document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===tab)));
+ $('q').textContent=info[0];$('note').textContent=info[1];$('explain').textContent=info[3];
+ $('keys').innerHTML=info[2].map((s,i)=>'<span><i style="border-color:'+colors[i]+';border-bottom-style:'+(i===2?'dashed':'solid')+'"></i>'+s+'</span>').join('');
+ $('plot').hidden=hold;$('plot').style.display=hold?'none':'block';$('bars').hidden=!hold;
+ if(!hold){lines();return}
+ $('bars').innerHTML=[['correct','Correction'],['sham','Unchanged'],['weak','Alternating'],['opposite','Opposite']].map(([k,name])=>{
+   const p=d.policies[k],counts=[p.walls,p.mean];
+   return '<div class="row"><span>'+name+'</span><div>'+counts.map((n,i)=>'<div class="track"><div style="width:'+100*n/32+'%;background:'+colors[i]+'"></div></div>').join('')+'</div><span>'+counts.map((n,i)=>'<div style="color:'+colors[i]+'">'+n+' / 32</div>').join('')+'</span></div>';
+ }).join('');
+}
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;draw()});
+window.addEventListener('resize',()=>{if(d&&tab!=='recovery')lines()});
+draw();
+</script>
+</html>

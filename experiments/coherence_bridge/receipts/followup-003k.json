@@ -1,0 +1,137 @@
+{
+  "hindsight": {
+    "actual": 13,
+    "common_by_time": 19,
+    "common_constant": 18,
+    "separate_by_time": 24,
+    "separate_by_time_A": 26,
+    "separate_by_time_B": 29
+  },
+  "mse": {
+    "1": {
+      "matched": 4.255556208864566e-07,
+      "observed": 1.659923089927181e-06,
+      "opposite": 14,
+      "release": 1.6034235283651425e-06,
+      "same_rmse": 0.0017907671698828647,
+      "shared": -3.690560593244183e-07,
+      "swapped_rmse": 0.002014437464530284,
+      "ties": 0
+    },
+    "16": {
+      "matched": -9.566904709437167e-07,
+      "observed": 4.4877541222395904e-05,
+      "opposite": 17,
+      "release": 4.105063904601429e-05,
+      "same_rmse": 0.009060975559619868,
+      "shared": 4.783592647325332e-06,
+      "swapped_rmse": 0.008954769519654938,
+      "ties": 0
+    },
+    "24": {
+      "matched": 1.3384437434494688e-05,
+      "observed": 7.213892867372751e-05,
+      "opposite": 14,
+      "release": 5.986579754300703e-05,
+      "same_rmse": 0.01094219333982059,
+      "shared": -1.1113063037742e-06,
+      "swapped_rmse": 0.012103737850556887,
+      "ties": 0
+    },
+    "32": {
+      "matched": -9.998703787494284e-06,
+      "observed": 8.163527521665913e-05,
+      "opposite": 16,
+      "release": 7.840697342802718e-05,
+      "same_rmse": 0.012522537556583904,
+      "shared": 1.3227005576126235e-05,
+      "swapped_rmse": 0.011696860231748766,
+      "ties": 0
+    },
+    "4": {
+      "matched": 1.5395177257961013e-07,
+      "observed": 8.957378579549443e-06,
+      "opposite": 19,
+      "release": 8.822238143387535e-06,
+      "same_rmse": 0.004200532857480711,
+      "shared": -1.881133641770421e-08,
+      "swapped_rmse": 0.0042370248797870295,
+      "ties": 0
+    },
+    "8": {
+      "matched": 6.250459745660149e-06,
+      "observed": 2.1147396701253013e-05,
+      "opposite": 15,
+      "release": 1.800727259113037e-05,
+      "same_rmse": 0.006001211976114553,
+      "shared": -3.110335635537505e-06,
+      "swapped_rmse": 0.006965304348955689,
+      "ties": 0
+    }
+  },
+  "recovery": {
+    "batch_joint": {
+      "A": [
+        8,
+        6,
+        5,
+        6
+      ],
+      "B": [
+        3,
+        8,
+        6,
+        7
+      ]
+    },
+    "both_out": {
+      "A": 1,
+      "B": 0,
+      "both": 0,
+      "changed": 1,
+      "neither": 31
+    },
+    "closer": {
+      "A": 28,
+      "B": 30,
+      "both": 27,
+      "changed": 4,
+      "neither": 1
+    },
+    "combined": {
+      "A": 3,
+      "B": 4,
+      "both": 0,
+      "changed": 7,
+      "neither": 25
+    },
+    "gap_only": {
+      "A": 3,
+      "B": 2,
+      "both": 1,
+      "changed": 3,
+      "neither": 28
+    },
+    "held": {
+      "A": 21,
+      "B": 19,
+      "both": 13,
+      "changed": 14,
+      "neither": 5
+    },
+    "joint": {
+      "A": 25,
+      "B": 24,
+      "both": 18,
+      "changed": 13,
+      "neither": 1
+    },
+    "midpoint_only": {
+      "A": 0,
+      "B": 2,
+      "both": 0,
+      "changed": 2,
+      "neither": 30
+    }
+  }
+}

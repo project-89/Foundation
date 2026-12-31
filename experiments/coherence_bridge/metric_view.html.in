@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CB-006: Spatial Curvature, Living Inertia, Physical Rulers &amp; Tolman Active Coupling</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light dark;--ink:var(--foreground,light-dark(#152c38,#eef3f6));--sub:color-mix(in srgb,var(--ink) 52%,var(--muted-foreground,light-dark(#445a68,#adc0ce)));--line:color-mix(in srgb,var(--ink) 14%,transparent);--teal:var(--chart-2,light-dark(#007a6b,#5eead4));--blue:var(--chart-1,light-dark(#2563eb,#93c5fd));--purple:var(--chart-4,light-dark(#7c3aed,#c4b5fd));--amber:var(--chart-3,light-dark(#d97706,#fcd34d));--red:var(--destructive,light-dark(#dc2626,#f87171));--muted:color-mix(in srgb,var(--ink) 40%,transparent)}
+body{margin:0;color:var(--ink);font:13.5px/1.45 var(--font-sans,system-ui,-apple-system,sans-serif);font-variant-numeric:tabular-nums}
+nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:4px 14px;width:100%}
+header,footer,.head,.legend{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px}
+header{border-bottom:1px solid var(--line);padding-bottom:4px}
+button{font:inherit;background:transparent;color:var(--sub);cursor:pointer;padding:6px 2px;border:0;border-bottom:2px solid transparent}
+button[aria-pressed=true]{font-weight:650;color:var(--ink);border-color:var(--teal)}
+.head{margin:11px 0 6px}
+h2{color:var(--ink);font-size:15.5px;margin:0}
+.head,footer,aside,.legend{color:var(--sub);font-size:12px}
+#plot{display:grid;gap:10px;margin:8px 0 11px}
+.row{display:grid;grid-template-columns:168px minmax(52px,1fr) 110px;align-items:center;gap:8px}
+.split .row{grid-template-columns:116px minmax(42px,1fr) 74px;gap:6px}
+.card .row + .row{margin-top:7px}
+.lbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}
+.lbl b{color:var(--ink);font-weight:630}
+.track{position:relative;height:13px;background:color-mix(in srgb,var(--ink) 8%,transparent);border-radius:3px;overflow:hidden}
+.fill{position:absolute;top:0;height:100%;border-radius:3px}
+.zero-line{position:absolute;top:0;bottom:0;width:1.5px;background:color-mix(in srgb,var(--ink) 45%,transparent)}
+output{text-align:right;font-weight:640;font-size:11.5px;white-space:nowrap}
+.legend{justify-content:flex-start;gap:6px 12px;margin-bottom:4px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+svg.chart{width:100%;height:200px;display:block}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card{border:1px solid var(--line);border-radius:var(--radius,8px);padding:10px 12px;min-width:0}
+.card h3{margin:0 0 8px;font-size:12.5px;color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:2px 0}
+.kpi{border:1px solid var(--line);border-radius:var(--radius,7px);padding:8px 9px;min-width:0}
+.kpi .v{font-size:14px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi .k{font-size:11px;color:var(--sub);margin-top:2px;line-height:1.3}
+.badge{display:inline-block;padding:1px 5px;border-radius:4px;font-size:10.5px;font-weight:650}
+.ok{background:color-mix(in srgb,var(--teal) 16%,transparent);color:var(--teal)}
+.hold{background:color-mix(in srgb,var(--amber) 18%,transparent);color:var(--amber)}
+.fail{background:color-mix(in srgb,var(--red) 16%,transparent);color:var(--red)}
+aside{border-top:1px solid var(--line);padding-top:8px;line-height:1.46}
+footer{font-size:11px;margin-top:8px;padding-top:6px;border-top:1px solid var(--line)}
+@media(max-width:600px){.row,.split .row{grid-template-columns:104px minmax(36px,1fr) 70px;font-size:11.5px}.split{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header>
+<nav aria-label="View">
+<button data-tab="optics" aria-pressed="true">Optics &amp; Substrate (H1–H5)</button>
+<button data-tab="rulers">Rulers &amp; H6 Autopsy (H6–H7)</button>
+<button data-tab="tolman">Tolman &amp; Amp (H8–H9)</button>
+<button data-tab="closure">3-Flow &amp; Gates (H10)</button>
+</nav>
+</header>
+<section aria-live="polite">
+<div class="head"><h2 id="question"></h2><span id="unit"></span></div>
+<div class="legend" id="legend"></div>
+<div id="plot"></div>
+<aside id="explain"></aside>
+</section>
+<footer><span>CB-006 (0xCB06 · 16 blocks · t_near=1.04) · 9/9 gates PASS · 9/10 Holm PASS (V1/V3 PASS · V2 FAIL on H6 lapse tidal bias)</span><span>CB-006 · Spatial Curvature</span></footer>
+<script>
+const D = __DATA__;
+let tab = 'optics';
+
+function barRow(label, val, maxVal, color, text, isDiverging=false) {
+  let barHtml = '';
+  if (!isDiverging) {
+    const w = Math.max(0, Math.min(100, (Math.abs(val) / maxVal) * 100));
+    barHtml = `<div class="track"><div class="fill" style="left:0;width:${w.toFixed(2)}%;background:${color}"></div></div>`;
+  } else {
+    const mid = 50;
+    const w = Math.min(49, (Math.abs(val) / maxVal) * 48);
+    const left = val >= 0 ? mid : mid - w;
+    barHtml = `<div class="track"><div class="zero-line" style="left:${mid}%"></div><div class="fill" style="left:${left.toFixed(2)}%;width:${w.toFixed(2)}%;background:${color}"></div></div>`;
+  }
+  return `<div class="row"><span class="lbl">${label}</span>${barHtml}<output>${text}</output></div>`;
+}
+
+function renderOptics() {
+  document.getElementById('question').textContent = 'Does living site inertia flip massive travel timing from early to late and boost light bending?';
+  document.getElementById('unit').textContent = '16 blocks (0xCB06) · H1–H5 all 16/16 PASS (p_Holm = 1.5e-4)';
+  document.getElementById('legend').innerHTML =
+    `<span><i class="dot" style="background:var(--teal)"></i>Dual living inertia (γ=1 · 16/16 LATE)</span>` +
+    `<span><i class="dot" style="background:var(--amber)"></i>Lapse frozen inertia (γ=0 · 16/16 EARLY)</span>` +
+    `<span><i class="dot" style="background:var(--blue)"></i>Exact discrete tangent (Born_dual)</span>`;
+
+  const ag = D.aggregates;
+  const ex = D.ledger_extrema;
+
+  const kpis = `<div class="kpis">
+    <div class="kpi"><div class="v">+${ag.delta_XY_fixed_beta.mean.toFixed(3)} ± ${ag.delta_XY_fixed_beta.sd.toFixed(3)}</div><div class="k">H1 3D XY helicity (29% of γ=1 · 16/16)</div></div>
+    <div class="kpi"><div class="v">${ag.null_dual_over_lapse.mean.toFixed(3)}× lapse</div><div class="k">H2 null bending (0.11% vs Born_dual)</div></div>
+    <div class="kpi"><div class="v">16/16 flip</div><div class="k">H4 heavy arrival: lapse early, dual late</div></div>
+    <div class="kpi"><div class="v">${(100*ag.ff_wep_dual.mean).toFixed(2)}% WEP</div><div class="k">H5 resting free-fall (16/16 · 2.04% vs lapse)</div></div>
+  </div>`;
+
+  // Per-block H4 opposite-sign massive transit delay SVG (x = +18 plane)
+  const W = 700, H = 195, L = 62, R = 18, T = 16, B = 28;
+  const pw = W - L - R, ph = H - T - B;
+  const ymin = -26, ymax = 27;
+  const xOf = b => L + (b / 15) * pw;
+  const yOf = v => T + ((ymax - Math.max(ymin, Math.min(ymax, v))) / (ymax - ymin)) * ph;
+
+  let svg = `<svg class="chart" style="height:195px" viewBox="0 0 ${W} ${H}" role="img" aria-label="Per-block H4 massive arrival timing shift in dual vs lapse">`;
+  for (const g of [-20, -10, 0, 10, 20]) {
+    const yy = yOf(g).toFixed(1);
+    const st = g === 0 ? 'stroke="var(--ink)" stroke-opacity="0.55" stroke-width="1.3" stroke-dasharray="4 3"' : 'stroke="var(--line)" stroke-width="1"';
+    svg += `<line x1="${L}" y1="${yy}" x2="${W-R}" y2="${yy}" ${st}/>`;
+    const lbl = g === 0 ? '0' : (g > 0 ? `+${g}e-6` : `${g}e-6`);
+    svg += `<text x="${L-6}" y="${Number(yy)+4}" text-anchor="end" font-size="10.5" fill="var(--sub)">${lbl}</text>`;
+  }
+  const ptsD = D.per_block.map(r => `${xOf(r.block).toFixed(1)},${yOf(r.heavy_dT18_dual * 1e6).toFixed(1)}`).join(' ');
+  const ptsL = D.per_block.map(r => `${xOf(r.block).toFixed(1)},${yOf(r.heavy_dT18_lapse * 1e6).toFixed(1)}`).join(' ');
+  svg += `<polyline fill="none" stroke="var(--teal)" stroke-width="2.4" points="${ptsD}"/>`;
+  svg += D.per_block.map(r => `<circle cx="${xOf(r.block).toFixed(1)}" cy="${yOf(r.heavy_dT18_dual * 1e6).toFixed(1)}" r="3.4" fill="var(--teal)"/>`).join('');
+  svg += `<polyline fill="none" stroke="var(--amber)" stroke-width="2.2" points="${ptsL}"/>`;
+  svg += D.per_block.map(r => `<circle cx="${xOf(r.block).toFixed(1)}" cy="${yOf(r.heavy_dT18_lapse * 1e6).toFixed(1)}" r="3.4" fill="var(--amber)"/>`).join('');
+  svg += `<text x="${W-R-4}" y="${yOf(23.5).toFixed(1)}" text-anchor="end" font-size="11" font-weight="650" fill="var(--teal)">Dual (γ=1): LATE (+5.5 to +21.0 × 10⁻⁶)</text>`;
+  svg += `<text x="${L+8}" y="${yOf(-15.5).toFixed(1)}" font-size="11" font-weight="650" fill="var(--amber)">Lapse (γ=0): EARLY (−23.4 to −21.1 × 10⁻⁶)</text>`;
+  for (let b = 0; b < 16; b += 3) svg += `<text x="${xOf(b).toFixed(1)}" y="${H-8}" text-anchor="middle" font-size="11" fill="var(--sub)">Blk ${b}</text>`;
+  svg += `<text x="${xOf(15).toFixed(1)}" y="${H-8}" text-anchor="middle" font-size="11" fill="var(--sub)">Blk 15</text></svg>`;
+
+  const cards = `<div class="split">
+    <div class="card">
+      <h3>Part I — Microscopic 3D XY Helicity vs γ=1</h3>
+      ${barRow('<b>Fixed-β δ_XY</b>', ag.delta_XY_fixed_beta.mean, 1.0, 'var(--teal)', `+${ag.delta_XY_fixed_beta.mean.toFixed(4)}`)}
+      ${barRow('Eq-path diag', ag.delta_XY_eq_path.mean, 1.0, 'var(--blue)', `+${ag.delta_XY_eq_path.mean.toFixed(4)}`)}
+      ${barRow('Einstein γ=1', 1.0, 1.0, 'var(--purple)', '1.0000')}
+    </div>
+    <div class="card">
+      <h3>Part II — Null Bending &amp; Exact Tangent</h3>
+      ${barRow('<b>Dual / Lapse</b>', ag.null_dual_over_lapse.mean, 2.0, 'var(--teal)', `${ag.null_dual_over_lapse.mean.toFixed(3)}×`)}
+      ${barRow('Dual / Born_dual', ag.null_dual_over_born_dual.mean, 2.0, 'var(--blue)', `${ag.null_dual_over_born_dual.mean.toFixed(4)}×`)}
+      ${barRow('Dual / Legacy_2b', ag.null_dual_over_born_legacy.mean, 2.0, 'var(--amber)', `${ag.null_dual_over_born_legacy.mean.toFixed(4)}×`)}
+    </div>
+  </div>`;
+
+  document.getElementById('plot').innerHTML = kpis + svg + cards;
+  document.getElementById('explain').innerHTML =
+    `<b>Part I (V1 = PASS, 16/16):</b> Real thermal 3D XY spin waves create genuine spatial stiffness (<b>${(100*ag.delta_XY_fixed_beta.mean).toFixed(1)}%</b> of full spatial curvature at fixed β), proving the native substrate generates partial spatial curvature but falls strictly short of γ=1 while site inertia stays frozen. ` +
+    `<b>Part II Optics (H2–H5 all 16/16):</b> Unlocking constitutive living inertia immediately flips heavy-packet arrival timing from early (lapse) to late (dual) in all 16/16 blocks, boosts light bending by <b>${ag.null_dual_over_lapse.mean.toFixed(3)}×</b> (matching exact weighted-KG <code>Born_dual</code> to <b>0.114%</b> while legacy doubled-bond Born misses by 20%), and preserves resting free-fall universality at <b>${(100*ag.ff_wep_dual.mean).toFixed(2)}%</b> with zero spinodal collapses (min K = ${ex.min_K_all.toFixed(4)}).`;
+}
+
+function renderRulers() {
+  document.getElementById('question').textContent = 'Why did H7 pass 16/16 while H6 hit 16/16 in dual yet failed V2 on the lapse control?';
+  document.getElementById('unit').textContent = 'H7: 16/16 PASS · H6: 11/16 (V2 FAIL) · Rayleigh R = 0.9997 tidal explanation';
+  document.getElementById('legend').innerHTML =
+    `<span><i class="dot" style="background:var(--teal)"></i>Dual clock split (16/16 within 1.46% of 1.3992)</span>` +
+    `<span><i class="dot" style="background:var(--amber)"></i>Lapse clock split (pass &lt;1.06)</span>` +
+    `<span><i class="dot" style="background:var(--red)"></i>Lapse tidal excess (&gt;1.06 on 5 shallow blocks)</span>`;
+
+  const ag = D.aggregates;
+  const h6 = D.h6_tidal_autopsy;
+
+  const kpis = `<div class="kpis">
+    <div class="kpi"><div class="v">${ag.ruler_slope_dual.mean.toFixed(5)}</div><div class="k">H7 Yukawa ruler slope (16/16 · 0.000 lapse)</div></div>
+    <div class="kpi"><div class="v">99.27%</div><div class="k">H7 local c restoration (0.0036 vs 0.500)</div></div>
+    <div class="kpi"><div class="v">${ag.clk_dual.mean.toFixed(4)}</div><div class="k">H6 dual split (16/16 · exact 1.3992)</div></div>
+    <div class="kpi"><div class="v">R = ${h6.corr_lapse_excess_vs_muA_tidal.toFixed(4)}</div><div class="k">H6 lapse excess vs finite-cavity tidal gradient</div></div>
+  </div>`;
+
+  // Per-block H6 dual vs lapse split chart
+  const W = 700, H = 195, L = 52, R = 18, T = 16, B = 28;
+  const pw = W - L - R, ph = H - T - B;
+  const ymin = 0.94, ymax = 1.49;
+  const xOf = b => L + (b / 15) * pw;
+  const yOf = v => T + ((ymax - Math.max(ymin, Math.min(ymax, v))) / (ymax - ymin)) * ph;
+
+  let svg = `<svg class="chart" style="height:195px" viewBox="0 0 ${W} ${H}" role="img" aria-label="Per-block H6 clock split in dual vs lapse">`;
+  for (const g of [1.00, 1.06, 1.20, 1.40]) {
+    const yy = yOf(g).toFixed(1);
+    let st = 'stroke="var(--line)" stroke-width="1"';
+    if (g === 1.06) st = 'stroke="var(--red)" stroke-width="1.3" stroke-dasharray="5 4"';
+    if (g === 1.40) st = 'stroke="var(--teal)" stroke-opacity="0.55" stroke-width="1.2" stroke-dasharray="4 3"';
+    svg += `<line x1="${L}" y1="${yy}" x2="${W-R}" y2="${yy}" ${st}/>`;
+    svg += `<text x="${L-6}" y="${Number(yy)+4}" text-anchor="end" font-size="10.5" fill="${g===1.06?'var(--red)':'var(--sub)'}">${g.toFixed(2)}</text>`;
+  }
+  const ptsD = h6.per_block.map(r => `${xOf(r.block).toFixed(1)},${yOf(r.dual_ratio).toFixed(1)}`).join(' ');
+  const ptsL = h6.per_block.map(r => `${xOf(r.block).toFixed(1)},${yOf(r.lapse_ratio).toFixed(1)}`).join(' ');
+  svg += `<polyline fill="none" stroke="var(--teal)" stroke-width="2.4" points="${ptsD}"/>`;
+  svg += h6.per_block.map(r => `<circle cx="${xOf(r.block).toFixed(1)}" cy="${yOf(r.dual_ratio).toFixed(1)}" r="3.4" fill="var(--teal)"/>`).join('');
+  svg += `<polyline fill="none" stroke="var(--amber)" stroke-width="2.0" points="${ptsL}"/>`;
+  svg += h6.per_block.map(r => `<circle cx="${xOf(r.block).toFixed(1)}" cy="${yOf(r.lapse_ratio).toFixed(1)}" r="3.5" fill="${r.h6_pass?'var(--amber)':'var(--red)'}"/>`).join('');
+  svg += `<text x="${L+8}" y="${yOf(1.455).toFixed(1)}" font-size="10.5" font-weight="650" fill="var(--teal)">Dual: 1.3939 ± 0.0048 (16/16 pass · exact 1.3992)</text>`;
+  svg += `<text x="${L+8}" y="${yOf(1.24).toFixed(1)}" font-size="10.5" font-weight="650" fill="var(--red)">5 blocks exceed 1.06 lapse cap (Blk 0, 1, 2, 3, 13)</text>`;
+  for (let b = 0; b < 16; b += 3) svg += `<text x="${xOf(b).toFixed(1)}" y="${H-8}" text-anchor="middle" font-size="11" fill="var(--sub)">Blk ${b}</text>`;
+  svg += `<text x="${xOf(15).toFixed(1)}" y="${H-8}" text-anchor="middle" font-size="11" fill="var(--sub)">Blk 15</text></svg>`;
+
+  const cards = `<div class="split">
+    <div class="card">
+      <h3>H7 — Independent Physical Yukawa Ruler (16/16)</h3>
+      ${barRow('<b>Ruler slope dual</b>', ag.ruler_slope_dual.mean, 0.55, 'var(--teal)', `+${ag.ruler_slope_dual.mean.toFixed(4)}`)}
+      ${barRow('c_fixed slope', D.setup_meta.block0_L24_ruler_slope ? 0.49994 : 0.5, 0.55, 'var(--amber)', '+0.4999')}
+      ${barRow('<b>c_local residual</b>', ag.ruler_c_local_slope.mean, 0.55, 'var(--blue)', `+${ag.ruler_c_local_slope.mean.toFixed(4)}`)}
+      ${barRow('Bowl dual/lapse', Math.abs(ag.bowl_dual.mean) / Math.abs(ag.bowl_lapse.mean), 1.5, 'var(--purple)', `${(ag.bowl_dual.mean/ag.bowl_lapse.mean).toFixed(3)}×`)}
+    </div>
+    <div class="card">
+      <h3>H6 — Tidal Autopsy (Zero-Tidal vs Living Bowl)</h3>
+      ${barRow('Uniform dual', h6.uniform_zero_tidal_dual, 1.5, 'var(--teal)', h6.uniform_zero_tidal_dual.toFixed(4))}
+      ${barRow('Uniform lapse', h6.uniform_zero_tidal_lapse, 1.5, 'var(--blue)', h6.uniform_zero_tidal_lapse.toFixed(4))}
+      ${barRow('Bowl ens lapse', h6.ensemble_mean_ray_lapse, 1.5, 'var(--amber)', `${h6.ensemble_mean_ray_lapse.toFixed(4)} (+4.4%)`)}
+      ${barRow('Shell tidal μA/μB', h6.ensemble_spatial_avgs.muA_over_muB, 1.5, 'var(--red)', `${h6.ensemble_spatial_avgs.muA_over_muB.toFixed(3)}×`)}
+    </div>
+  </div>`;
+
+  document.getElementById('plot').innerHTML = kpis + svg + cards;
+  document.getElementById('explain').innerHTML =
+    `<b>H7 Physical Ruler (16/16 PASS):</b> An independent static Yukawa field contracts by <b>+${ag.ruler_slope_dual.mean.toFixed(4)}</b> in dual (vs <b>0.000</b> in lapse), cancelling <b>99.27%</b> of the fixed-coordinate light-speed shift so local observers measure invariant <code>c_local</code>. ` +
+    `<b>H6 Honest V2 Failure &amp; Exact Mechanism:</b> In <code>dual</code>, all <b>16/16</b> blocks hit <b>${ag.clk_dual.mean.toFixed(4)}</b> (within 1.46% of exact 1.3992) and exceed <code>lapse</code> on 16/16 blocks. However, placing the finite 11³ cavity at y=+4 next to a steeply screened Yukawa bowl (y=3 is <b>${h6.y3_over_y4_steepness.toFixed(2)}×</b> deeper than y=4) makes Clock A's zero-center shell defect sample the deeper y=3 inner shell more than Clock B (<b>${h6.ensemble_spatial_avgs.muA_over_muB.toFixed(3)}×</b>), creating a <b>+4.40%</b> deterministic tidal bias in <code>lapse</code> (zero-tidal uniform shift = <b>1.0000</b>; Rayleigh correlation <b>R = ${h6.corr_lapse_excess_vs_muA_tidal.toFixed(4)}</b>) that pushed 5 shallower blocks over the locked 6% lapse threshold.`;
+}
+
+function renderTolman() {
+  document.getElementById('question').textContent = 'Does radiation-rich matter carve a deeper unpinned living bowl and amplify cleanly at t=1.04?';
+  document.getElementById('unit').textContent = 'V3 = PASS · H8 & H9 both 16/16 PASS · Zero spinodal collapses';
+  document.getElementById('legend').innerHTML =
+    `<span><i class="dot" style="background:var(--teal)"></i>Dual active Tolman coupling (γ=1)</span>` +
+    `<span><i class="dot" style="background:var(--amber)"></i>Lapse control (γ=0 · ratio ≈ 1.00)</span>` +
+    `<span><i class="dot" style="background:var(--purple)"></i>Exact analytical prediction</span>`;
+
+  const ag = D.aggregates;
+  const ex = D.ledger_extrema;
+  const ab = D.deterministic_controls.active_ablation;
+
+  const kpis = `<div class="kpis">
+    <div class="kpi"><div class="v">${ag.act_clk_dual.mean.toFixed(4)}</div><div class="k">H8 bound clocks dual (exact 1.3992 · 16/16)</div></div>
+    <div class="kpi"><div class="v">${ag.act_wf_dual.mean.toFixed(4)}</div><div class="k">H8 wall-free dual (exact 1.9172 · 16/16)</div></div>
+    <div class="kpi"><div class="v">${ag.near_over_far_total.mean.toFixed(3)}×</div><div class="k">H9 t=1.04 vs 1.25 amp (loc ${ag.near_over_far_loc.mean.toFixed(3)}×)</div></div>
+    <div class="kpi"><div class="v">${ex.min_K_all.toFixed(4)}</div><div class="k">Global min K across all epochs (0 collapses)</div></div>
+  </div>`;
+
+  // Per-block Tolman active ratios (wall-free dual, bound dual, bound lapse, wall-free lapse)
+  const W = 700, H = 195, L = 52, R = 18, T = 16, B = 28;
+  const pw = W - L - R, ph = H - T - B;
+  const ymin = 0.90, ymax = 2.08;
+  const xOf = b => L + (b / 15) * pw;
+  const yOf = v => T + ((ymax - Math.max(ymin, Math.min(ymax, v))) / (ymax - ymin)) * ph;
+
+  let svg = `<svg class="chart" style="height:195px" viewBox="0 0 ${W} ${H}" role="img" aria-label="Per-block H8 Tolman-like active coupling ratios">`;
+  for (const g of [1.0, 1.4, 1.9172]) {
+    const yy = yOf(g).toFixed(1);
+    const st = g === 1.0 ? 'stroke="var(--amber)" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="4 3"' : 'stroke="var(--purple)" stroke-opacity="0.55" stroke-width="1.2" stroke-dasharray="4 3"';
+    svg += `<line x1="${L}" y1="${yy}" x2="${W-R}" y2="${yy}" ${st}/>`;
+    svg += `<text x="${L-6}" y="${Number(yy)+4}" text-anchor="end" font-size="10.5" fill="var(--sub)">${g.toFixed(2)}</text>`;
+  }
+  const poly = (key, col) => {
+    const pts = D.per_block.map(r => `${xOf(r.block).toFixed(1)},${yOf(r[key]).toFixed(1)}`).join(' ');
+    return `<polyline fill="none" stroke="${col}" stroke-width="2.2" points="${pts}"/>` +
+      D.per_block.map(r => `<circle cx="${xOf(r.block).toFixed(1)}" cy="${yOf(r[key]).toFixed(1)}" r="3.1" fill="${col}"/>`).join('');
+  };
+  svg += poly('act_wf_dual', 'var(--teal)');
+  svg += poly('act_clk_dual', 'var(--blue)');
+  svg += poly('act_clk_lapse', 'var(--amber)');
+  svg += poly('act_wf_lapse', 'var(--muted)');
+  svg += `<text x="${L+8}" y="${yOf(2.03).toFixed(1)}" font-size="10.5" font-weight="650" fill="var(--teal)">Wall-free packets (dual): ${ag.act_wf_dual.mean.toFixed(4)} vs 1.9172 exact (0.07% err)</text>`;
+  svg += `<text x="${L+8}" y="${yOf(1.52).toFixed(1)}" font-size="10.5" font-weight="650" fill="var(--blue)">Bound clocks (dual): ${ag.act_clk_dual.mean.toFixed(4)} vs 1.3992 exact (0.28% err)</text>`;
+  svg += `<text x="${L+8}" y="${yOf(1.11).toFixed(1)}" font-size="10.5" font-weight="650" fill="var(--amber)">Lapse controls (bound &amp; wall-free): ${ag.act_clk_lapse.mean.toFixed(4)} / ${ag.act_wf_lapse.mean.toFixed(4)}</text>`;
+  for (let b = 0; b < 16; b += 3) svg += `<text x="${xOf(b).toFixed(1)}" y="${H-8}" text-anchor="middle" font-size="11" fill="var(--sub)">Blk ${b}</text>`;
+  svg += `<text x="${xOf(15).toFixed(1)}" y="${H-8}" text-anchor="middle" font-size="11" fill="var(--sub)">Blk 15</text></svg>`;
+
+  const cards = `<div class="split">
+    <div class="card">
+      <h3>H8 — Active Ablation &amp; Linearity (G7)</h3>
+      ${barRow('<b>Feedback ON</b>', ab.fb_on_dK_total, 0.08, 'var(--teal)', `+${ab.fb_on_dK_total.toFixed(4)}`)}
+      ${barRow('Half energy 0.5×', ab.fb_half_dK_total, 0.08, 'var(--blue)', `+${ab.fb_half_dK_total.toFixed(4)}`)}
+      ${barRow('Feedback OFF', Math.abs(ab.fb_off_dK_total), 0.08, 'var(--amber)', `${ab.fb_off_dK_total.toExponential(1)}`)}
+      ${barRow('1× / 0.5× ratio', ab.amp_scaling_1x_over_0p5x, 2.5, 'var(--purple)', `${ab.amp_scaling_1x_over_0p5x.toFixed(4)}×`)}
+    </div>
+    <div class="card">
+      <h3>H9 — Collapse-Free Amplification (16/16)</h3>
+      ${barRow('<b>Total amp 1.04/1.25</b>', ag.near_over_far_total.mean, 2.5, 'var(--teal)', `${ag.near_over_far_total.mean.toFixed(3)}×`)}
+      ${barRow('Local amp 1.04/1.25', ag.near_over_far_loc.mean, 2.5, 'var(--blue)', `${ag.near_over_far_loc.mean.toFixed(3)}×`)}
+      ${barRow('Min K (all epochs)', ex.min_K_all, 1.5, 'var(--purple)', `${ex.min_K_all.toFixed(4)} (&gt;1.25)`)}
+      ${barRow('Static 8-run min K', ex.static_min_K, 1.5, 'var(--teal)', `${ex.static_min_K.toFixed(4)} (0/8)`)}
+    </div>
+  </div>`;
+
+  document.getElementById('plot').innerHTML = kpis + svg + cards;
+  document.getElementById('explain').innerHTML =
+    `<b>H8 Tolman-Like Active Coupling (16/16 PASS):</b> With zero pinned sources (<code>src_mask ≡ 0</code>) in full live thermal Monte Carlo + CliffordCLR evolution, equal-energy radiation-rich matter carves a substantially deeper living bowl in <code>dual</code> — matching exact virial ratios for both bound clocks (<b>${ag.act_clk_dual.mean.toFixed(4)}</b> vs 1.3992) and zero-defect wall-free packets (<b>${ag.act_wf_dual.mean.toFixed(4)}</b> vs 1.9172), while <code>lapse</code> stays flat at 1.00. ` +
+    `<b>H9 Collapse-Free Living Amplification (16/16 PASS):</b> Shifting to <code>t_near = 1.04</code> eliminates the rare CB-005B <code>t = 0.96</code> collapse completely (global min K = <b>${ex.min_K_all.toFixed(4)}</b> across every trajectory and epoch) while retaining <b>${ag.near_over_far_total.mean.toFixed(3)}×</b> living amplification.`;
+}
+
+function renderClosure() {
+  document.getElementById('question').textContent = 'Does the closed 3-flow Yoshida-4 integrator close total momentum across equal & mixed pairs?';
+  document.getElementById('unit').textContent = 'H10: 16/16 PASS · All 9/9 integrity gates G1–G9 PASS';
+  document.getElementById('legend').innerHTML =
+    `<span><i class="dot" style="background:var(--teal)"></i>Measured max across 16 blocks &amp; all steps</span>` +
+    `<span><i class="dot" style="background:var(--blue)"></i>Equal-composition 2:1 recoil</span>` +
+    `<span><i class="dot" style="background:var(--purple)"></i>Mixed-composition control</span>`;
+
+  const ag = D.aggregates;
+  const ex = D.ledger_extrema;
+  const y4 = D.deterministic_controls.yoshida4_integrity;
+  const ka = D.deterministic_controls.kinetic_aliasing_positive_control;
+
+  const kpis = `<div class="kpis">
+    <div class="kpi"><div class="v">${ag.eq_recoil_ratio.mean.toFixed(5)}</div><div class="k">H10 equal 2:1 centroid (vel ${ag.eq_vel_ratio.mean.toFixed(5)})</div></div>
+    <div class="kpi"><div class="v">${Math.round(ag.eq_gain.mean).toLocaleString()}×</div><div class="k">Equal closure gain (res ${ag.eq_norm_res.mean.toExponential(1)})</div></div>
+    <div class="kpi"><div class="v">${(ag.mix_gain.mean/1e6).toFixed(2)}M×</div><div class="k">Mixed closure gain (16/16 attractive)</div></div>
+    <div class="kpi"><div class="v">${y4.order4_improvement.toFixed(2)}×</div><div class="k">Yoshida-4 dt/2 gain (rev ${y4.time_reversal_err.toExponential(1)})</div></div>
+  </div>`;
+
+  const gateNames = [
+    ['G1 Engine &amp; Primitives', 'G1_engine_and_primitives', 'Poynting 2.7e-16'],
+    ['G2 Living Fixed Pts &amp; Stability', 'G2_living_fixed_points_and_stability', `min K ${ex.min_K_all.toFixed(3)}`],
+    ['G3 Calibration &amp; Helicity', 'G3_calibration_and_helicity', `iso ${(100*ex.max_val_iso).toFixed(2)}%`],
+    ['G4 Active Euler &amp; Jump Work', 'G4_active_euler_and_jump_work', `err ${ex.max_active_euler.toExponential(1)}`],
+    ['G5 Flying Probe Controls', 'G5_flying_probe_controls', 'dt/2 &amp; live ok'],
+    ['G6 Clock &amp; Ruler Controls', 'G6_clock_and_ruler_controls', `Ray ${(100*ex.max_clock_rayleigh).toFixed(2)}%`],
+    ['G7 Active Ablation &amp; Scaling', 'G7_active_ablation_and_scaling', '2.009× linear'],
+    ['G8 Closed Yoshida-4 Integrity', 'G8_closed_yoshida4_integrity', `ov 1.1e-4`],
+    ['G9 Kinetic + Pot. Closure', 'G9_kinetic_and_potential_momentum_closure', `res ${ex.max_stage_mom_res.toExponential(1)}`],
+  ];
+
+  const gateHtml = gateNames.map(([lbl, key, note]) => {
+    const ok = D.gates[key];
+    return `<div class="row" style="grid-template-columns:1fr auto auto"><span class="lbl"><b>${lbl}</b></span><span class="badge ${ok?'ok':'fail'}">${ok?'PASS':'FAIL'}</span><output>${note}</output></div>`;
+  }).join('');
+
+  const cards = `<div class="split">
+    <div class="card">
+      <h3>G9 — All-Step Spectral Margins (16 Blocks)</h3>
+      ${barRow('<b>ΔK high-band</b>', ex.max_dK_hi_occ, 0.05, 'var(--teal)', `${(100*ex.max_dK_hi_occ).toFixed(2)}% / 5%`)}
+      ${barRow('<b>Π high-band</b>', ex.max_Pi_hi_occ, 0.05, 'var(--blue)', `${(100*ex.max_Pi_hi_occ).toFixed(2)}% / 5%`)}
+      ${barRow('q high-band', ex.max_q_hi_occ, 0.005, 'var(--purple)', `${(100*ex.max_q_hi_occ).toFixed(3)}% / 0.5%`)}
+      ${barRow('p high-band', ex.max_p_hi_occ, 0.005, 'var(--purple)', `${(100*ex.max_p_hi_occ).toFixed(3)}% / 0.5%`)}
+      ${barRow('Nyquist peak', ex.max_nyq_occ, 1e-6, 'var(--amber)', `${ex.max_nyq_occ.toExponential(1)} / 1e-6`)}
+      ${barRow('Pos-ctrl |R_B|', ka.abs_RB, 0.05, 'var(--red)', `${ka.abs_RB.toFixed(4)} (pass)`)}
+    </div>
+    <div class="card">
+      <h3>Pre-Admission Integrity Gates (9/9 PASS)</h3>
+      ${gateHtml}
+    </div>
+  </div>`;
+
+  document.getElementById('plot').innerHTML = kpis + cards;
+  document.getElementById('explain').innerHTML =
+    `<b>H10 Closed 3-Flow Yoshida-4 Momentum Closure (16/16 PASS):</b> Separating kinetic living-inertia flow <code>T_m</code> explicitly in <code>S₂(h) = V(h/2) T_K(h/2) T_m(h) T_K(h/2) V(h/2)</code> delivers <b>${y4.order4_improvement.toFixed(2)}×</b> fourth-order step-halving, <b>${y4.time_reversal_err.toExponential(1)}</b> time reversal, and <b>${ex.max_stage_mom_res.toExponential(1)}</b> exact per-stage <code>R_V + R_B</code> momentum accounting. ` +
+    `Equal-composition 2:1 recoil locks at <b>${ag.eq_recoil_ratio.mean.toFixed(5)}</b> (velocity proxy <b>${ag.eq_vel_ratio.mean.toFixed(5)}</b>, <b>${Math.round(ag.eq_gain.mean).toLocaleString()}×</b> closure gain), while the mixed-composition radiation-vs-dust pair generates <b>435×</b> larger matter momentum imbalance (<code>${ag.mix_P_mat.mean.toExponential(2)}</code>) closed by the living bonds at <b>${(ag.mix_gain.mean/1e6).toFixed(2)}M×</b> gain across all 16/16 blocks.`;
+}
+
+function render() {
+  if (tab === 'optics') renderOptics();
+  else if (tab === 'rulers') renderRulers();
+  else if (tab === 'tolman') renderTolman();
+  else renderClosure();
+}
+
+document.querySelectorAll('nav button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    tab = btn.dataset.tab;
+    document.querySelectorAll('nav button').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    render();
+  });
+});
+render();
+</script>
+</body>
+</html>

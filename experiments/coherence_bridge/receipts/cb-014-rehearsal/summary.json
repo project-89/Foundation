@@ -1,0 +1,260 @@
+{
+  "bundle_file_digests": {
+    "GaplessSpin2LivingGravity.lean": "ff6061f14be72e5bf8bb265186cfa505bb7e6f5db0e70c03b48a1c51f3c19739",
+    "cb-014.md": "e4ba7220389298e44e854ee74559aaab21fb6e3fe46cf2a82876e431683432e6",
+    "receipts/lean-014.log": "691c693357ec55bcba10e2edabcb87770ba6e23420241d29ee47cde50b4a575f",
+    "spin2_gapless_engine.py": "03615883788c2b93d18c26dfc9c7eaa4aa7f7589747fbf7ec68b9ffaaee5a78d",
+    "spin2_gapless_study.py": "001d669dec370eaec32f7e5c237dae8c68b064a022cd9f7743588a7ac922466e"
+  },
+  "c99_source_sha256": "9db52a58cc252a5123adb68eb11df2a82040b1aa0e5d92c2fe4bc48d152ee2f3",
+  "clean_git_at_run": false,
+  "evaluation": {
+    "G0_checks": {
+      "adm_operator_algebra_and_bz_spectrum": false,
+      "block_ids_contiguous_1_to_N": true,
+      "cache_binding_exact": true,
+      "canonical_skyrmion_relax_and_flat_null": false,
+      "clean_git_confirmatory": true,
+      "curved_adm_flat_and_analytic_controls": false,
+      "dewitt_vs_broken_ghost_control": true,
+      "exact_block_count": true,
+      "isaacson_tt_vs_cb10_controls": true,
+      "liquid_crystal_fluidization": true,
+      "per_block_collapse_free_couplings": true,
+      "per_block_skyrmion_topology_B_neg1": true,
+      "per_block_symplectic_and_s3_norm": true,
+      "sidecars_and_no_abs_paths": true,
+      "spherical_design_3d_separation": true,
+      "stage1_finitesize_L32_to_L48": true,
+      "wood_s3_sampler": true
+    },
+    "G0_global": false,
+    "descriptive_means": {
+      "s1_aniso_L48_pct_mean": 0.22128727219120467,
+      "s1_c_light_op_mean": 0.9919507598030521,
+      "s1_gw_vs_light_max_pct_mean": 0.4990605760874119,
+      "s1_v_gw_mean": 0.9963827542046806,
+      "s2_antibowl_gw_plus_frzZ_mean": -0.016180420513146138,
+      "s2_antibowl_gw_plus_frz_mean": -0.02439439657908375,
+      "s2_antibowl_gw_plus_live_mean": -0.03369816548082191,
+      "s2_antibowl_light_frz_mean": -0.02607029467048649,
+      "s2_antibowl_light_live_mean": -0.03668555090627787,
+      "s2_cloak_gw_plus_live_mean": 0.010774135422693145,
+      "s2_isaacson_ds_ctr_frz_mean": -0.09567101198009192,
+      "s2_isaacson_ds_ctr_live_mean": -0.18746909256215805,
+      "s2_isaacson_gw_plus_frz_mean": 0.047461303511502004,
+      "s2_isaacson_gw_plus_live_mean": 0.08527641852828949,
+      "s2_isaacson_light_frz_mean": 0.0529110437406032,
+      "s2_isaacson_light_live_mean": 0.09539110559444881,
+      "s2_overcool_gw_plus_live_mean": -0.026867130780540135,
+      "s2_shell100_Mdef_frz_mean": 0.830501234248603,
+      "s2_shell100_Mdef_live_mean": 2.2137547294918862,
+      "s2_shell100_Mdef_live_sd": 0.11079421180416912,
+      "s2_shell100_in_gw_mean": -0.04270073907177856,
+      "s2_shell100_ou_gw_mean": 0.004851493146449976,
+      "s2_shell115_Mdef_frz_mean": 3.8679609560736985,
+      "s2_shell115_Mdef_live_mean": 6.863559337509752,
+      "s2_shell115_ou_gw_mean": 0.007433240533367009,
+      "s2_sky_gw_plus_frz_mean": 0.03954721355554597,
+      "s2_sky_gw_plus_live_mean": 0.06752135802398206,
+      "s2_surf_Ps_frz_mean": -10.830832444983596,
+      "s2_surf_Ps_live_mean": -16.04999633737021,
+      "s2_surf_dy_frz_mean": -0.6176660511920335,
+      "s2_surf_dy_live_mean": -0.9033480631725643,
+      "s2_surf_dy_live_sd": 0.017170932669355175
+    },
+    "hypotheses": {
+      "H1a_s1_lebedev26_living_equilibrium_and_order": {
+        "p_holm": 1.0,
+        "p_raw": 1.0,
+        "passed": false,
+        "subtests": {
+          "clr_fixed_point_match": {
+            "k": 0,
+            "n": 2,
+            "p_raw": 1.0
+          },
+          "collapse_free": {
+            "k": 2,
+            "n": 2,
+            "p_raw": 0.25
+          },
+          "shell_order_sc_fcc_bcc": {
+            "k": 2,
+            "n": 2,
+            "p_raw": 0.25
+          },
+          "thermal_order_far_gt_near": {
+            "k": 2,
+            "n": 2,
+            "p_raw": 0.25
+          }
+        }
+      },
+      "H1b_s1_gapless_spin2_isotropic_all_directions": {
+        "p_holm": 1.0,
+        "p_raw": 0.25,
+        "passed": false,
+        "subtests": {
+          "aniso_lt_1pct": {
+            "k": 2,
+            "n": 2,
+            "p_raw": 0.25
+          },
+          "biref_lt_1e6": {
+            "k": 2,
+            "n": 2,
+            "p_raw": 0.25
+          },
+          "cm_pk_agree_lt_1pct": {
+            "k": 2,
+            "n": 2,
+            "p_raw": 0.25
+          },
+          "constraints_lt_1e12": {
+            "k": 2,
+            "n": 2,
+            "p_raw": 0.25
+          }
+        }
+      },
+      "H1c_s1_gw_matches_living_light_speed": {
+        "p_holm": 1.0,
+        "p_raw": 0.25,
+        "passed": false,
+        "subtests": {
+          "all_dirs_match_c_light_lt_1pct": {
+            "k": 2,
+            "n": 2,
+            "p_raw": 0.25
+          }
+        }
+      },
+      "H2a_s2_living_antibowl_and_einstein_doubling_gw_light": {
+        "p_holm": 1.0,
+        "p_raw": 0.25,
+        "passed": false,
+        "subtests": {
+          "einstein_doubling_gw_and_light": {
+            "k": 2,
+            "n": 2,
+            "p_raw": 0.25
+          },
+          "lichnerowicz_match_lt_20pct": {
+            "k": 2,
+            "n": 2,
+            "p_raw": 0.25
+          },
+          "living_amp_gt_frozen_all3": {
+            "k": 2,
+            "n": 2,
+            "p_raw": 0.25
+          },
+          "repulsive_all3": {
+            "k": 2,
+            "n": 2,
+            "p_raw": 0.25
+          }
+        }
+      },
+      "H2b_s2_blind_skyrmion_cloaking_and_overcool_inversion": {
+        "p_holm": 1.0,
+        "p_raw": 0.25,
+        "passed": false,
+        "subtests": {
+          "blind_cloak_suppress_gt_65pct": {
+            "k": 2,
+            "n": 2,
+            "p_raw": 0.25
+          },
+          "overcool_repulsive_flip_all3": {
+            "k": 2,
+            "n": 2,
+            "p_raw": 0.25
+          },
+          "sky_living_gt_frozen_gt_0": {
+            "k": 2,
+            "n": 2,
+            "p_raw": 0.25
+          }
+        }
+      },
+      "H2c_s2_free_skyrmion_surfing_living_over_frozen": {
+        "p_holm": 1.0,
+        "p_raw": 0.25,
+        "passed": false,
+        "subtests": {
+          "living_gt_frozen_dy_and_Ps": {
+            "k": 2,
+            "n": 2,
+            "p_raw": 0.25
+          },
+          "repulsive_surf_magnitude": {
+            "k": 2,
+            "n": 2,
+            "p_raw": 0.25
+          }
+        }
+      },
+      "H2d_s2_outer_shell_shielding_and_stiffness_deficit_budget": {
+        "p_holm": 1.0,
+        "p_raw": 0.25,
+        "passed": false,
+        "subtests": {
+          "balanced_gam100_living_deficit_gt_frozen_gt_0": {
+            "k": 2,
+            "n": 2,
+            "p_raw": 0.25
+          },
+          "excess_gam115_deficit_gt_100_and_gt_frozen": {
+            "k": 2,
+            "n": 2,
+            "p_raw": 0.25
+          },
+          "inner_corridor_shielded": {
+            "k": 2,
+            "n": 2,
+            "p_raw": 0.25
+          },
+          "outer_far_field_attractive_and_increases": {
+            "k": 2,
+            "n": 2,
+            "p_raw": 0.25
+          }
+        }
+      },
+      "H2e_s2_gauge_invariant_tt_isaacson_living_backreaction": {
+        "p_holm": 1.0,
+        "p_raw": 0.25,
+        "passed": false,
+        "subtests": {
+          "isaacson_bowl_ds_living_gt_frozen": {
+            "k": 2,
+            "n": 2,
+            "p_raw": 0.25
+          },
+          "isaacson_lensing_living_gt_frozen_all3": {
+            "k": 2,
+            "n": 2,
+            "p_raw": 0.25
+          }
+        }
+      }
+    },
+    "verdicts": {
+      "V1_stage1_gapless_isotropic_spin2": "INTEGRITY_HOLD",
+      "V2_stage2_living_spin2_control_and_backreaction": "INTEGRITY_HOLD"
+    }
+  },
+  "experiment_id": "CB-014",
+  "git_head": "0ec423c4051bad90a337c1f11f8fb7d4ac31f6ec",
+  "mode": "rehearsal",
+  "n_blocks": 2,
+  "pre_run_bundle_sha256": "af3e35c7b6f412380354e03e6465ed8ac8178d5d63b669ba0a987bed4debb9e5",
+  "schema_version": "1.0.0",
+  "stages": {
+    "p1_leb26": 91,
+    "p2_stage2_live": 92
+  },
+  "total_elapsed_sec": 181.74860072135925
+}

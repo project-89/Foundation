@@ -1,0 +1,166 @@
+{
+  "G0_global": {
+    "g0_6dir_intrinsic_spin2_dispersion_and_finitesize": false,
+    "g0_all_finite": true,
+    "g0_birefringence_architecture_separation": false,
+    "g0_first_law_and_equilibration": true,
+    "g0_full_bz_ghost_and_doubler_freedom": true,
+    "g0_inhomogeneous_pcg_schur_lensing_and_einstein_doubling": true,
+    "g0_intrinsic_10field_1overr_cauchy_and_realspace_residual": true,
+    "g0_living_bath_collapse_free": true,
+    "g0_per_block_pcg_and_energy_stability": true,
+    "g0_real_time_maxwell_viscoelastic_fluidization": false,
+    "g0_skyrmion_full_energy": true,
+    "g0_u_clr_quadrature": true,
+    "g0_wood_s3_sampler": true
+  },
+  "G0_global_all_pass": false,
+  "c99_source_sha256": "24ab2f5f17b92f0296b116bc9f6934d8a337210bcef8f9b10b6e0381b0b04c1b",
+  "descriptive_means": {
+    "p1_K_BCC": {
+      "mean": 8.565658233123527,
+      "std": 0.0022161688455976576
+    },
+    "p1_K_FCC": {
+      "mean": 8.673195367208319,
+      "std": 0.0016422042118611362
+    },
+    "p1_K_SC": {
+      "mean": 8.891690655121383,
+      "std": 0.0017864285551217449
+    },
+    "p1_raw_shell_biref_pct": {
+      "mean": 0.6219639189483843,
+      "std": 0.002442654041429292
+    },
+    "p2_gamma_cau": {
+      "mean": 0.7143431456561091,
+      "std": 6.693283977370744e-06
+    },
+    "p2_gamma_ein": {
+      "mean": 1.0000577101938029,
+      "std": 6.503892169119832e-06
+    },
+    "p2_gamma_sol": {
+      "mean": 0.13096141358704994,
+      "std": 8.870314078075486e-05
+    },
+    "p2_reach_ratio_7": {
+      "mean": 2668.1509572691007,
+      "std": 1656.3326401830375
+    },
+    "p2_sky_live_over_frz_phi7": {
+      "mean": 1.8054164015891205,
+      "std": 0.015565543003087004
+    },
+    "p2_warm_live_over_frz_phi7": {
+      "mean": 1.8300679145107397,
+      "std": 0.03363464964573828
+    },
+    "p2_yukawa_mK": {
+      "mean": 1.5628234002174068,
+      "std": 0.16784560474249424
+    },
+    "p3_cool_anti_live_over_frz_p": {
+      "mean": 1.2988251597256648,
+      "std": 0.00454871136138631
+    },
+    "p3_cool_anti_live_p": {
+      "mean": -0.09469388489982629,
+      "std": 0.0006174113745249491
+    },
+    "p3_cool_anti_live_x": {
+      "mean": -0.10565167843837851,
+      "std": 0.0006151602509449228
+    },
+    "p3_cool_doubling_p": {
+      "mean": 2.04947994741209,
+      "std": 0.006604375349128092
+    },
+    "p3_cool_doubling_x": {
+      "mean": 1.985259002727486,
+      "std": 0.00905104527594314
+    },
+    "p3_far_em_live_over_frz_p": {
+      "mean": 1.817001082642379,
+      "std": 0.051094718713019585
+    },
+    "p3_far_em_live_p": {
+      "mean": 0.028365104527328006,
+      "std": 0.0004308909222212269
+    },
+    "p3_far_em_live_x": {
+      "mean": 0.02811246351163435,
+      "std": 0.00041285855798167155
+    },
+    "p3_far_em_over_yuk_p": {
+      "mean": 6.030724999408394,
+      "std": 0.18697411362723204
+    },
+    "p3_sky_live_over_frz_p": {
+      "mean": 1.774433128911362,
+      "std": 0.04151686514794362
+    },
+    "p3_warm_live_over_frz_p": {
+      "mean": 1.737386947423805,
+      "std": 0.03867721216573385
+    }
+  },
+  "git_clean": false,
+  "git_head": "b653f2a169fcea3c83df483ac6df3f37bdd2f8e5",
+  "hypotheses": {
+    "H1_p1_living_equilibrium_shell_order_and_intrinsic_null": {
+      "k": 0,
+      "n": 4,
+      "p_holm": 1.0,
+      "p_raw": 1.0,
+      "pass": false
+    },
+    "H2a_p2_intrinsic_1overr_outreaches_living_yukawa_screening": {
+      "k": 4,
+      "n": 4,
+      "p_holm": 0.3125,
+      "p_raw": 0.0625,
+      "pass": false
+    },
+    "H2b_p2_living_amplification_and_einstein_vs_cauchy_solid_ppn": {
+      "k": 0,
+      "n": 4,
+      "p_holm": 1.0,
+      "p_raw": 1.0,
+      "pass": false
+    },
+    "H3a_p3_living_antibowl_and_skyrmion_intrinsic_spin2_lensing": {
+      "k": 4,
+      "n": 4,
+      "p_holm": 0.3125,
+      "p_raw": 0.0625,
+      "pass": false
+    },
+    "H3b_p3_far_field_intrinsic_1overr_lensing_vs_yukawa_reach": {
+      "k": 0,
+      "n": 4,
+      "p_holm": 1.0,
+      "p_raw": 1.0,
+      "pass": false
+    }
+  },
+  "mode": "rehearsal",
+  "n_blocks": 4,
+  "namespace_hex": "0xcb14b900",
+  "pre_run_bundle_files": {
+    "IntrinsicFluidizedSpin2Emergence.lean": "0491a12f7b87e8482c2ad34f400a6006d6d35ecc34058305043626cb78b40e13",
+    "cb-014b.md": "033889b1b8e70ce7f14e3130135789de01273fcbca38e0d922e4e4c5cdea6624",
+    "intrinsic_spin2_engine.py": "14528b4952c9cdfba1b3bdc2ebd1358261f195dad1ec9382002cdf6d788da62f",
+    "intrinsic_spin2_study.py": "c0c9fa006545920432f1a494db0f5b78a1e798327971124e6db483a763ead2b5",
+    "receipts/lean-014b.log": "c42cc09f31907efd5a5842f52544f123bf40de75f89621599c209af4b4111810"
+  },
+  "pre_run_bundle_sha256": "336495873d4b528d9f5b8d3d719a48d86dfb4fffd26b0bc6cffe73f91883eb2a",
+  "schema_version": "cb-014b-v1.0.0",
+  "total_wall_sec": 461.7932291030884,
+  "verdicts": {
+    "V1_p1_living_lebedev26_intrinsic_spin2_substrate": "INTEGRITY_HOLD",
+    "V2_p2_intrinsic_1overr_gravity_and_cauchy_breaking_ppn": "INTEGRITY_HOLD",
+    "V3_p3_living_control_of_intrinsic_bond_spring_spin2_lensing": "INTEGRITY_HOLD"
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "bundle_digests": {
+    "ResonantCouplingEnergyBridge.lean": "066dd3e786c945849a1707d25d3c84316818c428ba1f6e92620387bce2a8b356",
+    "cb-016.md": "c8dabbd7552e793cc7ab6b21ef6617d90c6b27640c5ccd17fa3eae899b9c047f",
+    "receipts/lean-016.log": "906369fe2cae1d37bbca8cdb6625cf277df1562eb3722a74730f735a6d3406c1",
+    "resonant_energy_engine.py": "dfd4f1368dbc2effab8e2c0075e7c66fb7b15d6cd82e8c7053263d19386093f9",
+    "resonant_energy_study.py": "ad87bb890a83ccf3f57296908924aab7f3b83db6f211deb73af7fa456c45593e"
+  },
+  "c99_source_sha256": "7664af51c2bdc92f6cc602aa030d4d6cd1c36fb9a13aea9b459aaea68eee0690",
+  "conditional_p3_projection": {
+    "cond_linear_transducer_power_factor_passband": 0.4054059157497404,
+    "cond_linear_transducer_power_factor_stopband": 0.8380533053646573,
+    "macro_1g_1m3_U_min_J": 171995475496.20593,
+    "measured_R_dyn_fast_mean": 1.0923586621994517,
+    "measured_R_dyn_slow_mean": 1.5705945740331124,
+    "measured_alpha_E_mean": 0.996545445265348,
+    "optimistic_eta_floor_torsion_srf": 7.990850476204748e-21,
+    "scored": false,
+    "srf_1L_P_rf_W": 0.9140624999999998,
+    "srf_1L_P_wall_W": 681.8906249999999,
+    "srf_1L_quench_safe_Bpk_0p15T_U_em_J": 2.238116387229778,
+    "srf_vs_cu_ideal_wallplug_gain": 1340.4825737265414,
+    "status": "CONDITIONAL_PROJECTION"
+  },
+  "descriptive_means": {
+    "A_fast_live_mean": 0.01185665016677376,
+    "A_slow_frz_mean": 0.1113530140761346,
+    "A_slow_live_mean": 0.1748914131011583,
+    "E_ign_live_mean": 200.54739458424575,
+    "P_arr_coh_over_incoh_mean": 2.249062732258012,
+    "R_chi_static_mean": 1.4169590493047364,
+    "R_dyn_fast_mean": 1.0923586621994517,
+    "R_dyn_slow_mean": 1.5705945740331124,
+    "arr_coh_ratio_eq_amp_mean": 10.119071558329466,
+    "arr_focus_ratio_eq_pow_mean": 4.477437488297428,
+    "chi_s_frz_mean": 0.9446201773541839,
+    "chi_s_live_mean": 1.3384897446577892,
+    "cond_threshold_power_factor_dyn_fast_mean": 0.8380533053646573,
+    "cond_threshold_power_factor_dyn_slow_mean": 0.4054059157497404,
+    "dc_late_drift_mean": 0.018538404842288005,
+    "ign_live_diss_over_pump_mean": 0.996702283325458,
+    "ign_live_stationarity_err_mean": 0.00285881809579455,
+    "max_K_all": 10.19449862258666,
+    "max_bath_fl": 8.720503300240794e-15,
+    "max_ne_all": 3.3306690738754696e-16,
+    "max_wave_fl": 0.007926068851364518,
+    "max_z_drift": 0.0007705707457122161,
+    "min_K_all": 3.9682619803881938,
+    "mix_live_vs_frz_dyn_mean": 2.4564840757310984,
+    "mix_param_power_share_mean": 0.11866740426069589,
+    "mix_selectivity_mean": 331.6595313875054,
+    "p_ratio_120_10_mean": 0.08277201729480094,
+    "par_gain_sub_mean": 2.422920187904738e+16,
+    "par_ign_ratio_mean": 4693061184599564.0,
+    "par_tot_diss_over_pump_mean": 0.99686336528913,
+    "phi_slow_frz_deg_mean": -41.521287986067165,
+    "phi_slow_live_deg_mean": -66.31543754084942,
+    "q_scaling_alpha_E_mean": 0.996545445265348,
+    "rep_late_drift_mean": 0.01641898393525907,
+    "rep_live_vs_frz_mean": 1.5241701639655794,
+    "rep_vs_dc_mean": 0.9438419401180892,
+    "rep_vs_single_mean": 22.923751227184344,
+    "res_vs_off_q40_mean": 755.5512820524427,
+    "res_vs_scram_q40_mean": 75.39873477821452,
+    "shell_purity_abv_mean": 0.9993091649716808,
+    "tau_mem_frz_mean": 43.2615915359593,
+    "tau_mem_live_mean": 53.67233580567502,
+    "trk_recovery_ratio_mean": 78.69171782508727
+  },
+  "elapsed_sec": 156.92,
+  "environment": {
+    "cc": "Apple clang version 17.0.0 (clang-1700.6.4.2)",
+    "numpy": "2.3.5",
+    "platform": "macOS-15.6.1-arm64-arm-64bit",
+    "python": "3.11.2",
+    "scipy": "1.17.0"
+  },
+  "g0_gates": {
+    "g0_all_finite": true,
+    "g0_analytic_parametric_threshold_and_manley_rowe": true,
+    "g0_analytic_q_scaling_and_coherent_array": true,
+    "g0_deterministic_si_energy_walls_and_cryo_budget": true,
+    "g0_first_law_and_equilibration": true,
+    "g0_isotropic_leb26_laplacian_and_conservation": true,
+    "g0_living_bath_collapse_free": true,
+    "g0_per_block_wave_energy_conservation": true,
+    "g0_u_clr_quadrature": true,
+    "g0_wood_s3_sampler": true
+  },
+  "git_clean": false,
+  "git_head": "034cc68156b3256ba486932ef6d034e886c3f10c",
+  "hypotheses": {
+    "H1_p1_continuous_q_power_reduction_and_coherent_array": {
+      "k": 4,
+      "n": 4,
+      "p_holm": 0.25,
+      "p_raw": 0.0625,
+      "pass": false
+    },
+    "H2_p1_living_self_detuning_and_phase_locked_recovery": {
+      "k": 4,
+      "n": 4,
+      "p_holm": 0.25,
+      "p_raw": 0.0625,
+      "pass": false
+    },
+    "H3_p2_dynamic_bath_gain_bandwidth_and_converged_parametric_ignition": {
+      "k": 4,
+      "n": 4,
+      "p_holm": 0.25,
+      "p_raw": 0.0625,
+      "pass": false
+    },
+    "H4_p2_pumped_sum_frequency_mixing_and_converged_pulsed_clr_memory": {
+      "k": 4,
+      "n": 4,
+      "p_holm": 0.25,
+      "p_raw": 0.0625,
+      "pass": false
+    }
+  },
+  "mode": "rehearsal",
+  "n_blocks": 4,
+  "namespace": "0xCB165000",
+  "pre_run_bundle_sha256": "247e37dd04b5e7060ed23a521a9af933a7ac000a7391d482483ee563784e38b2",
+  "schema_version": "cb-016-v2.0.2",
+  "verdicts": {
+    "G0_global": "PASS",
+    "P3_conditional_si_energy_and_hardware_projection": "CONDITIONAL_PROJECTION",
+    "V1_p1_resonant_q_buildup_coherent_array_and_living_tracking": "FAIL",
+    "V2_p2_dynamic_bath_parametric_ignition_harmonic_mixing_and_clr_memory": "FAIL"
+  }
+}

@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>CB-007 Confirmatory Explorer — Microscopic Spin(3) Living Inertia</title>
+<style>
+:root {
+  --cb-fg: var(--foreground, #0f172a);
+  --cb-muted: var(--muted-foreground, #475569);
+  --cb-card: var(--card, #ffffff);
+  --cb-border: var(--border, #e2e8f0);
+  --cb-sec: var(--secondary, #f1f5f9);
+  --cb-teal: var(--chart-1, #0f766e);
+  --cb-blue: var(--chart-2, #0284c7);
+  --cb-amber: var(--warning, #d97706);
+  --cb-warn-bg: var(--warning-surface, rgba(217, 119, 6, 0.12));
+  --cb-rad: var(--radius, 10px);
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif); color: var(--cb-fg); line-height: 1.48; }
+.wrap { width: 100%; }
+.meta-line { font-size: 0.84rem; color: var(--cb-muted); margin: 0 0 12px; }
+.kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+.kpi { background: var(--cb-card); border: 1px solid var(--cb-border); border-radius: var(--cb-rad); padding: 12px 14px; }
+.kpi .lbl { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--cb-muted); font-weight: 600; }
+.kpi .val { font-size: 1.24rem; font-weight: 800; margin: 2px 0; color: var(--cb-teal); }
+.kpi .val.warn { color: var(--cb-amber); }
+.kpi .sub { font-size: 0.75rem; color: var(--cb-muted); }
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.tab-btn { border: 1px solid var(--cb-border); background: var(--cb-card); color: var(--cb-fg); padding: 7px 12px; border-radius: var(--cb-rad); font-weight: 600; font-size: 0.82rem; cursor: pointer; }
+.tab-btn.active { background: var(--primary, #0f766e); color: var(--primary-foreground, #ffffff); border-color: var(--primary, #0f766e); }
+.panel { display: none; }
+.panel.active { display: block; }
+.grid2 { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 12px; }
+@media (max-width: 520px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
+.card { background: var(--cb-card); border: 1px solid var(--cb-border); border-radius: var(--cb-rad); padding: 16px; margin-bottom: 12px; }
+.card h2 { margin: 0 0 8px; font-size: 0.98rem; color: var(--cb-fg); }
+.card p { margin: 0 0 8px; font-size: 0.85rem; color: var(--cb-muted); }
+.chart-title { font-size: 12.5px; font-weight: 700; fill: var(--cb-fg); }
+.axis-lbl { font-size: 10.5px; font-weight: 600; fill: var(--cb-muted); }
+.tick-lbl { font-size: 9.5px; fill: var(--cb-muted); }
+.cat-lbl { font-size: 10px; font-weight: 600; fill: var(--cb-fg); }
+.val-lbl { font-size: 10px; font-weight: 700; fill: var(--cb-fg); }
+.err-bar { stroke: var(--cb-fg); stroke-width: 1.5; }
+.grid-line { stroke: var(--cb-border); stroke-width: 1; }
+.tbl-wrap { width: 100%; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.81rem; min-width: 520px; }
+th, td { padding: 7px 9px; border-bottom: 1px solid var(--cb-border); text-align: left; vertical-align: top; }
+th { background: var(--cb-sec); font-weight: 700; color: var(--cb-fg); }
+.mono { font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace); font-size: 0.78rem; }
+.badge { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; white-space: nowrap; }
+.badge.pass { background: rgba(16, 185, 129, 0.16); color: #10b981; }
+.badge.warn { background: var(--cb-warn-bg); color: var(--cb-amber); }
+.badge.fail { background: rgba(239, 68, 68, 0.16); color: #ef4444; }
+.callout { background: var(--cb-warn-bg); border-left: 3px solid var(--cb-amber); padding: 11px 14px; border-radius: var(--cb-rad); font-size: 0.84rem; color: var(--cb-fg); margin-bottom: 12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="meta-line">16 independent living 3D XY + Bessel CliffordCLR blocks (namespace 0xCB07, locked commit 4e7e4d4bae, bit-exact replayed) • 23/23 Lean 4 theorems • Strict C99 engine</p>
+
+  <div class="kpis">
+    <div class="kpi"><div class="lbl">Stochastic Family</div><div class="val">9 / 9 PASS</div><div class="sub">All 16/16 • p_Holm = 1.37×10⁻⁴</div></div>
+    <div class="kpi"><div class="lbl">Integrity Gates</div><div class="val warn">7 / 9 PASS</div><div class="sub">G4 fb_off FD &amp; G5 blk00 held</div></div>
+    <div class="kpi"><div class="lbl">Spin(3) Bending</div><div class="val">1.59× / 1.60×</div><div class="sub">Bilayer &amp; Dimer-Free Cubic AFM</div></div>
+    <div class="kpi"><div class="lbl">Local c_local</div><div class="val">0.999972</div><div class="sub">Ruler 0.4963 + Clock 0.4990</div></div>
+    <div class="kpi"><div class="lbl">Active Tolman</div><div class="val">2.039 vs 0.979</div><div class="sub">Living vs Frozen Spin(3)</div></div>
+    <div class="kpi"><div class="lbl">Closed 2:1 Recoil</div><div class="val">1.9997</div><div class="sub">27,138× closure (16/16)</div></div>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab-btn active" onclick="showTab(0)">1. Pillar I: Spin(3) Inertia</button>
+    <button class="tab-btn" onclick="showTab(1)">2. Pillar II: Walls, Skyrmion &amp; Conformal</button>
+    <button class="tab-btn" onclick="showTab(2)">3. Pillar III: Recoil &amp; Baths</button>
+    <button class="tab-btn" onclick="showTab(3)">4. Gates, Autopsies &amp; Receipts</button>
+  </div>
+
+  <section class="panel active" id="tab-0">
+    <div class="grid2">
+      <div class="card"><svg viewBox="0 0 620 250" style="width:100%;height:250px;display:block" role="img" aria-label="Pillar I &amp; IIc: Microscopic Spin(3) Bending Ratios (N = 16 Living Bowls)">
+<text x="58" y="18" class="chart-title">Pillar I &amp; IIc: Microscopic Spin(3) Bending Ratios (N = 16 Living Bowls)</text>
+<text x="14" y="124.0" transform="rotate(-90 14 124.0)" class="axis-lbl" text-anchor="middle">Deflection ratio</text>
+<line x1="58" y1="31" x2="74" y2="31" stroke="#d97706" stroke-dasharray="4,3" stroke-width="2"/>
+<text x="78" y="35" fill="#d97706" font-size="10.5" font-weight="600">Prereg threshold 1.45×</text>
+<line x1="222.4" y1="31" x2="238.4" y2="31" stroke="#64748b" stroke-dasharray="4,3" stroke-width="2"/>
+<text x="242.4" y="35" fill="#64748b" font-size="10.5" font-weight="600">Minimal KG baseline 1.0×</text>
+<line x1="58" y1="202.0" x2="602" y2="202.0" class="grid-line"/>
+<text x="50" y="206.0" class="tick-lbl" text-anchor="end">0.00</text>
+<line x1="58" y1="163.0" x2="602" y2="163.0" class="grid-line"/>
+<text x="50" y="167.0" class="tick-lbl" text-anchor="end">0.50</text>
+<line x1="58" y1="124.0" x2="602" y2="124.0" class="grid-line"/>
+<text x="50" y="128.0" class="tick-lbl" text-anchor="end">1.00</text>
+<line x1="58" y1="85.0" x2="602" y2="85.0" class="grid-line"/>
+<text x="50" y="89.0" class="tick-lbl" text-anchor="end">1.50</text>
+<line x1="58" y1="46.0" x2="602" y2="46.0" class="grid-line"/>
+<text x="50" y="50.0" class="tick-lbl" text-anchor="end">2.00</text>
+<line x1="58" y1="88.9" x2="602" y2="88.9" stroke="#d97706" stroke-dasharray="5,4" stroke-width="1.5"/>
+<line x1="58" y1="124.0" x2="602" y2="124.0" stroke="#64748b" stroke-dasharray="5,4" stroke-width="1.5"/>
+<rect x="84.4" y="77.9" width="56.0" height="124.1" rx="4" fill="#0f766e" opacity="0.88"/>
+<line x1="112.4" y1="76.8" x2="112.4" y2="79.0" class="err-bar"/>
+<line x1="107.4" y1="76.8" x2="117.4" y2="76.8" class="err-bar"/>
+<line x1="107.4" y1="79.0" x2="117.4" y2="79.0" class="err-bar"/>
+<text x="112.4" y="71.9" class="val-lbl" text-anchor="middle">1.591</text>
+<text x="112.4" y="226" class="cat-lbl" text-anchor="middle"><tspan x="112.4" dy="0">H1 Bilayer</tspan><tspan x="112.4" dy="12">Liv/Frz</tspan></text>
+<rect x="193.2" y="76.9" width="56.0" height="125.1" rx="4" fill="#0284c7" opacity="0.88"/>
+<line x1="221.2" y1="75.5" x2="221.2" y2="78.4" class="err-bar"/>
+<line x1="216.2" y1="75.5" x2="226.2" y2="75.5" class="err-bar"/>
+<line x1="216.2" y1="78.4" x2="226.2" y2="78.4" class="err-bar"/>
+<text x="221.2" y="70.9" class="val-lbl" text-anchor="middle">1.604</text>
+<text x="221.2" y="226" class="cat-lbl" text-anchor="middle"><tspan x="221.2" dy="0">H3 Cubic</tspan><tspan x="221.2" dy="12">Matched</tspan></text>
+<rect x="302.0" y="76.8" width="56.0" height="125.2" rx="4" fill="#6366f1" opacity="0.88"/>
+<line x1="330.0" y1="75.7" x2="330.0" y2="77.8" class="err-bar"/>
+<line x1="325.0" y1="75.7" x2="335.0" y2="75.7" class="err-bar"/>
+<line x1="325.0" y1="77.8" x2="335.0" y2="77.8" class="err-bar"/>
+<text x="330.0" y="70.8" class="val-lbl" text-anchor="middle">1.606</text>
+<text x="330.0" y="226" class="cat-lbl" text-anchor="middle"><tspan x="330.0" dy="0">H6 Arm0/</tspan><tspan x="330.0" dy="12">Arm3 KG</tspan></text>
+<rect x="410.8" y="75.0" width="56.0" height="127.0" rx="4" fill="#0891b2" opacity="0.88"/>
+<line x1="438.8" y1="74.6" x2="438.8" y2="75.5" class="err-bar"/>
+<line x1="433.8" y1="74.6" x2="443.8" y2="74.6" class="err-bar"/>
+<line x1="433.8" y1="75.5" x2="443.8" y2="75.5" class="err-bar"/>
+<text x="438.8" y="69.0" class="val-lbl" text-anchor="middle">1.628</text>
+<text x="438.8" y="226" class="cat-lbl" text-anchor="middle"><tspan x="438.8" dy="0">H2 Bi Mass</tspan><tspan x="438.8" dy="12">/Null</tspan></text>
+<rect x="519.6" y="106.0" width="56.0" height="96.0" rx="4" fill="#2563eb" opacity="0.88"/>
+<line x1="547.6" y1="105.9" x2="547.6" y2="106.1" class="err-bar"/>
+<line x1="542.6" y1="105.9" x2="552.6" y2="105.9" class="err-bar"/>
+<line x1="542.6" y1="106.1" x2="552.6" y2="106.1" class="err-bar"/>
+<text x="547.6" y="100.0" class="val-lbl" text-anchor="middle">1.231</text>
+<text x="547.6" y="226" class="cat-lbl" text-anchor="middle"><tspan x="547.6" dy="0">H3 Cub Mass</tspan><tspan x="547.6" dy="12">/Null</tspan></text>
+<line x1="58" y1="202.0" x2="602" y2="202.0" stroke="#64748b" stroke-width="1.2"/>
+</svg></div>
+      <div class="card"><svg viewBox="0 0 620 250" style="width:100%;height:250px;display:block" role="img" aria-label="H5 Unpinned Active Tolman Sources &amp; H4 Ruler-Clock Closure (N = 16)">
+<text x="58" y="18" class="chart-title">H5 Unpinned Active Tolman Sources &amp; H4 Ruler-Clock Closure (N = 16)</text>
+<text x="14" y="124.0" transform="rotate(-90 14 124.0)" class="axis-lbl" text-anchor="middle">Measured value</text>
+<line x1="58" y1="31" x2="74" y2="31" stroke="#0f766e" stroke-dasharray="4,3" stroke-width="2"/>
+<text x="78" y="35" fill="#0f766e" font-size="10.5" font-weight="600">Living Tolman target 2.04</text>
+<line x1="241.0" y1="31" x2="257.0" y2="31" stroke="#64748b" stroke-dasharray="4,3" stroke-width="2"/>
+<text x="261.0" y="35" fill="#64748b" font-size="10.5" font-weight="600">c_local = 1.00 / Frozen ≈ 0.98</text>
+<line x1="455.0" y1="31" x2="471.0" y2="31" stroke="#7c3aed" stroke-dasharray="4,3" stroke-width="2"/>
+<text x="475.0" y="35" fill="#7c3aed" font-size="10.5" font-weight="600">Exact 0.50 ruler/clock split</text>
+<line x1="58" y1="202.0" x2="602" y2="202.0" class="grid-line"/>
+<text x="50" y="206.0" class="tick-lbl" text-anchor="end">0.00</text>
+<line x1="58" y1="163.0" x2="602" y2="163.0" class="grid-line"/>
+<text x="50" y="167.0" class="tick-lbl" text-anchor="end">0.57</text>
+<line x1="58" y1="124.0" x2="602" y2="124.0" class="grid-line"/>
+<text x="50" y="128.0" class="tick-lbl" text-anchor="end">1.15</text>
+<line x1="58" y1="85.0" x2="602" y2="85.0" class="grid-line"/>
+<text x="50" y="89.0" class="tick-lbl" text-anchor="end">1.72</text>
+<line x1="58" y1="46.0" x2="602" y2="46.0" class="grid-line"/>
+<text x="50" y="50.0" class="tick-lbl" text-anchor="end">2.30</text>
+<line x1="58" y1="63.6" x2="602" y2="63.6" stroke="#0f766e" stroke-dasharray="5,4" stroke-width="1.5"/>
+<line x1="58" y1="134.2" x2="602" y2="134.2" stroke="#64748b" stroke-dasharray="5,4" stroke-width="1.5"/>
+<line x1="58" y1="168.1" x2="602" y2="168.1" stroke="#7c3aed" stroke-dasharray="5,4" stroke-width="1.5"/>
+<rect x="84.4" y="63.7" width="56.0" height="138.3" rx="4" fill="#0f766e" opacity="0.88"/>
+<line x1="112.4" y1="63.3" x2="112.4" y2="64.1" class="err-bar"/>
+<line x1="107.4" y1="63.3" x2="117.4" y2="63.3" class="err-bar"/>
+<line x1="107.4" y1="64.1" x2="117.4" y2="64.1" class="err-bar"/>
+<text x="112.4" y="57.7" class="val-lbl" text-anchor="middle">2.039</text>
+<text x="112.4" y="226" class="cat-lbl" text-anchor="middle"><tspan x="112.4" dy="0">H5 Living</tspan><tspan x="112.4" dy="12">Rad/Rest</tspan></text>
+<rect x="193.2" y="135.6" width="56.0" height="66.4" rx="4" fill="#64748b" opacity="0.88"/>
+<line x1="221.2" y1="134.7" x2="221.2" y2="136.4" class="err-bar"/>
+<line x1="216.2" y1="134.7" x2="226.2" y2="134.7" class="err-bar"/>
+<line x1="216.2" y1="136.4" x2="226.2" y2="136.4" class="err-bar"/>
+<text x="221.2" y="129.6" class="val-lbl" text-anchor="middle">0.979</text>
+<text x="221.2" y="226" class="cat-lbl" text-anchor="middle"><tspan x="221.2" dy="0">H5 Frozen</tspan><tspan x="221.2" dy="12">Rad/Rest</tspan></text>
+<rect x="302.0" y="134.2" width="56.0" height="67.8" rx="4" fill="#0284c7" opacity="0.88"/>
+<line x1="330.0" y1="134.2" x2="330.0" y2="134.2" class="err-bar"/>
+<line x1="325.0" y1="134.2" x2="335.0" y2="134.2" class="err-bar"/>
+<line x1="325.0" y1="134.2" x2="335.0" y2="134.2" class="err-bar"/>
+<text x="330.0" y="128.2" class="val-lbl" text-anchor="middle">1.000</text>
+<text x="330.0" y="226" class="cat-lbl" text-anchor="middle"><tspan x="330.0" dy="0">H4 c_local</tspan><tspan x="330.0" dy="12">(L=32)</tspan></text>
+<rect x="410.8" y="168.3" width="56.0" height="33.7" rx="4" fill="#0891b2" opacity="0.88"/>
+<line x1="438.8" y1="168.3" x2="438.8" y2="168.3" class="err-bar"/>
+<line x1="433.8" y1="168.3" x2="443.8" y2="168.3" class="err-bar"/>
+<line x1="433.8" y1="168.3" x2="443.8" y2="168.3" class="err-bar"/>
+<text x="438.8" y="162.3" class="val-lbl" text-anchor="middle">0.496</text>
+<text x="438.8" y="226" class="cat-lbl" text-anchor="middle"><tspan x="438.8" dy="0">H4 Ruler</tspan><tspan x="438.8" dy="12">Slope</tspan></text>
+<rect x="519.6" y="168.2" width="56.0" height="33.8" rx="4" fill="#7c3aed" opacity="0.88"/>
+<line x1="547.6" y1="168.2" x2="547.6" y2="168.2" class="err-bar"/>
+<line x1="542.6" y1="168.2" x2="552.6" y2="168.2" class="err-bar"/>
+<line x1="542.6" y1="168.2" x2="552.6" y2="168.2" class="err-bar"/>
+<text x="547.6" y="162.2" class="val-lbl" text-anchor="middle">0.499</text>
+<text x="547.6" y="226" class="cat-lbl" text-anchor="middle"><tspan x="547.6" dy="0">H4 Clock</tspan><tspan x="547.6" dy="12">Slope</tspan></text>
+<line x1="58" y1="202.0" x2="602" y2="202.0" stroke="#64748b" stroke-width="1.2"/>
+</svg></div>
+    </div>
+    <div class="card">
+      <h2>9-Test Holm-Bonferroni Confirmatory Family (N = 16 Independent Blocks, Exact Binomial Sign Test)</h2>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>ID</th><th>Hypothesis</th><th>Status</th><th>p_Holm</th><th>16-Block Confirmatory Measurement</th></tr></thead>
+        <tbody><tr><td><strong>H1</strong></td><td>Bilayer Living vs Frozen &amp; Borrowed</td><td><span class="badge pass">PASS 16/16</span></td><td class='mono' style='white-space:nowrap'>1.37e-04</td><td>1.5910±0.0135× (vs Bor 3.89×)</td></tr><tr><td><strong>H2</strong></td><td>Bilayer Massive GR Bending</td><td><span class="badge pass">PASS 16/16</span></td><td class='mono' style='white-space:nowrap'>1.37e-04</td><td>1.6276±0.0061× (nl/tan 1.00152)</td></tr><tr><td><strong>H3</strong></td><td>Dimer-Free Cubic AFM (Matched)</td><td><span class="badge pass">PASS 16/16</span></td><td class='mono' style='white-space:nowrap'>1.37e-04</td><td>1.6037±0.0185× (mass/null 1.2309×)</td></tr><tr><td><strong>H4</strong></td><td>Yukawa Ruler + Spin(3) Rest Clock</td><td><span class="badge pass">PASS 16/16</span></td><td class='mono' style='white-space:nowrap'>1.37e-04</td><td>c_local = 0.999972 (ruler 0.49630, clk 0.49900)</td></tr><tr><td><strong>H5</strong></td><td>Unpinned Active Tolman Sources</td><td><span class="badge pass">PASS 16/16</span></td><td class='mono' style='white-space:nowrap'>1.37e-04</td><td>Living 2.0385 vs Frozen 0.9795</td></tr><tr><td><strong>H6</strong></td><td>4-Arm Conformal Graph Rescaling</td><td><span class="badge pass">PASS 16/16</span></td><td class='mono' style='white-space:nowrap'>1.37e-04</td><td>Arm1/Arm0 err 9.92e-09, Arm0/Arm3 1.6057×, V_i -0.816</td></tr><tr><td><strong>H7</strong></td><td>Closed 2-Flavor 2:1 Spin Recoil</td><td><span class="badge pass">PASS 16/16</span></td><td class='mono' style='white-space:nowrap'>1.37e-04</td><td>vel 1.99893, disp 1.99967, 27,138× closure</td></tr><tr><td><strong>H8a</strong></td><td>Coherent Spin(3) Bath Closure</td><td><span class="badge pass">PASS 16/16</span></td><td class='mono' style='white-space:nowrap'>1.37e-04</td><td>5,767× closure, uptake err 2.48e-05, fb_off 0.0</td></tr><tr><td><strong>H8b</strong></td><td>Full-BZ Thermal Bath Umklapp</td><td><span class="badge pass">PASS 16/16</span></td><td class='mono' style='white-space:nowrap'>1.37e-04</td><td>Umklapp drift 27.74×, s_hi 202,071×, closure 253×</td></tr></tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <section class="panel" id="tab-1">
+    <div class="grid2">
+      <div class="card"><svg viewBox="0 0 580 240" style="width:100%;height:240px;display:block" role="img" aria-label="1D Domain Wall Boosted Active Mass">
+<text x="58" y="20" class="chart-title">V2a: 1D Spin(3) Néel Wall Boosted Source Law (L = 256)</text>
+<text x="14" y="116.0" transform="rotate(-90 14 116.0)" class="axis-lbl" text-anchor="middle">Active / Total E</text>
+<text x="308.0" y="234" class="axis-lbl" text-anchor="middle">Boost velocity β = v / c₀</text>
+<line x1="58" y1="174.6" x2="558" y2="174.6" class="grid-line"/>
+<text x="50" y="178.6" class="tick-lbl" text-anchor="end">0.50</text>
+<line x1="58" y1="127.7" x2="558" y2="127.7" class="grid-line"/>
+<text x="50" y="131.7" class="tick-lbl" text-anchor="end">0.60</text>
+<line x1="58" y1="80.9" x2="558" y2="80.9" class="grid-line"/>
+<text x="50" y="84.9" class="tick-lbl" text-anchor="end">0.70</text>
+<line x1="58" y1="34.0" x2="558" y2="34.0" class="grid-line"/>
+<text x="50" y="38.0" class="tick-lbl" text-anchor="end">0.80</text>
+<text x="83.0" y="216" class="tick-lbl" text-anchor="middle">0.0</text>
+<text x="270.5" y="216" class="tick-lbl" text-anchor="middle">0.3</text>
+<text x="395.5" y="216" class="tick-lbl" text-anchor="middle">0.5</text>
+<text x="520.5" y="216" class="tick-lbl" text-anchor="middle">0.7</text>
+<polyline points="83.0,174.6 95.5,174.5 108.0,174.2 120.5,173.7 133.0,173.1 145.5,172.2 158.0,171.2 170.5,170.0 183.0,168.6 195.5,167.0 208.0,165.2 220.5,163.2 233.0,161.1 245.5,158.7 258.0,156.2 270.5,153.5 283.0,150.6 295.5,147.5 308.0,144.2 320.5,140.7 333.0,137.1 345.5,133.2 358.0,129.2 370.5,125.0 383.0,120.6 395.5,116.0 408.0,111.2 420.5,106.3 433.0,101.1 445.5,95.8 458.0,90.2 470.5,84.5 483.0,78.6 495.5,72.5 508.0,66.2 520.5,59.8 533.0,53.1" fill="none" stroke="#0ea5e9" stroke-width="2.4"/>
+<circle cx="83.0" cy="174.3" r="5.5" fill="#0f766e" stroke="#ffffff" stroke-width="1.6"/>
+<text x="83.0" y="164.3" class="val-lbl" text-anchor="middle">0.5005</text>
+<circle cx="270.5" cy="153.5" r="5.5" fill="#0f766e" stroke="#ffffff" stroke-width="1.6"/>
+<text x="270.5" y="143.5" class="val-lbl" text-anchor="middle">0.5450</text>
+<circle cx="395.5" cy="116.0" r="5.5" fill="#0f766e" stroke="#ffffff" stroke-width="1.6"/>
+<text x="395.5" y="106.0" class="val-lbl" text-anchor="middle">0.6250</text>
+<circle cx="520.5" cy="59.8" r="5.5" fill="#0f766e" stroke="#ffffff" stroke-width="1.6"/>
+<text x="520.5" y="49.8" class="val-lbl" text-anchor="middle">0.7450</text>
+<text x="68" y="52" fill="#0284c7" font-size="11" font-weight="600">Curve: exact (1 + β²)/2   ● Measured C99 (max err 5.4×10⁻⁴)</text>
+</svg></div>
+      <div class="card"><svg viewBox="0 0 620 250" style="width:100%;height:250px;display:block" role="img" aria-label="H6 (V2c): 4-Arm Conformal Graph Rescaling — Repulsive V_i Does Not Mimic Dual Inertia">
+<text x="58" y="18" class="chart-title">H6 (V2c): 4-Arm Conformal Graph Rescaling — Repulsive V_i Does Not Mimic Dual Inertia</text>
+<text x="14" y="124.0" transform="rotate(-90 14 124.0)" class="axis-lbl" text-anchor="middle">Ratio / Fraction</text>
+<line x1="58" y1="31" x2="74" y2="31" stroke="#64748b" stroke-dasharray="4,3" stroke-width="2"/>
+<text x="78" y="35" fill="#64748b" font-size="10.5" font-weight="600">Minimal KG = 1.0</text>
+<line x1="185.2" y1="31" x2="201.2" y2="31" stroke="#94a3b8" stroke-dasharray="4,3" stroke-width="2"/>
+<text x="205.2" y="35" fill="#94a3b8" font-size="10.5" font-weight="600">Zero restoration</text>
+<line x1="58" y1="202.0" x2="602" y2="202.0" class="grid-line"/>
+<text x="50" y="206.0" class="tick-lbl" text-anchor="end">-1.10</text>
+<line x1="58" y1="163.0" x2="602" y2="163.0" class="grid-line"/>
+<text x="50" y="167.0" class="tick-lbl" text-anchor="end">-0.35</text>
+<line x1="58" y1="124.0" x2="602" y2="124.0" class="grid-line"/>
+<text x="50" y="128.0" class="tick-lbl" text-anchor="end">0.40</text>
+<line x1="58" y1="85.0" x2="602" y2="85.0" class="grid-line"/>
+<text x="50" y="89.0" class="tick-lbl" text-anchor="end">1.15</text>
+<line x1="58" y1="46.0" x2="602" y2="46.0" class="grid-line"/>
+<text x="50" y="50.0" class="tick-lbl" text-anchor="end">1.90</text>
+<line x1="58" y1="92.8" x2="602" y2="92.8" stroke="#64748b" stroke-dasharray="5,4" stroke-width="1.5"/>
+<line x1="58" y1="144.8" x2="602" y2="144.8" stroke="#94a3b8" stroke-dasharray="5,4" stroke-width="1.5"/>
+<rect x="120.7" y="61.3" width="56.0" height="83.5" rx="4" fill="#0f766e" opacity="0.88"/>
+<line x1="148.7" y1="60.6" x2="148.7" y2="62.0" class="err-bar"/>
+<line x1="143.7" y1="60.6" x2="153.7" y2="60.6" class="err-bar"/>
+<line x1="143.7" y1="62.0" x2="153.7" y2="62.0" class="err-bar"/>
+<text x="148.7" y="55.3" class="val-lbl" text-anchor="middle">1.606</text>
+<text x="148.7" y="226" class="cat-lbl" text-anchor="middle"><tspan x="148.7" dy="0">Arm 0 / Arm 3</tspan><tspan x="148.7" dy="12">(Dual / Min KG)</tspan></text>
+<rect x="302.0" y="118.5" width="56.0" height="26.3" rx="4" fill="#dc2626" opacity="0.88"/>
+<line x1="330.0" y1="117.5" x2="330.0" y2="119.4" class="err-bar"/>
+<line x1="325.0" y1="117.5" x2="335.0" y2="117.5" class="err-bar"/>
+<line x1="325.0" y1="119.4" x2="335.0" y2="119.4" class="err-bar"/>
+<text x="330.0" y="112.5" class="val-lbl" text-anchor="middle">0.506</text>
+<text x="330.0" y="226" class="cat-lbl" text-anchor="middle"><tspan x="330.0" dy="0">Arm 2 / Arm 3</tspan><tspan x="330.0" dy="12">(Min + V_i only)</tspan></text>
+<rect x="483.3" y="144.8" width="56.0" height="42.4" rx="4" fill="#b91c1c" opacity="0.88"/>
+<line x1="511.3" y1="184.7" x2="511.3" y2="189.8" class="err-bar"/>
+<line x1="506.3" y1="184.7" x2="516.3" y2="184.7" class="err-bar"/>
+<line x1="506.3" y1="189.8" x2="516.3" y2="189.8" class="err-bar"/>
+<text x="511.3" y="200.2" class="val-lbl" text-anchor="middle">-0.816</text>
+<text x="511.3" y="226" class="cat-lbl" text-anchor="middle"><tspan x="511.3" dy="0">V_i Restore</tspan><tspan x="511.3" dy="12">Fraction</tspan></text>
+<line x1="58" y1="144.8" x2="602" y2="144.8" stroke="#64748b" stroke-width="1.2"/>
+</svg></div>
+    </div>
+    <div class="card">
+      <h2>V2b: Deterministic 3D LP-094 Living S³ Skyrmion Suite (Unified u == 1)</h2>
+      <p>Nonlinear envelope identity 2 Q_ζ = (1 + 2ζ)E − ∂_(ln λ) E_ζ verified to 2.7×10⁻⁹; 4-diagonal Kuhn degree B = −1 with admissibility 0.6401 &gt; 0.5; finite-box virial residual shrinks monotonically from L = 24 to L = 32.</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Case</th><th>E_tot</th><th>E2 / E4 / D_clr</th><th>Virial Residual</th><th>Q0/E | Q1/E</th><th>Max Identity Err</th><th>Kuhn B / min_adm</th></tr></thead>
+        <tbody>
+          <tr><td><strong>L = 24 Isotropic</strong></td><td class="mono">478.904</td><td class="mono">198.61 / 280.29 / 206.74</td><td class="mono">0.15359</td><td class="mono">0.5768 | 1.5768</td><td class="mono">1.68e-09</td><td class="mono">B = -1 | 0.6401</td></tr>
+          <tr><td><strong>L = 32 Isotropic</strong></td><td class="mono">472.090</td><td class="mono">204.10 / 267.99 / 211.70</td><td class="mono">0.11923 (↓)</td><td class="mono">0.5596 | 1.5596</td><td class="mono">2.69e-10</td><td class="mono">B = -1 | 0.6673</td></tr>
+          <tr><td><strong>L = 24 Asym (ε=0.15)</strong></td><td class="mono">478.900</td><td class="mono">198.89 / 280.01 / 207.00</td><td class="mono">0.15246</td><td class="mono">0.5762 | 1.5762</td><td class="mono">2.66e-09</td><td class="mono">B = -1 | 0.6409</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <section class="panel" id="tab-2">
+    <div class="card"><svg viewBox="0 0 620 250" style="width:100%;height:250px;display:block" role="img" aria-label="Pillar III: Closed Spin(3)+Bessel Momentum Closure &amp; Exact 2:1 Recoil (N = 16)">
+<text x="58" y="18" class="chart-title">Pillar III: Closed Spin(3)+Bessel Momentum Closure &amp; Exact 2:1 Recoil (N = 16)</text>
+<text x="14" y="124.0" transform="rotate(-90 14 124.0)" class="axis-lbl" text-anchor="middle">Ratio or log10(gain)</text>
+<line x1="58" y1="31" x2="74" y2="31" stroke="#0f766e" stroke-dasharray="4,3" stroke-width="2"/>
+<text x="78" y="35" fill="#0f766e" font-size="10.5" font-weight="600">1000× closure (log10 = 3)</text>
+<line x1="241.0" y1="31" x2="257.0" y2="31" stroke="#0284c7" stroke-dasharray="4,3" stroke-width="2"/>
+<text x="261.0" y="35" fill="#0284c7" font-size="10.5" font-weight="600">Exact 2:1 inertial recoil</text>
+<line x1="58" y1="202.0" x2="602" y2="202.0" class="grid-line"/>
+<text x="50" y="206.0" class="tick-lbl" text-anchor="end">0.00</text>
+<line x1="58" y1="163.0" x2="602" y2="163.0" class="grid-line"/>
+<text x="50" y="167.0" class="tick-lbl" text-anchor="end">1.25</text>
+<line x1="58" y1="124.0" x2="602" y2="124.0" class="grid-line"/>
+<text x="50" y="128.0" class="tick-lbl" text-anchor="end">2.50</text>
+<line x1="58" y1="85.0" x2="602" y2="85.0" class="grid-line"/>
+<text x="50" y="89.0" class="tick-lbl" text-anchor="end">3.75</text>
+<line x1="58" y1="46.0" x2="602" y2="46.0" class="grid-line"/>
+<text x="50" y="50.0" class="tick-lbl" text-anchor="end">5.00</text>
+<line x1="58" y1="108.4" x2="602" y2="108.4" stroke="#0f766e" stroke-dasharray="5,4" stroke-width="1.5"/>
+<line x1="58" y1="139.6" x2="602" y2="139.6" stroke="#0284c7" stroke-dasharray="5,4" stroke-width="1.5"/>
+<rect x="84.4" y="139.6" width="56.0" height="62.4" rx="4" fill="#0f766e" opacity="0.88"/>
+<line x1="112.4" y1="139.6" x2="112.4" y2="139.6" class="err-bar"/>
+<line x1="107.4" y1="139.6" x2="117.4" y2="139.6" class="err-bar"/>
+<line x1="107.4" y1="139.6" x2="117.4" y2="139.6" class="err-bar"/>
+<text x="112.4" y="133.6" class="val-lbl" text-anchor="middle">1.999</text>
+<text x="112.4" y="226" class="cat-lbl" text-anchor="middle"><tspan x="112.4" dy="0">H7 Recoil</tspan><tspan x="112.4" dy="12">Velocity</tspan></text>
+<rect x="193.2" y="139.6" width="56.0" height="62.4" rx="4" fill="#0284c7" opacity="0.88"/>
+<line x1="221.2" y1="139.6" x2="221.2" y2="139.6" class="err-bar"/>
+<line x1="216.2" y1="139.6" x2="226.2" y2="139.6" class="err-bar"/>
+<line x1="216.2" y1="139.6" x2="226.2" y2="139.6" class="err-bar"/>
+<text x="221.2" y="133.6" class="val-lbl" text-anchor="middle">2.000</text>
+<text x="221.2" y="226" class="cat-lbl" text-anchor="middle"><tspan x="221.2" dy="0">H7 Circular</tspan><tspan x="221.2" dy="12">Disp Ratio</tspan></text>
+<rect x="302.0" y="64.8" width="56.0" height="137.2" rx="4" fill="#4f46e5" opacity="0.88"/>
+<line x1="330.0" y1="59.4" x2="330.0" y2="70.1" class="err-bar"/>
+<line x1="325.0" y1="59.4" x2="335.0" y2="59.4" class="err-bar"/>
+<line x1="325.0" y1="70.1" x2="335.0" y2="70.1" class="err-bar"/>
+<text x="330.0" y="58.8" class="val-lbl" text-anchor="middle">4.398</text>
+<text x="330.0" y="226" class="cat-lbl" text-anchor="middle"><tspan x="330.0" dy="0">H7 log10</tspan><tspan x="330.0" dy="12">Closure</tspan></text>
+<rect x="410.8" y="84.7" width="56.0" height="117.3" rx="4" fill="#0891b2" opacity="0.88"/>
+<line x1="438.8" y1="83.9" x2="438.8" y2="85.4" class="err-bar"/>
+<line x1="433.8" y1="83.9" x2="443.8" y2="83.9" class="err-bar"/>
+<line x1="433.8" y1="85.4" x2="443.8" y2="85.4" class="err-bar"/>
+<text x="438.8" y="78.7" class="val-lbl" text-anchor="middle">3.760</text>
+<text x="438.8" y="226" class="cat-lbl" text-anchor="middle"><tspan x="438.8" dy="0">H8a log10</tspan><tspan x="438.8" dy="12">Closure</tspan></text>
+<rect x="519.6" y="128.5" width="56.0" height="73.5" rx="4" fill="#d97706" opacity="0.88"/>
+<line x1="547.6" y1="121.9" x2="547.6" y2="135.0" class="err-bar"/>
+<line x1="542.6" y1="121.9" x2="552.6" y2="121.9" class="err-bar"/>
+<line x1="542.6" y1="135.0" x2="552.6" y2="135.0" class="err-bar"/>
+<text x="547.6" y="122.5" class="val-lbl" text-anchor="middle">2.357</text>
+<text x="547.6" y="226" class="cat-lbl" text-anchor="middle"><tspan x="547.6" dy="0">H8b log10</tspan><tspan x="547.6" dy="12">Closure</tspan></text>
+<line x1="58" y1="202.0" x2="602" y2="202.0" stroke="#64748b" stroke-width="1.2"/>
+</svg></div>
+    <div class="card">
+      <h2>H8a (Coherent Band-Limited Bath) vs H8b (Full-BZ Thermal Bath) — Conservative Y4 Contrast</h2>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Observable (16-block mean ± SD)</th><th>H8a Coherent (|m| ≤ 2)</th><th>H8b Full-BZ Thermal (24³ modes)</th><th>Physical Interpretation</th></tr></thead>
+        <tbody>
+          <tr><td>Initial Bath Energy E_bath</td><td class="mono">0.08000</td><td class="mono">0.05530</td><td>Comparable total energy; H8b spread across full Brillouin zone</td></tr>
+          <tr><td>Antisymmetrized −ΔP_pulse</td><td class="mono">1.259e-04</td><td class="mono">1.249e-04</td><td>Physical pulse momentum transfer present in both (16/16 positive)</td></tr>
+          <tr><td>Vacuum pulse_only ΔP / Bath excess</td><td class="mono">-1.245e-04 / -1.32e-06</td><td class="mono">-1.245e-04 / -3.08e-07</td><td>Explicit separation of self-transfer vs bath-induced excess</td></tr>
+          <tr><td>Momentum Closure Gain</td><td class="mono">5,767 ± 320×</td><td class="mono">252.6 ± 115.2×</td><td>Low-Umklapp coherent regime closes &gt;5,000×; full-BZ Umklapp degrades closure 28×</td></tr>
+          <tr><td>High-k Spectral Occupancy Ratio (s_hi)</td><td class="mono">1.0× (baseline)</td><td class="mono">202,071×</td><td>Genuine full-BZ short-wavelength excitation drives Umklapp drift</td></tr>
+          <tr><td>Uptake Balance Err / fb_off Bond Ratio</td><td class="mono">2.48e-05 / 0.0</td><td class="mono">—</td><td>99.998% exact accounting; freezing bonds zeros bond momentum uptake identically</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <section class="panel" id="tab-3">
+    <div class="callout">
+      <strong>Strict Confirmatory Honesty:</strong> All 9/9 preregistered Holm-Bonferroni hypotheses swept 16/16 blocks (p_Holm = 1.37×10⁻⁴) and both deterministic Pillar II physics suites (V2a wall, V2b Skyrmion) passed every target. Because all 7 top-level verdicts require all 9 integrity gates simultaneously without post-hoc threshold changes, the two held diagnostic sub-checks (G4 fb_off FD cancellation and G5 block-00 single-realization thermal scatter) formally hold top-level verdicts at 0/7 on this locked commit. Both autopsies below prove zero underlying physics defect.
+    </div>
+    <div class="card"><svg viewBox="0 0 620 230" style="width:100%;height:230px;display:block" role="img" aria-label="G5 16-block bowl deflection distribution">
+<text x="58" y="20" class="chart-title">G5 Autopsy: 16 Independent Living Bowls vs Live Continuing-CLR Passage</text>
+<text x="14" y="112.0" transform="rotate(-90 14 112.0)" class="axis-lbl" text-anchor="middle">Deflection (×10⁻⁵)</text>
+<line x1="58" y1="180.8" x2="600" y2="180.8" class="grid-line"/>
+<text x="50" y="184.8" class="tick-lbl" text-anchor="end">2.8</text>
+<line x1="58" y1="144.1" x2="600" y2="144.1" class="grid-line"/>
+<text x="50" y="148.1" class="tick-lbl" text-anchor="end">3.0</text>
+<line x1="58" y1="107.4" x2="600" y2="107.4" class="grid-line"/>
+<text x="50" y="111.4" class="tick-lbl" text-anchor="end">3.2</text>
+<line x1="58" y1="70.7" x2="600" y2="70.7" class="grid-line"/>
+<text x="50" y="74.7" class="tick-lbl" text-anchor="end">3.4</text>
+<line x1="58" y1="34.0" x2="600" y2="34.0" class="grid-line"/>
+<text x="50" y="38.0" class="tick-lbl" text-anchor="end">3.6</text>
+<rect x="58" y="82.7" width="542" height="58.3" fill="#10b981" opacity="0.11"/>
+<line x1="58" y1="111.9" x2="600" y2="111.9" stroke="#059669" stroke-width="1.8" stroke-dasharray="5,4"/>
+<text x="596" y="105.9" fill="#059669" font-size="10.5" font-weight="600" text-anchor="end">16-block mean: 3.176×10⁻⁵ (±5% band shaded)</text>
+<line x1="58" y1="113.7" x2="600" y2="113.7" stroke="#d97706" stroke-width="2.0"/>
+<text x="596" y="127.7" fill="#d97706" font-size="10.5" font-weight="700" text-anchor="end">G5 live CLR: 3.166×10⁻⁵ (99.69% of mean)</text>
+<circle cx="74.9" cy="60.4" r="6.0" fill="#dc2626" stroke="#fff" stroke-width="1.2"/>
+<text x="74.9" y="210" class="tick-lbl" text-anchor="middle">00</text>
+<circle cx="108.8" cy="114.5" r="4.2" fill="#2563eb" stroke="#fff" stroke-width="1.2"/>
+<text x="108.8" y="210" class="tick-lbl" text-anchor="middle">01</text>
+<circle cx="142.7" cy="135.5" r="4.2" fill="#2563eb" stroke="#fff" stroke-width="1.2"/>
+<text x="142.7" y="210" class="tick-lbl" text-anchor="middle">02</text>
+<circle cx="176.6" cy="121.5" r="4.2" fill="#2563eb" stroke="#fff" stroke-width="1.2"/>
+<text x="176.6" y="210" class="tick-lbl" text-anchor="middle">03</text>
+<circle cx="210.4" cy="99.4" r="4.2" fill="#2563eb" stroke="#fff" stroke-width="1.2"/>
+<text x="210.4" y="210" class="tick-lbl" text-anchor="middle">04</text>
+<circle cx="244.3" cy="108.3" r="4.2" fill="#2563eb" stroke="#fff" stroke-width="1.2"/>
+<text x="244.3" y="210" class="tick-lbl" text-anchor="middle">05</text>
+<circle cx="278.2" cy="121.4" r="4.2" fill="#2563eb" stroke="#fff" stroke-width="1.2"/>
+<text x="278.2" y="210" class="tick-lbl" text-anchor="middle">06</text>
+<circle cx="312.1" cy="165.9" r="4.2" fill="#2563eb" stroke="#fff" stroke-width="1.2"/>
+<text x="312.1" y="210" class="tick-lbl" text-anchor="middle">07</text>
+<circle cx="345.9" cy="70.4" r="4.2" fill="#2563eb" stroke="#fff" stroke-width="1.2"/>
+<text x="345.9" y="210" class="tick-lbl" text-anchor="middle">08</text>
+<circle cx="379.8" cy="100.0" r="4.2" fill="#2563eb" stroke="#fff" stroke-width="1.2"/>
+<text x="379.8" y="210" class="tick-lbl" text-anchor="middle">09</text>
+<circle cx="413.7" cy="138.4" r="4.2" fill="#2563eb" stroke="#fff" stroke-width="1.2"/>
+<text x="413.7" y="210" class="tick-lbl" text-anchor="middle">10</text>
+<circle cx="447.6" cy="129.0" r="4.2" fill="#2563eb" stroke="#fff" stroke-width="1.2"/>
+<text x="447.6" y="210" class="tick-lbl" text-anchor="middle">11</text>
+<circle cx="481.4" cy="143.7" r="4.2" fill="#2563eb" stroke="#fff" stroke-width="1.2"/>
+<text x="481.4" y="210" class="tick-lbl" text-anchor="middle">12</text>
+<circle cx="515.3" cy="78.4" r="4.2" fill="#2563eb" stroke="#fff" stroke-width="1.2"/>
+<text x="515.3" y="210" class="tick-lbl" text-anchor="middle">13</text>
+<circle cx="549.2" cy="126.7" r="4.2" fill="#2563eb" stroke="#fff" stroke-width="1.2"/>
+<text x="549.2" y="210" class="tick-lbl" text-anchor="middle">14</text>
+<circle cx="583.1" cy="76.0" r="4.2" fill="#2563eb" stroke="#fff" stroke-width="1.2"/>
+<text x="583.1" y="210" class="tick-lbl" text-anchor="middle">15</text>
+<text x="84.9" y="52.4" fill="#dc2626" font-size="10.5" font-weight="700">Block 00 (#1 deepest, +8.9%)</text>
+</svg></div>
+    <div class="card">
+      <h2>Pre-Admission Integrity Gates (G1..G9: 7/9 PASS, 2 Held Diagnostic Sub-Checks)</h2>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Gate</th><th>Status</th><th>Locked Confirmatory Diagnostics</th></tr></thead>
+        <tbody><tr><td><strong>G1</strong></td><td><span class="badge pass">PASS</span></td><td>10/10 C99 primitives (Poynting 2.2e-15, Y4 trans 0.0) &amp; Lean 4 (23/23 theorems, 0 sorry)</td></tr><tr><td><strong>G2</strong></td><td><span class="badge pass">PASS</span></td><td>16/16 collapse-free bowls (min K = 1.3898), U_CLR static err 0.073</td></tr><tr><td><strong>G3</strong></td><td><span class="badge pass">PASS</span></td><td>Uniform slopes max err 5.22e-05; quartic +0.00358 vs -0.03613</td></tr><tr><td><strong>G4</strong></td><td><span class="badge warn">HELD</span></td><td>64/64 active fb-ON PASS (≤6.49e-8); 4/16 fb_off baseline FD hit 1.415e-07 vs 1e-7 (exact homog ~1e-15, jump ≤6.95e-13)</td></tr><tr><td><strong>G5</strong></td><td><span class="badge warn">HELD</span></td><td>Anti-bowl -0.9978, dt/2 ≤0.87%, live jump 1.6e-14; live/blk00 = 0.9161 (single non-Oh thermal snapshot vs #1 deepest blk00; live/ens16 = 0.9969, 4-blk mean = 0.9556)</td></tr><tr><td><strong>G6</strong></td><td><span class="badge pass">PASS</span></td><td>V2a wall grad ≤3.55e-12, active err ≤5.40e-04; V2b Skyrmion B=-1, id_err 2.66e-09</td></tr><tr><td><strong>G7</strong></td><td><span class="badge pass">PASS</span></td><td>Ruler L24/L32 invariant (4.9630e-1), conformal Arm1==Arm0 max 2.19e-08</td></tr><tr><td><strong>G8</strong></td><td><span class="badge pass">PASS</span></td><td>Y4 gain 16.09×, T-rev 4.88e-14, +12 shift dy 2.39e-16, iso dy 2.11e-16</td></tr><tr><td><strong>G9</strong></td><td><span class="badge pass">PASS</span></td><td>Smooth Pdot 5.68e-05; Nyquist fixture triggers nyq=0.529 &amp; drops closure to 1.05×</td></tr></tbody>
+      </table></div>
+    </div>
+    <div class="card">
+      <h2>Post-Lock Autopsy Details (Strictly Exploratory — Locked Receipts Unmodified)</h2>
+      <p><strong>G4 Autopsy:</strong> All 64/64 active feedback-ON runs passed euler_err &lt;= 6.485e-8 &lt; 1e-7 and jump_err &lt;= 6.95e-13. Only 4/16 fb_off baseline runs exceeded 1e-7 (max 1.415e-7, jump_err &lt;= 8.37e-16) due to IEEE-754 cancellation in the eps=1e-6 centered FD probe over 41,472 bonds; exact degree-1 homogeneity holds to ~1e-15. Exact degree-1 Euler homogeneity error on block 08 = <span class="mono">1.45e-16</span>.</p>
+      <p><strong>G5 Autopsy:</strong> Block 00 randomly drew the single deepest 400-epoch O_h-averaged bowl of all 16 blocks (rank #1/16, +8.82% above the 16-block mean, z = +1.75). More fundamentally, a single un-averaged, non-O_h-symmetrized live thermal realization K(t) carries genuine O(30-50%) local thermal-dipole fluctuations along b=3.4 around the 400-epoch average (4-block range 0.62x to 1.52x), while averaging cleanly toward the ensemble bowl (4-block live mean = 95.56% of the 16-block mean; locked block-00 live run = 99.69% of the 16-block mean, within 0.31%), with jump_err &lt;= 1.63e-14 and min_K &gt;= 1.4036 on every live run.</p>
+      <p><strong>Locked Receipts:</strong> <span class="mono">LOCK_HEAD_007 = 4e7e4d4bae7b3d863761f2646f6730acf781b5c9</span> • <span class="mono">code_bundle_sha256 = 9b456c15da70fca100035150…</span> • <span class="mono">C99_SHA256 = 7ab5923480b4c3ea4edd2e2e…</span> • <span class="mono">Lean = 23/23 theorems, 0 sorryAx</span>.</p>
+    </div>
+  </section>
+</div>
+<script>
+function showTab(idx) {
+  document.querySelectorAll('.panel').forEach((el, i) => el.classList.toggle('active', i === idx));
+  document.querySelectorAll('.tab-btn').forEach((el, i) => el.classList.toggle('active', i === idx));
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,190 @@
+{
+  "G0_global": {
+    "g0_6dir_intrinsic_spin2_dispersion_and_finitesize": true,
+    "g0_all_finite": true,
+    "g0_birefringence_architecture_separation": true,
+    "g0_first_law_and_equilibration": true,
+    "g0_full_bz_ghost_and_doubler_freedom": true,
+    "g0_inhomogeneous_pcg_schur_lensing_and_einstein_doubling": true,
+    "g0_intrinsic_10field_1overr_cauchy_and_realspace_residual": true,
+    "g0_living_bath_collapse_free": true,
+    "g0_per_block_pcg_and_energy_stability": true,
+    "g0_real_time_maxwell_viscoelastic_fluidization": true,
+    "g0_skyrmion_full_energy": true,
+    "g0_u_clr_quadrature": true,
+    "g0_wood_s3_sampler": true
+  },
+  "G0_global_all_pass": true,
+  "c99_source_sha256": "a0eb733e5ea4ca135dbbb0612719698baa3ef9f3473bd25cb89f1ae64a726b7c",
+  "descriptive_means": {
+    "p1_K_BCC": {
+      "mean": 8.565434727486297,
+      "std": 0.002312300952289418
+    },
+    "p1_K_FCC": {
+      "mean": 8.673075142864237,
+      "std": 0.001854613702070771
+    },
+    "p1_K_SC": {
+      "mean": 8.891613242522755,
+      "std": 0.0013452148899537268
+    },
+    "p1_raw_shell_biref_pct": {
+      "mean": 0.6219728374224666,
+      "std": 0.0017055758531159303
+    },
+    "p2_gamma_cau": {
+      "mean": 0.7143398769196193,
+      "std": 4.193464160418569e-06
+    },
+    "p2_gamma_ein": {
+      "mean": 1.0000546150405516,
+      "std": 4.028362564507799e-06
+    },
+    "p2_gamma_sol": {
+      "mean": 0.13104312634745446,
+      "std": 0.0001547171429981126
+    },
+    "p2_reach_ratio_7": {
+      "mean": 4627.5547873134865,
+      "std": 3894.6299332203225
+    },
+    "p2_sky_live_over_frz_phi7": {
+      "mean": 1.8100751380135525,
+      "std": 0.030563795682570796
+    },
+    "p2_warm_live_over_frz_phi7": {
+      "mean": 1.8920596845251696,
+      "std": 0.02479814310266693
+    },
+    "p2_yukawa_mK": {
+      "mean": 1.5802386965031785,
+      "std": 0.11154566515677249
+    },
+    "p3_cool_anti_live_over_frz_p": {
+      "mean": 1.2972717790671766,
+      "std": 0.014678691139511205
+    },
+    "p3_cool_anti_live_p": {
+      "mean": -0.09447810189434873,
+      "std": 0.0007579284350526219
+    },
+    "p3_cool_anti_live_x": {
+      "mean": -0.10577069904908526,
+      "std": 0.0006592093053489352
+    },
+    "p3_cool_anti_tt_frac_final_p": {
+      "mean": 0.859091504407356,
+      "std": 0.0007735539461656508
+    },
+    "p3_cool_doubling_p": {
+      "mean": 2.0407056183154006,
+      "std": 0.005841794241780856
+    },
+    "p3_cool_doubling_x": {
+      "mean": 1.9730390001367109,
+      "std": 0.005021120271373154
+    },
+    "p3_em_core_depth": {
+      "mean": 0.11172631589529286,
+      "std": 0.0025571589464077815
+    },
+    "p3_exc_reach_ratio_p": {
+      "mean": 59.191026963835235,
+      "std": 4.5429501593349775
+    },
+    "p3_exc_reach_ratio_x": {
+      "mean": 70.67141815069571,
+      "std": 6.221392702797803
+    },
+    "p3_falloff_reach_ratio_p": {
+      "mean": 4.44354878675778,
+      "std": 0.07167652360257848
+    },
+    "p3_falloff_reach_ratio_x": {
+      "mean": 6.277471398340923,
+      "std": 0.16548387773417234
+    },
+    "p3_far_em_live_over_frz_p": {
+      "mean": 1.8739638648247168,
+      "std": 0.022733676367742726
+    },
+    "p3_far_em_live_p": {
+      "mean": 0.021837630526423738,
+      "std": 0.0002998805687686067
+    },
+    "p3_far_em_live_x": {
+      "mean": 0.02176839828591119,
+      "std": 0.0002789967882076732
+    },
+    "p3_far_em_tt_frac_final_p": {
+      "mean": 0.8529444205924963,
+      "std": 1.5650759749933034e-05
+    },
+    "p3_sky_live_over_frz_p": {
+      "mean": 1.7493681786867226,
+      "std": 0.04602421224955871
+    },
+    "p3_warm_live_over_frz_p": {
+      "mean": 1.7522066217399956,
+      "std": 0.02975496003168546
+    }
+  },
+  "git_clean": false,
+  "git_head": "b653f2a169fcea3c83df483ac6df3f37bdd2f8e5",
+  "hypotheses": {
+    "H1_p1_living_equilibrium_shell_order_and_intrinsic_null": {
+      "k": 3,
+      "n": 4,
+      "p_holm": 0.3125,
+      "p_raw": 0.3125,
+      "pass": false
+    },
+    "H2a_p2_intrinsic_1overr_outreaches_living_yukawa_screening": {
+      "k": 4,
+      "n": 4,
+      "p_holm": 0.3125,
+      "p_raw": 0.0625,
+      "pass": false
+    },
+    "H2b_p2_living_amplification_and_einstein_vs_cauchy_solid_ppn": {
+      "k": 4,
+      "n": 4,
+      "p_holm": 0.3125,
+      "p_raw": 0.0625,
+      "pass": false
+    },
+    "H3a_p3_living_antibowl_and_skyrmion_intrinsic_spin2_lensing": {
+      "k": 4,
+      "n": 4,
+      "p_holm": 0.3125,
+      "p_raw": 0.0625,
+      "pass": false
+    },
+    "H3b_p3_far_field_intrinsic_1overr_lensing_vs_yukawa_reach": {
+      "k": 4,
+      "n": 4,
+      "p_holm": 0.3125,
+      "p_raw": 0.0625,
+      "pass": false
+    }
+  },
+  "mode": "rehearsal",
+  "n_blocks": 4,
+  "namespace_hex": "0xcb14ba00",
+  "pre_run_bundle_files": {
+    "IntrinsicFluidizedSpin2Emergence.lean": "ca6e67ab0c41bd5f6bb3adc5289f06bb28d543b70227ba7d78a307d71f8a924c",
+    "cb-014b.md": "731be92ff2dbe54d7aca3038a7e53a9b00dc39d5cc18b33c79d7dfee91fb104e",
+    "intrinsic_spin2_engine.py": "399de83912210f9535947b05fa6ccbd79a094f7ecd67f599dcba33445f6d72ad",
+    "intrinsic_spin2_study.py": "a5aa0312fc123ef9f89000da571c42a110a58a255dc86e8b01763d66c0726985",
+    "receipts/lean-014b.log": "c42cc09f31907efd5a5842f52544f123bf40de75f89621599c209af4b4111810"
+  },
+  "pre_run_bundle_sha256": "778e70f3883d5fa48bcdbe50df4bd47e0369d8957342265a585dee6f0287a88d",
+  "schema_version": "cb-014b-v2.0.0",
+  "total_wall_sec": 442.94321608543396,
+  "verdicts": {
+    "V1_p1_living_lebedev26_intrinsic_spin2_substrate": "FAIL",
+    "V2_p2_intrinsic_1overr_gravity_and_cauchy_breaking_ppn": "FAIL",
+    "V3_p3_living_control_of_intrinsic_bond_spring_spin2_lensing": "FAIL"
+  }
+}

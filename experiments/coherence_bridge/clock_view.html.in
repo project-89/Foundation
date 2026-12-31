@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When to deliver the final correction</title>
+<style>
+:root{color-scheme:light dark;--ink:var(--foreground,light-dark(#152c38,#eef3f6));--sub:color-mix(in srgb,var(--ink) 30%,var(--muted-foreground,light-dark(#445a68,#adc0ce)));--line:color-mix(in srgb,var(--ink) 14%,transparent);--live:var(--chart-2,light-dark(#007a6b,#67dbc6));--memory:var(--chart-1,light-dark(#2e59bc,#98baff));--repeat:var(--chart-4,light-dark(#8651ae,#c9a4ec))}
+body{max-width:800px;margin:0 auto;color:var(--ink);font:14px/1.4 var(--font-sans,system-ui,sans-serif);font-variant-numeric:tabular-nums}
+header,nav,footer,.head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:5px 16px}
+header{border-bottom:1px solid var(--line)}
+select,button{font:inherit;background:transparent;color:var(--ink);cursor:pointer}
+button{padding:7px 0;border:0;border-bottom:2px solid transparent;color:var(--sub)}
+button[aria-pressed=true]{font-weight:650;color:var(--ink);border-color:var(--live)}
+select{font-size:13px;border-radius:6px;border:1px solid var(--line);padding:4px;margin:4px 0}
+option{background:var(--background,Canvas);color:var(--ink)}
+.head{margin:13px 0 5px}
+h2{color:var(--ink);font-size:16px;margin:0}.head,footer,aside{color:var(--sub);font-size:12px}
+#plot{display:grid;height:210px;align-items:center}
+.row{display:grid;grid-template-columns:150px 1fr 58px;align-items:center;gap:8px}
+.track{position:relative;height:13px;background:color-mix(in srgb,var(--ink) 6%,transparent);border-radius:2px}
+.fill{height:100%;border-radius:2px}
+output{text-align:right;font-weight:630;font-size:13px}
+aside{border-top:1px solid var(--line);padding-top:9px}
+footer{font-size:11px;margin-top:9px}
+[hidden]{display:none!important}
+@media(max-width:485px){.row{grid-template-columns:116px 1fr 45px;gap:5px;font-size:12px}header,.head,footer{gap:3px 9px}.track{height:13px}}
+</style>
+</head>
+<body>
+<header>
+<nav aria-label="Comparison">
+<button data-tab="recovery">Recovery</button>
+<button data-tab="when">Trigger times</button>
+<button data-tab="range">Timing sensitivity</button>
+</nav>
+<select id="score" aria-label="Recovery measure">
+<option value="walls">Both walls throughout</option>
+<option value="mean">Center throughout</option>
+<option value="first">Both at first check</option>
+<option value="last">Both at last check</option>
+<option value="mse">Wall error</option>
+</select>
+<select id="clock" aria-label="When to intervene" hidden>
+<option value="adaptive">Live timing</option>
+<option value="plan">Planned timing</option>
+<option value="swap">Exchanged timing</option>
+</select>
+<select id="metric" aria-label="Timing sensitivity" hidden>
+<option value="walls">Both walls</option>
+<option value="center">Center only</option>
+</select>
+</header>
+<section aria-live="polite">
+<div class="head"><h2 id="question"></h2><span id="unit"></span></div>
+<div id="plot"></div>
+<aside id="explain"></aside>
+</section>
+<footer><span>32 starts · Opposite pushes · Two releases</span><span>CB-003W · Supported simulation</span></footer>
+<script>
+const d=/*DATA*/null;
+const el=id=>document.getElementById(id);
+const policies=[['adaptive','Live timing','live'],['plan','Planned timing','memory'],['swap','Exchanged time','memory'],['f5','Fixed at 5','repeat'],['f6','Fixed at 6','repeat'],['f7','Fixed at 7','repeat'],['f8','Fixed at 8','sub']];
+let tab='recovery';
+function row(label,number,scale,color,mse=false){
+ const text=mse?(number*1e6).toFixed(2):String(number);
+ return '<div class="row"><span>'+label+'</span><div class="track"><div class="fill" style="background:var(--'+color+');width:'+(number*100/scale)+'%"></div></div><output>'+text+'</output></div>';
+}
+function draw(){
+ const score=el('score').value, clock=el('clock').value,metric=el('metric').value;
+ el('clock').hidden=tab!=='when';el('score').hidden=tab!=='recovery';el('metric').hidden=tab!=='range';
+ let title,unit='Histories out of 128',bars,caption;
+ if(tab==='recovery'){
+   const mse=score==='mse';
+   title={walls:'Did both walls stay in range?',mean:'Did the center stay in range?',first:'Were both walls back in time?',last:'Were both walls in range at the end?',mse:'How far from home?'}[score];
+   unit=mse?'Mean squared error × 10⁶ · Lower is better':'Starts out of 32 · Higher is better';
+   const scale=mse?Math.max(...policies.map(([k])=>d.policies[k].mse)):32;
+   bars=policies.map(([key,label,color])=>{
+     const p=d.policies[key];
+     const value=score==='first'?p.instant[0]:score==='last'?p.instant.at(-1):p[score];
+     return row(label,value,scale,color,mse);
+   });
+   caption=mse?'Each start contributes 72 individual wall measurements. The first two pulses and all three storage amounts are matched.':score==='mean'?'Each center must stay in range at every check under both pushes and both releases. The midpoint target requires at least 24 starts plus separate endpoint checks.':'Each start must pass under both pushes and both releases. Staying in range requires every check from update 12 through 20. Only the timing of the final pulse is under study.';
+ }else if(tab==='when'){
+   title='When did the final pulse fire?';
+   bars=d.counts[clock].map((v,i)=>row('Update '+(5+i),v,128,clock==='adaptive'?'live':'memory'));
+   caption={adaptive:'The generator checks its forecast at updates 5, 6 and 7. It fires on the first warning and spends any remaining allowance at 8 if no warning arrives.',plan:'The generator commits to a time using its forecast at update 4. It still uses the live state to aim at delivery.',swap:'The generator follows the other release’s trigger while choosing its own aim. This keeps the total number of pulses at each time identical to live timing.'}[clock];
+ }else{
+   const m=d[metric];
+   title='How many of the four times worked?';
+   bars=m.options.map((v,i)=>row(['None','One','Two','Three','All four'][i],v,128,i===0?'sub':i===4?'live':'repeat'));
+   caption='Timing changed the outcome in '+m.changeable+' of 128 histories. Live timing succeeded in '+m.wins.adaptive+' of those. This comparison uses whole observed paths. The paired tests use 32 starts.';
+ }
+ el('question').textContent=title;el('unit').textContent=unit;
+ el('plot').innerHTML=bars.join('');el('explain').textContent=caption;
+ document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===tab)));
+}
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;draw()});
+el('score').onchange=el('clock').onchange=el('metric').onchange=draw;
+draw();
+</script>
+</body>
+</html>

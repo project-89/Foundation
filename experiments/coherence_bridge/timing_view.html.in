@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When should the correction arrive?</title>
+<style>
+:root{color-scheme:light dark;
+ --ink:var(--foreground,light-dark(#192931,#eff7f9));
+ --sub:color-mix(in srgb,var(--ink) 30%,var(--muted-foreground,light-dark(#485963,#b1bcc4)));
+ --rule:color-mix(in srgb,var(--ink) 15%,transparent);
+ --base:var(--chart-2,light-dark(#037b6a,#5ad2b7));
+ --end:var(--chart-1,light-dark(#2456cb,#93abfa));
+ --start:var(--chart-4,light-dark(#8050b3,#d0a1f2))}
+body{max-width:800px;margin:0 auto;color:var(--ink);font:14px/1.4 var(--font-sans,system-ui,sans-serif);font-variant-numeric:tabular-nums}
+header,nav,footer,.desc,.key{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 14px}
+header{border-bottom:1px solid var(--rule);margin-bottom:12px}
+select,button{font:inherit;background:transparent;color:var(--ink);cursor:pointer}
+button{padding:7px 0;color:var(--sub);border:0;border-bottom:2px solid transparent}
+button[aria-pressed=true]{color:var(--ink);font-weight:640;border-color:var(--base)}
+select{font-size:13px;border-radius:6px;border:1px solid var(--rule);padding:4px;margin:4px 0}
+option{background:var(--background,Canvas);color:var(--ink)}
+h2{font-size:16px;margin:0}
+.desc,.key,aside,footer{color:var(--sub);font-size:12px}
+.desc h2{color:var(--ink)}
+.key{justify-content:flex-start;margin:10px 0 6px}
+.key i{display:inline-block;vertical-align:middle;margin-right:6px}
+i.pass{background:var(--base);width:17px;height:9px}
+i.first{border:2px solid var(--start);width:7px;height:7px;border-radius:50%}
+i.last{height:13px;border-left:2px solid var(--end)}
+#plot{height:202px;display:grid;grid-template-rows:repeat(5,1fr);gap:0}
+.row{display:grid;gap:10px;grid-template-columns:120px 1fr 86px;align-items:center}
+.row:last-child{border-top:1px dashed var(--rule)}
+.track{position:relative;border-radius:3px;height:13px;background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.bar{border-radius:3px;height:100%;background:var(--base)}
+.row:last-child .bar{background:var(--sub)}
+output{text-align:right;white-space:nowrap;font-size:13px}
+output span:first-child{color:var(--start)}
+output span:last-child{color:var(--end)}
+output span{width:30%;display:inline-block}
+.firstDot,.lastTick{position:absolute;transform:translate(-50%,-50%);top:50%}
+.firstDot{border:2px solid var(--start);border-radius:50%;width:7px;height:7px;background:var(--background,Canvas)}
+.lastTick{height:23px;border-left:2px solid var(--end)}
+aside{border-top:1px solid var(--rule);padding-top:10px}
+footer{font-size:11px;margin-top:9px}
+@media(max-width:460px){.row{grid-template-columns:87px 1fr 70px;gap:6px;font-size:12px}
+output{font-size:12px}.key{gap:7px}header{gap:1px}nav{font-size:13px}footer,.desc{gap:3px 10px}}
+</style>
+</head>
+<body>
+<header>
+<nav aria-label="Outcome">
+<button data-key="stay">Both walls</button>
+<button data-key="mean">Center</button>
+<button data-key="error">Error</button>
+</nav>
+<select id="policy" aria-label="Reading used to choose direction">
+<option value="fixed">Same initial reading</option>
+<option value="wall">Walls at delivery</option>
+<option value="interior">Interior at delivery</option>
+</select>
+</header>
+<section aria-live="polite">
+<div class="desc"><h2 id="question"></h2><span id="units"></span></div>
+<div id="legend" class="key"></div>
+<div id="plot"></div>
+<aside id="note"></aside>
+</section>
+<footer><span>Delay in updates after the push</span><span>CB-003T · Supported simulation</span></footer>
+<script>
+const data=/*DATA*/null;
+const el=id=>document.getElementById(id);
+let metric='stay';
+const labels=['Immediate','1 update','2 updates','4 updates','No correction'];
+function draw(){
+ const policy=el('policy').value;
+ const error=metric==='error',both=metric==='stay';
+ const scale=error?Math.max(.02,...Object.values(data.policies).map(p=>Math.sqrt(p.mse))):32;
+ const pos=x=>(x/scale*100)+'%';
+ el('question').textContent=error?'How far from home?':both?'Did both walls stay in range?':'Did the center stay in range?';
+ el('units').textContent=error?'RMS error × 1,000 · Lower is better':'Starts out of 32 · Higher is better';
+ el('legend').innerHTML=both?'<span><i class="first"></i>First check</span><span><i class="pass"></i>All checks</span><span><i class="last"></i>Last check</span>':(error?'All late observations of the individual walls.':'The two walls can be apart even when the center passes.');
+ el('plot').innerHTML=[0,1,2,4,null].map((d,i)=>{
+  const name=d===null?'sham':d===0&&policy==='wall'?'fixed0':policy+d;
+  const p=data.policies[name], label='<div class="row"><span>'+labels[i]+'</span>';
+  if(!p)return label+'<small>No signal yet</small><output>—</output></div>';
+  const x=error?Math.sqrt(p.mse):both?p.walls:p.mean;
+  const a=p.instant[0],b=p.instant[8];
+  const marks=both?'<i class="lastTick" style="left:'+pos(b)+'"></i><i class="firstDot" style="left:'+pos(a)+'"></i>':'';
+  const value=error?(x*1000).toFixed(2):both?'<span>'+a+'</span><span><b>'+x+'</b></span><span>'+b+'</span>':x;
+  return label+'<div class="track"><div class="bar" style="width:'+pos(x)+'"></div>'+marks+'</div><output>'+value+'</output></div>';
+ }).join('');
+ const reminder=policy==='fixed'?'Every delay uses the same direction chosen just after the push.':policy==='wall'?'The walls are read just before each correction.':'Only interior changes are read. They start at zero.';
+ el('note').textContent=reminder+' '+(error?'The error window is fixed at updates 12–20 for all timings.':'Every pass requires both push directions in both releases. The deadline stays fixed at updates 12–20.');
+ document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(metric===b.dataset.key)));
+}
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>{metric=b.dataset.key;draw()});
+el('policy').onchange=draw;
+draw();
+</script>
+</body>
+</html>

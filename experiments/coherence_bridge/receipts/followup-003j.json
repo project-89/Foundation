@@ -1,0 +1,76 @@
+{
+  "bounds": [
+    {
+      "closer": 24,
+      "intact": 32,
+      "max_abs_gain": 1.9984726379495221,
+      "mean_abs_gain": 0.7604632073901969,
+      "mean_abs_midpoint": 0.7793797695991697,
+      "miss_budget": 124.68802871447664,
+      "miss_types": {
+        "both": 4,
+        "combined": 9,
+        "gap_only": 4,
+        "midpoint_only": 5
+      },
+      "missed_copies": 29,
+      "missed_pairs": 22,
+      "missed_with_quiet_center": 10,
+      "signed_midpoint": {
+        "between_variance": 6.609986011835187e-05,
+        "mean": -0.007970392074834558,
+        "within_variance": 0.00032241628115200376
+      },
+      "sum_sq": 0.04987521148080314
+    },
+    {
+      "closer": 32,
+      "intact": 32,
+      "max_abs_gain": 0.8723266406934799,
+      "mean_abs_gain": 0.3938191983385418,
+      "mean_abs_midpoint": 0.47602350175836033,
+      "miss_budget": 37.57074845186005,
+      "miss_types": {
+        "both": 0,
+        "combined": 6,
+        "gap_only": 0,
+        "midpoint_only": 6
+      },
+      "missed_copies": 12,
+      "missed_pairs": 12,
+      "missed_with_quiet_center": 11,
+      "signed_midpoint": {
+        "between_variance": 3.9500157267343074e-05,
+        "mean": -0.002412462971420495,
+        "within_variance": 0.00010592941026729756
+      },
+      "sum_sq": 0.015028299379241192
+    }
+  ],
+  "initial_rate": {
+    "center": {
+      "long_between_variance": 1.5539404387732413e-06,
+      "long_first_quarter_sd": 0.0021013369455054444,
+      "long_pooled_variance": 5.078026872239284e-06,
+      "long_sd": 0.0012465714735919644,
+      "short_sd": 0.0027764891240345483,
+      "within_variance": 3.524086433466043e-06
+    },
+    "minus": {
+      "long_between_variance": 1.382452813051459e-06,
+      "long_first_quarter_sd": 0.0023857927769314713,
+      "long_pooled_variance": 5.589476070052712e-06,
+      "long_sd": 0.0011757775355276435,
+      "short_sd": 0.0026023651397856884,
+      "within_variance": 4.2070232570012524e-06
+    },
+    "plus": {
+      "long_between_variance": 1.8103526053433024e-06,
+      "long_first_quarter_sd": 0.0025561331387756203,
+      "long_pooled_variance": 5.706360097344183e-06,
+      "long_sd": 0.0013454934430696059,
+      "short_sd": 0.0030314131105192966,
+      "within_variance": 3.89600749200088e-06
+    }
+  }
+}

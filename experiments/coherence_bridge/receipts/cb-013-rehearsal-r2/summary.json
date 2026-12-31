@@ -1,0 +1,198 @@
+{
+  "G0_checks": {
+    "clean_git_confirmatory": true,
+    "exact_block_count": true,
+    "p1_all_blocks_norm_and_K": true,
+    "p1_bz_fd_exact": true,
+    "p1_d1_d2_eff_integrator_checks": true,
+    "p1_frz_K_null": true,
+    "p1_frz_ringdown_null": true,
+    "p1_med_null_controls": true,
+    "p1_uncoupled_flat": true,
+    "p2_all_blocks_integrity": true,
+    "p2_cavity_localized": true,
+    "p2_frz_c_local_null": true,
+    "p2_unif_clock_ctrl": true,
+    "p3_4d_conformal_weyl_default": true,
+    "p3_all_blocks_equal_living_energy": true,
+    "p3_eps_linearity": true,
+    "p3_quadrature_identity": true,
+    "p3_spatial_unif_consistency": true,
+    "p3_unif_phase_null": true
+  },
+  "G0_global": true,
+  "descriptive": {
+    "p1_ens_kappa_K_band_rel_err": 0.025823790198817972,
+    "p1_ens_live_med_rel_err": 0.0326822450407158,
+    "p1_mean_gamma_q_disp": 0.001296424489798751,
+    "p1_mean_kappa_K_band_meas": 0.0029556842501835758,
+    "p1_mean_kappa_R_cross_meas": 8.113763987218073e-06,
+    "p1_mean_kappa_R_plus_meas": 3.882566038453378e-06,
+    "p1_mean_live_med_signal": 0.0014943260500896024,
+    "p1_mean_max_err_chiK": 0.022974826087268533,
+    "p1_mean_max_err_chispin": 0.0314646417304541,
+    "p1_mean_max_err_gamma_decay": 0.012665664744572435,
+    "p1_mean_max_err_gamma_hwhm": 0.02388107574430111,
+    "p1_mean_max_err_tan_phi": 0.06307921295622766,
+    "p1_pred_kappa_K_band": 0.002881278713189841,
+    "p1_pred_kappa_K_q0": 0.0031168470608239403,
+    "p1_pred_kappa_R_cross_band": 7.467223246683968e-06,
+    "p1_pred_kappa_R_plus_band": 5.082244807400299e-06,
+    "p1_pred_live_med_signal": 0.0015448140411239539,
+    "p2_exact_dual_split": 1.3847037217171898,
+    "p2_mean_c_local_lap": 0.9999543500687935,
+    "p2_mean_c_local_liv": 0.9999488585654257,
+    "p2_mean_clock_ratio_12": 0.9978418450188591,
+    "p2_mean_direct_tick_ratio_12": 1.0000190405868334,
+    "p2_mean_light_slowing_ratio": 2.0218373299812376,
+    "p2_mean_split_dual": 1.3826927681510415,
+    "p2_mean_split_lapse": 2.411378067929149,
+    "p2_min_K_across_blocks": 1.2465715326010582,
+    "p3_coh_over_mean_scram_ratio": {
+      "ep_hk_bos": 4.527465360738754,
+      "ep_hk_lichn": 4.3644680193322705,
+      "ep_pv_bos": 4.477626175978871,
+      "ep_pv_lichn": 4.4264666960732235,
+      "p2_hk_bos": 4.402671108880529,
+      "p2_hk_lichn": 4.5087303571631,
+      "p2_pv_bos": 4.432297589347065,
+      "p2_pv_lichn": 4.497456623233042
+    },
+    "p3_conditional_signs": {
+      "bare_coordinate": "NEGATIVE",
+      "ep_normalized": "POSITIVE",
+      "normalization_split_detected": true,
+      "p2_canonical": "NEGATIVE"
+    },
+    "p3_h3c_sign_p_by_channel": {
+      "ep_hk_bos": 0.5,
+      "ep_hk_lichn": 0.5,
+      "ep_pv_bos": 0.5,
+      "ep_pv_lichn": 0.5,
+      "p2_hk_bos": 0.5,
+      "p2_hk_lichn": 0.5,
+      "p2_pv_bos": 0.5,
+      "p2_pv_lichn": 0.5
+    },
+    "p3_h3c_wilcoxon_p_desc": {
+      "ep_hk_bos": 0.5,
+      "ep_hk_lichn": 0.5,
+      "ep_pv_bos": 0.5,
+      "ep_pv_lichn": 0.5,
+      "p2_hk_bos": 0.5,
+      "p2_hk_lichn": 0.5,
+      "p2_pv_bos": 0.5,
+      "p2_pv_lichn": 0.5
+    },
+    "p3_median_calibrated_slope": {
+      "ep_hk_bos": 5.9413339381557764e-05,
+      "ep_hk_lichn": 4.1514836419407025e-05,
+      "ep_pv_bos": 0.0003779968652097703,
+      "ep_pv_lichn": 0.0003136537838327392,
+      "p2_hk_bos": -7.826751220421612e-06,
+      "p2_hk_lichn": -6.593657985915168e-06,
+      "p2_pv_bos": -0.00012931495679020875,
+      "p2_pv_lichn": -9.010429679038329e-05
+    },
+    "per_block_pass_counts": {
+      "H1a": 2,
+      "H1b": 2,
+      "H1c": 2,
+      "H1d": 2,
+      "H2a": 2,
+      "H2b": 2,
+      "H2c": 2,
+      "H3a": 2,
+      "H3b": 2,
+      "H3c_positive_counts": {
+        "ep_hk_bos": 2,
+        "ep_hk_lichn": 2,
+        "ep_pv_bos": 2,
+        "ep_pv_lichn": 2,
+        "p2_hk_bos": 0,
+        "p2_hk_lichn": 0,
+        "p2_pv_bos": 0,
+        "p2_pv_lichn": 0
+      }
+    }
+  },
+  "deterministic_gates": {
+    "D1_eff_zp_integrator_check": true,
+    "D2_eff_symplectic_momentum_closure": true,
+    "D3_all_norm_unanimous_negative": false,
+    "D3_all_norm_unanimous_positive": false,
+    "D3_normalization_sign_split": true,
+    "D3_p3_each_norm_internally_consistent": true
+  },
+  "experiment_id": "CB-013",
+  "holm_family": {
+    "M": 10,
+    "alpha": 0.05,
+    "holm_p": {
+      "H1a_p1_live_chiK_and_phase_dispersion": 1.0,
+      "H1b_p1_live_chispin_kappa_and_twobody_mediation": 1.0,
+      "H1c_p1_fcc_quadrupole_kappaR_micro": 1.0,
+      "H1d_p1_finiteT_relaxation_and_linewidth": 1.0,
+      "H2a_p2_compact_su2_clock_dual_split": 1.0,
+      "H2b_p2_nonlinear_s3_clock_universality": 1.0,
+      "H2c_p2_operational_c_local_and_light_doubling": 1.0,
+      "H3a_p3_coherent_over_scrambled_hk_all_norms": 1.0,
+      "H3b_p3_coherent_over_scrambled_pv_all_norms": 1.0,
+      "H3c_p3_signed_slope_discriminating_test": 1.0
+    },
+    "pass_holm": {
+      "H1a_p1_live_chiK_and_phase_dispersion": false,
+      "H1b_p1_live_chispin_kappa_and_twobody_mediation": false,
+      "H1c_p1_fcc_quadrupole_kappaR_micro": false,
+      "H1d_p1_finiteT_relaxation_and_linewidth": false,
+      "H2a_p2_compact_su2_clock_dual_split": false,
+      "H2b_p2_nonlinear_s3_clock_universality": false,
+      "H2c_p2_operational_c_local_and_light_doubling": false,
+      "H3a_p3_coherent_over_scrambled_hk_all_norms": false,
+      "H3b_p3_coherent_over_scrambled_pv_all_norms": false,
+      "H3c_p3_signed_slope_discriminating_test": false
+    },
+    "raw_p": {
+      "H1a_p1_live_chiK_and_phase_dispersion": 0.25,
+      "H1b_p1_live_chispin_kappa_and_twobody_mediation": 0.25,
+      "H1c_p1_fcc_quadrupole_kappaR_micro": 0.25,
+      "H1d_p1_finiteT_relaxation_and_linewidth": 0.25,
+      "H2a_p2_compact_su2_clock_dual_split": 0.25,
+      "H2b_p2_nonlinear_s3_clock_universality": 0.25,
+      "H2c_p2_operational_c_local_and_light_doubling": 0.25,
+      "H3a_p3_coherent_over_scrambled_hk_all_norms": 0.25,
+      "H3b_p3_coherent_over_scrambled_pv_all_norms": 0.25,
+      "H3c_p3_signed_slope_discriminating_test": 0.5
+    },
+    "test_family": "exact_binomial_sign_test_iut_holm_bonferroni"
+  },
+  "meta": {
+    "bundle_file_hashes": {
+      "cb-013.md": "0e1380a6d348e86b7fb595086c0224002a669c9b1bedc6ef5e9202c5b4b21f7d",
+      "micro_bridge_engine.py": "601dcfc4498fad52d1d5e89b57a5650eb1ef41135630cc057b56afbfb4c1deb7",
+      "micro_bridge_study.py": "4c21e7dffb3a7acb5db4fc29be74cd95513d6fb72b464e3743d2bfac87c627fb",
+      "su2_engine.py": "36cc5b794b9d7fe0e875da1d808ef15d1b11025140feb8dd51f3b505523a7296"
+    },
+    "c99_sha256": "a6ac2d7bf6909602a29c1bc29fb61d47433af4ba7de8dc26eeb38adbfbe6be79",
+    "clean_git_at_run": false,
+    "git_head": "5e0345a9f25250903959f3683ac49799dd328a68",
+    "pre_run_bundle_sha256": "aa1b3dd3473d1fc1af8369a01133181d6637cb80cb60b1dafa865f13f64f4b3f",
+    "total_wall_s": 444.4548812089488
+  },
+  "mode": "rehearsal",
+  "n_blocks": 2,
+  "namespace": "0xCB130000",
+  "protocol_version": "2.0.0",
+  "stages": {
+    "p1_relax": 92,
+    "p1_susc": 91,
+    "p2_bowl": 93,
+    "p3_scram": 94
+  },
+  "verdicts": {
+    "V1_microscopic_susceptibility": "NON_SCORING_REHEARSAL",
+    "V2_microscopic_physical_clock": "NON_SCORING_REHEARSAL",
+    "V3_5d_jordan_sign_test": "NON_SCORING_REHEARSAL",
+    "rehearsal_status": "REHEARSAL_PASS"
+  }
+}

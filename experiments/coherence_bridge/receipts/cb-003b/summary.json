@@ -1,0 +1,702 @@
+{
+  "excluded": [
+    "part3_living_anisotropy_bootstrap_and_hysteresis/SU5_N8_full5D/living_2ch_L2_full5D/xi_15.0000/hot"
+  ],
+  "gates": {
+    "coverage": true,
+    "drive": true,
+    "gauge": true,
+    "path": true,
+    "transfer": true,
+    "volume": true,
+    "wick": true
+  },
+  "maximum_errors": {
+    "c0": 4.336808689942018e-19,
+    "convolution": 1.0631611216393999e-10,
+    "gauge": 1.284389261613228e-14,
+    "mirror": 0.0,
+    "null": 0.0,
+    "path": 1.8189894035458565e-12,
+    "temporal": 2.3245294578089215e-16,
+    "wick": 1.3877787807814457e-17
+  },
+  "nonrelaxing_matched_walls": [
+    "part3_living_anisotropy_bootstrap_and_hysteresis/SU5_N8_full5D/living_2ch_L2_full5D/xi_10.0000/cold",
+    "part3_living_anisotropy_bootstrap_and_hysteresis/SU5_N8_full5D/living_2ch_L2_full5D/xi_10.0000/hot",
+    "part3_living_anisotropy_bootstrap_and_hysteresis/SU5_N9/living_2ch_L2_full5D/xi_10.0000/hot",
+    "part3_living_anisotropy_bootstrap_and_hysteresis/SU5_N9/living_2ch_L2_full5D/xi_15.0000/hot",
+    "part3_living_anisotropy_bootstrap_and_hysteresis/SU5_N10/living_2ch_L2_full5D/xi_15.0000/hot"
+  ],
+  "profiles": [
+    {
+      "difference_edge": 2.3784187337227696,
+      "errors": {
+        "c0": 1.0842021724855044e-19,
+        "convolution": 6.826329952691612e-11,
+        "gauge": 2.1510571102112408e-15,
+        "mirror": 0.0,
+        "null": 0.0,
+        "path": 4.547473508864641e-13,
+        "temporal": 1.3877787807814457e-17,
+        "wick": 1.951563910473908e-18
+      },
+      "g": -0.03273744575160264,
+      "gates": {
+        "drive": true,
+        "gauge": true,
+        "path": true,
+        "transfer": true,
+        "volume": true,
+        "wick": true
+      },
+      "last_archive_step": 0.07134008741531528,
+      "matched_minus_archive": 0.1298107108796791,
+      "mean_edge": 0.24809276601901947,
+      "min_wall_residue": 0.09627922438776884,
+      "moving_difference_edge": 2.551783048667223,
+      "moving_mean_edge": 1.3827489545599538,
+      "odd_rest": 2.2524917680299077,
+      "omitted_staggered_error": 0.007377121493989683,
+      "peaks": {
+        "difference": [
+          0.012969565160924732
+        ],
+        "mean": [
+          0.031197568094607935
+        ]
+      },
+      "source": "part3_living_anisotropy_bootstrap_and_hysteresis/SU5_N8_full5D/living_2ch_L2_full5D/xi_10.0000/cold",
+      "wall_zero_fraction": 0.060509851916174126,
+      "weight_ratio_32_over_16": {
+        "difference": 0.016048813596364325,
+        "mean": 0.03199370787485304
+      }
+    },
+    {
+      "difference_edge": 2.6517432415221207,
+      "errors": {
+        "c0": 4.336808689942018e-19,
+        "convolution": 1.5128891412211076e-11,
+        "gauge": 5.627442956068762e-15,
+        "mirror": 0.0,
+        "null": 0.0,
+        "path": 4.547473508864641e-13,
+        "temporal": 8.326672684688674e-17,
+        "wick": 1.3877787807814457e-17
+      },
+      "g": -0.002775916476164722,
+      "gates": {
+        "drive": true,
+        "gauge": true,
+        "path": true,
+        "transfer": true,
+        "volume": true,
+        "wick": true
+      },
+      "last_archive_step": 0.08254645908088287,
+      "matched_minus_archive": 0.4077403823348597,
+      "mean_edge": 0.24809276601901947,
+      "min_wall_residue": 0.0650614697445025,
+      "moving_difference_edge": 2.7858116988223194,
+      "moving_mean_edge": 1.3827489545599538,
+      "odd_rest": 2.526249913180756,
+      "omitted_staggered_error": 0.0098830804870009,
+      "peaks": {
+        "difference": [
+          0.0017890410247687854
+        ],
+        "mean": [
+          0.005673130911944594
+        ]
+      },
+      "source": "part3_living_anisotropy_bootstrap_and_hysteresis/SU5_N8_full5D/living_2ch_L2_full5D/xi_10.0000/hot",
+      "wall_zero_fraction": 0.023690013854743244,
+      "weight_ratio_32_over_16": {
+        "difference": 0.01602902957302797,
+        "mean": 0.03199370787485304
+      }
+    },
+    {
+      "difference_edge": 2.5920130659576945,
+      "errors": {
+        "c0": 1.0842021724855044e-19,
+        "convolution": 5.189964950857995e-11,
+        "gauge": 9.992007221626409e-16,
+        "mirror": 0.0,
+        "null": 0.0,
+        "path": 1.1368683772161603e-12,
+        "temporal": 5.898059818321144e-17,
+        "wick": 2.3852447794681098e-18
+      },
+      "g": 0.1644110485685366,
+      "gates": {
+        "drive": true,
+        "gauge": true,
+        "path": true,
+        "transfer": true,
+        "volume": true,
+        "wick": true
+      },
+      "last_archive_step": 0.011185669899777206,
+      "matched_minus_archive": 0.013729009582793328,
+      "mean_edge": 0.24809276601901947,
+      "min_wall_residue": 0.011941818443600446,
+      "moving_difference_edge": 2.733866476078936,
+      "moving_mean_edge": 1.3827489545599538,
+      "odd_rest": 2.466434419817874,
+      "omitted_staggered_error": 0.004391664641041657,
+      "peaks": {
+        "difference": [
+          0.014232948041881133
+        ],
+        "mean": [
+          0.04532105244931278
+        ]
+      },
+      "source": "part3_living_anisotropy_bootstrap_and_hysteresis/SU5_N8_full5D/living_2ch_L2_full5D/xi_15.0000/cold",
+      "wall_zero_fraction": 0.09426535825219948,
+      "weight_ratio_32_over_16": {
+        "difference": 0.016032890326801663,
+        "mean": 0.031993707874853054
+      }
+    },
+    {
+      "difference_edge": 2.075637890869578,
+      "errors": {
+        "c0": 2.168404344971009e-19,
+        "convolution": 1.0631611216393999e-10,
+        "gauge": 6.175615574477433e-16,
+        "mirror": 0.0,
+        "null": 0.0,
+        "path": 4.831690603168681e-13,
+        "temporal": 6.938893903907228e-18,
+        "wick": 7.047314121155779e-19
+      },
+      "g": 0.0852316458806004,
+      "gates": {
+        "drive": true,
+        "gauge": true,
+        "path": true,
+        "transfer": true,
+        "volume": true,
+        "wick": true
+      },
+      "last_archive_step": 0.012942182773167055,
+      "matched_minus_archive": 0.015773955772927284,
+      "mean_edge": 0.24809276601901947,
+      "min_wall_residue": 0.02921728374724853,
+      "moving_difference_edge": 2.3052058432026965,
+      "moving_mean_edge": 1.3827489545599538,
+      "odd_rest": 1.9490740382644935,
+      "omitted_staggered_error": 0.006074220109526808,
+      "peaks": {
+        "difference": [
+          0.00964029004643795,
+          0.01896859284417621,
+          0.0367245823214106
+        ],
+        "mean": [
+          0.013938390804845437,
+          0.02733360639642007,
+          0.05256742770894192
+        ]
+      },
+      "source": "part3_living_anisotropy_bootstrap_and_hysteresis/SU5_N9/living_2ch_L2_full5D/xi_10.0000/cold",
+      "wall_zero_fraction": 0.06998003329735747,
+      "weight_ratio_32_over_16": {
+        "difference": 0.016078981845528827,
+        "mean": 0.031993707874853054
+      }
+    },
+    {
+      "difference_edge": 2.234105392573508,
+      "errors": {
+        "c0": 0.0,
+        "convolution": 6.66299532908754e-11,
+        "gauge": 3.462508058049707e-15,
+        "mirror": 0.0,
+        "null": 0.0,
+        "path": 4.547473508864641e-13,
+        "temporal": 1.0408340855860843e-17,
+        "wick": 1.1926223897340549e-18
+      },
+      "g": -0.036699549290875134,
+      "gates": {
+        "drive": true,
+        "gauge": true,
+        "path": true,
+        "transfer": true,
+        "volume": true,
+        "wick": true
+      },
+      "last_archive_step": 0.059127322318123565,
+      "matched_minus_archive": 0.10726796932012028,
+      "mean_edge": 0.24809276601901947,
+      "min_wall_residue": 0.08344947144283849,
+      "moving_difference_edge": 2.4324037369799076,
+      "moving_mean_edge": 1.3827489545599538,
+      "odd_rest": 2.107898712520944,
+      "omitted_staggered_error": 0.007148041293057652,
+      "peaks": {
+        "difference": [
+          0.012791011989177883
+        ],
+        "mean": [
+          0.025276423670742225
+        ]
+      },
+      "source": "part3_living_anisotropy_bootstrap_and_hysteresis/SU5_N9/living_2ch_L2_full5D/xi_10.0000/hot",
+      "wall_zero_fraction": 0.04626886960781659,
+      "weight_ratio_32_over_16": {
+        "difference": 0.016061861414390588,
+        "mean": 0.031993707874853054
+      }
+    },
+    {
+      "difference_edge": 2.401999880979763,
+      "errors": {
+        "c0": 8.131516293641283e-20,
+        "convolution": 1.0198650604587023e-10,
+        "gauge": 2.588207426157396e-15,
+        "mirror": 0.0,
+        "null": 0.0,
+        "path": 1.0132372231632501e-12,
+        "temporal": 7.37257477290143e-18,
+        "wick": 1.6263032587282567e-19
+      },
+      "g": 0.18796854800625634,
+      "gates": {
+        "drive": true,
+        "gauge": true,
+        "path": true,
+        "transfer": true,
+        "volume": true,
+        "wick": true
+      },
+      "last_archive_step": 0.004959788480391136,
+      "matched_minus_archive": 0.007102966447246062,
+      "mean_edge": 0.24809276601901947,
+      "min_wall_residue": 0.00747253416314221,
+      "moving_difference_edge": 2.571583651779051,
+      "moving_mean_edge": 1.3827489545599538,
+      "odd_rest": 2.2761149862544774,
+      "omitted_staggered_error": 0.003930261719041326,
+      "peaks": {
+        "difference": [
+          0.009350289866107286,
+          0.01802983402399201,
+          0.03354128492926444
+        ],
+        "mean": [
+          0.021568950995369124,
+          0.041200779237893885,
+          0.07622317595740606
+        ]
+      },
+      "source": "part3_living_anisotropy_bootstrap_and_hysteresis/SU5_N9/living_2ch_L2_full5D/xi_15.0000/cold",
+      "wall_zero_fraction": 0.08503932668529518,
+      "weight_ratio_32_over_16": {
+        "difference": 0.016046873574376914,
+        "mean": 0.03199370787485304
+      }
+    },
+    {
+      "difference_edge": 2.8769874980606556,
+      "errors": {
+        "c0": 0.0,
+        "convolution": 1.034805444458109e-11,
+        "gauge": 1.284389261613228e-14,
+        "mirror": 0.0,
+        "null": 0.0,
+        "path": 1.8189894035458565e-12,
+        "temporal": 1.4224732503009818e-16,
+        "wick": 1.0191500421363742e-17
+      },
+      "g": -0.005133947411803212,
+      "gates": {
+        "drive": true,
+        "gauge": true,
+        "path": true,
+        "transfer": true,
+        "volume": true,
+        "wick": true
+      },
+      "last_archive_step": 0.04834164691019005,
+      "matched_minus_archive": 0.23442651777114165,
+      "mean_edge": 0.24809276601901947,
+      "min_wall_residue": 0.041034703597018926,
+      "moving_difference_edge": 2.9852150490063285,
+      "moving_mean_edge": 1.3827489545599538,
+      "odd_rest": 2.7517756986200532,
+      "omitted_staggered_error": 0.006738637514441315,
+      "peaks": {
+        "difference": [
+          0.0017124757061500705
+        ],
+        "mean": [
+          0.008456133979766694
+        ]
+      },
+      "source": "part3_living_anisotropy_bootstrap_and_hysteresis/SU5_N9/living_2ch_L2_full5D/xi_15.0000/hot",
+      "wall_zero_fraction": 0.022840755380125456,
+      "weight_ratio_32_over_16": {
+        "difference": 0.01601635451057649,
+        "mean": 0.03199370787485305
+      }
+    },
+    {
+      "difference_edge": 1.899749088441201,
+      "errors": {
+        "c0": 1.0842021724855044e-19,
+        "convolution": 5.333803711204954e-11,
+        "gauge": 2.55351295663786e-15,
+        "mirror": 0.0,
+        "null": 0.0,
+        "path": 4.547473508864641e-13,
+        "temporal": 1.734723475976807e-17,
+        "wick": 4.336808689942018e-19
+      },
+      "g": 0.12745890852452177,
+      "gates": {
+        "drive": true,
+        "gauge": true,
+        "path": true,
+        "transfer": true,
+        "volume": true,
+        "wick": true
+      },
+      "last_archive_step": 0.0031060175484496355,
+      "matched_minus_archive": 0.00592094477436278,
+      "mean_edge": 0.24809276601901947,
+      "min_wall_residue": 0.018122946126520472,
+      "moving_difference_edge": 2.169445057592814,
+      "moving_mean_edge": 1.3827489545599538,
+      "odd_rest": 1.7727140114508197,
+      "omitted_staggered_error": 0.005673413268255337,
+      "peaks": {
+        "difference": [
+          0.02218050991819405
+        ],
+        "mean": [
+          0.027128522887201648
+        ]
+      },
+      "source": "part3_living_anisotropy_bootstrap_and_hysteresis/SU5_N10/living_2ch_L2_full5D/xi_10.0000/cold",
+      "wall_zero_fraction": 0.06587284540404052,
+      "weight_ratio_32_over_16": {
+        "difference": 0.01610256726492062,
+        "mean": 0.03199370787485306
+      }
+    },
+    {
+      "difference_edge": 1.9787646002418362,
+      "errors": {
+        "c0": 1.0842021724855044e-19,
+        "convolution": 7.045842208286413e-11,
+        "gauge": 8.257283745649602e-16,
+        "mirror": 0.0,
+        "null": 0.0,
+        "path": 4.547473508864641e-13,
+        "temporal": 1.3877787807814457e-17,
+        "wick": 1.734723475976807e-18
+      },
+      "g": 0.046671276518342165,
+      "gates": {
+        "drive": true,
+        "gauge": true,
+        "path": true,
+        "transfer": true,
+        "volume": true,
+        "wick": true
+      },
+      "last_archive_step": 0.014998813984220094,
+      "matched_minus_archive": 0.005000919490140698,
+      "mean_edge": 0.24809276601901947,
+      "min_wall_residue": 0.04463206909314499,
+      "moving_difference_edge": 2.229679256920898,
+      "moving_mean_edge": 1.3827489545599538,
+      "odd_rest": 1.8519520710644362,
+      "omitted_staggered_error": 0.006160343959475876,
+      "peaks": {
+        "difference": [
+          0.018108598004341975
+        ],
+        "mean": [
+          0.023519303418067565
+        ]
+      },
+      "source": "part3_living_anisotropy_bootstrap_and_hysteresis/SU5_N10/living_2ch_L2_full5D/xi_10.0000/hot",
+      "wall_zero_fraction": 0.05747117812120839,
+      "weight_ratio_32_over_16": {
+        "difference": 0.01609127188533534,
+        "mean": 0.03199370787485304
+      }
+    },
+    {
+      "difference_edge": 2.255612561234081,
+      "errors": {
+        "c0": 5.421010862427522e-20,
+        "convolution": 7.461790386964484e-11,
+        "gauge": 1.124100812432971e-15,
+        "mirror": 0.0,
+        "null": 0.0,
+        "path": 9.094947017729282e-13,
+        "temporal": 1.2836953722228372e-16,
+        "wick": 2.8189256484623115e-18
+      },
+      "g": 0.1966108620102984,
+      "gates": {
+        "drive": true,
+        "gauge": true,
+        "path": true,
+        "transfer": true,
+        "volume": true,
+        "wick": true
+      },
+      "last_archive_step": 0.004348401939893387,
+      "matched_minus_archive": 0.004551689377420454,
+      "mean_edge": 0.24809276601901947,
+      "min_wall_residue": 0.005559239942951018,
+      "moving_difference_edge": 2.4499911229629867,
+      "moving_mean_edge": 1.3827489545599538,
+      "odd_rest": 2.1294501286141374,
+      "omitted_staggered_error": 0.0037023009034001225,
+      "peaks": {
+        "difference": [
+          0.020642957429353077
+        ],
+        "mean": [
+          0.03797234277073359
+        ]
+      },
+      "source": "part3_living_anisotropy_bootstrap_and_hysteresis/SU5_N10/living_2ch_L2_full5D/xi_15.0000/cold",
+      "wall_zero_fraction": 0.07648816910563681,
+      "weight_ratio_32_over_16": {
+        "difference": 0.016059778540093436,
+        "mean": 0.031993707874853054
+      }
+    },
+    {
+      "difference_edge": 2.509973159691147,
+      "errors": {
+        "c0": 0.0,
+        "convolution": 7.059934754860553e-11,
+        "gauge": 5.214578768786282e-15,
+        "mirror": 0.0,
+        "null": 0.0,
+        "path": 1.8189894035458565e-12,
+        "temporal": 2.3245294578089215e-16,
+        "wick": 1.0083080204115191e-17
+      },
+      "g": -0.007523348633995865,
+      "gates": {
+        "drive": true,
+        "gauge": true,
+        "path": true,
+        "transfer": true,
+        "volume": true,
+        "wick": true
+      },
+      "last_archive_step": 0.016941961948536366,
+      "matched_minus_archive": 0.010096627697097738,
+      "mean_edge": 0.24809276601901947,
+      "min_wall_residue": 0.06099011464208253,
+      "moving_difference_edge": 2.6632242018659915,
+      "moving_mean_edge": 1.3827489545599538,
+      "odd_rest": 2.3842691103648437,
+      "omitted_staggered_error": 0.004903452993386532,
+      "peaks": {
+        "difference": [
+          0.010415953808985377
+        ],
+        "mean": [
+          0.0283615172322884
+        ]
+      },
+      "source": "part3_living_anisotropy_bootstrap_and_hysteresis/SU5_N10/living_2ch_L2_full5D/xi_15.0000/hot",
+      "wall_zero_fraction": 0.05327280295202143,
+      "weight_ratio_32_over_16": {
+        "difference": 0.016038589672675237,
+        "mean": 0.031993707874853054
+      }
+    },
+    {
+      "difference_edge": 1.6525921273840714,
+      "errors": {
+        "c0": 0.0,
+        "convolution": 5.909936776071767e-11,
+        "gauge": 1.4328815911568427e-15,
+        "mirror": 0.0,
+        "null": 0.0,
+        "path": 6.821210263296962e-13,
+        "temporal": 1.3877787807814457e-17,
+        "wick": 1.6263032587282567e-18
+      },
+      "g": 0.15333654144121972,
+      "gates": {
+        "drive": true,
+        "gauge": true,
+        "path": true,
+        "transfer": true,
+        "volume": true,
+        "wick": true
+      },
+      "last_archive_step": 0.0048944961900039274,
+      "matched_minus_archive": 0.0051401879030477104,
+      "mean_edge": 0.24809276601901947,
+      "min_wall_residue": 0.0134263100965521,
+      "moving_difference_edge": 1.9899334829079558,
+      "moving_mean_edge": 1.3827489545599538,
+      "odd_rest": 1.5247198160603057,
+      "omitted_staggered_error": 0.0053763284651512,
+      "peaks": {
+        "difference": [
+          0.02475086025064184
+        ],
+        "mean": [
+          0.02667909571157856
+        ]
+      },
+      "source": "part3_living_anisotropy_bootstrap_and_hysteresis/SU5_N12/living_2ch_L2_full5D/xi_10.0000/cold",
+      "wall_zero_fraction": 0.05548504726847968,
+      "weight_ratio_32_over_16": {
+        "difference": 0.01614801583305855,
+        "mean": 0.03199370787485305
+      }
+    },
+    {
+      "difference_edge": 1.6964872610825183,
+      "errors": {
+        "c0": 0.0,
+        "convolution": 6.413112922654118e-11,
+        "gauge": 1.3739009929736312e-15,
+        "mirror": 0.0,
+        "null": 0.0,
+        "path": 5.684341886080801e-13,
+        "temporal": 3.469446951953614e-17,
+        "wick": 1.4094628242311558e-18
+      },
+      "g": 0.11616987802141251,
+      "gates": {
+        "drive": true,
+        "gauge": true,
+        "path": true,
+        "transfer": true,
+        "volume": true,
+        "wick": true
+      },
+      "last_archive_step": 0.003536801668138523,
+      "matched_minus_archive": -0.004983051832148089,
+      "mean_edge": 0.24809276601901947,
+      "min_wall_residue": 0.021558679933567006,
+      "moving_difference_edge": 2.0207541992948546,
+      "moving_mean_edge": 1.3827489545599538,
+      "odd_rest": 1.5687817072238641,
+      "omitted_staggered_error": 0.005637257189390638,
+      "peaks": {
+        "difference": [
+          0.022797815429803574
+        ],
+        "mean": [
+          0.024938055596638975
+        ]
+      },
+      "source": "part3_living_anisotropy_bootstrap_and_hysteresis/SU5_N12/living_2ch_L2_full5D/xi_10.0000/hot",
+      "wall_zero_fraction": 0.05221992223054778,
+      "weight_ratio_32_over_16": {
+        "difference": 0.016138557276209893,
+        "mean": 0.03199370787485306
+      }
+    },
+    {
+      "difference_edge": 2.0142370831417793,
+      "errors": {
+        "c0": 2.710505431213761e-20,
+        "convolution": 5.720405746312274e-11,
+        "gauge": 2.2551405187698492e-15,
+        "mirror": 0.0,
+        "null": 0.0,
+        "path": 9.570886191572287e-13,
+        "temporal": 3.209238430557093e-17,
+        "wick": 6.776263578034403e-19
+      },
+      "g": 0.20695013256166253,
+      "gates": {
+        "drive": true,
+        "gauge": true,
+        "path": true,
+        "transfer": true,
+        "volume": true,
+        "wick": true
+      },
+      "last_archive_step": 0.0031917633046161242,
+      "matched_minus_archive": 0.006286702947179812,
+      "mean_edge": 0.24809276601901947,
+      "min_wall_residue": 0.0036643825081313103,
+      "moving_difference_edge": 2.2571269690396782,
+      "moving_mean_edge": 1.3827489545599538,
+      "odd_rest": 1.887518543022441,
+      "omitted_staggered_error": 0.00344763749470286,
+      "peaks": {
+        "difference": [
+          0.024269133097988414
+        ],
+        "mean": [
+          0.03314288995472607
+        ]
+      },
+      "source": "part3_living_anisotropy_bootstrap_and_hysteresis/SU5_N12/living_2ch_L2_full5D/xi_15.0000/cold",
+      "wall_zero_fraction": 0.06354570719428418,
+      "weight_ratio_32_over_16": {
+        "difference": 0.016086587619899093,
+        "mean": 0.031993707874853054
+      }
+    },
+    {
+      "difference_edge": 2.1965054306234792,
+      "errors": {
+        "c0": 0.0,
+        "convolution": 8.061346902510369e-11,
+        "gauge": 1.97758476261356e-15,
+        "mirror": 0.0,
+        "null": 0.0,
+        "path": 1.8189894035458565e-12,
+        "temporal": 1.0842021724855044e-17,
+        "wick": 2.168404344971009e-19
+      },
+      "g": 0.09578551717231402,
+      "gates": {
+        "drive": true,
+        "gauge": true,
+        "path": true,
+        "transfer": true,
+        "volume": true,
+        "wick": true
+      },
+      "last_archive_step": 0.002678692444587849,
+      "matched_minus_archive": -0.027464370602812704,
+      "mean_edge": 0.24809276601901947,
+      "min_wall_residue": 0.012212291410567268,
+      "moving_difference_edge": 2.401836623638594,
+      "moving_mean_edge": 1.3827489545599538,
+      "odd_rest": 2.070219084700649,
+      "omitted_staggered_error": 0.0041865334901502824,
+      "peaks": {
+        "difference": [
+          0.0177270941753672
+        ],
+        "mean": [
+          0.02972129858797035
+        ]
+      },
+      "source": "part3_living_anisotropy_bootstrap_and_hysteresis/SU5_N12/living_2ch_L2_full5D/xi_15.0000/hot",
+      "wall_zero_fraction": 0.05435616512611299,
+      "weight_ratio_32_over_16": {
+        "difference": 0.016065631313615623,
+        "mean": 0.031993707874853054
+      }
+    }
+  ],
+  "verdict": "GAUSSIAN_PAIR_THRESHOLDS"
+}

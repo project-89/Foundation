@@ -1,0 +1,168 @@
+<!doctype html>
+<!--
+---
+# PROJECT 89 DOCUMENT METADATA
+doc_id: coherence-bridge-figure-003p
+version: 1.0.0
+last_updated: 2026-12-16
+status: complete
+author: Codex
+contributors: []
+
+# DOCUMENT RELATIONSHIPS
+parent_docs:
+  - doc_id: coherence-bridge-program-001
+    relationship: extends
+child_docs: []
+related_docs:
+  - doc_id: coherence-bridge-study-003p
+    relationship: documents
+
+# CONTENT CLASSIFICATION
+domain: intelligence
+sub_domain: coherence-lattice
+keywords: [matched elastic exchange, recovery, repeat scatter]
+
+# SYNCHRONIZATION
+last_sync: 2026-12-16
+sync_notes: Display repeated recovery histories for matched large-box treatments.
+---
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Does elastic exchange improve recovery?</title>
+<style>
+:root{color-scheme:light dark;--ink:var(--foreground,CanvasText);--back:var(--background,Canvas);
+--mutedInk:color-mix(in srgb,var(--ink) 73%,transparent);--edge:var(--border,#8885);
+--a:var(--chart-1,#236fad);--b:var(--chart-2,#038371);--rule:var(--muted-foreground,#888)}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font:14px/1.4 var(--font-sans,system-ui);
+font-variant-numeric:tabular-nums}
+nav,header,.series,footer{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+nav{gap:2px;width:fit-content;border:1px solid var(--edge);border-radius:10px;padding:3px}
+button,select{font:inherit;font-size:13px;color:inherit;background:transparent;cursor:pointer;
+padding:7px 11px;border:none;border-radius:7px}
+select{background:var(--back);border:1px solid var(--edge)}
+button[aria-pressed=true]{font-weight:600;color:var(--back);background:var(--ink)}
+button:hover:not([aria-pressed=true]){background:var(--secondary,#8882)}
+header,footer{justify-content:space-between}
+p,.series,footer{font-size:13px;color:var(--mutedInk)}
+p{margin:11px 0 8px;min-height:2.8em}
+.series{gap:18px}
+.series span{display:inline-flex;gap:6px;align-items:center}
+i{display:inline-block;width:20px;border-top:3px solid var(--a)}
+i.big{border-top:3px dashed var(--b)}
+i.target{border-top:1px dashed var(--rule)}
+svg{display:block;width:100%;height:212px;overflow:visible;touch-action:pan-y}
+svg text{fill:var(--mutedInk);font:12px var(--font-sans,system-ui)}
+.output{border-top:1px solid var(--edge);display:grid;grid-template-columns:1fr 1fr;gap:15px;padding:10px 0}
+.output span{font-size:12px;color:var(--mutedInk)}
+strong{color:var(--ink);display:block;font:600 21px/1.3 var(--font-sans,system-ui);letter-spacing:-.5px}
+input{accent-color:var(--ink);flex:1;min-width:100px;cursor:pointer}
+footer{margin-bottom:12px}footer label{min-width:88px}
+[hidden]{display:none!important}
+@media(max-width:435px){.series{gap:8px 12px;font-size:12px}button,select{font-size:12px;padding:7px 9px}strong{font-size:18px}svg{height:194px}}
+</style>
+</head>
+<body>
+<header>
+<nav aria-label="Measure">
+<button data-s="stayed" aria-pressed="true">Stayed in range</button>
+<button data-s="snapshot" aria-pressed="false">Inside now</button>
+</nav>
+<select id="more" aria-label="Additional measurements">
+<option value="">More measures</option>
+<option value="edges">Each wall separately</option>
+<option value="pushed">Inside over full run</option>
+<option value="wandering">Unpushed spread</option>
+<option value="gap">Pair half-gap</option>
+<option value="memory">Push remaining</option>
+</select>
+</header>
+<p id="explain"></p>
+<div class="series">
+<span><i></i>Full averaging</span>
+<span><i class="big"></i>Full averaging + elastic</span>
+<span id="goal"><i class="target"></i>Stay target</span>
+</div>
+<svg id="plot" role="img"></svg>
+<footer><label for="at" id="label"></label><input id="at" aria-label="Select update" type="range" min="24" max="32" step="1" value="32"></footer>
+<div class="output" aria-live="polite">
+<div><span>Full averaging</span><strong id="a"></strong></div>
+<div><span>Full averaging + elastic</span><strong id="b"></strong></div>
+</div>
+<script>
+const data={"full":{"snapshot":[21,24,25,24,24,24,24,24,25],"stayed":[21,21,21,21,21,21,21,21,20],"pushed":[10,18,19,20,23,24,23,24,24,24,24,21,23,22,22,21,22,22,23,23,24,21,22,21,24,25,24,24,24,24,24,25],"wandering":[0.0012719294765976526,0.0019933649298786095,0.002747986374659802,0.0030893186264989484,0.003462695038457818,0.0038764178873887316,0.0043724615433009244,0.004118450342031219,0.0044780816034248275,0.004760489317686895,0.004753170482821796,0.005103617948880074,0.005322129963474418,0.005693962111055639,0.00565995869808577,0.0065189401846419215,0.006811767740263281,0.007275942552367049,0.007646702740199403,0.007667838348537074,0.007613958810011752,0.008020712435173806,0.007951119842198331,0.00828199424680449,0.008342321588066982,0.008133872954164232,0.00805322567858318,0.008031436570883546,0.008223065756182922,0.008436442581762049,0.008805296458674524,0.008748667087491694],"gap":[0.019030596586554933,0.018070171222674056,0.017240543555328506,0.016331435681253836,0.015612769049176023,0.014825381227682672,0.014274185962342034,0.013806901724561994,0.013277152448157411,0.013102883909476464,0.012657162073883406,0.012418701324859185,0.011946002141227763,0.011584183071682685,0.01132856610999411,0.010911299564131297,0.010550708296281481,0.010098231659914298,0.009739020006764038,0.009437665560182353,0.00929659757569598,0.00915370502514853,0.008843220676729432,0.008647634350030547,0.008368415702591572,0.008168787660823223,0.008088860722401985,0.00804154762282783,0.007951688783352912,0.007925798796367721,0.007753904623387431,0.007652239665512201],"edges":[14,14,13,12,12,11,10,10,10],"memory":[95.15298293277466,90.35085611337028,86.20271777664253,81.65717840626918,78.06384524588012,74.12690613841336,71.37092981171017,69.03450862280997,66.38576224078705,65.51441954738232,63.28581036941703,62.09350662429593,59.73001070613881,57.920915358413424,56.64283054997055,54.55649782065648,52.75354148140741,50.491158299571495,48.69510003382019,46.93239880428132,46.11888867230848,45.3287523854308,43.86694401584213,42.707374155876124,41.36265910643491,40.30916657256099,39.622735555033955,39.27334999580912,38.44987276627325,37.939232257392455,36.216710675973204,35.12065589413829]},"elastic":{"snapshot":[27,28,25,26,26,27,26,26,28],"stayed":[27,26,25,25,25,25,25,25,25],"pushed":[10,19,17,21,21,26,26,28,26,28,28,26,28,27,27,29,29,28,26,25,26,26,25,27,28,25,26,26,27,26,26,28],"wandering":[0.0008454982301525805,0.001154581988547815,0.0016769115814885978,0.0018487997574430622,0.001994824473227841,0.002118672661039505,0.0017315302498716071,0.0018656612373687824,0.0023207999779755587,0.0022228951275444176,0.0023079979571075503,0.002556367658206647,0.0025185735144886124,0.0025576204007862853,0.0026109539299395083,0.0029138650436430044,0.0028862943316763706,0.0027914949815449675,0.0031118640159121147,0.003095510701688747,0.003148650211643115,0.003383614806490589,0.003397354870243817,0.003334199556019402,0.003870042509658001,0.00362798819818041,0.0036915990033055492,0.003916344079629506,0.004132574350688422,0.004425201635433212,0.004608051439330015,0.00432332915750768],"gap":[0.019355569449174312,0.0188299274475058,0.018334339170390828,0.017819291413627415,0.017349783086165027,0.016942611064617464,0.016624773565997064,0.016197451540310027,0.01581066405612646,0.015459705044438408,0.015226500993195034,0.014963072204426008,0.014563732884388593,0.014286313365394878,0.013897833890678439,0.01365429596536296,0.013452503649750439,0.013198090392548352,0.012978515037643811,0.012830190845616192,0.012746000797986282,0.012494257759153936,0.012209734124278865,0.011878840415789488,0.011725197147365274,0.01158627085707737,0.011457062106398307,0.011315234737040252,0.010957516800066215,0.010832767866481408,0.010644475135992702,0.010653578108611048],"edges":[22,21,20,20,20,20,19,17,17],"memory":[96.77784724587156,94.14963723752899,91.67169585195414,89.09645706813707,86.74891543082514,84.71305532308732,83.12386782998531,80.98725770155013,79.0533202806323,77.29852522219204,76.13250496597517,74.81536102213005,72.81866442194296,71.43156682697439,69.4891694533922,68.2714798268148,67.26251824875219,65.99045196274176,64.89257518821906,64.15095422808096,63.730003989931404,62.471288795769674,61.04867062139432,59.39420207894743,58.62598573682637,57.931354285386846,57.28531053199154,56.57617368520126,54.78758400033108,54.163839332407036,53.222375679963505,53.26789054305524]}};
+const el=id=>document.getElementById(id);
+const notes={
+ stayed:'Starts that have stayed inside at every check since update 24. Both pushes must pass in both releases. A start drops out after its first miss.',
+ snapshot:'Starts inside at the selected check, including those that left and came back. Both pushes must pass in both releases.',
+ edges:'Stricter follow-up. Both walls of each pushed copy must stay in range at every check since update 24, in both releases. The original score uses their mean.',
+ pushed:'Starts inside at each check over the full run. Both pushes must pass in both releases. The shaded period marks the late window.',
+ wandering:'Standard deviation of unpushed positions from repeated releases of each start, pooled by variance. The shaded period marks the late window.',
+ memory:'Separation of the mean responses to the two pushes as a percentage of their initial gap. The shaded period marks the late window.',
+ gap:'Half the distance between opposite releases, averaged over starts and repeats. The allowed error from the target is 0.02. The shaded period marks the late window.'
+};
+let key='stayed';
+const slider=el('at'),svg=el('plot');
+function choose(k){
+ key=k;
+ for(const b of document.querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.s===k);
+ el('more').value=['stayed','snapshot'].includes(k)?'':k;
+ slider.min=data.full[key].length===9?24:1;
+ slider.value=32;
+ draw();
+}
+function draw(){
+ const w=svg.clientWidth,h=svg.clientHeight;if(w<100)return;
+ const start=Number(slider.min),sel=Number(slider.value),count=!['memory','wandering','gap'].includes(key);
+ const lines=[data.full[key],data.elastic[key]];
+ const left=count?32:49,right=w-12,top=15,bottom=h-26;
+ const x=t=>left+(t-start)/(32-start)*(right-left);
+ const step=count?8:key==='memory'?25:Math.ceil(Math.max(...lines.flat())*1000/4)/1000||.001;
+ const y=v=>bottom-(bottom-top)*v/(4*step);
+ const tick=(u,v,t,a='middle')=>'<text x="'+u+'" y="'+v+'" text-anchor="'+a+'">'+t+'</text>';
+ const segment=(x1,y1,x2,y2,c,dash='none')=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" stroke-dasharray="'+dash+'"/>';
+ const value=v=>count?v+' of 32':key==='memory'?v.toFixed(1)+'%':v.toFixed(5);
+ el('goal').hidden=key!=='stayed';
+ el('explain').textContent=notes[key];
+ el('label').textContent='Update '+sel;
+ let s=start===1?'<rect x="'+x(24)+'" y="'+top+'" width="'+(right-x(24))+'" height="'+(bottom-top)+'" fill="var(--ink)" opacity=".055"/>':'';
+ for(let i=0;i<=4;i++){
+   const v=i*step;
+   s+=segment(left,y(v),right,y(v),'var(--edge)')+tick(left-8,y(v)+4,count?v:key==='memory'?v+'%':v.toFixed(3),'end');
+ }
+ if(key==='stayed')s+=segment(left,y(24),right,y(24),'var(--rule)','5 4');
+ for(let t of (start===24?[24,25,26,27,28,29,30,31,32]:[1,4,8,12,16,20,24,28,32])){
+   if(w<360&&t!==1&&t%(start===24?2:8)!==0)continue;
+   s+=tick(x(t),bottom+18,t);
+ }
+ s+=segment(x(sel),top,x(sel),bottom,'var(--mutedInk)','2 3');
+ const names=[];
+ lines.forEach((values,i)=>{
+   const id=i?'b':'a',color='var(--'+id+')';
+   el(id).textContent=value(values[sel-start]);
+   names.push((i?'Elastic':'Full averaging')+', '+values.map(v=>count?v:v.toFixed(5)).join(', '));
+   const pts=values.map((v,j)=>x(j+start)+','+y(v)).join(' ');
+   s+='<polyline fill="none" points="'+pts+'" stroke="'+color+'" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="'+(i?'7 4':'none')+'"/>';
+   for(let j=0;j<values.length;j++){
+     const v=values[j],u=start+j,r=(sel===u?5:2.8)-(i ? .7 : 0);
+     s+='<circle cx="'+x(u)+'" cy="'+y(v)+'" r="'+r+'" fill="'+color+'" stroke="var(--back)" stroke-width="'+(sel===u?1.3:.6)+'"><title>Update '+u+' · '+(i?'Elastic':'Full averaging')+' · '+value(v)+'</title></circle>';
+   }
+ });
+ svg.setAttribute('aria-label',notes[key]+' Updates '+start+' to 32. '+names.join('. '));
+ svg.innerHTML=s;
+ svg.onpointerdown=event=>{
+   slider.value=Math.round(start+(32-start)*(event.clientX-svg.getBoundingClientRect().left-left)/(right-left));
+   draw();
+ };
+}
+for(const b of document.querySelectorAll('button'))b.onclick=()=>choose(b.dataset.s);
+el('more').onchange=e=>choose(e.target.value||'stayed');
+slider.oninput=draw;
+new ResizeObserver(draw).observe(svg);
+draw();
+</script>
+</body>
+</html>

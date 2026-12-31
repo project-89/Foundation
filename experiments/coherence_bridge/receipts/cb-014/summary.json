@@ -1,0 +1,231 @@
+{
+  "bundle_file_digests": {
+    "GaplessSpin2LivingGravity.lean": "cd456874134adf027271ae421776bacbc9e8ad07cfed29abb9c98c77a11f0db8",
+    "cb-014.md": "ac373290c6e11598793edb3e9502258ec0012774ad7be56f6904fc094b3729a9",
+    "receipts/lean-014.log": "691c693357ec55bcba10e2edabcb87770ba6e23420241d29ee47cde50b4a575f",
+    "spin2_gapless_engine.py": "c5283fd577b0e245075e9aa12813c914890d9f75fcc8be19a04e3b0d6fb805b8",
+    "spin2_gapless_study.py": "825d067c439e63fb154b79dd96b9331558673ab3c9725789ef466a89017e0d54"
+  },
+  "c99_source_sha256": "518908579c5bf3c46ef45667dbfaffbc34edc71336b59025bdbe6dc3b865b2eb",
+  "clean_git_at_run": true,
+  "evaluation": {
+    "G0_stage1": true,
+    "G0_stage1_checks": {
+      "adm_flat_algebra_c_crosscheck_and_bz_spectrum": true,
+      "clean_git_confirmatory": true,
+      "dewitt_vs_broken_ghost_control": true,
+      "exact_stage1_block_count": true,
+      "spherical_design_unit_vector_separation": true,
+      "stage1_adm_finitesize_L32_to_L48": true,
+      "stage1_block_ids_contiguous": true,
+      "stage1_cache_binding_exact": true,
+      "stage1_light_6dir_convergence_and_clock_ruler": true,
+      "stage1_per_block_collapse_and_norm": true,
+      "stage1_sidecars_and_no_abs_paths": true,
+      "wood_s3_sampler": true
+    },
+    "G0_stage2": true,
+    "G0_stage2_checks": {
+      "canonical_full_energy_skyrmion_and_flat_null": true,
+      "curved_flat_null_and_analytic_bowl": true,
+      "curved_harmonic_tt_gauge_invariance_on_live_thermal": true,
+      "exact_stage2_block_count": true,
+      "stage2_block_ids_contiguous": true,
+      "stage2_per_block_collapse_free": true,
+      "stage2_per_block_skyrmion_topology": true,
+      "stage2_per_block_symplectic_norm_and_nonTT": true,
+      "stage2_sidecars_and_cache_binding": true,
+      "tt_isaacson_vs_authentic_cb10_controls": true
+    },
+    "descriptive_means": {
+      "s2_antibowl_gw_plus_frz_mean": -0.024672095441476208,
+      "s2_antibowl_gw_plus_live_frzZ_mean": -0.016786854320206226,
+      "s2_antibowl_gw_plus_live_mean": -0.03436229535201566,
+      "s2_antibowl_light_frz_mean": -0.02615334621161628,
+      "s2_antibowl_light_live_mean": -0.036370082057096305,
+      "s2_cloak_gw_plus_live_mean": 0.0014472090441475347,
+      "s2_max_non_TT_L2_frac": 0.0933255577127581,
+      "s2_overcool_gw_plus_live_mean": -0.02203416155410909,
+      "s2_shell100_Mdef_frz_mean": 0.935405764403583,
+      "s2_shell100_Mdef_live_mean": 2.1834244996564776,
+      "s2_shell100_in_gw_frz_mean": -0.030906953928561253,
+      "s2_shell100_in_gw_live_mean": -0.04258848508975829,
+      "s2_shell100_ou_gw_frz_mean": 0.0027610512310835876,
+      "s2_shell100_ou_gw_live_mean": 0.004034457349351622,
+      "s2_shell115_Mdef_frz_mean": 3.991367860122337,
+      "s2_shell115_Mdef_live_mean": 6.896258133872502,
+      "s2_shell115_ou_gw_frz_mean": 0.004490321228821629,
+      "s2_shell115_ou_gw_live_mean": 0.0066315142653463575,
+      "s2_sky_gw_plus_frz_mean": 0.021189703544768096,
+      "s2_sky_gw_plus_live_mean": 0.03426098198366185,
+      "s2_surf_Ps_frz_mean": -10.874741053169291,
+      "s2_surf_Ps_live_mean": -16.130893276353465,
+      "s2_surf_dy_frz_mean": -0.6198734534650526,
+      "s2_surf_dy_live_mean": -0.906567555875035,
+      "s2_surf_dy_live_sd": 0.008859698151839127,
+      "s2_tt_A1_gw_plus_frz_mean": 0.006455547773415065,
+      "s2_tt_A1_gw_plus_live_mean": 0.009676578271557754,
+      "s2_tt_A2_gw_plus_frz_mean": 0.02896048099256649,
+      "s2_tt_A2_gw_plus_live_mean": 0.04664687199156227,
+      "s2_tt_A2_over_A1_gw_plus_mean": 4.823115926849407
+    },
+    "hypotheses": {
+      "H1a_s1_lebedev26_living_equilibrium_and_order": {
+        "admitted_stage1": true,
+        "p_holm": 9.1552734375e-05,
+        "p_raw": 1.52587890625e-05,
+        "p_stage1_conservative": 9.1552734375e-05,
+        "passed": true,
+        "subtests": {
+          "clr_fixed_point_match": {
+            "k": 16,
+            "n": 16,
+            "p_raw": 1.52587890625e-05
+          },
+          "collapse_free": {
+            "k": 16,
+            "n": 16,
+            "p_raw": 1.52587890625e-05
+          },
+          "shell_order_sc_fcc_bcc": {
+            "k": 16,
+            "n": 16,
+            "p_raw": 1.52587890625e-05
+          },
+          "thermal_order_far_gt_near": {
+            "k": 16,
+            "n": 16,
+            "p_raw": 1.52587890625e-05
+          }
+        }
+      },
+      "H2a_s2_living_antibowl_and_einstein_doubling_gw_light": {
+        "p_holm": 9.1552734375e-05,
+        "p_raw": 1.52587890625e-05,
+        "passed": true,
+        "subtests": {
+          "einstein_doubling_all3": {
+            "k": 16,
+            "n": 16,
+            "p_raw": 1.52587890625e-05
+          },
+          "living_amp_gt_frozen_all3": {
+            "k": 16,
+            "n": 16,
+            "p_raw": 1.52587890625e-05
+          },
+          "repulsive_all3": {
+            "k": 16,
+            "n": 16,
+            "p_raw": 1.52587890625e-05
+          }
+        }
+      },
+      "H2b_s2_blind_skyrmion_cloaking_and_overcool_inversion": {
+        "p_holm": 9.1552734375e-05,
+        "p_raw": 1.52587890625e-05,
+        "passed": true,
+        "subtests": {
+          "blind_cloak_suppress_gt_65pct": {
+            "k": 16,
+            "n": 16,
+            "p_raw": 1.52587890625e-05
+          },
+          "overcool_repulsive_flip_all3": {
+            "k": 16,
+            "n": 16,
+            "p_raw": 1.52587890625e-05
+          },
+          "sky_living_gt_frozen_gt_0": {
+            "k": 16,
+            "n": 16,
+            "p_raw": 1.52587890625e-05
+          }
+        }
+      },
+      "H2c_s2_free_skyrmion_surfing_living_over_frozen": {
+        "p_holm": 9.1552734375e-05,
+        "p_raw": 1.52587890625e-05,
+        "passed": true,
+        "subtests": {
+          "living_gt_frozen_dy_and_Ps": {
+            "k": 16,
+            "n": 16,
+            "p_raw": 1.52587890625e-05
+          },
+          "repulsive_surf_magnitude": {
+            "k": 16,
+            "n": 16,
+            "p_raw": 1.52587890625e-05
+          }
+        }
+      },
+      "H2d_s2_outer_shell_shielding_and_stiffness_deficit_budget": {
+        "p_holm": 9.1552734375e-05,
+        "p_raw": 1.52587890625e-05,
+        "passed": true,
+        "subtests": {
+          "balanced_gam100_living_deficit_gt_frozen_gt_0": {
+            "k": 16,
+            "n": 16,
+            "p_raw": 1.52587890625e-05
+          },
+          "excess_gam115_deficit_gt_100_and_gt_frozen": {
+            "k": 16,
+            "n": 16,
+            "p_raw": 1.52587890625e-05
+          },
+          "inner_shielding_living_gt_frozen": {
+            "k": 16,
+            "n": 16,
+            "p_raw": 1.52587890625e-05
+          },
+          "outer_far_field_attractive_and_increases": {
+            "k": 16,
+            "n": 16,
+            "p_raw": 1.52587890625e-05
+          }
+        }
+      },
+      "H2e_s2_prescribed_tt_energy_heating_and_scaling": {
+        "p_holm": 9.1552734375e-05,
+        "p_raw": 1.52587890625e-05,
+        "passed": true,
+        "subtests": {
+          "A1_living_gt_frozen_all": {
+            "k": 16,
+            "n": 16,
+            "p_raw": 1.52587890625e-05
+          },
+          "A2_living_gt_frozen_all": {
+            "k": 16,
+            "n": 16,
+            "p_raw": 1.52587890625e-05
+          },
+          "quadratic_amp_scaling_gt_3x_all3": {
+            "k": 16,
+            "n": 16,
+            "p_raw": 1.52587890625e-05
+          }
+        }
+      }
+    },
+    "stage2_executed": true,
+    "verdicts": {
+      "V1_stage1_gapless_isotropic_spin2": "PASS",
+      "V2_stage2_living_spin2_control_and_backreaction": "PASS"
+    }
+  },
+  "experiment_id": "CB-014",
+  "git_head": "c97c9dd1e6e1c5bb4ab68481df17229c9d75fbe2",
+  "mode": "confirmatory",
+  "n_blocks": 16,
+  "pre_run_bundle_sha256": "624db2256f46fc39d21c8933972e102038fa47a139ed25826240361275a90cdf",
+  "rehearsal_stage2_dryrun": false,
+  "schema_version": "2.0.0",
+  "stages": {
+    "p1_leb26": 11,
+    "p2_stage2_live": 12
+  },
+  "total_elapsed_sec": 622.927515745163
+}

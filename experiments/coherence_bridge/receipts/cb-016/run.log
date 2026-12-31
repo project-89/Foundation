@@ -1,0 +1,30 @@
+CB-016 (cb-016-v2.0.2) mode=confirmatory N=16 ns=0xCB160000 workers=8
+git_head=2d6d2b558a78e8952c41e525e71f5ca46702779e clean=True bundle_sha=247e37dd04b5e706... c99_sha=7664af51c2bdc92f...
+stage99 done in 26.8s
+  block 01/16 archived (196.5s)
+  block 02/16 archived (196.5s)
+  block 03/16 archived (197.3s)
+  block 04/16 archived (197.3s)
+  block 05/16 archived (197.3s)
+  block 06/16 archived (197.3s)
+  block 07/16 archived (197.3s)
+  block 08/16 archived (197.3s)
+  block 09/16 archived (355.6s)
+  block 10/16 archived (356.3s)
+  block 11/16 archived (356.3s)
+  block 12/16 archived (356.3s)
+  block 13/16 archived (356.3s)
+  block 14/16 archived (356.4s)
+  block 15/16 archived (356.4s)
+  block 16/16 archived (356.9s)
+
+=== CB-016 SUMMARY ===
+G0_global: PASS (10/10)
+  H1_p1_continuous_q_power_reduction_and_coherent_array: 16/16 p_raw=1.526e-05 p_holm=6.104e-05 pass=True
+  H2_p1_living_self_detuning_and_phase_locked_recovery: 16/16 p_raw=1.526e-05 p_holm=6.104e-05 pass=True
+  H3_p2_dynamic_bath_gain_bandwidth_and_converged_parametric_ignition: 16/16 p_raw=1.526e-05 p_holm=6.104e-05 pass=True
+  H4_p2_pumped_sum_frequency_mixing_and_converged_pulsed_clr_memory: 16/16 p_raw=1.526e-05 p_holm=6.104e-05 pass=True
+  VERDICT G0_global: PASS
+  VERDICT V1_p1_resonant_q_buildup_coherent_array_and_living_tracking: PASS
+  VERDICT V2_p2_dynamic_bath_parametric_ignition_harmonic_mixing_and_clr_memory: PASS
+  VERDICT P3_conditional_si_energy_and_hardware_projection: CONDITIONAL_PROJECTION

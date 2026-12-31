@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>CB-016 Confirmatory Dashboard</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+    color: var(--foreground, #111827);
+  }
+  .wrap {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+  @media (max-width: 560px) {
+    .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .kpi {
+    background: var(--card, rgba(128,128,128,0.08));
+    border: 1px solid var(--border, rgba(128,128,128,0.24));
+    border-radius: var(--radius, 10px);
+    padding: 12px 14px;
+  }
+  .kpi-label {
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted-foreground, #6b7280);
+    margin-bottom: 4px;
+  }
+  .kpi-val {
+    font-family: var(--font-mono, ui-monospace, SFMono-Regular, monospace);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--foreground, #111827);
+  }
+  .kpi-sub {
+    font-size: 11px;
+    color: var(--muted-foreground, #6b7280);
+    margin-top: 3px;
+  }
+  .ok { color: var(--success, #16a34a); }
+  .warn { color: var(--warning, #d97706); }
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .tab-btn {
+    appearance: none;
+    border: 1px solid var(--border, rgba(128,128,128,0.3));
+    background: var(--secondary, rgba(128,128,128,0.1));
+    color: var(--secondary-foreground, var(--foreground, #111827));
+    border-radius: var(--radius, 8px);
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .tab-btn.active {
+    background: var(--primary, #2563eb);
+    color: var(--primary-foreground, #ffffff);
+    border-color: var(--primary, #2563eb);
+  }
+  .panel {
+    background: var(--card, rgba(128,128,128,0.06));
+    border: 1px solid var(--border, rgba(128,128,128,0.22));
+    border-radius: var(--radius, 10px);
+    padding: 16px;
+  }
+  .panel-title {
+    font-size: 14px;
+    font-weight: 700;
+    margin: 0 0 4px 0;
+  }
+  .panel-desc {
+    font-size: 12px;
+    color: var(--muted-foreground, #6b7280);
+    margin: 0 0 12px 0;
+    line-height: 1.45;
+  }
+  .two-col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  @media (max-width: 620px) {
+    .two-col { grid-template-columns: 1fr; }
+  }
+  .card-inner {
+    border: 1px solid var(--border, rgba(128,128,128,0.2));
+    border-radius: var(--radius, 8px);
+    padding: 12px;
+  }
+  .sub-h {
+    font-size: 12px;
+    font-weight: 700;
+    margin: 0 0 8px 0;
+  }
+  .chart-box {
+    width: 100%;
+    height: 210px;
+  }
+  svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    overflow: visible;
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 6px;
+    font-size: 11px;
+    color: var(--muted-foreground, #6b7280);
+  }
+  .leg-item { display: inline-flex; align-items: center; gap: 5px; }
+  .dot { width: 9px; height: 9px; border-radius: 2px; display: inline-block; }
+  .tbl-wrap { overflow-x: auto; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+  th, td {
+    text-align: left;
+    padding: 7px 8px;
+    border-bottom: 1px solid var(--border, rgba(128,128,128,0.2));
+  }
+  th {
+    font-size: 11px;
+    color: var(--muted-foreground, #6b7280);
+    font-weight: 600;
+  }
+  td.num {
+    font-family: var(--font-mono, ui-monospace, SFMono-Regular, monospace);
+    text-align: right;
+  }
+  .note {
+    font-size: 11.5px;
+    color: var(--muted-foreground, #6b7280);
+    margin-top: 10px;
+    line-height: 1.45;
+  }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kpi-row">
+    <div class="kpi">
+      <div class="kpi-label">Scored Verdicts (N=16)</div>
+      <div class="kpi-val ok">V1 &amp; V2 PASS</div>
+      <div class="kpi-sub">10/10 G0 · 16/16 H1–H4 (p=6.1e-5)</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Resonant Power Drop</div>
+      <div class="kpi-val">12.12×</div>
+      <div class="kpi-sub">Q: 10 → 120 (α_E = 0.9969)</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Dynamic Living Swing</div>
+      <div class="kpi-val">1.569× → 1.091×</div>
+      <div class="kpi-sub">Slow passband vs. fast roll-off</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Conditional SI Bridge</div>
+      <div class="kpi-val warn">1340.5× / 1.72e11 J</div>
+      <div class="kpi-sub">SRF wall-plug gain · 1g wall (unscored)</div>
+    </div>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="t1">1. Q-Buildup &amp; Array</button>
+    <button class="tab-btn" data-tab="t2">2. Dynamic Bath &amp; Laser</button>
+    <button class="tab-btn" data-tab="t3">3. Mixing &amp; CLR Memory</button>
+    <button class="tab-btn" data-tab="t4">4. Conditional SI Projection</button>
+  </div>
+
+  <!-- TAB 1 -->
+  <div id="t1" class="panel">
+    <div class="panel-title">Pillar 1 — Continuous Q Power Drop, Coherent Phasing, &amp; Living Tracking (16/16)</div>
+    <div class="panel-desc">At matched stored wave energy, increasing cavity Q slashes continuous drive power proportionally (1/Q). Coherent spatial phasing focuses 3.79× more target-mode energy per absorbed watt, and phase-locked tracking recovers 78.7× after living cooling self-detuning.</div>
+    <div class="two-col">
+      <div class="card-inner">
+        <div class="sub-h">Continuous Drive Power vs. Q (Matched Stored Energy ≈ 2.75)</div>
+        <div class="chart-box" id="chart-q"></div>
+        <div class="legend">
+          <span class="leg-item"><span class="dot" style="background:var(--chart-1,#2563eb)"></span>Measured P_in</span>
+          <span class="leg-item"><span class="dot" style="background:var(--chart-2,#16a34a)"></span>Stored Energy E_ss / 10</span>
+        </div>
+      </div>
+      <div class="card-inner">
+        <div class="sub-h">Phased Array Gain &amp; Living Tracking Recovery (Log₁₀ Scale)</div>
+        <div class="chart-box" id="chart-p1b"></div>
+        <div class="legend">
+          <span class="leg-item"><span class="dot" style="background:var(--chart-3,#9333ea)"></span>Measured Multiplier (N=16 mean)</span>
+          <span class="leg-item"><span class="dot" style="background:var(--muted-foreground,#6b7280)"></span>Preregistered Bar</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2 -->
+  <div id="t2" class="panel hidden">
+    <div class="panel-title">Pillar 2A — Real-Time Dynamic Living Bath Roll-Off &amp; Converged 2ω Laser Ignition (16/16)</div>
+    <div class="panel-desc">Shaking the 3D living SU(2)+CLR bath directly at slow (P=400) vs. fast (P=24) beats reveals a 1.569× passband living advantage that rolls off 14.7× to 1.091× in the stopband. In the conditional two-stage stiffness channel (Q=15, h_th=0.1333), living ignites to E=200.4 (stationarity 0.088%) while frozen and common-factor H(t)=m(t)H₀ decay.</div>
+    <div class="two-col">
+      <div class="card-inner">
+        <div class="sub-h">Measured Real-Time Bath Stiffness Swing A(P_osc) vs. Threshold</div>
+        <div class="chart-box" id="chart-dyn"></div>
+        <div class="legend">
+          <span class="leg-item"><span class="dot" style="background:var(--chart-1,#2563eb)"></span>Living (dK/dt ≠ 0)</span>
+          <span class="leg-item"><span class="dot" style="background:var(--chart-4,#ea580c)"></span>Open-Loop Frozen-K</span>
+          <span class="leg-item"><span class="dot" style="background:var(--destructive,#dc2626)"></span>h_th = 2/Q = 0.1333</span>
+        </div>
+      </div>
+      <div class="card-inner">
+        <div class="sub-h">Parametric 2ω Energy Across Regimes (Log₁₀ E_ss)</div>
+        <div class="chart-box" id="chart-las"></div>
+        <div class="legend">
+          <span class="leg-item"><span class="dot" style="background:var(--chart-2,#16a34a)"></span>Lasing (99.93% shell purity)</span>
+          <span class="leg-item"><span class="dot" style="background:var(--muted-foreground,#6b7280)"></span>Decaying Controls</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3 -->
+  <div id="t3" class="panel hidden">
+    <div class="panel-title">Pillar 2B/C — Pumped Two-Tone Mixing &amp; Converged 400-Epoch Pulsed CLR Memory (16/16)</div>
+    <div class="panel-desc">Two off-resonant tones (0.62ω + 0.38ω = ω_live) excite target mode m*=2 with 333× selectivity and 2.45× dynamic-bath living boost. Repeating weak pulses over 400 epochs builds 22.7× more stiffness shift than one pulse, saturating honestly at 0.940 of equal-mean DC with +24.3% longer 80-epoch truncated memory.</div>
+    <div class="two-col">
+      <div class="card-inner">
+        <div class="sub-h">Pumped Two-Tone Up-Conversion E_mode (Log₁₀ Scale)</div>
+        <div class="chart-box" id="chart-mix"></div>
+        <div class="legend">
+          <span class="leg-item"><span class="dot" style="background:var(--chart-1,#2563eb)"></span>Phase-Matched (ω₁+ω₂=ω)</span>
+          <span class="leg-item"><span class="dot" style="background:var(--muted-foreground,#6b7280)"></span>Controls</span>
+        </div>
+      </div>
+      <div class="card-inner">
+        <div class="sub-h">Converged 400-Epoch Pulsed CLR Core Shift Δs &amp; 80-Epoch Memory</div>
+        <div class="chart-box" id="chart-clr"></div>
+        <div class="legend">
+          <span class="leg-item"><span class="dot" style="background:var(--chart-2,#16a34a)"></span>Living (dK/dt ≠ 0)</span>
+          <span class="leg-item"><span class="dot" style="background:var(--chart-4,#ea580c)"></span>Open-Loop Frozen-K / Single Pulse</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 4 -->
+  <div id="t4" class="panel hidden">
+    <div class="panel-title">Unscored Pillar 3 — Conditional SI Energy Walls &amp; Candidate Platforms</div>
+    <div class="panel-desc">Outside the scored Holm family. Conditional on the weak-field conformal-scalar gradient floor (u_grad ≥ 3a²/8πG), high Q cuts continuous watts by Q× and cold Nb SRF beats room-temp Cu by 1340.5× per wall-plug watt (after 746× Carnot cooling), but stored energy for 1g remains fixed at 1.72×10¹¹ J/m³.</div>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Regime / Candidate Platform</th>
+            <th style="text-align:right">Stored Energy U</th>
+            <th style="text-align:right">Continuous RF / Maint</th>
+            <th style="text-align:right">Wall-Plug Power</th>
+            <th>Conditional Takeaway</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Macro 1g (1 m³)</strong> · Conformal floor</td>
+            <td class="num">1.720 × 10¹¹ J</td>
+            <td class="num">7.02 × 10¹⁰ W (SRF)</td>
+            <td class="num">5.24 × 10¹³ W</td>
+            <td>Stored energy invariant to Q</td>
+          </tr>
+          <tr>
+            <td><strong>1 L Nb SRF</strong> · 1.3 GHz, Q=2×10¹⁰, B_pk=0.15 T, η_g=0.25</td>
+            <td class="num">2.238 J</td>
+            <td class="num">0.914 W</td>
+            <td class="num">681.9 W (746×)</td>
+            <td>1340.5× vs Cu · η_floor = 7.99×10⁻²¹</td>
+          </tr>
+          <tr>
+            <td><strong>1 L Cu RF</strong> · 1.3 GHz, Q=2×10⁴, 300 K (matched wall)</td>
+            <td class="num">0.00167 J</td>
+            <td class="num">681.9 W</td>
+            <td class="num">681.9 W (1×)</td>
+            <td>η_floor = 1.07×10⁻¹⁷ (torsion 10⁻¹³ m/s²)</td>
+          </tr>
+          <tr>
+            <td><strong>Tier-A Candidates (η_c ≡ 0)</strong> · Piezo / YIG</td>
+            <td class="num">0.5 mJ (Piezo)</td>
+            <td class="num">1.57 W maint</td>
+            <td class="num">Transducer-dep.</td>
+            <td>Cond. linear power factor: 0.406× passband vs 0.840× stopband</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note">Certified unanimous PASS-WITH-NOTES (0 P0 / 0 P1) by GPT-6.3-Astra and Claude Opus 5.5 (17/17 byte-identical full replay, 8/8 byte-identical Lean 4 recompile). Bundle SHA-256: <code>247e37dd...</code> · Lock commit: <code>2d6d2b558</code>.</div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const C = {
+    fg: "var(--foreground, #111827)",
+    muted: "var(--muted-foreground, #6b7280)",
+    grid: "var(--border, rgba(128,128,128,0.25))",
+    c1: "var(--chart-1, #2563eb)",
+    c2: "var(--chart-2, #16a34a)",
+    c3: "var(--chart-3, #9333ea)",
+    c4: "var(--chart-4, #ea580c)",
+    red: "var(--destructive, #dc2626)"
+  };
+
+  function el(tag, attrs, text) {
+    const n = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, String(v));
+    if (text !== undefined) n.textContent = text;
+    return n;
+  }
+
+  function makeSvg(id, w, h) {
+    const box = document.getElementById(id);
+    box.innerHTML = "";
+    const svg = el("svg", { viewBox: `0 0 ${w} ${h}`, preserveAspectRatio: "xMidYMid meet" });
+    box.appendChild(svg);
+    return svg;
+  }
+
+  // Chart 1: Q-sweep grouped bars
+  (function () {
+    const W = 320, H = 200, pl = 42, pr = 12, pt = 18, pb = 34;
+    const svg = makeSvg("chart-q", W, H);
+    const data = [
+      { lbl: "Q = 10", p: 0.2126, e10: 0.2770 },
+      { lbl: "Q = 40", p: 0.0531, e10: 0.2761 },
+      { lbl: "Q = 120", p: 0.0175, e10: 0.2721 }
+    ];
+    const maxY = 0.32;
+    const pw = W - pl - pr, ph = H - pt - pb;
+    [0, 0.1, 0.2, 0.3].forEach(v => {
+      const y = pt + ph * (1 - v / maxY);
+      svg.appendChild(el("line", { x1: pl, y1: y, x2: W - pr, y2: y, stroke: C.grid, "stroke-width": 1 }));
+      svg.appendChild(el("text", { x: pl - 6, y: y + 4, "text-anchor": "end", "font-size": 10, fill: C.muted }, v.toFixed(1)));
+    });
+    const gw = pw / data.length;
+    data.forEach((d, i) => {
+      const gx = pl + i * gw + gw * 0.16;
+      const bw = gw * 0.30;
+      const hp = (d.p / maxY) * ph, he = (d.e10 / maxY) * ph;
+      svg.appendChild(el("rect", { x: gx, y: pt + ph - hp, width: bw, height: hp, rx: 3, fill: C.c1 }));
+      svg.appendChild(el("text", { x: gx + bw / 2, y: pt + ph - hp - 4, "text-anchor": "middle", "font-size": 9.5, fill: C.fg }, d.p.toFixed(3)));
+      svg.appendChild(el("rect", { x: gx + bw + 4, y: pt + ph - he, width: bw, height: he, rx: 3, fill: C.c2 }));
+      svg.appendChild(el("text", { x: gx + bw + 4 + bw / 2, y: pt + ph - he - 4, "text-anchor": "middle", "font-size": 9.5, fill: C.fg }, (d.e10 * 10).toFixed(2)));
+      svg.appendChild(el("text", { x: gx + bw + 2, y: H - 12, "text-anchor": "middle", "font-size": 10.5, fill: C.fg }, d.lbl));
+    });
+  })();
+
+  // Chart 2: Pillar 1 log10 multipliers
+  (function () {
+    const W = 320, H = 200, pl = 92, pr = 36, pt = 14, pb = 28;
+    const svg = makeSvg("chart-p1b", W, H);
+    const rows = [
+      { lbl: "Res / Off-Res", val: 756.1, bar: 100 },
+      { lbl: "Track Recov", val: 78.73, bar: 10 },
+      { lbl: "Res / Scram", val: 75.51, bar: 20 },
+      { lbl: "Array Eq-Amp", val: 8.79, bar: 4 },
+      { lbl: "Array Eq-Pow", val: 3.79, bar: 2 }
+    ];
+    const maxL = 3.1;
+    const pw = W - pl - pr, ph = H - pt - pb;
+    [0, 1, 2, 3].forEach(lv => {
+      const x = pl + (lv / maxL) * pw;
+      svg.appendChild(el("line", { x1: x, y1: pt, x2: x, y2: pt + ph, stroke: C.grid, "stroke-width": 1 }));
+      svg.appendChild(el("text", { x: x, y: H - 8, "text-anchor": "middle", "font-size": 10, fill: C.muted }, `10^${lv}`));
+    });
+    const rh = ph / rows.length;
+    rows.forEach((r, i) => {
+      const y = pt + i * rh + rh * 0.2;
+      const bh = rh * 0.56;
+      const wv = (Math.log10(r.val) / maxL) * pw;
+      const wb = (Math.log10(r.bar) / maxL) * pw;
+      svg.appendChild(el("text", { x: pl - 6, y: y + bh * 0.72, "text-anchor": "end", "font-size": 10, fill: C.fg }, r.lbl));
+      svg.appendChild(el("rect", { x: pl, y: y, width: wv, height: bh, rx: 3, fill: C.c3 }));
+      svg.appendChild(el("line", { x1: pl + wb, y1: y - 2, x2: pl + wb, y2: y + bh + 2, stroke: C.muted, "stroke-width": 2, "stroke-dasharray": "3 2" }));
+      svg.appendChild(el("text", { x: pl + wv + 5, y: y + bh * 0.72, "font-size": 10, fill: C.fg }, `${r.val.toFixed(r.val >= 50 ? 0 : 2)}×`));
+    });
+  })();
+
+  // Chart 3: Dynamic bath slow vs fast swing
+  (function () {
+    const W = 320, H = 200, pl = 44, pr = 14, pt = 18, pb = 34;
+    const svg = makeSvg("chart-dyn", W, H);
+    const groups = [
+      { lbl: "Slow (P=400)", live: 0.1747, frz: 0.1113, note: "1.569×" },
+      { lbl: "Fast (P=24)", live: 0.0119, frz: 0.0109, note: "1.091×" }
+    ];
+    const maxY = 0.21;
+    const pw = W - pl - pr, ph = H - pt - pb;
+    [0, 0.05, 0.10, 0.15, 0.20].forEach(v => {
+      const y = pt + ph * (1 - v / maxY);
+      svg.appendChild(el("line", { x1: pl, y1: y, x2: W - pr, y2: y, stroke: C.grid, "stroke-width": 1 }));
+      svg.appendChild(el("text", { x: pl - 6, y: y + 4, "text-anchor": "end", "font-size": 10, fill: C.muted }, v.toFixed(2)));
+    });
+    const yTh = pt + ph * (1 - 0.1333 / maxY);
+    svg.appendChild(el("line", { x1: pl, y1: yTh, x2: W - pr, y2: yTh, stroke: C.red, "stroke-width": 1.6, "stroke-dasharray": "5 3" }));
+    svg.appendChild(el("text", { x: W - pr - 2, y: yTh - 4, "text-anchor": "end", "font-size": 9.5, fill: C.red }, "h_th = 0.1333"));
+    const gw = pw / groups.length;
+    groups.forEach((g, i) => {
+      const gx = pl + i * gw + gw * 0.18;
+      const bw = gw * 0.28;
+      const hl = (g.live / maxY) * ph, hf = (g.frz / maxY) * ph;
+      svg.appendChild(el("rect", { x: gx, y: pt + ph - hl, width: bw, height: Math.max(hl, 2), rx: 3, fill: C.c1 }));
+      svg.appendChild(el("text", { x: gx + bw / 2, y: pt + ph - hl - 4, "text-anchor": "middle", "font-size": 9.5, fill: C.fg }, g.live.toFixed(4)));
+      svg.appendChild(el("rect", { x: gx + bw + 6, y: pt + ph - hf, width: bw, height: Math.max(hf, 2), rx: 3, fill: C.c4 }));
+      svg.appendChild(el("text", { x: gx + bw + 6 + bw / 2, y: pt + ph - hf - 4, "text-anchor": "middle", "font-size": 9.5, fill: C.fg }, g.frz.toFixed(4)));
+      svg.appendChild(el("text", { x: gx + bw + 3, y: H - 12, "text-anchor": "middle", "font-size": 10.5, fill: C.fg }, `${g.lbl} (${g.note})`));
+    });
+  })();
+
+  // Chart 4: Parametric laser log10 E_ss (or E_final/E_init for G0.5 common-factor)
+  (function () {
+    const W = 320, H = 200, pl = 96, pr = 42, pt = 14, pb = 28;
+    const svg = makeSvg("chart-las", W, H);
+    const rows = [
+      { lbl: "Showcase 2ω", logE: Math.log10(909.3), ok: true, txt: "909.3" },
+      { lbl: "Living Ignition", logE: Math.log10(200.4), ok: true, txt: "200.4" },
+      { lbl: "Common H=mH₀", logE: Math.log10(9.587e-9), ok: false, txt: "9.6e-9×E₀" },
+      { lbl: "Frozen (A_frz)", logE: Math.log10(6.914e-14), ok: false, txt: "6.9e-14" },
+      { lbl: "Sub-Threshold", logE: Math.log10(6.485e-14), ok: false, txt: "6.5e-14" }
+    ];
+    const minL = -14.5, maxL = 4.0;
+    const pw = W - pl - pr, ph = H - pt - pb;
+    const x0 = pl + ((0 - minL) / (maxL - minL)) * pw;
+    [-12, -6, 0, 3].forEach(lv => {
+      const x = pl + ((lv - minL) / (maxL - minL)) * pw;
+      svg.appendChild(el("line", { x1: x, y1: pt, x2: x, y2: pt + ph, stroke: C.grid, "stroke-width": lv === 0 ? 1.5 : 1 }));
+      svg.appendChild(el("text", { x: x, y: H - 8, "text-anchor": "middle", "font-size": 9.5, fill: C.muted }, `10^${lv}`));
+    });
+    const rh = ph / rows.length;
+    rows.forEach((r, i) => {
+      const y = pt + i * rh + rh * 0.2;
+      const bh = rh * 0.56;
+      const xv = pl + ((r.logE - minL) / (maxL - minL)) * pw;
+      svg.appendChild(el("text", { x: pl - 6, y: y + bh * 0.72, "text-anchor": "end", "font-size": 9.5, fill: C.fg }, r.lbl));
+      const bx = Math.min(x0, xv), bw = Math.max(Math.abs(xv - x0), 2);
+      svg.appendChild(el("rect", { x: bx, y: y, width: bw, height: bh, rx: 3, fill: r.ok ? C.c2 : C.muted }));
+      const tx = r.ok ? xv + 4 : x0 + 5;
+      svg.appendChild(el("text", { x: tx, y: y + bh * 0.72, "text-anchor": "start", "font-size": 9.2, fill: C.fg }, r.txt));
+    });
+  })();
+
+  // Chart 5: Two-tone mixing log10 E_mode
+  (function () {
+    const W = 320, H = 200, pl = 88, pr = 42, pt = 14, pb = 28;
+    const svg = makeSvg("chart-mix", W, H);
+    const rows = [
+      { lbl: "Live Dyn Mix", logE: Math.log10(0.5348), hi: true, txt: "0.535" },
+      { lbl: "Frz Dyn Mix", logE: Math.log10(0.2180), hi: true, txt: "0.218" },
+      { lbl: "Detuned", logE: Math.log10(0.001462), hi: false, txt: "1.46e-3" },
+      { lbl: "Tone-1 Only", logE: Math.log10(5.112e-6), hi: false, txt: "5.11e-6" },
+      { lbl: "Tone-2 Seed", logE: Math.log10(1.863e-10), hi: false, txt: "1.86e-10" }
+    ];
+    const minL = -11.5, maxL = 0.5;
+    const pw = W - pl - pr, ph = H - pt - pb;
+    [-10, -6, -3, 0].forEach(lv => {
+      const x = pl + ((lv - minL) / (maxL - minL)) * pw;
+      svg.appendChild(el("line", { x1: x, y1: pt, x2: x, y2: pt + ph, stroke: C.grid, "stroke-width": 1 }));
+      svg.appendChild(el("text", { x: x, y: H - 8, "text-anchor": "middle", "font-size": 9.5, fill: C.muted }, `10^${lv}`));
+    });
+    const rh = ph / rows.length;
+    rows.forEach((r, i) => {
+      const y = pt + i * rh + rh * 0.2;
+      const bh = rh * 0.56;
+      const wv = Math.max(((r.logE - minL) / (maxL - minL)) * pw, 3);
+      svg.appendChild(el("text", { x: pl - 6, y: y + bh * 0.72, "text-anchor": "end", "font-size": 9.5, fill: C.fg }, r.lbl));
+      svg.appendChild(el("rect", { x: pl, y: y, width: wv, height: bh, rx: 3, fill: r.hi ? C.c1 : C.muted }));
+      svg.appendChild(el("text", { x: pl + wv + 5, y: y + bh * 0.72, "font-size": 9.2, fill: C.fg }, r.txt));
+    });
+  })();
+
+  // Chart 6: Converged 400-epoch pulsed CLR memory
+  (function () {
+    const W = 320, H = 200, pl = 46, pr = 12, pt = 18, pb = 36;
+    const svg = makeSvg("chart-clr", W, H);
+    const bars = [
+      { lbl: "1 Pulse", val: 0.73, col: C.muted },
+      { lbl: "Rep Frz", val: 10.47, col: C.c4 },
+      { lbl: "Rep Live", val: 16.21, col: C.c2 },
+      { lbl: "50% DC", val: 17.26, col: C.c1 }
+    ];
+    const maxY = 20;
+    const pw = W - pl - pr, ph = H - pt - pb;
+    [0, 5, 10, 15, 20].forEach(v => {
+      const y = pt + ph * (1 - v / maxY);
+      svg.appendChild(el("line", { x1: pl, y1: y, x2: W - pr, y2: y, stroke: C.grid, "stroke-width": 1 }));
+      svg.appendChild(el("text", { x: pl - 6, y: y + 4, "text-anchor": "end", "font-size": 10, fill: C.muted }, `${v}e-3`));
+    });
+    const gw = pw / bars.length;
+    bars.forEach((b, i) => {
+      const bx = pl + i * gw + gw * 0.18;
+      const bw = gw * 0.64;
+      const bh = (b.val / maxY) * ph;
+      svg.appendChild(el("rect", { x: bx, y: pt + ph - bh, width: bw, height: Math.max(bh, 2), rx: 3, fill: b.col }));
+      svg.appendChild(el("text", { x: bx + bw / 2, y: pt + ph - bh - 4, "text-anchor": "middle", "font-size": 9.2, fill: C.fg }, `${b.val.toFixed(b.val < 2 ? 2 : 1)}e-3`));
+      svg.appendChild(el("text", { x: bx + bw / 2, y: H - 14, "text-anchor": "middle", "font-size": 10, fill: C.fg }, b.lbl));
+    });
+  })();
+
+  const btns = document.querySelectorAll(".tab-btn");
+  btns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      btns.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const target = btn.getAttribute("data-tab");
+      document.querySelectorAll(".panel").forEach(p => p.classList.toggle("hidden", p.id !== target));
+    });
+  });
+})();
+</script>
+</body>
+</html>

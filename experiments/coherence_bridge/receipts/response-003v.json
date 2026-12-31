@@ -1,0 +1,88 @@
+{
+  "half_gap": {
+    "gain": [
+      0.013799505233376053,
+      0.011804004697418912,
+      0.007147961020061582
+    ],
+    "ideal_squared_shares": [
+      0.49999799272929,
+      0.36584740352557354,
+      0.13415460374513657
+    ],
+    "policies": {
+      "adaptive": {
+        "best_at_lengths": 0.0007743128413764752,
+        "best_at_norm": 0.000782955372051711,
+        "mean_fraction": 0.9889614419099857,
+        "radius_norm_mean": 0.04011969503896686,
+        "used_absolute_mean": 5.363989762334327e-05
+      },
+      "early": {
+        "best_at_lengths": 0.0007819924135550641,
+        "best_at_norm": 0.0007830281966142802,
+        "mean_fraction": 0.9986772813867676,
+        "radius_norm_mean": 0.040123426668311146,
+        "used_absolute_mean": 5.337904729745199e-05
+      },
+      "equal": {
+        "best_at_lengths": 0.0007584903819236521,
+        "best_at_norm": 0.0007828634042082504,
+        "mean_fraction": 0.9688667193554865,
+        "radius_norm_mean": 0.040114982481949266,
+        "used_absolute_mean": 5.645921034307288e-05
+      },
+      "swap": {
+        "best_at_lengths": 0.000774371556237156,
+        "best_at_norm": 0.0007829790043732544,
+        "mean_fraction": 0.9890029216018492,
+        "radius_norm_mean": 0.040120905991170824,
+        "used_absolute_mean": 5.4081487482703516e-05
+      }
+    },
+    "zero_old_lag_ceiling": 0.0007806194651193173
+  },
+  "midpoint": {
+    "gain": [
+      0.05244133326701185,
+      0.03998092492011297,
+      0.021407397348443255
+    ],
+    "ideal_squared_shares": [
+      0.5721203299611353,
+      0.33254131123297553,
+      0.095338358805889
+    ],
+    "policies": {
+      "adaptive": {
+        "best_at_lengths": 0.002727140575144804,
+        "best_at_norm": 0.0027815550376655727,
+        "mean_fraction": 0.9804367232163007,
+        "radius_norm_mean": 0.04011969503896686,
+        "used_absolute_mean": 0.002709971300863434
+      },
+      "early": {
+        "best_at_lengths": 0.0027641083521517014,
+        "best_at_norm": 0.002781813756790712,
+        "mean_fraction": 0.9936355809387488,
+        "radius_norm_mean": 0.040123426668311146,
+        "used_absolute_mean": 0.0027476109907708505
+      },
+      "equal": {
+        "best_at_lengths": 0.0026361160668900555,
+        "best_at_norm": 0.0027812283094414457,
+        "mean_fraction": 0.947824287362146,
+        "radius_norm_mean": 0.040114982481949266,
+        "used_absolute_mean": 0.00261818569795414
+      },
+      "swap": {
+        "best_at_lengths": 0.0027273205343144136,
+        "best_at_norm": 0.002781638994689673,
+        "mean_fraction": 0.9804671894387645,
+        "radius_norm_mean": 0.040120905991170824,
+        "used_absolute_mean": 0.002710343521218284
+      }
+    },
+    "zero_old_lag_ceiling": 0.0027732564118086596
+  }
+}

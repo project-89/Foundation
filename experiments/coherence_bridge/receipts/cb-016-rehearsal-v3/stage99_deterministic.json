@@ -1,0 +1,192 @@
+{
+  "g0_analytic_parametric_threshold_and_manley_rowe": {
+    "abv_E_ss": 911.8495078562028,
+    "abv_E_ss_rwa_theory": 914.122547506055,
+    "abv_first_law_rel_err": 0.0019032261553716433,
+    "abv_lin_frac": 0.41617521095464455,
+    "abv_lin_frac_theory": 0.41666666666666663,
+    "abv_pbal_ratio": 0.995877587194449,
+    "abv_rwa_rel_err": 0.002486580881363872,
+    "abv_shell_purity": 0.999506759498478,
+    "common_factor_H_mH0_E_ratio": 9.587069158535412e-09,
+    "g_amp_meas": 0.03541843915203361,
+    "g_amp_rel_err": 0.008362409933402258,
+    "g_amp_theory": 0.03571712035407505,
+    "manley_rowe_rk4_err": 1.6398261304638526e-12,
+    "pass": true,
+    "sub_E_ratio": 0.0001287053477170848
+  },
+  "g0_analytic_q_scaling_and_coherent_array": {
+    "E_coh_flat": 0.6565019638744054,
+    "E_incoh_flat_mean": 0.07546155989967851,
+    "P_coh_flat": 0.03012352527066377,
+    "array_focus_eq_pow_16draws": 3.3751128440191014,
+    "array_gain_eq_amp_16draws": 8.699819679677763,
+    "coh_u_over_p": 27.61865389416658,
+    "p_ratio_q120_q10": 0.08277075351613024,
+    "p_ratio_target": 0.08333333333333333,
+    "pass": false,
+    "pe_ratio_q120_q10": 0.0838613046052305,
+    "q_over_w_err": 0.05692012695231196,
+    "q_sweep": {
+      "Q10": {
+        "E_ss": 2.7689399146388483,
+        "P_analytic": 0.21406727616534554,
+        "P_in_ss": 0.2127153190326279,
+        "U_analytic": 2.7969237502960396,
+        "first_law_rel_err": 1.8430265081112762e-05,
+        "p_rel_err": 0.006315571239732156,
+        "pass": true,
+        "u_rel_err": 0.010005219360817174
+      },
+      "Q120": {
+        "E_ss": 2.7329320030784756,
+        "P_analytic": 0.017838939680445462,
+        "P_in_ss": 0.01760660724075465,
+        "U_analytic": 2.7969237502960396,
+        "first_law_rel_err": 3.945352245004759e-05,
+        "p_rel_err": 0.013023892891206394,
+        "pass": true,
+        "u_rel_err": 0.022879332055723997
+      },
+      "Q40": {
+        "E_ss": 2.7617018599746674,
+        "P_analytic": 0.053516819041336386,
+        "P_in_ss": 0.053215435402190155,
+        "U_analytic": 2.7969237502960396,
+        "first_law_rel_err": 0.00011354467052471283,
+        "p_rel_err": 0.0056315686273028034,
+        "pass": true,
+        "u_rel_err": 0.012593082066554042
+      }
+    }
+  },
+  "g0_deterministic_si_energy_walls_and_cryo_budget": {
+    "pass": true,
+    "si_projection": {
+      "bench_1L_srf_vs_cu": {
+        "B_pk_srf_T": 0.15,
+        "P_rf_srf_W": 0.9140624999999998,
+        "P_wall_srf_W": 681.8906249999999,
+        "Q_cu": 20000.0,
+        "Q_srf": 20000000000.0,
+        "U_em_cu_matched_wall_J": 0.0016696348248734145,
+        "U_em_q1_matched_wall_J": 8.348174124367071e-08,
+        "U_em_srf_J": 2.238116387229778,
+        "a_newton_srf_10cm_ms2": 1.6620610992509178e-25,
+        "cryo_wallplug_mult": 746.0,
+        "eta_floor_atom_srf": 7.990850476204748e-17,
+        "eta_floor_torsion_cu": 1.0711595812606899e-17,
+        "eta_floor_torsion_srf": 7.990850476204748e-21,
+        "eta_geom_srf": 0.25,
+        "f_Hz": 1300000000.0,
+        "srf_vs_cu_wallplug_gain": 1340.4825737265414
+      },
+      "einstein_conformal_floors_J_m3": {
+        "u_1e9g": 1.7199547549620596e-07,
+        "u_1g": 171995475496.20593,
+        "u_atom_1e11": 1.7884453398696719e-13,
+        "u_torsion_1e13": 1.788445339869672e-17
+      },
+      "einstein_frame_Z_15TeV": {
+        "F": 2.0,
+        "M_m_GeV": 15000.0,
+        "Z": 3.9539855530666668e+28,
+        "amp_suppress_1_over_sqrtZ": 5.029009556663446e-15,
+        "exceeds_1_over_F": true
+      },
+      "macro_1g_1m3": {
+        "P_rf_cu_W": 7.02441638950433e+16,
+        "P_rf_q1_W": 1.4048832779008659e+21,
+        "P_rf_srf_W": 70244163895.04329,
+        "P_wall_srf_W": 52402146265702.3,
+        "U_min_J": 171995475496.20593,
+        "q_ratio_check_err": 0.0
+      },
+      "sim12_upgrade_audit": {
+        "P_base_gamma1_W_rad2": 3.41e+21,
+        "P_srf_rf_W_rad2": 170500000000.0,
+        "P_srf_wall_W_rad2": 127193000000000.0,
+        "kin_half_angle_sim12_sq": 1.1014292601e-22,
+        "kin_identity_max_err_nonunderflow": 2.7755575615628914e-17,
+        "theta_qa": 1.04949e-11
+      },
+      "track2_candidate_tierA_platforms": {
+        "piezo_metamaterial": {
+          "P_maintenance_W": 1.5707963267948966,
+          "Q": 40.0,
+          "U_stored_J": 0.0005,
+          "f_Hz": 20000.0,
+          "h_th_stiffness": 0.05,
+          "note": "P_maintenance is cavity dissipation at U_stored; actuator threshold power depends on shunt transducer impedance."
+        },
+        "yig_magnonic": {
+          "Q_typ": 2000.0,
+          "f_Hz": 3000000000.0,
+          "h_th_stiffness": 0.001,
+          "literature_ref": "Neumann et al., arXiv:0902.3157 (parallel-pumping threshold depends on field orientation and confinement)."
+        }
+      }
+    }
+  },
+  "g0_isotropic_leb26_laplacian_and_conservation": {
+    "dt_conv_par": 0.002121788809258223,
+    "dt_conv_res": 0.0004571779362243235,
+    "iso_aniso_q01": 1.8520722421471384e-07,
+    "lap_c_py_err": 5.329070518200751e-15,
+    "neg_semidef_val": 17392.278304610707,
+    "pass": true,
+    "self_adj_err": 8.987303826084804e-16,
+    "symp_dE_rel": 5.073614271263263e-05,
+    "w_ray_err": 8.881784197001252e-16,
+    "w_ray_unif": 0.7653668647301787
+  },
+  "g0_u_clr_quadrature": {
+    "hmin_bond": -5.601857917035946,
+    "max_der_err": 1.965316798191452e-12,
+    "max_val_err": 2.6645352591003757e-15,
+    "min_hbond": 3.3176768257092704e-06,
+    "pass": true
+  },
+  "g0_wood_s3_sampler": {
+    "pass": true,
+    "rows": [
+      {
+        "exact_mean": 0.12371792827832075,
+        "kappa": 0.5,
+        "max_norm_err": 2.220446049250313e-16,
+        "max_orth_mean": 0.007495138786170709,
+        "pass": true,
+        "sample_mean": 0.12486822464147684,
+        "z_err": 0.32969146760348966
+      },
+      {
+        "exact_mean": 0.4331274267223117,
+        "kappa": 2.0,
+        "max_norm_err": 2.220446049250313e-16,
+        "max_orth_mean": 0.005641971615516181,
+        "pass": true,
+        "sample_mean": 0.4360811552777659,
+        "z_err": 1.0330587511495526
+      },
+      {
+        "exact_mean": 0.8192494103556204,
+        "kappa": 8.0,
+        "max_norm_err": 2.220446049250313e-16,
+        "max_orth_mean": 0.0017118915515250412,
+        "pass": true,
+        "sample_mean": 0.8198059775852661,
+        "z_err": 0.5360430833083412
+      },
+      {
+        "exact_mean": 0.9259877485828848,
+        "kappa": 20.0,
+        "max_norm_err": 2.220446049250313e-16,
+        "max_orth_mean": 0.0025607367143119972,
+        "pass": true,
+        "sample_mean": 0.9256917172990327,
+        "z_err": 0.6847722299451025
+      }
+    ]
+  }
+}

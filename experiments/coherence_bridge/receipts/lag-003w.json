@@ -1,0 +1,228 @@
+{
+  "groups": {
+    "always": {
+      "held": {
+        "adaptive": 103,
+        "f5": 103,
+        "f6": 103,
+        "f7": 103,
+        "f8": 103,
+        "plan": 103,
+        "swap": 103,
+        "wait": 103
+      },
+      "live_dates": [
+        19,
+        11,
+        8,
+        65
+      ],
+      "n": 103,
+      "options": [
+        0,
+        0,
+        0,
+        0,
+        103
+      ]
+    },
+    "f5": {
+      "held": {
+        "adaptive": 27,
+        "f5": 27,
+        "f6": 32,
+        "f7": 30,
+        "f8": 29,
+        "plan": 27,
+        "swap": 29,
+        "wait": 32
+      },
+      "live_dates": [
+        43,
+        0,
+        0,
+        0
+      ],
+      "n": 43,
+      "options": [
+        8,
+        0,
+        6,
+        10,
+        19
+      ]
+    },
+    "f6": {
+      "held": {
+        "adaptive": 11,
+        "f5": 12,
+        "f6": 11,
+        "f7": 11,
+        "f8": 11,
+        "plan": 11,
+        "swap": 12,
+        "wait": 11
+      },
+      "live_dates": [
+        0,
+        12,
+        0,
+        0
+      ],
+      "n": 12,
+      "options": [
+        0,
+        1,
+        0,
+        0,
+        11
+      ]
+    },
+    "f7": {
+      "held": {
+        "adaptive": 8,
+        "f5": 8,
+        "f6": 8,
+        "f7": 8,
+        "f8": 8,
+        "plan": 8,
+        "swap": 8,
+        "wait": 8
+      },
+      "live_dates": [
+        0,
+        0,
+        8,
+        0
+      ],
+      "n": 8,
+      "options": [
+        0,
+        0,
+        0,
+        0,
+        8
+      ]
+    },
+    "f8": {
+      "held": {
+        "adaptive": 65,
+        "f5": 65,
+        "f6": 65,
+        "f7": 65,
+        "f8": 65,
+        "plan": 65,
+        "swap": 65,
+        "wait": 65
+      },
+      "live_dates": [
+        0,
+        0,
+        0,
+        65
+      ],
+      "n": 65,
+      "options": [
+        0,
+        0,
+        0,
+        0,
+        65
+      ]
+    },
+    "never": {
+      "held": {
+        "adaptive": 0,
+        "f5": 0,
+        "f6": 0,
+        "f7": 0,
+        "f8": 0,
+        "plan": 0,
+        "swap": 0,
+        "wait": 0
+      },
+      "live_dates": [
+        8,
+        0,
+        0,
+        0
+      ],
+      "n": 8,
+      "options": [
+        8,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "plan_changed": {
+      "held": {
+        "adaptive": 22,
+        "f5": 22,
+        "f6": 22,
+        "f7": 22,
+        "f8": 22,
+        "plan": 22,
+        "swap": 22,
+        "wait": 22
+      },
+      "live_dates": [
+        4,
+        8,
+        7,
+        3
+      ],
+      "n": 22,
+      "options": [
+        0,
+        0,
+        0,
+        0,
+        22
+      ]
+    },
+    "sensitive": {
+      "held": {
+        "adaptive": 8,
+        "f5": 9,
+        "f6": 13,
+        "f7": 11,
+        "f8": 10,
+        "plan": 8,
+        "swap": 11,
+        "wait": 13
+      },
+      "live_dates": [
+        16,
+        1,
+        0,
+        0
+      ],
+      "n": 17,
+      "options": [
+        0,
+        1,
+        6,
+        10,
+        0
+      ]
+    }
+  },
+  "identical_wall_checks": 128,
+  "min_interior_change": 0.007867074633834861,
+  "wait": {
+    "center": 28,
+    "dates": [
+      0,
+      55,
+      8,
+      65
+    ],
+    "differs_f6": 73,
+    "lost": 3,
+    "outcomes_changed_f6": 0,
+    "saved": 8,
+    "walls": 21
+  }
+}

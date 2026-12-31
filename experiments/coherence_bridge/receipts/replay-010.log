@@ -1,0 +1,26 @@
+CB-010 Independent 16-Block Bit-Exact Replay
+lock_commit=2aca9ace8032f3df0f89e45242e7139ce405202d
+archive_commit=996e3245db88b7487b6d7e06f041750879f89155
+CB-010 starting (confirmatory, N=16, workers=8, HEAD=2aca9ace80, dirty=False, bundle=c39e427b7985)
+  [block 01/16] done block_01.json in 351.8s
+  [block 02/16] done block_02.json in 349.9s
+  [block 03/16] done block_03.json in 350.7s
+  [block 04/16] done block_04.json in 350.2s
+  [block 05/16] done block_05.json in 349.8s
+  [block 06/16] done block_06.json in 349.4s
+  [block 07/16] done block_07.json in 350.1s
+  [block 08/16] done block_08.json in 350.0s
+  [block 09/16] done block_09.json in 217.1s
+  [block 10/16] done block_10.json in 217.1s
+  [block 11/16] done block_11.json in 217.1s
+  [block 12/16] done block_12.json in 218.1s
+  [block 13/16] done block_13.json in 217.6s
+  [block 14/16] done block_14.json in 217.0s
+  [block 15/16] done block_15.json in 215.7s
+  [block 16/16] done block_16.json in 216.6s
+CB-010 complete in 571.3s: G0=True G1=True G2=True G3=True | V1=PASS V2=PASS V3=PASS | OVERALL=PASS
+CB010_AUDIT_OK mode=confirmatory n=16 G0=True G1=True G2=True G3=True V1=PASS V2=PASS V3=PASS OVERALL=PASS
+summary.json BYTE_IDENTICAL sha256=99a8d0fb569929b0363436114dd166bdbccd1b6392d8ace86a588b0698549e68
+block_01_traces.npz BYTE_IDENTICAL sha256=17fcb658f1c682671bea03275f574fc60e5687c5c0ecc29c36cb86fe00338699
+blocks_bit_exact=16/16 (100% identical across all scientific fields; only wall_seconds excluded)
+CB010_BIT_EXACT_REPLAY_OK

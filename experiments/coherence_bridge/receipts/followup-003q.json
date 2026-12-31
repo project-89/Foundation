@@ -1,0 +1,206 @@
+{
+  "elastic": {
+    "edges": {
+      "both_repeats": 14,
+      "center": 64,
+      "each_repeat": [
+        20,
+        24
+      ],
+      "ever_above": [
+        0,
+        0,
+        1
+      ],
+      "ever_below": [
+        7,
+        0,
+        0
+      ],
+      "mean_only": 10
+    },
+    "events": {
+      "begin": 28,
+      "direction_misses": {
+        "both": 0,
+        "minus_only": 7,
+        "plus_only": 1
+      },
+      "escaped": 4,
+      "false_misses_separate_peaks": 5,
+      "final": 26,
+      "held": 24,
+      "later_inside": 2,
+      "median_peak": 0.9128516376261969
+    },
+    "forecast": {
+      "both": {
+        "cost": 1.736124926569179e-06,
+        "gain": 1.8261056577928083e-06,
+        "overlap": 1.7811152921809933e-06
+      },
+      "difference": {
+        "cost": 8.36562918941252e-09,
+        "gain": 8.639342269876342e-09,
+        "overlap": 8.502485729644512e-09
+      },
+      "shared": {
+        "cost": 1.7277592973797664e-06,
+        "gain": 1.81746631552293e-06,
+        "overlap": 1.7726128064513488e-06
+      }
+    },
+    "onward": 3.9085357300372125e-07,
+    "prior": 1.7210082702789745e-05,
+    "relation": {
+      "both": {
+        "cost": 2.1566074810916552e-05,
+        "gain": 1.3635797740670374e-05,
+        "overlap": 1.7600936275793465e-05
+      },
+      "difference": {
+        "cost": 1.484850194584611e-07,
+        "gain": 5.191957920110051e-07,
+        "overlap": 3.3384040573473307e-07
+      },
+      "shared": {
+        "cost": 2.1417589791458092e-05,
+        "gain": 1.3116601948659373e-05,
+        "overlap": 1.7267095870058737e-05
+      }
+    },
+    "transitions": {
+      "mean": {
+        "both": 24,
+        "fixed_only": 0,
+        "moving_only": 8,
+        "neither": 0
+      },
+      "walls": {
+        "both": 13,
+        "fixed_only": 1,
+        "moving_only": 18,
+        "neither": 0
+      }
+    },
+    "work": {
+      "correction": -6.128393111307087e-06,
+      "dissipation": 0.00039041723261748224,
+      "integrated_wall": -0.002065478671567046,
+      "lag_wall": 1.7214393826119345e-05,
+      "loss": 0.0001380413090176483,
+      "max_abs_launch": 0.005847661804220521,
+      "max_residual": 2.4048471547466477e-14,
+      "min_passivity_margin": 6.746744263959521e-05,
+      "rate_work": 0.0005239074503938291,
+      "source_in": 0.0034961336176939136,
+      "source_out": 0.0037869118841403066,
+      "storage": 1.577301870006239e-06,
+      "support": -0.0002907782664463839,
+      "switch_work": 0.0,
+      "weighted": 0.008663784772956455
+    }
+  },
+  "full": {
+    "edges": {
+      "both_repeats": 8,
+      "center": 61,
+      "each_repeat": [
+        16,
+        18
+      ],
+      "ever_above": [
+        0,
+        0,
+        8
+      ],
+      "ever_below": [
+        13,
+        1,
+        0
+      ],
+      "mean_only": 7
+    },
+    "events": {
+      "begin": 20,
+      "direction_misses": {
+        "both": 4,
+        "minus_only": 9,
+        "plus_only": 4
+      },
+      "escaped": 5,
+      "false_misses_separate_peaks": 6,
+      "final": 22,
+      "held": 15,
+      "later_inside": 7,
+      "median_peak": 1.0319381151327993
+    },
+    "forecast": {
+      "both": {
+        "cost": 1.0314069543858976e-05,
+        "gain": 7.73114191181501e-06,
+        "overlap": 9.022605727836995e-06
+      },
+      "difference": {
+        "cost": 5.0614058698081195e-08,
+        "gain": 4.0559948197696706e-08,
+        "overlap": 4.5587003447889067e-08
+      },
+      "shared": {
+        "cost": 1.0263455485160897e-05,
+        "gain": 7.690581963617314e-06,
+        "overlap": 8.977018724389104e-06
+      }
+    },
+    "onward": -2.161278058298901e-06,
+    "prior": 5.653478096888046e-05,
+    "relation": {
+      "both": {
+        "cost": 6.801650306856349e-05,
+        "gain": 4.07305027525996e-05,
+        "overlap": 5.437350291058154e-05
+      },
+      "difference": {
+        "cost": 3.4243345512446494e-07,
+        "gain": 1.1907203905812678e-06,
+        "overlap": 7.665769228528664e-07
+      },
+      "shared": {
+        "cost": 6.767406961343901e-05,
+        "gain": 3.953978236201834e-05,
+        "overlap": 5.360692598772868e-05
+      }
+    },
+    "transitions": {
+      "mean": {
+        "both": 15,
+        "fixed_only": 0,
+        "moving_only": 17,
+        "neither": 0
+      },
+      "walls": {
+        "both": 8,
+        "fixed_only": 0,
+        "moving_only": 21,
+        "neither": 3
+      }
+    },
+    "work": {
+      "correction": 0.0,
+      "dissipation": 0.0007527376992426,
+      "integrated_wall": -0.0012464587656042345,
+      "lag_wall": 0.0,
+      "loss": 0.0,
+      "max_abs_launch": 0.005847661804220521,
+      "max_residual": 1.563159324202701e-14,
+      "min_passivity_margin": 0.0002460039901513908,
+      "rate_work": 0.0007527376992426002,
+      "source_in": 0.005232484190801565,
+      "source_out": 0.005583416097801705,
+      "storage": 0.0,
+      "support": -0.00035093190700012227,
+      "switch_work": 0.0,
+      "weighted": 0.012509941946551898
+    }
+  }
+}

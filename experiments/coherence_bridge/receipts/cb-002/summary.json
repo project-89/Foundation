@@ -1,0 +1,3448 @@
+{
+  "controls": {
+    "clock_estimates": [
+      {
+        "amp": 0.0001,
+        "backreaction": 3.2660288917796265e-09,
+        "eps": 0.002,
+        "optical": 0.5003182710771243,
+        "vertical": -0.0
+      },
+      {
+        "amp": 0.0001,
+        "backreaction": 3.2638464153578184e-09,
+        "eps": 0.001,
+        "optical": 0.5003460345525023,
+        "vertical": 5.2175297509603273e-14
+      },
+      {
+        "amp": 5e-05,
+        "backreaction": 8.165076392785409e-10,
+        "eps": 0.002,
+        "optical": 0.5003182710116151,
+        "vertical": -0.0
+      },
+      {
+        "amp": 5e-05,
+        "backreaction": 8.15960854438913e-10,
+        "eps": 0.001,
+        "optical": 0.5003460344867735,
+        "vertical": -0.0
+      }
+    ],
+    "gates": {
+      "clock": true,
+      "dense": true,
+      "source": true,
+      "spatial": true
+    },
+    "max_calibration_error": 7.900975360075613e-11,
+    "max_spatial_error": 1.8973538018496328e-19,
+    "source": {
+      "max_linear_error": 0.008770733075915471,
+      "max_null": 1.444191175068582e-19,
+      "projections": [
+        {
+          "arm": "coherent",
+          "eps": 0.002,
+          "t": 8.0,
+          "tangent": -1.8770162149627432,
+          "u_mean": -0.0037632772112455425,
+          "u_q": -0.003766361519671728
+        },
+        {
+          "arm": "coherent",
+          "eps": 0.002,
+          "t": 32.0,
+          "tangent": -2.683236414325371,
+          "u_mean": -0.00540173231521884,
+          "u_q": -0.005413540729389991
+        },
+        {
+          "arm": "scrambled",
+          "eps": 0.002,
+          "t": 8.0,
+          "tangent": -1.8770162149627432,
+          "u_mean": -0.003763277211245542,
+          "u_q": 1.4145450219146816e-19
+        },
+        {
+          "arm": "scrambled",
+          "eps": 0.002,
+          "t": 32.0,
+          "tangent": -2.683236414325371,
+          "u_mean": -0.00540173231521884,
+          "u_q": 1.1265538198482195e-19
+        },
+        {
+          "arm": "uniform_shift",
+          "eps": 0.002,
+          "t": 8.0,
+          "tangent": -1.8770162149627432,
+          "u_mean": 0.0,
+          "u_q": 0.0
+        },
+        {
+          "arm": "uniform_shift",
+          "eps": 0.002,
+          "t": 32.0,
+          "tangent": -2.683236414325371,
+          "u_mean": 0.0,
+          "u_q": 0.0
+        },
+        {
+          "arm": "homogeneous",
+          "eps": 0.002,
+          "t": 8.0,
+          "tangent": -1.8770162149627432,
+          "u_mean": -0.0037601912744700027,
+          "u_q": 1.2197274440461925e-19
+        },
+        {
+          "arm": "homogeneous",
+          "eps": 0.002,
+          "t": 32.0,
+          "tangent": -2.683236414325371,
+          "u_mean": -0.005389890714814334,
+          "u_q": 2.168404344971009e-19
+        },
+        {
+          "arm": "frozen",
+          "eps": 0.002,
+          "t": 8.0,
+          "tangent": -1.8770162149627432,
+          "u_mean": 0.0,
+          "u_q": 0.0
+        },
+        {
+          "arm": "frozen",
+          "eps": 0.002,
+          "t": 32.0,
+          "tangent": -2.683236414325371,
+          "u_mean": 0.0,
+          "u_q": 0.0
+        },
+        {
+          "arm": "coherent",
+          "eps": 0.001,
+          "t": 8.0,
+          "tangent": -1.8770162149627432,
+          "u_mean": -0.0018793253738103042,
+          "u_q": -0.0018800954334113177
+        },
+        {
+          "arm": "coherent",
+          "eps": 0.001,
+          "t": 32.0,
+          "tangent": -2.683236414325371,
+          "u_mean": -0.0026920098858991123,
+          "u_q": -0.0026949412312839566
+        },
+        {
+          "arm": "scrambled",
+          "eps": 0.001,
+          "t": 8.0,
+          "tangent": -1.8770162149627432,
+          "u_mean": -0.0018793253738103042,
+          "u_q": 8.110340469959926e-20
+        },
+        {
+          "arm": "scrambled",
+          "eps": 0.001,
+          "t": 32.0,
+          "tangent": -2.683236414325371,
+          "u_mean": -0.0026920098858991123,
+          "u_q": 1.444191175068582e-19
+        },
+        {
+          "arm": "uniform_shift",
+          "eps": 0.001,
+          "t": 8.0,
+          "tangent": -1.8770162149627432,
+          "u_mean": 0.0,
+          "u_q": 0.0
+        },
+        {
+          "arm": "uniform_shift",
+          "eps": 0.001,
+          "t": 32.0,
+          "tangent": -2.683236414325371,
+          "u_mean": 0.0,
+          "u_q": 0.0
+        },
+        {
+          "arm": "homogeneous",
+          "eps": 0.001,
+          "t": 8.0,
+          "tangent": -1.8770162149627432,
+          "u_mean": -0.0018785551102461758,
+          "u_q": 1.0842021724855044e-19
+        },
+        {
+          "arm": "homogeneous",
+          "eps": 0.001,
+          "t": 32.0,
+          "tangent": -2.683236414325371,
+          "u_mean": -0.002689074425415158,
+          "u_q": 1.4907779871675686e-19
+        },
+        {
+          "arm": "frozen",
+          "eps": 0.001,
+          "t": 8.0,
+          "tangent": -1.8770162149627432,
+          "u_mean": 0.0,
+          "u_q": 0.0
+        },
+        {
+          "arm": "frozen",
+          "eps": 0.001,
+          "t": 32.0,
+          "tangent": -2.683236414325371,
+          "u_mean": 0.0,
+          "u_q": 0.0
+        }
+      ]
+    },
+    "spatial": [
+      {
+        "arm": "coherent",
+        "eps": 0.002,
+        "finite": {
+          "matched": 1.811428340350044e-05,
+          "opposite": -1.811428340350044e-05,
+          "quadrature": -2.425293556005477e-21,
+          "uniform": 1.7056228108405656e-08
+        },
+        "prediction": 1.8114227646838954e-05,
+        "t": 8.0,
+        "tangent": {
+          "matched": 1.8114227646839025e-05,
+          "opposite": -1.8114227646839025e-05,
+          "quadrature": -2.2003004293910536e-21,
+          "uniform": 5.293955920339377e-23
+        }
+      },
+      {
+        "arm": "coherent",
+        "eps": 0.002,
+        "finite": {
+          "matched": 2.6036604575325864e-05,
+          "opposite": -2.6036604575325864e-05,
+          "quadrature": -3.196225886904899e-21,
+          "uniform": 3.523781004853291e-08
+        },
+        "prediction": 2.6036297534218613e-05,
+        "t": 32.0,
+        "tangent": {
+          "matched": 2.6036297534218718e-05,
+          "opposite": -2.6036297534218725e-05,
+          "quadrature": -3.196225886904899e-21,
+          "uniform": 2.117582368135751e-22
+        }
+      },
+      {
+        "arm": "scrambled",
+        "eps": 0.002,
+        "finite": {
+          "matched": 9.486769009248164e-20,
+          "opposite": 9.486769009248164e-20,
+          "quadrature": -6.140988867593677e-20,
+          "uniform": 2.5024400305989104e-06
+        },
+        "prediction": -6.803221201638298e-22,
+        "t": 8.0,
+        "tangent": {
+          "matched": 9.317362419797304e-20,
+          "opposite": 7.623296525288703e-20,
+          "quadrature": -8.343274530454858e-20,
+          "uniform": 2.710505431213761e-20
+        }
+      },
+      {
+        "arm": "scrambled",
+        "eps": 0.002,
+        "finite": {
+          "matched": 6.776263578034403e-21,
+          "opposite": 5.082197683525802e-20,
+          "quadrature": -1.0672615135404184e-19,
+          "uniform": 5.169477261487645e-06
+        },
+        "prediction": -5.418134250406548e-22,
+        "t": 32.0,
+        "tangent": {
+          "matched": 4.0657581468206416e-20,
+          "opposite": 1.0164395367051604e-19,
+          "quadrature": -1.139259314057034e-19,
+          "uniform": -8.131516293641283e-20
+        }
+      },
+      {
+        "arm": "uniform_shift",
+        "eps": 0.002,
+        "finite": {
+          "matched": 0.0,
+          "opposite": 0.0,
+          "quadrature": 0.0,
+          "uniform": 0.0
+        },
+        "prediction": -0.0,
+        "t": 8.0,
+        "tangent": {
+          "matched": 0.0,
+          "opposite": 0.0,
+          "quadrature": 0.0,
+          "uniform": 0.0
+        }
+      },
+      {
+        "arm": "uniform_shift",
+        "eps": 0.002,
+        "finite": {
+          "matched": 0.0,
+          "opposite": 0.0,
+          "quadrature": 0.0,
+          "uniform": 0.0
+        },
+        "prediction": -0.0,
+        "t": 32.0,
+        "tangent": {
+          "matched": 0.0,
+          "opposite": 0.0,
+          "quadrature": 0.0,
+          "uniform": 0.0
+        }
+      },
+      {
+        "arm": "homogeneous",
+        "eps": 0.002,
+        "finite": {
+          "matched": 0.0,
+          "opposite": 0.0,
+          "quadrature": 0.0,
+          "uniform": 0.0
+        },
+        "prediction": -5.866250616981526e-22,
+        "t": 8.0,
+        "tangent": {
+          "matched": 0.0,
+          "opposite": 0.0,
+          "quadrature": 0.0,
+          "uniform": 0.0
+        }
+      },
+      {
+        "arm": "homogeneous",
+        "eps": 0.002,
+        "finite": {
+          "matched": 0.0,
+          "opposite": 0.0,
+          "quadrature": 0.0,
+          "uniform": 0.0
+        },
+        "prediction": -1.0428889985744935e-21,
+        "t": 32.0,
+        "tangent": {
+          "matched": 0.0,
+          "opposite": 0.0,
+          "quadrature": 0.0,
+          "uniform": 0.0
+        }
+      },
+      {
+        "arm": "frozen",
+        "eps": 0.002,
+        "finite": {
+          "matched": 0.0,
+          "opposite": 0.0,
+          "quadrature": 0.0,
+          "uniform": 0.0
+        },
+        "prediction": -0.0,
+        "t": 8.0,
+        "tangent": {
+          "matched": 0.0,
+          "opposite": 0.0,
+          "quadrature": 0.0,
+          "uniform": 0.0
+        }
+      },
+      {
+        "arm": "frozen",
+        "eps": 0.002,
+        "finite": {
+          "matched": 0.0,
+          "opposite": 0.0,
+          "quadrature": 0.0,
+          "uniform": 0.0
+        },
+        "prediction": -0.0,
+        "t": 32.0,
+        "tangent": {
+          "matched": 0.0,
+          "opposite": 0.0,
+          "quadrature": 0.0,
+          "uniform": 0.0
+        }
+      },
+      {
+        "arm": "coherent",
+        "eps": 0.001,
+        "finite": {
+          "matched": 9.042281965244978e-06,
+          "opposite": -9.042281965244978e-06,
+          "quadrature": -1.075334796318936e-21,
+          "uniform": 4.2500878343083415e-09
+        },
+        "prediction": 9.042275018135616e-06,
+        "t": 8.0,
+        "tangent": {
+          "matched": 9.042275018135651e-06,
+          "opposite": -9.042275018135651e-06,
+          "quadrature": -1.1166938269465874e-21,
+          "uniform": -2.6469779601696886e-23
+        }
+      },
+      {
+        "arm": "coherent",
+        "eps": 0.001,
+        "finite": {
+          "matched": 1.2961294716345878e-05,
+          "opposite": -1.2961294716345878e-05,
+          "quadrature": -1.495542547495874e-21,
+          "uniform": 8.73249757608265e-09
+        },
+        "prediction": 1.2961256826610971e-05,
+        "t": 32.0,
+        "tangent": {
+          "matched": 1.2961256826611024e-05,
+          "opposite": -1.2961256826611024e-05,
+          "quadrature": -1.5021599923962983e-21,
+          "uniform": -2.6469779601696886e-23
+        }
+      },
+      {
+        "arm": "scrambled",
+        "eps": 0.001,
+        "finite": {
+          "matched": 1.6940658945086007e-20,
+          "opposite": 2.541098841762901e-20,
+          "quadrature": -6.013933925505532e-20,
+          "uniform": 6.235775355092275e-07
+        },
+        "prediction": -3.9006492817776464e-22,
+        "t": 8.0,
+        "tangent": {
+          "matched": 2.710505431213761e-20,
+          "opposite": 3.5575383784680614e-20,
+          "quadrature": -1.9058241313221758e-20,
+          "uniform": 1.3552527156068805e-20
+        }
+      },
+      {
+        "arm": "scrambled",
+        "eps": 0.001,
+        "finite": {
+          "matched": 6.437450399132683e-20,
+          "opposite": 4.743384504624082e-20,
+          "quadrature": -2.2658131339052534e-20,
+          "uniform": 1.281182091394565e-06
+        },
+        "prediction": -6.945803681912155e-22,
+        "t": 32.0,
+        "tangent": {
+          "matched": 3.5575383784680614e-20,
+          "opposite": 5.421010862427522e-20,
+          "quadrature": -3.917527381051139e-20,
+          "uniform": 2.710505431213761e-20
+        }
+      },
+      {
+        "arm": "uniform_shift",
+        "eps": 0.001,
+        "finite": {
+          "matched": 0.0,
+          "opposite": 0.0,
+          "quadrature": 0.0,
+          "uniform": 0.0
+        },
+        "prediction": -0.0,
+        "t": 8.0,
+        "tangent": {
+          "matched": 0.0,
+          "opposite": 0.0,
+          "quadrature": 0.0,
+          "uniform": 0.0
+        }
+      },
+      {
+        "arm": "uniform_shift",
+        "eps": 0.001,
+        "finite": {
+          "matched": 0.0,
+          "opposite": 0.0,
+          "quadrature": 0.0,
+          "uniform": 0.0
+        },
+        "prediction": -0.0,
+        "t": 32.0,
+        "tangent": {
+          "matched": 0.0,
+          "opposite": 0.0,
+          "quadrature": 0.0,
+          "uniform": 0.0
+        }
+      },
+      {
+        "arm": "homogeneous",
+        "eps": 0.001,
+        "finite": {
+          "matched": 0.0,
+          "opposite": 0.0,
+          "quadrature": 0.0,
+          "uniform": 0.0
+        },
+        "prediction": -5.214444992872468e-22,
+        "t": 8.0,
+        "tangent": {
+          "matched": 0.0,
+          "opposite": 0.0,
+          "quadrature": 0.0,
+          "uniform": 0.0
+        }
+      },
+      {
+        "arm": "homogeneous",
+        "eps": 0.001,
+        "finite": {
+          "matched": 0.0,
+          "opposite": 0.0,
+          "quadrature": 0.0,
+          "uniform": 0.0
+        },
+        "prediction": -7.169861865199643e-22,
+        "t": 32.0,
+        "tangent": {
+          "matched": 0.0,
+          "opposite": 0.0,
+          "quadrature": 0.0,
+          "uniform": 0.0
+        }
+      },
+      {
+        "arm": "frozen",
+        "eps": 0.001,
+        "finite": {
+          "matched": 0.0,
+          "opposite": 0.0,
+          "quadrature": 0.0,
+          "uniform": 0.0
+        },
+        "prediction": -0.0,
+        "t": 8.0,
+        "tangent": {
+          "matched": 0.0,
+          "opposite": 0.0,
+          "quadrature": 0.0,
+          "uniform": 0.0
+        }
+      },
+      {
+        "arm": "frozen",
+        "eps": 0.001,
+        "finite": {
+          "matched": 0.0,
+          "opposite": 0.0,
+          "quadrature": 0.0,
+          "uniform": 0.0
+        },
+        "prediction": -0.0,
+        "t": 32.0,
+        "tangent": {
+          "matched": 0.0,
+          "opposite": 0.0,
+          "quadrature": 0.0,
+          "uniform": 0.0
+        }
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "clock": 0.5,
+      "comparison": {
+        "ends": {
+          "max_delta": 0.005418779776253734,
+          "pv_gap": 0.013105143807787309
+        },
+        "mid": {
+          "max_delta": 0.0019643918389884224,
+          "pv_gap": 0.0032791177401760977
+        }
+      },
+      "gates": {
+        "baseline": true,
+        "controls": true,
+        "normalization": true,
+        "refinement": true,
+        "shear_null": true,
+        "ward": true
+      },
+      "high": 0.007789528321632682,
+      "kappa_error": 0.006416538645109937,
+      "label": "matched08",
+      "low": -0.0004180612194451332,
+      "max_baseline": 0.018830261142585014,
+      "max_gap": {
+        "ends": 0.007789528321643729,
+        "mid": 0.003446836478273911
+      },
+      "max_refinement": 0.002428574594354511,
+      "null_error": 2.3867574583391615e-12,
+      "verdict": "COMPATIBLE_UNDER_ASSUMED_CLOCK",
+      "ward": 0.007916808086290495
+    },
+    {
+      "clock": 0.0,
+      "comparison": {
+        "ends": {
+          "max_delta": 0.008461382454015398,
+          "pv_gap": 0.027879611991262543
+        },
+        "mid": {
+          "max_delta": 0.011993266292411597,
+          "pv_gap": 0.03429092750562002
+        }
+      },
+      "gates": {
+        "baseline": true,
+        "controls": true,
+        "normalization": true,
+        "refinement": true,
+        "shear_null": true,
+        "ward": true
+      },
+      "high": -0.9935136257552653,
+      "kappa_error": 0.006416538645109937,
+      "label": "matched08",
+      "low": -1.009423622732936,
+      "max_baseline": 0.018830261142585014,
+      "max_gap": {
+        "ends": 0.013029776073069765,
+        "mid": 0.015909996977670815
+      },
+      "max_refinement": 0.0019770146494664242,
+      "null_error": null,
+      "verdict": "COMPATIBLE_UNDER_ASSUMED_CLOCK",
+      "ward": 0.007916808086290495
+    },
+    {
+      "clock": 0.5,
+      "comparison": {
+        "ends": {
+          "max_delta": 0.02705928869374614,
+          "pv_gap": 0.04880435240620306
+        },
+        "mid": {
+          "max_delta": 0.008488110953502995,
+          "pv_gap": 0.014368532585310626
+        }
+      },
+      "gates": {
+        "baseline": true,
+        "controls": true,
+        "normalization": true,
+        "refinement": true,
+        "shear_null": true,
+        "ward": true
+      },
+      "high": 0.021745065229546372,
+      "kappa_error": 0.02014211506897101,
+      "label": "matched16",
+      "low": -0.0049096804677460325,
+      "max_baseline": 0.042684157376581044,
+      "max_gap": {
+        "ends": 0.021745065231335053,
+        "mid": 0.006056817639262864
+      },
+      "max_refinement": 0.0024747218575462936,
+      "null_error": 6.088296533590665e-12,
+      "verdict": "COMPATIBLE_UNDER_ASSUMED_CLOCK",
+      "ward": 0.02872366327549515
+    },
+    {
+      "clock": 0.0,
+      "comparison": {
+        "ends": {
+          "max_delta": 0.03987586196229631,
+          "pv_gap": 0.1278939595995069
+        },
+        "mid": {
+          "max_delta": 0.05675610379750151,
+          "pv_gap": 0.15668744214206776
+        }
+      },
+      "gates": {
+        "baseline": true,
+        "controls": true,
+        "normalization": true,
+        "refinement": true,
+        "shear_null": true,
+        "ward": true
+      },
+      "high": -0.9727908719113023,
+      "kappa_error": 0.02014211506897101,
+      "label": "matched16",
+      "low": -1.0402873515187654,
+      "max_baseline": 0.042684157376581044,
+      "max_gap": {
+        "ends": 0.05560168389240894,
+        "mid": 0.06749647960746308
+      },
+      "max_refinement": 0.002038779655421985,
+      "null_error": null,
+      "verdict": "NOT_ROBUST_ACROSS_REGULATORS",
+      "ward": 0.02872366327549515
+    },
+    {
+      "clock": 0.5,
+      "comparison": null,
+      "gates": {
+        "baseline": false,
+        "controls": true,
+        "normalization": false,
+        "refinement": true,
+        "shear_null": true,
+        "ward": false
+      },
+      "high": 3.0382067305354936,
+      "kappa_error": 0.868504630751925,
+      "label": "inverse_gap",
+      "low": -3.5391124151049684,
+      "max_baseline": 7.39706647828375,
+      "max_gap": {
+        "ends": 4.18962327971097,
+        "mid": 3.5391124152367435
+      },
+      "max_refinement": 0.03554973086928426,
+      "null_error": 2.027813361671349e-09,
+      "verdict": "UNRESOLVED_CONTROLS_OR_GEOMETRY",
+      "ward": 0.8104000015220125
+    },
+    {
+      "clock": 0.5,
+      "comparison": null,
+      "gates": {
+        "baseline": true,
+        "controls": true,
+        "normalization": true,
+        "refinement": true,
+        "shear_null": true,
+        "ward": true
+      },
+      "high": 0.04905486012738704,
+      "kappa_error": 0.045081496500765206,
+      "label": "period",
+      "low": -0.013529795623948447,
+      "max_baseline": 0.08887962047735654,
+      "max_gap": {
+        "ends": 0.04905486013508771,
+        "mid": 0.015156235468125322
+      },
+      "max_refinement": 0.002290976712229241,
+      "null_error": 1.9152401886657344e-11,
+      "verdict": "COMPATIBLE_PROPER_TIME_ONLY",
+      "ward": 0.07164673683623511
+    }
+  ],
+  "results": [
+    {
+      "D_phi": -0.00041693602563201937,
+      "D_psi": 0.0010236629904958443,
+      "TT": [
+        {
+          "eps": 0.002,
+          "intrinsic": 1.2734258092450546e-13,
+          "lab": 0.5000000000001273,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.002,
+          "intrinsic": 1.6864287744056128e-13,
+          "lab": 0.5000000000001686,
+          "mode": "cross_cross"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": 2.3867574583391615e-12,
+          "lab": 0.5000000000023868,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": -1.7635892746170612e-13,
+          "lab": 0.49999999999982364,
+          "mode": "cross_cross"
+        }
+      ],
+      "baseline_error": 0.012210542565128641,
+      "clock": 0.5,
+      "curvatures": {
+        "cross_cross": 2.8817844680305297e-06,
+        "phi_phi": -9.295284131727893e-09,
+        "phi_psi": 1.1683439066883736e-05,
+        "plus_plus": 2.9171887728262918e-06,
+        "psi_psi": -1.1727507816479955e-05,
+        "u_phi": -2.2298412100746725e-09,
+        "u_psi": 5.85359192202095e-06
+      },
+      "kappa": 2.8994866204284107e-06,
+      "kappa_ratio": 0.9947365042942149,
+      "label": "matched08",
+      "mapping": "mid",
+      "n": 10,
+      "scale": 0.02,
+      "ward": {
+        "cross_cross": -0.002160275988095604,
+        "phi_phi": -2.220446049250313e-16,
+        "phi_psi": -0.002554915575451252,
+        "plus_plus": -0.007916808086290495,
+        "psi_psi": 0.006950339985688577,
+        "u_phi": -1.1102230246251565e-16,
+        "u_psi": -0.002554915575451252
+      }
+    },
+    {
+      "D_phi": 0.0024632849230991015,
+      "D_psi": 0.005360953727278171,
+      "TT": [
+        {
+          "eps": 0.002,
+          "intrinsic": 1.2734258092450546e-13,
+          "lab": 0.5000000000001273,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.002,
+          "intrinsic": 1.6864287744056128e-13,
+          "lab": 0.5000000000001686,
+          "mode": "cross_cross"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": 2.3867574583391615e-12,
+          "lab": 0.5000000000023868,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": -1.7635892746170612e-13,
+          "lab": 0.49999999999982364,
+          "mode": "cross_cross"
+        }
+      ],
+      "baseline_error": 0.012210542565128641,
+      "clock": 0.5,
+      "curvatures": {
+        "cross_cross": 2.8817844680305297e-06,
+        "phi_phi": -9.295284131727893e-09,
+        "phi_psi": 1.1683439066883736e-05,
+        "plus_plus": 2.9171887728262918e-06,
+        "psi_psi": -1.1727507816479955e-05,
+        "u_phi": -1.893216541952169e-08,
+        "u_psi": 5.903895587861784e-06
+      },
+      "kappa": 2.8994866204284107e-06,
+      "kappa_ratio": 0.9947365042942149,
+      "label": "matched08",
+      "mapping": "ends",
+      "n": 10,
+      "scale": 0.02,
+      "ward": {
+        "cross_cross": -0.002160275988095604,
+        "phi_phi": -2.220446049250313e-16,
+        "phi_psi": -0.002554915575451252,
+        "plus_plus": -0.007916808086290495,
+        "psi_psi": 0.006950339985688577,
+        "u_phi": -1.1102230246251565e-16,
+        "u_psi": -0.002554915575451252
+      }
+    },
+    {
+      "D_phi": 0.002003848802142303,
+      "D_psi": 0.003446493807571335,
+      "TT": [
+        {
+          "eps": 0.002,
+          "intrinsic": 1.2734258092450546e-13,
+          "lab": 0.5000000000001273,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.002,
+          "intrinsic": 4.474198789239381e-14,
+          "lab": 0.5000000000000447,
+          "mode": "cross_cross"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": 4.4375614294267507e-13,
+          "lab": 0.5000000000004438,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": -1.1046719095020308e-14,
+          "lab": 0.49999999999998895,
+          "mode": "cross_cross"
+        }
+      ],
+      "baseline_error": 0.018830261142585014,
+      "clock": 0.5,
+      "curvatures": {
+        "cross_cross": 2.8784404025344414e-06,
+        "phi_phi": -3.140884727247806e-08,
+        "phi_psi": 1.1714217993588777e-05,
+        "plus_plus": 2.9138109927664573e-06,
+        "psi_psi": -1.1802642003355834e-05,
+        "u_phi": -2.731121965641982e-08,
+        "u_psi": 5.89703491392599e-06
+      },
+      "kappa": 2.8961256976504493e-06,
+      "kappa_ratio": 0.9935834613548901,
+      "label": "matched08",
+      "mapping": "mid",
+      "n": 10,
+      "scale": 0.04,
+      "ward": {
+        "cross_cross": -0.002160275988095604,
+        "phi_phi": -2.220446049250313e-16,
+        "phi_psi": -0.002554915575451252,
+        "plus_plus": -0.007916808086290495,
+        "psi_psi": 0.006950339985688577,
+        "u_phi": -1.1102230246251565e-16,
+        "u_psi": -0.002554915575451252
+      }
+    },
+    {
+      "D_phi": 0.0048888541495306645,
+      "D_psi": 0.007789528321632682,
+      "TT": [
+        {
+          "eps": 0.002,
+          "intrinsic": 1.2734258092450546e-13,
+          "lab": 0.5000000000001273,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.002,
+          "intrinsic": 4.474198789239381e-14,
+          "lab": 0.5000000000000447,
+          "mode": "cross_cross"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": 4.4375614294267507e-13,
+          "lab": 0.5000000000004438,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": -1.1046719095020308e-14,
+          "lab": 0.49999999999998895,
+          "mode": "cross_cross"
+        }
+      ],
+      "baseline_error": 0.018830261142585014,
+      "clock": 0.5,
+      "curvatures": {
+        "cross_cross": 2.8784404025344414e-06,
+        "phi_phi": -3.140884727247806e-08,
+        "phi_psi": 1.1714217993588777e-05,
+        "plus_plus": 2.9138109927664573e-06,
+        "psi_psi": -1.1802642003355834e-05,
+        "u_phi": -4.402189590528061e-08,
+        "u_psi": 5.947346809373814e-06
+      },
+      "kappa": 2.8961256976504493e-06,
+      "kappa_ratio": 0.9935834613548901,
+      "label": "matched08",
+      "mapping": "ends",
+      "n": 10,
+      "scale": 0.04,
+      "ward": {
+        "cross_cross": -0.002160275988095604,
+        "phi_phi": -2.220446049250313e-16,
+        "phi_psi": -0.002554915575451252,
+        "plus_plus": -0.007916808086290495,
+        "psi_psi": 0.006950339985688577,
+        "u_phi": -1.1102230246251565e-16,
+        "u_psi": -0.002554915575451252
+      }
+    },
+    {
+      "D_phi": -1.009423622732936,
+      "D_psi": -1.0062002183105008,
+      "TT": [
+        {
+          "eps": 0.002,
+          "intrinsic": -0.998190729778138,
+          "lab": -0.49819072977813805,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.002,
+          "intrinsic": -0.9935158234934701,
+          "lab": -0.4935158234934701,
+          "mode": "cross_cross"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": -0.9982051359368532,
+          "lab": -0.4982051359368532,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": -0.9935136257552653,
+          "lab": -0.4935136257552653,
+          "mode": "cross_cross"
+        }
+      ],
+      "baseline_error": 0.012210542565128641,
+      "clock": 0.0,
+      "curvatures": {
+        "cross_cross": 2.8817844680305297e-06,
+        "phi_phi": -9.295284131727893e-09,
+        "phi_psi": 1.1683439066883736e-05,
+        "plus_plus": 2.9171887728262918e-06,
+        "psi_psi": -1.1727507816479955e-05,
+        "u_phi": 5.848972934851183e-06,
+        "u_psi": -5.828136748411903e-06
+      },
+      "kappa": 2.8994866204284107e-06,
+      "kappa_ratio": 0.9947365042942149,
+      "label": "matched08",
+      "mapping": "mid",
+      "n": 10,
+      "scale": 0.02,
+      "ward": {
+        "cross_cross": -0.002160275988095604,
+        "phi_phi": -2.220446049250313e-16,
+        "phi_psi": -0.002554915575451252,
+        "plus_plus": -0.007916808086290495,
+        "psi_psi": 0.006950339985688577,
+        "u_phi": -0.002554915575451252,
+        "u_psi": 0.006950339985688577
+      }
+    },
+    {
+      "D_phi": -1.006543401828335,
+      "D_psi": -1.0018629276829292,
+      "TT": [
+        {
+          "eps": 0.002,
+          "intrinsic": -0.998190729778138,
+          "lab": -0.49819072977813805,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.002,
+          "intrinsic": -0.9935158234934701,
+          "lab": -0.4935158234934701,
+          "mode": "cross_cross"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": -0.9982051359368532,
+          "lab": -0.4982051359368532,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": -0.9935136257552653,
+          "lab": -0.4935136257552653,
+          "mode": "cross_cross"
+        }
+      ],
+      "baseline_error": 0.012210542565128641,
+      "clock": 0.0,
+      "curvatures": {
+        "cross_cross": 2.8817844680305297e-06,
+        "phi_phi": -9.295284131727893e-09,
+        "phi_psi": 1.1683439066883736e-05,
+        "plus_plus": 2.9171887728262918e-06,
+        "psi_psi": -1.1727507816479955e-05,
+        "u_phi": 5.832270610897646e-06,
+        "u_psi": -5.77783308383769e-06
+      },
+      "kappa": 2.8994866204284107e-06,
+      "kappa_ratio": 0.9947365042942149,
+      "label": "matched08",
+      "mapping": "ends",
+      "n": 10,
+      "scale": 0.02,
+      "ward": {
+        "cross_cross": -0.002160275988095604,
+        "phi_phi": -2.220446049250313e-16,
+        "phi_psi": -0.002554915575451252,
+        "plus_plus": -0.007916808086290495,
+        "psi_psi": 0.006950339985688577,
+        "u_phi": -0.002554915575451252,
+        "u_psi": 0.006950339985688577
+      }
+    },
+    {
+      "D_phi": -1.0078970392665125,
+      "D_psi": -1.0046743012676247,
+      "TT": [
+        {
+          "eps": 0.002,
+          "intrinsic": -0.9992074099946726,
+          "lab": -0.49920740999467267,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.002,
+          "intrinsic": -0.9945316971963252,
+          "lab": -0.49453169719632517,
+          "mode": "cross_cross"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": -0.999223092296349,
+          "lab": -0.499223092296349,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": -0.9945306399733307,
+          "lab": -0.49453063997333074,
+          "mode": "cross_cross"
+        }
+      ],
+      "baseline_error": 0.018830261142585014,
+      "clock": 0.0,
+      "curvatures": {
+        "cross_cross": 2.8784404025344414e-06,
+        "phi_phi": -3.140884727247806e-08,
+        "phi_psi": 1.1714217993588777e-05,
+        "plus_plus": 2.9138109927664573e-06,
+        "psi_psi": -1.1802642003355834e-05,
+        "u_phi": 5.822288608374863e-06,
+        "u_psi": -5.781543249886323e-06
+      },
+      "kappa": 2.8961256976504493e-06,
+      "kappa_ratio": 0.9935834613548901,
+      "label": "matched08",
+      "mapping": "mid",
+      "n": 10,
+      "scale": 0.04,
+      "ward": {
+        "cross_cross": -0.002160275988095604,
+        "phi_phi": -2.220446049250313e-16,
+        "phi_psi": -0.002554915575451252,
+        "plus_plus": -0.007916808086290495,
+        "psi_psi": 0.006950339985688577,
+        "u_phi": -0.002554915575451252,
+        "u_psi": 0.006950339985688577
+      }
+    },
+    {
+      "D_phi": -1.0050120339277149,
+      "D_psi": -1.0003312667658362,
+      "TT": [
+        {
+          "eps": 0.002,
+          "intrinsic": -0.9992074099946726,
+          "lab": -0.49920740999467267,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.002,
+          "intrinsic": -0.9945316971963252,
+          "lab": -0.49453169719632517,
+          "mode": "cross_cross"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": -0.999223092296349,
+          "lab": -0.499223092296349,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": -0.9945306399733307,
+          "lab": -0.49453063997333074,
+          "mode": "cross_cross"
+        }
+      ],
+      "baseline_error": 0.018830261142585014,
+      "clock": 0.0,
+      "curvatures": {
+        "cross_cross": 2.8784404025344414e-06,
+        "phi_phi": -3.140884727247806e-08,
+        "phi_psi": 1.1714217993588777e-05,
+        "plus_plus": 2.9138109927664573e-06,
+        "psi_psi": -1.1802642003355834e-05,
+        "u_phi": 5.805577932175762e-06,
+        "u_psi": -5.731231354580672e-06
+      },
+      "kappa": 2.8961256976504493e-06,
+      "kappa_ratio": 0.9935834613548901,
+      "label": "matched08",
+      "mapping": "ends",
+      "n": 10,
+      "scale": 0.04,
+      "ward": {
+        "cross_cross": -0.002160275988095604,
+        "phi_phi": -2.220446049250313e-16,
+        "phi_psi": -0.002554915575451252,
+        "plus_plus": -0.007916808086290495,
+        "psi_psi": 0.006950339985688577,
+        "u_phi": -0.002554915575451252,
+        "u_psi": 0.006950339985688577
+      }
+    },
+    {
+      "D_phi": -0.0049096804677460325,
+      "D_psi": 0.0011407288695004848,
+      "TT": [
+        {
+          "eps": 0.002,
+          "intrinsic": -1.2045919817182948e-13,
+          "lab": 0.49999999999987954,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.002,
+          "intrinsic": 7.263079027097774e-13,
+          "lab": 0.5000000000007263,
+          "mode": "cross_cross"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": -6.088296533590665e-12,
+          "lab": 0.4999999999939117,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": -1.6646684031229597e-12,
+          "lab": 0.49999999999833533,
+          "mode": "cross_cross"
+        }
+      ],
+      "baseline_error": 0.034970540126782135,
+      "clock": 0.5,
+      "curvatures": {
+        "cross_cross": 1.1297848328780177e-05,
+        "phi_phi": -3.784443616820438e-08,
+        "phi_psi": 4.6882762242655424e-05,
+        "plus_plus": 1.157779229178153e-05,
+        "psi_psi": -4.735122825761781e-05,
+        "u_phi": 9.338986785784733e-08,
+        "u_psi": 2.3493570928656098e-05
+      },
+      "kappa": 1.1437820310280853e-05,
+      "kappa_ratio": 0.9810027499379409,
+      "label": "matched16",
+      "mapping": "mid",
+      "n": 10,
+      "scale": 0.02,
+      "ward": {
+        "cross_cross": -0.015617884449491505,
+        "phi_phi": 0.0,
+        "phi_psi": -0.010572241848226138,
+        "plus_plus": -0.027106855822316995,
+        "psi_psi": 0.02872366327549515,
+        "u_phi": 0.0,
+        "u_psi": -0.010572241848226138
+      }
+    },
+    {
+      "D_phi": 0.006985115281885966,
+      "D_psi": 0.019274971293449673,
+      "TT": [
+        {
+          "eps": 0.002,
+          "intrinsic": -1.2045919817182948e-13,
+          "lab": 0.49999999999987954,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.002,
+          "intrinsic": 7.263079027097774e-13,
+          "lab": 0.5000000000007263,
+          "mode": "cross_cross"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": -6.088296533590665e-12,
+          "lab": 0.4999999999939117,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": -1.6646684031229597e-12,
+          "lab": 0.49999999999833533,
+          "mode": "cross_cross"
+        }
+      ],
+      "baseline_error": 0.034970540126782135,
+      "clock": 0.5,
+      "curvatures": {
+        "cross_cross": 1.1297848328780177e-05,
+        "phi_phi": -3.784443616820438e-08,
+        "phi_psi": 4.6882762242655424e-05,
+        "plus_plus": 1.157779229178153e-05,
+        "psi_psi": -4.735122825761781e-05,
+        "u_phi": -1.7871120496571914e-07,
+        "u_psi": 2.432323575388891e-05
+      },
+      "kappa": 1.1437820310280853e-05,
+      "kappa_ratio": 0.9810027499379409,
+      "label": "matched16",
+      "mapping": "ends",
+      "n": 10,
+      "scale": 0.02,
+      "ward": {
+        "cross_cross": -0.015617884449491505,
+        "phi_phi": 0.0,
+        "phi_psi": -0.010572241848226138,
+        "plus_plus": -0.027106855822316995,
+        "psi_psi": 0.02872366327549515,
+        "u_phi": 0.0,
+        "u_psi": -0.010572241848226138
+      }
+    },
+    {
+      "D_phi": -0.0024660172948935506,
+      "D_psi": 0.003586753642747484,
+      "TT": [
+        {
+          "eps": 0.002,
+          "intrinsic": 5.611067166455541e-13,
+          "lab": 0.5000000000005611,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.002,
+          "intrinsic": 3.339550858072471e-13,
+          "lab": 0.500000000000334,
+          "mode": "cross_cross"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": -2.367495088861915e-12,
+          "lab": 0.4999999999976325,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": -5.234701561107613e-14,
+          "lab": 0.49999999999994765,
+          "mode": "cross_cross"
+        }
+      ],
+      "baseline_error": 0.042684157376581044,
+      "clock": 0.5,
+      "curvatures": {
+        "cross_cross": 1.128460530586425e-05,
+        "phi_phi": -1.2603227422780923e-07,
+        "phi_psi": 4.700492584557572e-05,
+        "plus_plus": 1.1564338630657753e-05,
+        "psi_psi": -4.764846371079437e-05,
+        "u_phi": -6.670246196388227e-09,
+        "u_psi": 2.3666369988582367e-05
+      },
+      "kappa": 1.1424471968261002e-05,
+      "kappa_ratio": 0.979857884931029,
+      "label": "matched16",
+      "mapping": "mid",
+      "n": 10,
+      "scale": 0.04,
+      "ward": {
+        "cross_cross": -0.015617884449491505,
+        "phi_phi": 0.0,
+        "phi_psi": -0.010572241848226138,
+        "plus_plus": -0.027106855822316995,
+        "psi_psi": 0.02872366327549515,
+        "u_phi": 0.0,
+        "u_psi": -0.010572241848226138
+      }
+    },
+    {
+      "D_phi": 0.009448629241584615,
+      "D_psi": 0.021745053375385553,
+      "TT": [
+        {
+          "eps": 0.002,
+          "intrinsic": 5.611067166455541e-13,
+          "lab": 0.5000000000005611,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.002,
+          "intrinsic": 3.339550858072471e-13,
+          "lab": 0.500000000000334,
+          "mode": "cross_cross"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": -2.367495088861915e-12,
+          "lab": 0.4999999999976325,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": -5.234701561107613e-14,
+          "lab": 0.49999999999994765,
+          "mode": "cross_cross"
+        }
+      ],
+      "baseline_error": 0.042684157376581044,
+      "clock": 0.5,
+      "curvatures": {
+        "cross_cross": 1.128460530586425e-05,
+        "phi_phi": -1.2603227422780923e-07,
+        "phi_psi": 4.700492584557572e-05,
+        "plus_plus": 1.1564338630657753e-05,
+        "psi_psi": -4.764846371079437e-05,
+        "u_phi": -2.789073369318539e-07,
+        "u_psi": 2.4496165933729587e-05
+      },
+      "kappa": 1.1424471968261002e-05,
+      "kappa_ratio": 0.979857884931029,
+      "label": "matched16",
+      "mapping": "ends",
+      "n": 10,
+      "scale": 0.04,
+      "ward": {
+        "cross_cross": -0.015617884449491505,
+        "phi_phi": 0.0,
+        "phi_psi": -0.010572241848226138,
+        "plus_plus": -0.027106855822316995,
+        "psi_psi": 0.02872366327549515,
+        "u_phi": 0.0,
+        "u_psi": -0.010572241848226138
+      }
+    },
+    {
+      "D_phi": -1.0402873515187654,
+      "D_psi": -1.0264286496810548,
+      "TT": [
+        {
+          "eps": 0.002,
+          "intrinsic": -0.9898395309438399,
+          "lab": -0.4898395309438399,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.002,
+          "intrinsic": -0.9727908719113023,
+          "lab": -0.47279087191130226,
+          "mode": "cross_cross"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": -0.9898651731595918,
+          "lab": -0.4898651731595917,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": -0.9728199469519099,
+          "lab": -0.4728199469519099,
+          "mode": "cross_cross"
+        }
+      ],
+      "baseline_error": 0.034970540126782135,
+      "clock": 0.0,
+      "curvatures": {
+        "cross_cross": 1.1297848328780177e-05,
+        "phi_phi": -3.784443616820438e-08,
+        "phi_psi": 4.6882762242655424e-05,
+        "plus_plus": 1.157779229178153e-05,
+        "psi_psi": -4.735122825761781e-05,
+        "u_phi": 2.3778317377375122e-05,
+        "u_psi": -2.3519044704176765e-05
+      },
+      "kappa": 1.1437820310280853e-05,
+      "kappa_ratio": 0.9810027499379409,
+      "label": "matched16",
+      "mapping": "mid",
+      "n": 10,
+      "scale": 0.02,
+      "ward": {
+        "cross_cross": -0.015617884449491505,
+        "phi_phi": 0.0,
+        "phi_psi": -0.010572241848226138,
+        "plus_plus": -0.027106855822316995,
+        "psi_psi": 0.02872366327549515,
+        "u_phi": -0.010572241848226138,
+        "u_psi": 0.02872366327549515
+      }
+    },
+    {
+      "D_phi": -1.0283925558037113,
+      "D_psi": -1.0082944072797058,
+      "TT": [
+        {
+          "eps": 0.002,
+          "intrinsic": -0.9898395309438399,
+          "lab": -0.4898395309438399,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.002,
+          "intrinsic": -0.9727908719113023,
+          "lab": -0.47279087191130226,
+          "mode": "cross_cross"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": -0.9898651731595918,
+          "lab": -0.4898651731595917,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": -0.9728199469519099,
+          "lab": -0.4728199469519099,
+          "mode": "cross_cross"
+        }
+      ],
+      "baseline_error": 0.034970540126782135,
+      "clock": 0.0,
+      "curvatures": {
+        "cross_cross": 1.1297848328780177e-05,
+        "phi_phi": -3.784443616820438e-08,
+        "phi_psi": 4.6882762242655424e-05,
+        "plus_plus": 1.157779229178153e-05,
+        "psi_psi": -4.735122825761781e-05,
+        "u_phi": 2.3506216305342546e-05,
+        "u_psi": -2.2689379879977934e-05
+      },
+      "kappa": 1.1437820310280853e-05,
+      "kappa_ratio": 0.9810027499379409,
+      "label": "matched16",
+      "mapping": "ends",
+      "n": 10,
+      "scale": 0.02,
+      "ward": {
+        "cross_cross": -0.015617884449491505,
+        "phi_phi": 0.0,
+        "phi_psi": -0.010572241848226138,
+        "plus_plus": -0.027106855822316995,
+        "psi_psi": 0.02872366327549515,
+        "u_phi": -0.010572241848226138,
+        "u_psi": 0.02872366327549515
+      }
+    },
+    {
+      "D_phi": -1.0387577123245206,
+      "D_psi": -1.0248826753223725,
+      "TT": [
+        {
+          "eps": 0.002,
+          "intrinsic": -0.9908566025065022,
+          "lab": -0.49085660250650215,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.002,
+          "intrinsic": -0.9738016855535626,
+          "lab": -0.4738016855535626,
+          "mode": "cross_cross"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": -0.9908835703392537,
+          "lab": -0.49088357033925367,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": -0.9738320242002846,
+          "lab": -0.4738320242002846,
+          "mode": "cross_cross"
+        }
+      ],
+      "baseline_error": 0.042684157376581044,
+      "clock": 0.0,
+      "curvatures": {
+        "cross_cross": 1.128460530586425e-05,
+        "phi_phi": -1.2603227422780923e-07,
+        "phi_psi": 4.700492584557572e-05,
+        "plus_plus": 1.1564338630657753e-05,
+        "psi_psi": -4.764846371079437e-05,
+        "u_phi": 2.367150059541892e-05,
+        "u_psi": -2.333251065711928e-05
+      },
+      "kappa": 1.1424471968261002e-05,
+      "kappa_ratio": 0.979857884931029,
+      "label": "matched16",
+      "mapping": "mid",
+      "n": 10,
+      "scale": 0.04,
+      "ward": {
+        "cross_cross": -0.015617884449491505,
+        "phi_phi": 0.0,
+        "phi_psi": -0.010572241848226138,
+        "plus_plus": -0.027106855822316995,
+        "psi_psi": 0.02872366327549515,
+        "u_phi": -0.010572241848226138,
+        "u_psi": 0.02872366327549515
+      }
+    },
+    {
+      "D_phi": -1.026843065786572,
+      "D_psi": -1.006724375588603,
+      "TT": [
+        {
+          "eps": 0.002,
+          "intrinsic": -0.9908566025065022,
+          "lab": -0.49085660250650215,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.002,
+          "intrinsic": -0.9738016855535626,
+          "lab": -0.4738016855535626,
+          "mode": "cross_cross"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": -0.9908835703392537,
+          "lab": -0.49088357033925367,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": -0.9738320242002846,
+          "lab": -0.4738320242002846,
+          "mode": "cross_cross"
+        }
+      ],
+      "baseline_error": 0.042684157376581044,
+      "clock": 0.0,
+      "curvatures": {
+        "cross_cross": 1.128460530586425e-05,
+        "phi_phi": -1.2603227422780923e-07,
+        "phi_psi": 4.700492584557572e-05,
+        "plus_plus": 1.1564338630657753e-05,
+        "psi_psi": -4.764846371079437e-05,
+        "u_phi": 2.339926350464985e-05,
+        "u_psi": -2.2502714711920363e-05
+      },
+      "kappa": 1.1424471968261002e-05,
+      "kappa_ratio": 0.979857884931029,
+      "label": "matched16",
+      "mapping": "ends",
+      "n": 10,
+      "scale": 0.04,
+      "ward": {
+        "cross_cross": -0.015617884449491505,
+        "phi_phi": 0.0,
+        "phi_psi": -0.010572241848226138,
+        "plus_plus": -0.027106855822316995,
+        "psi_psi": 0.02872366327549515,
+        "u_phi": -0.010572241848226138,
+        "u_psi": 0.02872366327549515
+      }
+    },
+    {
+      "D_phi": -2.988068773345738,
+      "D_psi": -3.536478166904751,
+      "TT": [
+        {
+          "eps": 0.002,
+          "intrinsic": 5.437362782245714e-10,
+          "lab": 0.5000000005437363,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.002,
+          "intrinsic": 1.324492515664133e-09,
+          "lab": 0.5000000013244925,
+          "mode": "cross_cross"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": 2.027813361671349e-09,
+          "lab": 0.5000000020278134,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": -9.418640867231431e-10,
+          "lab": 0.4999999990581359,
+          "mode": "cross_cross"
+        }
+      ],
+      "baseline_error": 7.39706647828375,
+      "clock": 0.5,
+      "curvatures": {
+        "cross_cross": 0.00012901221506248292,
+        "phi_phi": -9.397232453994816e-06,
+        "phi_psi": -1.8504020087017896e-05,
+        "plus_plus": 0.0001500091907906831,
+        "psi_psi": 0.003569836964213787,
+        "u_phi": 0.0008290365336978756,
+        "u_psi": -0.0019827582298410913
+      },
+      "kappa": 0.000139510702926583,
+      "kappa_ratio": 0.13218388296991426,
+      "label": "inverse_gap",
+      "mapping": "mid",
+      "n": 10,
+      "scale": 0.02,
+      "ward": {
+        "cross_cross": -0.5811756016775494,
+        "phi_phi": 0.0,
+        "phi_psi": 0.33826407536046665,
+        "plus_plus": -0.5418164915238497,
+        "psi_psi": -0.8103999989643104,
+        "u_phi": 0.0,
+        "u_psi": 0.33826407536046665
+      }
+    },
+    {
+      "D_phi": 3.002803602666995,
+      "D_psi": -1.1650318397118846,
+      "TT": [
+        {
+          "eps": 0.002,
+          "intrinsic": 5.437362782245714e-10,
+          "lab": 0.5000000005437363,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.002,
+          "intrinsic": 1.324492515664133e-09,
+          "lab": 0.5000000013244925,
+          "mode": "cross_cross"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": 2.027813361671349e-09,
+          "lab": 0.5000000020278134,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": -9.418640867231431e-10,
+          "lab": 0.4999999990581359,
+          "mode": "cross_cross"
+        }
+      ],
+      "baseline_error": 7.39706647828375,
+      "clock": 0.5,
+      "curvatures": {
+        "cross_cross": 0.00012901221506248292,
+        "phi_phi": -9.397232453994816e-06,
+        "phi_psi": -1.8504020087017896e-05,
+        "plus_plus": 0.0001500091907906831,
+        "psi_psi": 0.003569836964213787,
+        "u_phi": -0.0008425450989440941,
+        "u_psi": -0.0006593896536037298
+      },
+      "kappa": 0.000139510702926583,
+      "kappa_ratio": 0.13218388296991426,
+      "label": "inverse_gap",
+      "mapping": "ends",
+      "n": 10,
+      "scale": 0.02,
+      "ward": {
+        "cross_cross": -0.5811756016775494,
+        "phi_phi": 0.0,
+        "phi_psi": 0.33826407536046665,
+        "plus_plus": -0.5418164915238497,
+        "psi_psi": -0.8103999989643104,
+        "u_phi": 0.0,
+        "u_psi": 0.33826407536046665
+      }
+    },
+    {
+      "D_phi": -2.9874105603720893,
+      "D_psi": -3.5391124151049684,
+      "TT": [
+        {
+          "eps": 0.002,
+          "intrinsic": -4.101508022102962e-11,
+          "lab": 0.4999999999589849,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.002,
+          "intrinsic": 1.3177492430571647e-10,
+          "lab": 0.5000000001317749,
+          "mode": "cross_cross"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": 1.1864043081288855e-10,
+          "lab": 0.5000000001186404,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": -1.0286993479269313e-10,
+          "lab": 0.49999999989713007,
+          "mode": "cross_cross"
+        }
+      ],
+      "baseline_error": 7.387380256179721,
+      "clock": 0.5,
+      "curvatures": {
+        "cross_cross": 0.00012830973729522922,
+        "phi_phi": -1.6573093701436122e-05,
+        "phi_psi": -8.149926453105898e-06,
+        "plus_plus": 0.00014925831386521305,
+        "psi_psi": 0.0035458653794569832,
+        "u_phi": 0.0008209231804078875,
+        "u_psi": -0.0019687640350233774
+      },
+      "kappa": 0.00013878402558022113,
+      "kappa_ratio": 0.13149536924807506,
+      "label": "inverse_gap",
+      "mapping": "mid",
+      "n": 10,
+      "scale": 0.04,
+      "ward": {
+        "cross_cross": -0.5811756016775494,
+        "phi_phi": 0.0,
+        "phi_psi": 0.33826407536046665,
+        "plus_plus": -0.5418164915238497,
+        "psi_psi": -0.8103999989643104,
+        "u_phi": 0.0,
+        "u_psi": 0.33826407536046665
+      }
+    },
+    {
+      "D_phi": 3.0382067305354936,
+      "D_psi": -1.1514165491754762,
+      "TT": [
+        {
+          "eps": 0.002,
+          "intrinsic": -4.101508022102962e-11,
+          "lab": 0.4999999999589849,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.002,
+          "intrinsic": 1.3177492430571647e-10,
+          "lab": 0.5000000001317749,
+          "mode": "cross_cross"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": 1.1864043081288855e-10,
+          "lab": 0.5000000001186404,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": -1.0286993479269313e-10,
+          "lab": 0.49999999989713007,
+          "mode": "cross_cross"
+        }
+      ],
+      "baseline_error": 7.387380256179721,
+      "clock": 0.5,
+      "curvatures": {
+        "cross_cross": 0.00012830973729522922,
+        "phi_phi": -1.6573093701436122e-05,
+        "phi_psi": -8.149926453105898e-06,
+        "plus_plus": 0.00014925831386521305,
+        "psi_psi": 0.0035458653794569832,
+        "u_phi": -0.000851595668067994,
+        "u_psi": -0.0006432678584835899
+      },
+      "kappa": 0.00013878402558022113,
+      "kappa_ratio": 0.13149536924807506,
+      "label": "inverse_gap",
+      "mapping": "ends",
+      "n": 10,
+      "scale": 0.04,
+      "ward": {
+        "cross_cross": -0.5811756016775494,
+        "phi_phi": 0.0,
+        "phi_psi": 0.33826407536046665,
+        "plus_plus": -0.5418164915238497,
+        "psi_psi": -0.8103999989643104,
+        "u_phi": 0.0,
+        "u_psi": 0.33826407536046665
+      }
+    },
+    {
+      "D_phi": -0.013529795623948447,
+      "D_psi": 0.0016145563062654469,
+      "TT": [
+        {
+          "eps": 0.002,
+          "intrinsic": 8.471556789402257e-12,
+          "lab": 0.5000000000084716,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.002,
+          "intrinsic": -2.2065127502912674e-12,
+          "lab": 0.4999999999977935,
+          "mode": "cross_cross"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": -3.6077807408219087e-12,
+          "lab": 0.4999999999963922,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": 6.438294342103745e-12,
+          "lab": 0.5000000000064383,
+          "mode": "cross_cross"
+        }
+      ],
+      "baseline_error": 0.08182588477524866,
+      "clock": 0.5,
+      "curvatures": {
+        "cross_cross": 2.498417602494666e-05,
+        "phi_phi": -8.497214855958187e-08,
+        "phi_psi": 0.00010820146218150425,
+        "plus_plus": 2.6127152056993782e-05,
+        "psi_psi": -0.00011058711544856647,
+        "u_phi": 6.490397487374403e-07,
+        "u_psi": 5.4265775324904725e-05
+      },
+      "kappa": 2.5555664040970223e-05,
+      "kappa_ratio": 0.9559119379204803,
+      "label": "period",
+      "mapping": "mid",
+      "n": 10,
+      "scale": 0.02,
+      "ward": {
+        "cross_cross": -0.04085104225875078,
+        "phi_phi": 0.0,
+        "phi_psi": -0.0258201820351552,
+        "plus_plus": -0.062328928082419806,
+        "psi_psi": 0.07158979700775842,
+        "u_phi": 0.0,
+        "u_psi": -0.0258201820351552
+      }
+    },
+    {
+      "D_phi": 0.01540260679193433,
+      "D_psi": 0.04678194824352256,
+      "TT": [
+        {
+          "eps": 0.002,
+          "intrinsic": 8.471556789402257e-12,
+          "lab": 0.5000000000084716,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.002,
+          "intrinsic": -2.2065127502912674e-12,
+          "lab": 0.4999999999977935,
+          "mode": "cross_cross"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": -3.6077807408219087e-12,
+          "lab": 0.4999999999963922,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": 6.438294342103745e-12,
+          "lab": 0.5000000000064383,
+          "mode": "cross_cross"
+        }
+      ],
+      "baseline_error": 0.08182588477524866,
+      "clock": 0.5,
+      "curvatures": {
+        "cross_cross": 2.498417602494666e-05,
+        "phi_phi": -8.497214855958187e-08,
+        "phi_psi": 0.00010820146218150425,
+        "plus_plus": 2.6127152056993782e-05,
+        "psi_psi": -0.00011058711544856647,
+        "u_phi": -8.297337633394707e-07,
+        "u_psi": 5.8882906100726205e-05
+      },
+      "kappa": 2.5555664040970223e-05,
+      "kappa_ratio": 0.9559119379204803,
+      "label": "period",
+      "mapping": "ends",
+      "n": 10,
+      "scale": 0.02,
+      "ward": {
+        "cross_cross": -0.04085104225875078,
+        "phi_phi": 0.0,
+        "phi_psi": -0.0258201820351552,
+        "plus_plus": -0.062328928082419806,
+        "psi_psi": 0.07158979700775842,
+        "u_phi": 0.0,
+        "u_psi": -0.0258201820351552
+      }
+    },
+    {
+      "D_phi": -0.011321537090076324,
+      "D_psi": 0.003834698378048998,
+      "TT": [
+        {
+          "eps": 0.002,
+          "intrinsic": 1.0981215936567423e-12,
+          "lab": 0.5000000000010981,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.002,
+          "intrinsic": -1.9380053117856733e-12,
+          "lab": 0.499999999998062,
+          "mode": "cross_cross"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": -7.70067343225378e-12,
+          "lab": 0.4999999999922993,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": -9.370282327836321e-14,
+          "lab": 0.4999999999999063,
+          "mode": "cross_cross"
+        }
+      ],
+      "baseline_error": 0.08887962047735654,
+      "clock": 0.5,
+      "curvatures": {
+        "cross_cross": 2.4957890931095797e-05,
+        "phi_phi": -2.6392847065623874e-07,
+        "phi_psi": 0.00010845064259890309,
+        "plus_plus": 2.6100319545950394e-05,
+        "psi_psi": -0.0001111924896929981,
+        "u_phi": 4.460931883406826e-07,
+        "u_psi": 5.461690697325637e-05
+      },
+      "kappa": 2.5529105238523095e-05,
+      "kappa_ratio": 0.9549185034992348,
+      "label": "period",
+      "mapping": "mid",
+      "n": 10,
+      "scale": 0.04,
+      "ward": {
+        "cross_cross": -0.04085104225875078,
+        "phi_phi": 0.0,
+        "phi_psi": -0.0258201820351552,
+        "plus_plus": -0.062328928082419806,
+        "psi_psi": 0.07158979700775842,
+        "u_phi": 0.0,
+        "u_psi": -0.0258201820351552
+      }
+    },
+    {
+      "D_phi": 0.01765346345798845,
+      "D_psi": 0.04905486012738704,
+      "TT": [
+        {
+          "eps": 0.002,
+          "intrinsic": 1.0981215936567423e-12,
+          "lab": 0.5000000000010981,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.002,
+          "intrinsic": -1.9380053117856733e-12,
+          "lab": 0.499999999998062,
+          "mode": "cross_cross"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": -7.70067343225378e-12,
+          "lab": 0.4999999999922993,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": -9.370282327836321e-14,
+          "lab": 0.4999999999999063,
+          "mode": "cross_cross"
+        }
+      ],
+      "baseline_error": 0.08887962047735654,
+      "clock": 0.5,
+      "curvatures": {
+        "cross_cross": 2.4957890931095797e-05,
+        "phi_phi": -2.6392847065623874e-07,
+        "phi_psi": 0.00010845064259890309,
+        "plus_plus": 2.6100319545950394e-05,
+        "psi_psi": -0.0001111924896929981,
+        "u_phi": -1.0333184882149372e-06,
+        "u_psi": 5.923462804606392e-05
+      },
+      "kappa": 2.5529105238523095e-05,
+      "kappa_ratio": 0.9549185034992348,
+      "label": "period",
+      "mapping": "ends",
+      "n": 10,
+      "scale": 0.04,
+      "ward": {
+        "cross_cross": -0.04085104225875078,
+        "phi_phi": 0.0,
+        "phi_psi": -0.0258201820351552,
+        "plus_plus": -0.062328928082419806,
+        "psi_psi": 0.07158979700775842,
+        "u_phi": 0.0,
+        "u_psi": -0.0258201820351552
+      }
+    },
+    {
+      "D_phi": -0.0004180612194451332,
+      "D_psi": 0.0010282203256074228,
+      "TT": [
+        {
+          "eps": 0.002,
+          "intrinsic": -2.8571589538728404e-13,
+          "lab": 0.4999999999997143,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.002,
+          "intrinsic": 1.2734258092450546e-13,
+          "lab": 0.5000000000001273,
+          "mode": "cross_cross"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": -2.160827072827942e-12,
+          "lab": 0.4999999999978392,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": 3.197442310920451e-13,
+          "lab": 0.5000000000003197,
+          "mode": "cross_cross"
+        }
+      ],
+      "baseline_error": 0.01061865268937634,
+      "clock": 0.5,
+      "curvatures": {
+        "cross_cross": 2.893881047005616e-06,
+        "phi_phi": -9.337341718967785e-09,
+        "phi_psi": 1.168382210093139e-05,
+        "plus_plus": 2.9070034454221845e-06,
+        "psi_psi": -1.172496414028816e-05,
+        "u_phi": -2.243546014719164e-09,
+        "u_psi": 5.853840225148926e-06
+      },
+      "kappa": 2.9004422462139003e-06,
+      "kappa_ratio": 0.9950643540061516,
+      "label": "matched08",
+      "mapping": "mid",
+      "n": 14,
+      "scale": 0.02,
+      "ward": {
+        "cross_cross": -0.004404576650948323,
+        "phi_phi": 2.220446049250313e-16,
+        "phi_psi": -0.0025588288316082952,
+        "plus_plus": -0.006256779053448413,
+        "psi_psi": 0.006850404328404064,
+        "u_phi": 1.1102230246251565e-16,
+        "u_psi": -0.0025588288316082952
+      }
+    },
+    {
+      "D_phi": 0.0024613705407368703,
+      "D_psi": 0.00536384406212144,
+      "TT": [
+        {
+          "eps": 0.002,
+          "intrinsic": -2.8571589538728404e-13,
+          "lab": 0.4999999999997143,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.002,
+          "intrinsic": 1.2734258092450546e-13,
+          "lab": 0.5000000000001273,
+          "mode": "cross_cross"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": -2.160827072827942e-12,
+          "lab": 0.4999999999978392,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": 3.197442310920451e-13,
+          "lab": 0.5000000000003197,
+          "mode": "cross_cross"
+        }
+      ],
+      "baseline_error": 0.01061865268937634,
+      "clock": 0.5,
+      "curvatures": {
+        "cross_cross": 2.893881047005616e-06,
+        "phi_phi": -9.337341718967785e-09,
+        "phi_psi": 1.168382210093139e-05,
+        "plus_plus": 2.9070034454221845e-06,
+        "psi_psi": -1.172496414028816e-05,
+        "u_phi": -1.8946797059363033e-08,
+        "u_psi": 5.904141130145218e-06
+      },
+      "kappa": 2.9004422462139003e-06,
+      "kappa_ratio": 0.9950643540061516,
+      "label": "matched08",
+      "mapping": "ends",
+      "n": 14,
+      "scale": 0.02,
+      "ward": {
+        "cross_cross": -0.004404576650948323,
+        "phi_phi": 2.220446049250313e-16,
+        "phi_psi": -0.0025588288316082952,
+        "plus_plus": -0.006256779053448413,
+        "psi_psi": 0.006850404328404064,
+        "u_phi": 1.1102230246251565e-16,
+        "u_psi": -0.0025588288316082952
+      }
+    },
+    {
+      "D_phi": 0.001999999489908526,
+      "D_psi": 0.003446836478056196,
+      "TT": [
+        {
+          "eps": 0.002,
+          "intrinsic": 1.4810375148499588e-13,
+          "lab": 0.5000000000001481,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.002,
+          "intrinsic": 4.474198789239381e-14,
+          "lab": 0.5000000000000447,
+          "mode": "cross_cross"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": -2.177147351289932e-13,
+          "lab": 0.4999999999997823,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": -1.350586309456503e-13,
+          "lab": 0.49999999999986494,
+          "mode": "cross_cross"
+        }
+      ],
+      "baseline_error": 0.01824597779194259,
+      "clock": 0.5,
+      "curvatures": {
+        "cross_cross": 2.8905186395810083e-06,
+        "phi_phi": -3.142980189449269e-08,
+        "phi_psi": 1.1714509638326117e-05,
+        "plus_plus": 2.903640117686484e-06,
+        "psi_psi": -1.1799757698551167e-05,
+        "u_phi": -2.7303215506230348e-08,
+        "u_psi": 5.897197854691455e-06
+      },
+      "kappa": 2.897079378633746e-06,
+      "kappa_ratio": 0.9939106438570795,
+      "label": "matched08",
+      "mapping": "mid",
+      "n": 14,
+      "scale": 0.04,
+      "ward": {
+        "cross_cross": -0.004404576650948323,
+        "phi_phi": 2.220446049250313e-16,
+        "phi_psi": -0.0025588288316082952,
+        "plus_plus": -0.006256779053448413,
+        "psi_psi": 0.006850404328404064,
+        "u_phi": 1.1102230246251565e-16,
+        "u_psi": -0.0025588288316082952
+      }
+    },
+    {
+      "D_phi": 0.004884214954459389,
+      "D_psi": 0.007788202088265036,
+      "TT": [
+        {
+          "eps": 0.002,
+          "intrinsic": 1.4810375148499588e-13,
+          "lab": 0.5000000000001481,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.002,
+          "intrinsic": 4.474198789239381e-14,
+          "lab": 0.5000000000000447,
+          "mode": "cross_cross"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": -2.177147351289932e-13,
+          "lab": 0.4999999999997823,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": -1.350586309456503e-13,
+          "lab": 0.49999999999986494,
+          "mode": "cross_cross"
+        }
+      ],
+      "baseline_error": 0.01824597779194259,
+      "clock": 0.5,
+      "curvatures": {
+        "cross_cross": 2.8905186395810083e-06,
+        "phi_phi": -3.142980189449269e-08,
+        "phi_psi": 1.1714509638326117e-05,
+        "plus_plus": 2.903640117686484e-06,
+        "psi_psi": -1.1799757698551167e-05,
+        "u_phi": -4.401481779800406e-08,
+        "u_psi": 5.947506977829238e-06
+      },
+      "kappa": 2.897079378633746e-06,
+      "kappa_ratio": 0.9939106438570795,
+      "label": "matched08",
+      "mapping": "ends",
+      "n": 14,
+      "scale": 0.04,
+      "ward": {
+        "cross_cross": -0.004404576650948323,
+        "phi_phi": 2.220446049250313e-16,
+        "phi_psi": -0.0025588288316082952,
+        "plus_plus": -0.006256779053448413,
+        "psi_psi": 0.006850404328404064,
+        "u_phi": 1.1102230246251565e-16,
+        "u_psi": -0.0025588288316082952
+      }
+    },
+    {
+      "D_phi": -1.0091314699393235,
+      "D_psi": -1.0057608988990598,
+      "TT": [
+        {
+          "eps": 0.002,
+          "intrinsic": -0.9979617274053514,
+          "lab": -0.49796172740535144,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.002,
+          "intrinsic": -0.9938946289347257,
+          "lab": -0.49389462893472574,
+          "mode": "cross_cross"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": -0.9979661058488873,
+          "lab": -0.49796610584888734,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": -0.9939036397479732,
+          "lab": -0.4939036397479732,
+          "mode": "cross_cross"
+        }
+      ],
+      "baseline_error": 0.01061865268937634,
+      "clock": 0.0,
+      "curvatures": {
+        "cross_cross": 2.893881047005616e-06,
+        "phi_phi": -9.337341718967785e-09,
+        "phi_psi": 1.168382210093139e-05,
+        "plus_plus": 2.9070034454221845e-06,
+        "psi_psi": -1.172496414028816e-05,
+        "u_phi": 5.849186423932409e-06,
+        "u_psi": -5.826694552561908e-06
+      },
+      "kappa": 2.9004422462139003e-06,
+      "kappa_ratio": 0.9950643540061516,
+      "label": "matched08",
+      "mapping": "mid",
+      "n": 14,
+      "scale": 0.02,
+      "ward": {
+        "cross_cross": -0.004404576650948323,
+        "phi_phi": 2.220446049250313e-16,
+        "phi_psi": -0.0025588288316082952,
+        "plus_plus": -0.006256779053448413,
+        "psi_psi": 0.006850404328404064,
+        "u_phi": -0.0025588288316082952,
+        "u_psi": 0.006850404328404064
+      }
+    },
+    {
+      "D_phi": -1.0062520382633622,
+      "D_psi": -1.001425275258798,
+      "TT": [
+        {
+          "eps": 0.002,
+          "intrinsic": -0.9979617274053514,
+          "lab": -0.49796172740535144,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.002,
+          "intrinsic": -0.9938946289347257,
+          "lab": -0.49389462893472574,
+          "mode": "cross_cross"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": -0.9979661058488873,
+          "lab": -0.49796610584888734,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": -0.9939036397479732,
+          "lab": -0.4939036397479732,
+          "mode": "cross_cross"
+        }
+      ],
+      "baseline_error": 0.01061865268937634,
+      "clock": 0.0,
+      "curvatures": {
+        "cross_cross": 2.893881047005616e-06,
+        "phi_phi": -9.337341718967785e-09,
+        "phi_psi": 1.168382210093139e-05,
+        "plus_plus": 2.9070034454221845e-06,
+        "psi_psi": -1.172496414028816e-05,
+        "u_phi": 5.832483173376319e-06,
+        "u_psi": -5.77639364868231e-06
+      },
+      "kappa": 2.9004422462139003e-06,
+      "kappa_ratio": 0.9950643540061516,
+      "label": "matched08",
+      "mapping": "ends",
+      "n": 14,
+      "scale": 0.02,
+      "ward": {
+        "cross_cross": -0.004404576650948323,
+        "phi_phi": 2.220446049250313e-16,
+        "phi_psi": -0.0025588288316082952,
+        "plus_plus": -0.006256779053448413,
+        "psi_psi": 0.006850404328404064,
+        "u_phi": -0.0025588288316082952,
+        "u_psi": 0.006850404328404064
+      }
+    },
+    {
+      "D_phi": -1.0076017970329658,
+      "D_psi": -1.0042272786199151,
+      "TT": [
+        {
+          "eps": 0.002,
+          "intrinsic": -0.9989779636120937,
+          "lab": -0.4989779636120937,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.002,
+          "intrinsic": -0.9949116446197099,
+          "lab": -0.49491164461970993,
+          "mode": "cross_cross"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": -0.998983515982607,
+          "lab": -0.49898351598260704,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": -0.9949218246816729,
+          "lab": -0.49492182468167284,
+          "mode": "cross_cross"
+        }
+      ],
+      "baseline_error": 0.01824597779194259,
+      "clock": 0.0,
+      "curvatures": {
+        "cross_cross": 2.8905186395810083e-06,
+        "phi_phi": -3.142980189449269e-08,
+        "phi_psi": 1.1714509638326117e-05,
+        "plus_plus": 2.903640117686484e-06,
+        "psi_psi": -1.1799757698551167e-05,
+        "u_phi": 5.822489875169775e-06,
+        "u_psi": -5.780049742241908e-06
+      },
+      "kappa": 2.897079378633746e-06,
+      "kappa_ratio": 0.9939106438570795,
+      "label": "matched08",
+      "mapping": "mid",
+      "n": 14,
+      "scale": 0.04,
+      "ward": {
+        "cross_cross": -0.004404576650948323,
+        "phi_phi": 2.220446049250313e-16,
+        "phi_psi": -0.0025588288316082952,
+        "plus_plus": -0.006256779053448413,
+        "psi_psi": 0.006850404328404064,
+        "u_phi": -0.0025588288316082952,
+        "u_psi": 0.006850404328404064
+      }
+    },
+    {
+      "D_phi": -1.004717581577449,
+      "D_psi": -0.9998859130334627,
+      "TT": [
+        {
+          "eps": 0.002,
+          "intrinsic": -0.9989779636120937,
+          "lab": -0.4989779636120937,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.002,
+          "intrinsic": -0.9949116446197099,
+          "lab": -0.49491164461970993,
+          "mode": "cross_cross"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": -0.998983515982607,
+          "lab": -0.49898351598260704,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": -0.9949218246816729,
+          "lab": -0.49492182468167284,
+          "mode": "cross_cross"
+        }
+      ],
+      "baseline_error": 0.01824597779194259,
+      "clock": 0.0,
+      "curvatures": {
+        "cross_cross": 2.8905186395810083e-06,
+        "phi_phi": -3.142980189449269e-08,
+        "phi_psi": 1.1714509638326117e-05,
+        "plus_plus": 2.903640117686484e-06,
+        "psi_psi": -1.1799757698551167e-05,
+        "u_phi": 5.805778272930346e-06,
+        "u_psi": -5.729740619379421e-06
+      },
+      "kappa": 2.897079378633746e-06,
+      "kappa_ratio": 0.9939106438570795,
+      "label": "matched08",
+      "mapping": "ends",
+      "n": 14,
+      "scale": 0.04,
+      "ward": {
+        "cross_cross": -0.004404576650948323,
+        "phi_phi": 2.220446049250313e-16,
+        "phi_psi": -0.0025588288316082952,
+        "plus_plus": -0.006256779053448413,
+        "psi_psi": 0.006850404328404064,
+        "u_phi": -0.0025588288316082952,
+        "u_psi": 0.006850404328404064
+      }
+    },
+    {
+      "D_phi": -0.004908904367183829,
+      "D_psi": 0.001143897495469544,
+      "TT": [
+        {
+          "eps": 0.002,
+          "intrinsic": 2.4091839634365897e-14,
+          "lab": 0.5000000000000241,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.002,
+          "intrinsic": -9.986456106503283e-14,
+          "lab": 0.49999999999990014,
+          "mode": "cross_cross"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": -2.7395863355650363e-12,
+          "lab": 0.4999999999972604,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": 1.2706502516834917e-12,
+          "lab": 0.5000000000012707,
+          "mode": "cross_cross"
+        }
+      ],
+      "baseline_error": 0.0343820555283354,
+      "clock": 0.5,
+      "curvatures": {
+        "cross_cross": 1.1344578493654555e-05,
+        "phi_phi": -3.803480120861138e-08,
+        "phi_psi": 4.688421585198487e-05,
+        "plus_plus": 1.1539637201876476e-05,
+        "psi_psi": -4.7342044140594366e-05,
+        "u_phi": 9.33190257630633e-08,
+        "u_psi": 2.3494462320032242e-05
+      },
+      "kappa": 1.1442107847765515e-05,
+      "kappa_ratio": 0.9813704848689692,
+      "label": "matched16",
+      "mapping": "mid",
+      "n": 14,
+      "scale": 0.02,
+      "ward": {
+        "cross_cross": -0.017988146767479625,
+        "phi_phi": -1.1102230246251565e-16,
+        "phi_psi": -0.010572943207230345,
+        "plus_plus": -0.02561684191320057,
+        "psi_psi": 0.028627496057967425,
+        "u_phi": -5.551115123125783e-17,
+        "u_psi": -0.010572943207230345
+      }
+    },
+    {
+      "D_phi": 0.006981998762093899,
+      "D_psi": 0.01927034337200008,
+      "TT": [
+        {
+          "eps": 0.002,
+          "intrinsic": 2.4091839634365897e-14,
+          "lab": 0.5000000000000241,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.002,
+          "intrinsic": -9.986456106503283e-14,
+          "lab": 0.49999999999990014,
+          "mode": "cross_cross"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": -2.7395863355650363e-12,
+          "lab": 0.4999999999972604,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": 1.2706502516834917e-12,
+          "lab": 0.5000000000012707,
+          "mode": "cross_cross"
+        }
+      ],
+      "baseline_error": 0.0343820555283354,
+      "clock": 0.5,
+      "curvatures": {
+        "cross_cross": 1.1344578493654555e-05,
+        "phi_phi": -3.803480120861138e-08,
+        "phi_psi": 4.688421585198487e-05,
+        "plus_plus": 1.1539637201876476e-05,
+        "psi_psi": -4.7342044140594366e-05,
+        "u_phi": -1.787949662619931e-07,
+        "u_psi": 2.432408131449603e-05
+      },
+      "kappa": 1.1442107847765515e-05,
+      "kappa_ratio": 0.9813704848689692,
+      "label": "matched16",
+      "mapping": "ends",
+      "n": 14,
+      "scale": 0.02,
+      "ward": {
+        "cross_cross": -0.017988146767479625,
+        "phi_phi": -1.1102230246251565e-16,
+        "phi_psi": -0.010572943207230345,
+        "plus_plus": -0.02561684191320057,
+        "psi_psi": 0.028627496057967425,
+        "u_phi": -5.551115123125783e-17,
+        "u_psi": -0.010572943207230345
+      }
+    },
+    {
+      "D_phi": -0.0024622445682171987,
+      "D_psi": 0.0035945730710456657,
+      "TT": [
+        {
+          "eps": 0.002,
+          "intrinsic": 4.785061236134425e-13,
+          "lab": 0.5000000000004785,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.002,
+          "intrinsic": 1.2734258092450546e-13,
+          "lab": 0.5000000000001273,
+          "mode": "cross_cross"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": -1.7886803149735897e-12,
+          "lab": 0.4999999999982113,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": 3.0309088572266774e-14,
+          "lab": 0.5000000000000303,
+          "mode": "cross_cross"
+        }
+      ],
+      "baseline_error": 0.04212074502166652,
+      "clock": 0.5,
+      "curvatures": {
+        "cross_cross": 1.1331249888136693e-05,
+        "phi_phi": -1.2639518119530611e-07,
+        "phi_psi": 4.7006867728877755e-05,
+        "plus_plus": 1.152625526941401e-05,
+        "psi_psi": -4.764056060824665e-05,
+        "u_phi": -6.916822680477237e-09,
+        "u_psi": 2.3667759809460116e-05
+      },
+      "kappa": 1.1428752578775351e-05,
+      "kappa_ratio": 0.9802250257473798,
+      "label": "matched16",
+      "mapping": "mid",
+      "n": 14,
+      "scale": 0.04,
+      "ward": {
+        "cross_cross": -0.017988146767479625,
+        "phi_phi": -1.1102230246251565e-16,
+        "phi_psi": -0.010572943207230345,
+        "plus_plus": -0.02561684191320057,
+        "psi_psi": 0.028627496057967425,
+        "u_phi": -5.551115123125783e-17,
+        "u_psi": -0.010572943207230345
+      }
+    },
+    {
+      "D_phi": 0.009448503994702895,
+      "D_psi": 0.021745065229546372,
+      "TT": [
+        {
+          "eps": 0.002,
+          "intrinsic": 4.785061236134425e-13,
+          "lab": 0.5000000000004785,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.002,
+          "intrinsic": 1.2734258092450546e-13,
+          "lab": 0.5000000000001273,
+          "mode": "cross_cross"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": -1.7886803149735897e-12,
+          "lab": 0.4999999999982113,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": 3.0309088572266774e-14,
+          "lab": 0.5000000000000303,
+          "mode": "cross_cross"
+        }
+      ],
+      "baseline_error": 0.04212074502166652,
+      "clock": 0.5,
+      "curvatures": {
+        "cross_cross": 1.1331249888136693e-05,
+        "phi_phi": -1.2639518119530611e-07,
+        "phi_psi": 4.7006867728877755e-05,
+        "plus_plus": 1.152625526941401e-05,
+        "psi_psi": -4.764056060824665e-05,
+        "u_phi": -2.791668193877129e-07,
+        "u_psi": 2.4497509745710143e-05
+      },
+      "kappa": 1.1428752578775351e-05,
+      "kappa_ratio": 0.9802250257473798,
+      "label": "matched16",
+      "mapping": "ends",
+      "n": 14,
+      "scale": 0.04,
+      "ward": {
+        "cross_cross": -0.017988146767479625,
+        "phi_phi": -1.1102230246251565e-16,
+        "phi_psi": -0.010572943207230345,
+        "plus_plus": -0.02561684191320057,
+        "psi_psi": 0.028627496057967425,
+        "u_phi": -5.551115123125783e-17,
+        "u_psi": -0.010572943207230345
+      }
+    },
+    {
+      "D_phi": -1.039936649776388,
+      "D_psi": -1.0259487900907935,
+      "TT": [
+        {
+          "eps": 0.002,
+          "intrinsic": -0.9896541756537283,
+          "lab": -0.4896541756537282,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.002,
+          "intrinsic": -0.9729508823390527,
+          "lab": -0.4729508823390527,
+          "mode": "cross_cross"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": -0.9896716398945697,
+          "lab": -0.4896716398945697,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": -0.9729902190493647,
+          "lab": -0.47299021904936467,
+          "mode": "cross_cross"
+        }
+      ],
+      "baseline_error": 0.0343820555283354,
+      "clock": 0.0,
+      "curvatures": {
+        "cross_cross": 1.1344578493654555e-05,
+        "phi_phi": -3.803480120861138e-08,
+        "phi_psi": 4.688421585198487e-05,
+        "plus_plus": 1.1539637201876476e-05,
+        "psi_psi": -4.7342044140594366e-05,
+        "u_phi": 2.377911720256647e-05,
+        "u_psi": -2.3513958884021183e-05
+      },
+      "kappa": 1.1442107847765515e-05,
+      "kappa_ratio": 0.9813704848689692,
+      "label": "matched16",
+      "mapping": "mid",
+      "n": 14,
+      "scale": 0.02,
+      "ward": {
+        "cross_cross": -0.017988146767479625,
+        "phi_phi": -1.1102230246251565e-16,
+        "phi_psi": -0.010572943207230345,
+        "plus_plus": -0.02561684191320057,
+        "psi_psi": 0.028627496057967425,
+        "u_phi": -0.010572943207230345,
+        "u_psi": 0.028627496057967425
+      }
+    },
+    {
+      "D_phi": -1.0280457466322,
+      "D_psi": -1.0078223442395655,
+      "TT": [
+        {
+          "eps": 0.002,
+          "intrinsic": -0.9896541756537283,
+          "lab": -0.4896541756537282,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.002,
+          "intrinsic": -0.9729508823390527,
+          "lab": -0.4729508823390527,
+          "mode": "cross_cross"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": -0.9896716398945697,
+          "lab": -0.4896716398945697,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": -0.9729902190493647,
+          "lab": -0.47299021904936467,
+          "mode": "cross_cross"
+        }
+      ],
+      "baseline_error": 0.0343820555283354,
+      "clock": 0.0,
+      "curvatures": {
+        "cross_cross": 1.1344578493654555e-05,
+        "phi_phi": -3.803480120861138e-08,
+        "phi_psi": 4.688421585198487e-05,
+        "plus_plus": 1.1539637201876476e-05,
+        "psi_psi": -4.7342044140594366e-05,
+        "u_phi": 2.3507003210200203e-05,
+        "u_psi": -2.268433989071545e-05
+      },
+      "kappa": 1.1442107847765515e-05,
+      "kappa_ratio": 0.9813704848689692,
+      "label": "matched16",
+      "mapping": "ends",
+      "n": 14,
+      "scale": 0.02,
+      "ward": {
+        "cross_cross": -0.017988146767479625,
+        "phi_phi": -1.1102230246251565e-16,
+        "phi_psi": -0.010572943207230345,
+        "plus_plus": -0.02561684191320057,
+        "psi_psi": 0.028627496057967425,
+        "u_phi": -0.010572943207230345,
+        "u_psi": 0.028627496057967425
+      }
+    },
+    {
+      "D_phi": -1.0384105174770943,
+      "D_psi": -1.0244061197899093,
+      "TT": [
+        {
+          "eps": 0.002,
+          "intrinsic": -0.9906691358479633,
+          "lab": -0.49066913584796334,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.002,
+          "intrinsic": -0.9739637512413,
+          "lab": -0.47396375124129997,
+          "mode": "cross_cross"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": -0.9906877650974255,
+          "lab": -0.4906877650974255,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": -0.9740043368417501,
+          "lab": -0.47400433684175014,
+          "mode": "cross_cross"
+        }
+      ],
+      "baseline_error": 0.04212074502166652,
+      "clock": 0.0,
+      "curvatures": {
+        "cross_cross": 1.1331249888136693e-05,
+        "phi_phi": -1.2639518119530611e-07,
+        "phi_psi": 4.7006867728877755e-05,
+        "plus_plus": 1.152625526941401e-05,
+        "psi_psi": -4.764056060824665e-05,
+        "u_phi": 2.3672276168289924e-05,
+        "u_psi": -2.332730246860983e-05
+      },
+      "kappa": 1.1428752578775351e-05,
+      "kappa_ratio": 0.9802250257473798,
+      "label": "matched16",
+      "mapping": "mid",
+      "n": 14,
+      "scale": 0.04,
+      "ward": {
+        "cross_cross": -0.017988146767479625,
+        "phi_phi": -1.1102230246251565e-16,
+        "phi_psi": -0.010572943207230345,
+        "plus_plus": -0.02561684191320057,
+        "psi_psi": 0.028627496057967425,
+        "u_phi": -0.010572943207230345,
+        "u_psi": 0.028627496057967425
+      }
+    },
+    {
+      "D_phi": -1.0264997689095376,
+      "D_psi": -1.0062556276242838,
+      "TT": [
+        {
+          "eps": 0.002,
+          "intrinsic": -0.9906691358479633,
+          "lab": -0.49066913584796334,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.002,
+          "intrinsic": -0.9739637512413,
+          "lab": -0.47396375124129997,
+          "mode": "cross_cross"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": -0.9906877650974255,
+          "lab": -0.4906877650974255,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": -0.9740043368417501,
+          "lab": -0.47400433684175014,
+          "mode": "cross_cross"
+        }
+      ],
+      "baseline_error": 0.04212074502166652,
+      "clock": 0.0,
+      "curvatures": {
+        "cross_cross": 1.1331249888136693e-05,
+        "phi_phi": -1.2639518119530611e-07,
+        "phi_psi": 4.7006867728877755e-05,
+        "plus_plus": 1.152625526941401e-05,
+        "psi_psi": -4.764056060824665e-05,
+        "u_phi": 2.3400026171476705e-05,
+        "u_psi": -2.2497552532034098e-05
+      },
+      "kappa": 1.1428752578775351e-05,
+      "kappa_ratio": 0.9802250257473798,
+      "label": "matched16",
+      "mapping": "ends",
+      "n": 14,
+      "scale": 0.04,
+      "ward": {
+        "cross_cross": -0.017988146767479625,
+        "phi_phi": -1.1102230246251565e-16,
+        "phi_psi": -0.010572943207230345,
+        "plus_plus": -0.02561684191320057,
+        "psi_psi": 0.028627496057967425,
+        "u_phi": -0.010572943207230345,
+        "u_psi": 0.028627496057967425
+      }
+    },
+    {
+      "D_phi": -2.9879127475409666,
+      "D_psi": -3.536302369514902,
+      "TT": [
+        {
+          "eps": 0.002,
+          "intrinsic": 6.357078197183341e-10,
+          "lab": 0.5000000006357078,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.002,
+          "intrinsic": 5.602387442849022e-10,
+          "lab": 0.5000000005602387,
+          "mode": "cross_cross"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": -1.457729437159827e-09,
+          "lab": 0.49999999854227056,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": -8.141337604072874e-11,
+          "lab": 0.4999999999185866,
+          "mode": "cross_cross"
+        }
+      ],
+      "baseline_error": 7.396782204252953,
+      "clock": 0.5,
+      "curvatures": {
+        "cross_cross": 0.00012921354893826934,
+        "phi_phi": -9.395967883948916e-06,
+        "phi_psi": -1.8499014607480095e-05,
+        "plus_plus": 0.00014982188035767696,
+        "psi_psi": 0.003569857736952785,
+        "u_phi": 0.0008290355322669496,
+        "u_psi": -0.0019827568068994657
+      },
+      "kappa": 0.00013951771464797315,
+      "kappa_ratio": 0.13219052644987825,
+      "label": "inverse_gap",
+      "mapping": "mid",
+      "n": 14,
+      "scale": 0.02,
+      "ward": {
+        "cross_cross": -0.5811855529201978,
+        "phi_phi": -2.220446049250313e-16,
+        "phi_psi": 0.33826410956666625,
+        "plus_plus": -0.5418143537625799,
+        "psi_psi": -0.8104000015220125,
+        "u_phi": -1.1102230246251565e-16,
+        "u_psi": 0.33826410956666625
+      }
+    },
+    {
+      "D_phi": 3.0026569996662094,
+      "D_psi": -1.164974491069595,
+      "TT": [
+        {
+          "eps": 0.002,
+          "intrinsic": 6.357078197183341e-10,
+          "lab": 0.5000000006357078,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.002,
+          "intrinsic": 5.602387442849022e-10,
+          "lab": 0.5000000005602387,
+          "mode": "cross_cross"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": -1.457729437159827e-09,
+          "lab": 0.49999999854227056,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": -8.141337604072874e-11,
+          "lab": 0.4999999999185866,
+          "mode": "cross_cross"
+        }
+      ],
+      "baseline_error": 7.396782204252953,
+      "clock": 0.5,
+      "curvatures": {
+        "cross_cross": 0.00012921354893826934,
+        "phi_phi": -9.395967883948916e-06,
+        "phi_psi": -1.8499014607480095e-05,
+        "plus_plus": 0.00014982188035767696,
+        "psi_psi": 0.003569857736952785,
+        "u_phi": -0.0008425456688723133,
+        "u_psi": -0.000659387821772602
+      },
+      "kappa": 0.00013951771464797315,
+      "kappa_ratio": 0.13219052644987825,
+      "label": "inverse_gap",
+      "mapping": "ends",
+      "n": 14,
+      "scale": 0.02,
+      "ward": {
+        "cross_cross": -0.5811855529201978,
+        "phi_phi": -2.220446049250313e-16,
+        "phi_psi": 0.33826410956666625,
+        "plus_plus": -0.5418143537625799,
+        "psi_psi": -0.8104000015220125,
+        "u_phi": -1.1102230246251565e-16,
+        "u_psi": 0.33826410956666625
+      }
+    },
+    {
+      "D_phi": -2.9872529510552623,
+      "D_psi": -3.538931515334183,
+      "TT": [
+        {
+          "eps": 0.002,
+          "intrinsic": 1.5393653018946907e-10,
+          "lab": 0.5000000001539365,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.002,
+          "intrinsic": 2.2114410302975784e-10,
+          "lab": 0.5000000002211441,
+          "mode": "cross_cross"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": -1.6831425142527223e-10,
+          "lab": 0.49999999983168575,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": -1.5330708924565783e-10,
+          "lab": 0.4999999998466929,
+          "mode": "cross_cross"
+        }
+      ],
+      "baseline_error": 7.387023300699992,
+      "clock": 0.5,
+      "curvatures": {
+        "cross_cross": 0.00012850615122364512,
+        "phi_phi": -1.657985748584715e-05,
+        "phi_psi": -8.122595271083454e-06,
+        "plus_plus": 0.00014907456420909726,
+        "psi_psi": 0.003545828994587799,
+        "u_phi": 0.0008209138825895671,
+        "u_psi": -0.001968739581423425
+      },
+      "kappa": 0.0001387903577163712,
+      "kappa_ratio": 0.1315013688332413,
+      "label": "inverse_gap",
+      "mapping": "mid",
+      "n": 14,
+      "scale": 0.04,
+      "ward": {
+        "cross_cross": -0.5811855529201978,
+        "phi_phi": -2.220446049250313e-16,
+        "phi_psi": 0.33826410956666625,
+        "plus_plus": -0.5418143537625799,
+        "psi_psi": -0.8104000015220125,
+        "u_phi": -1.1102230246251565e-16,
+        "u_psi": 0.33826410956666625
+      }
+    },
+    {
+      "D_phi": 3.038087815323763,
+      "D_psi": -1.1513439681085875,
+      "TT": [
+        {
+          "eps": 0.002,
+          "intrinsic": 1.5393653018946907e-10,
+          "lab": 0.5000000001539365,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.002,
+          "intrinsic": 2.2114410302975784e-10,
+          "lab": 0.5000000002211441,
+          "mode": "cross_cross"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": -1.6831425142527223e-10,
+          "lab": 0.49999999983168575,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": -1.5330708924565783e-10,
+          "lab": 0.4999999998466929,
+          "mode": "cross_cross"
+        }
+      ],
+      "baseline_error": 7.387023300699992,
+      "clock": 0.5,
+      "curvatures": {
+        "cross_cross": 0.00012850615122364512,
+        "phi_phi": -1.657985748584715e-05,
+        "phi_psi": -8.122595271083454e-06,
+        "plus_plus": 0.00014907456420909726,
+        "psi_psi": 0.003545828994587799,
+        "u_phi": -0.0008516045180679911,
+        "u_psi": -0.0006432430623890502
+      },
+      "kappa": 0.0001387903577163712,
+      "kappa_ratio": 0.1315013688332413,
+      "label": "inverse_gap",
+      "mapping": "ends",
+      "n": 14,
+      "scale": 0.04,
+      "ward": {
+        "cross_cross": -0.5811855529201978,
+        "phi_phi": -2.220446049250313e-16,
+        "phi_psi": 0.33826410956666625,
+        "plus_plus": -0.5418143537625799,
+        "psi_psi": -0.8104000015220125,
+        "u_phi": -1.1102230246251565e-16,
+        "u_psi": 0.33826410956666625
+      }
+    },
+    {
+      "D_phi": -0.013524496072206835,
+      "D_psi": 0.0016124407403693259,
+      "TT": [
+        {
+          "eps": 0.002,
+          "intrinsic": 6.612710379272357e-12,
+          "lab": 0.5000000000066127,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.002,
+          "intrinsic": 3.204769782882977e-12,
+          "lab": 0.5000000000032048,
+          "mode": "cross_cross"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": 1.5947021481110824e-11,
+          "lab": 0.500000000015947,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": -1.9152401886657344e-11,
+          "lab": 0.4999999999808476,
+          "mode": "cross_cross"
+        }
+      ],
+      "baseline_error": 0.08163030506396507,
+      "clock": 0.5,
+      "curvatures": {
+        "cross_cross": 2.5071837825336717e-05,
+        "phi_phi": -8.480899170554841e-08,
+        "phi_psi": 0.00010820707033509352,
+        "plus_plus": 2.6061400595010424e-05,
+        "psi_psi": -0.00011061452054301708,
+        "u_phi": 6.491467863224263e-07,
+        "u_psi": 5.426843380117873e-05
+      },
+      "kappa": 2.5566619210173572e-05,
+      "kappa_ratio": 0.9563217170209816,
+      "label": "period",
+      "mapping": "mid",
+      "n": 14,
+      "scale": 0.02,
+      "ward": {
+        "cross_cross": -0.04279215502436269,
+        "phi_phi": 0.0,
+        "phi_psi": -0.025825953426933907,
+        "plus_plus": -0.061325670154752925,
+        "psi_psi": 0.07164673683623511,
+        "u_phi": 0.0,
+        "u_psi": -0.025825953426933907
+      }
+    },
+    {
+      "D_phi": 0.015396240841802715,
+      "D_psi": 0.046763883415157796,
+      "TT": [
+        {
+          "eps": 0.002,
+          "intrinsic": 6.612710379272357e-12,
+          "lab": 0.5000000000066127,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.002,
+          "intrinsic": 3.204769782882977e-12,
+          "lab": 0.5000000000032048,
+          "mode": "cross_cross"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": 1.5947021481110824e-11,
+          "lab": 0.500000000015947,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": -1.9152401886657344e-11,
+          "lab": 0.4999999999808476,
+          "mode": "cross_cross"
+        }
+      ],
+      "baseline_error": 0.08163030506396507,
+      "clock": 0.5,
+      "curvatures": {
+        "cross_cross": 2.5071837825336717e-05,
+        "phi_phi": -8.480899170554841e-08,
+        "phi_psi": 0.00010820707033509352,
+        "plus_plus": 2.6061400595010424e-05,
+        "psi_psi": -0.00011061452054301708,
+        "u_phi": -8.296641495937587e-07,
+        "u_psi": 5.888591276780392e-05
+      },
+      "kappa": 2.5566619210173572e-05,
+      "kappa_ratio": 0.9563217170209816,
+      "label": "period",
+      "mapping": "ends",
+      "n": 14,
+      "scale": 0.02,
+      "ward": {
+        "cross_cross": -0.04279215502436269,
+        "phi_phi": 0.0,
+        "phi_psi": -0.025825953426933907,
+        "plus_plus": -0.061325670154752925,
+        "psi_psi": 0.07164673683623511,
+        "u_phi": 0.0,
+        "u_psi": -0.025825953426933907
+      }
+    },
+    {
+      "D_phi": -0.011316207882893762,
+      "D_psi": 0.003833136144248034,
+      "TT": [
+        {
+          "eps": 0.002,
+          "intrinsic": 7.882583474838611e-13,
+          "lab": 0.5000000000007883,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.002,
+          "intrinsic": -6.574740751830177e-13,
+          "lab": 0.4999999999993425,
+          "mode": "cross_cross"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": 7.595923889880396e-12,
+          "lab": 0.5000000000075959,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": -6.725175971666886e-13,
+          "lab": 0.4999999999993275,
+          "mode": "cross_cross"
+        }
+      ],
+      "baseline_error": 0.08868777797224991,
+      "clock": 0.5,
+      "curvatures": {
+        "cross_cross": 2.5045381866229987e-05,
+        "phi_phi": -2.6384534037422843e-07,
+        "phi_psi": 0.00010845650657063366,
+        "plus_plus": 2.6034709478036994e-05,
+        "psi_psi": -0.00011122054228841916,
+        "u_phi": 4.461102621418132e-07,
+        "u_psi": 5.461984717408323e-05
+      },
+      "kappa": 2.554004567213349e-05,
+      "kappa_ratio": 0.9553277314135415,
+      "label": "period",
+      "mapping": "mid",
+      "n": 14,
+      "scale": 0.04,
+      "ward": {
+        "cross_cross": -0.04279215502436269,
+        "phi_phi": 0.0,
+        "phi_psi": -0.025825953426933907,
+        "plus_plus": -0.061325670154752925,
+        "psi_psi": 0.07164673683623511,
+        "u_phi": 0.0,
+        "u_psi": -0.025825953426933907
+      }
+    },
+    {
+      "D_phi": 0.017647112802019346,
+      "D_psi": 0.049037333328364296,
+      "TT": [
+        {
+          "eps": 0.002,
+          "intrinsic": 7.882583474838611e-13,
+          "lab": 0.5000000000007883,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.002,
+          "intrinsic": -6.574740751830177e-13,
+          "lab": 0.4999999999993425,
+          "mode": "cross_cross"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": 7.595923889880396e-12,
+          "lab": 0.5000000000075959,
+          "mode": "plus_plus"
+        },
+        {
+          "eps": 0.001,
+          "intrinsic": -6.725175971666886e-13,
+          "lab": 0.4999999999993275,
+          "mode": "cross_cross"
+        }
+      ],
+      "baseline_error": 0.08868777797224991,
+      "clock": 0.5,
+      "curvatures": {
+        "cross_cross": 2.5045381866229987e-05,
+        "phi_phi": -2.6384534037422843e-07,
+        "phi_psi": 0.00010845650657063366,
+        "plus_plus": 2.6034709478036994e-05,
+        "psi_psi": -0.00011122054228841916,
+        "u_phi": -1.0333388040768457e-06,
+        "u_psi": 5.923791621670106e-05
+      },
+      "kappa": 2.554004567213349e-05,
+      "kappa_ratio": 0.9553277314135415,
+      "label": "period",
+      "mapping": "ends",
+      "n": 14,
+      "scale": 0.04,
+      "ward": {
+        "cross_cross": -0.04279215502436269,
+        "phi_phi": 0.0,
+        "phi_psi": -0.025825953426933907,
+        "plus_plus": -0.061325670154752925,
+        "psi_psi": 0.07164673683623511,
+        "u_phi": 0.0,
+        "u_psi": -0.025825953426933907
+      }
+    }
+  ]
+}

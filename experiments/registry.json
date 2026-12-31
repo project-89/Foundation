@@ -45,13 +45,17 @@
       "id": "driven-lattice",
       "title": "Exploratory driven lattice and negentropy probes",
       "root": "experiments/lm_core/theory/driven_lattice",
-      "read": ["experiments/lm_core/theory/driven_lattice/README.md"]
+      "read": [
+        "experiments/lm_core/theory/driven_lattice/README.md"
+      ]
     },
     {
       "id": "lattice-physics",
       "title": "Lattice physics, metamaterials, astronomical controls, retired models and molecular studies",
       "root": "experiments/lattice_physics",
-      "read": ["experiments/lattice_physics/README.md"],
+      "read": [
+        "experiments/lattice_physics/README.md"
+      ],
       "aliases": {
         "EXP-LP-001": "experiments/lattice_physics/run_kz_nucleation_pilot.py",
         "EXP-LP-002": "experiments/lattice_physics/verify_ring_longevity_and_plot.py",
@@ -59,40 +63,78 @@
       }
     },
     {
+      "id": "coherence-bridge",
+      "title": "Coherence Bridge living-lattice gravity frontier (CB-001..CB-016) and Oscillator Bench v4.0.3",
+      "root": "experiments/coherence_bridge",
+      "read": [
+        "experiments/coherence_bridge/README.md",
+        "experiments/coherence_bridge/receipts/ARCHIVE_PROVENANCE.md",
+        "experiments/coherence_bridge/bench_v4/guides/bench_hardware_guide_v4.0.md"
+      ],
+      "aliases": {
+        "CB-012A": "experiments/coherence_bridge/dipole_sym_study.py",
+        "CB-012B": "experiments/coherence_bridge/thermo_study.py",
+        "CB-013": "experiments/coherence_bridge/micro_bridge_study.py",
+        "CB-013B": "experiments/coherence_bridge/bulk5d_study.py",
+        "CB-014": "experiments/coherence_bridge/spin2_gapless_study.py",
+        "CB-014B": "experiments/coherence_bridge/intrinsic_spin2_study.py",
+        "CB-015": "experiments/coherence_bridge/tension_metric_study.py",
+        "CB-016": "experiments/coherence_bridge/resonant_energy_study.py",
+        "BENCH-V4": "experiments/coherence_bridge/bench_v4/hardware/v4_0/verify_spice_analog_bond.py"
+      }
+    },
+    {
       "id": "ep-kuramoto",
       "title": "Kuramoto equilibrium propagation, routing, binding and readout",
       "root": "experiments/ep_kuramoto",
-      "read": ["experiments/README.md", "experiments/ep_kuramoto/active_exploration_routing.py"]
+      "read": [
+        "experiments/README.md",
+        "experiments/ep_kuramoto/active_exploration_routing.py"
+      ]
     },
     {
       "id": "ep-vehicle",
       "title": "Vehicle, bridge, basin credit and coherence gate controls",
       "root": "experiments/ep_vehicle",
-      "read": ["experiments/README.md", "experiments/ep_vehicle/ep_vehicle.py"]
+      "read": [
+        "experiments/README.md",
+        "experiments/ep_vehicle/ep_vehicle.py"
+      ]
     },
     {
       "id": "lm-hello",
       "title": "Historical Living Mind calibration and task gates",
       "root": "experiments/lm_hello",
-      "read": ["experiments/README.md", "experiments/lm_hello/lm_hello.py"]
+      "read": [
+        "experiments/README.md",
+        "experiments/lm_hello/lm_hello.py"
+      ]
     },
     {
       "id": "strict-minima",
       "title": "C9 strict-minimum instrument regressions and countermodels",
       "root": "experiments/n2_strict_minima",
-      "read": ["experiments/n2_strict_minima/README.md"]
+      "read": [
+        "experiments/n2_strict_minima/README.md"
+      ]
     },
     {
       "id": "attention",
       "title": "Exploratory attention and oscillator update comparison",
       "root": "experiments/attention_correspondence",
-      "read": ["experiments/README.md", "experiments/attention_correspondence/attention_correspondence_probe.py"]
+      "read": [
+        "experiments/README.md",
+        "experiments/attention_correspondence/attention_correspondence_probe.py"
+      ]
     },
     {
       "id": "shannon",
       "title": "Numerical Shannon and von Mises identity checks",
       "root": "experiments/shannon_checks.py",
-      "read": ["experiments/README.md", "experiments/shannon_checks.py"]
+      "read": [
+        "experiments/README.md",
+        "experiments/shannon_checks.py"
+      ]
     }
   ]
 }

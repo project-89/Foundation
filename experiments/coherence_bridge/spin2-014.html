@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>CB-014 Gapless Spin-2 & Active Living-Lattice Control (N=16)</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+    color: var(--foreground, #111827);
+    line-height: 1.4;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .kpi-card {
+    background: var(--card, rgba(128,128,128,0.06));
+    border: 1px solid var(--border, rgba(128,128,128,0.22));
+    border-radius: var(--radius, 10px);
+    padding: 10px 12px;
+  }
+  .kpi-label {
+    font-size: 11px;
+    color: var(--muted-foreground, var(--muted, #6b7280));
+    margin-bottom: 2px;
+  }
+  .kpi-val {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  }
+  .kpi-sub {
+    font-size: 10.5px;
+    color: var(--muted-foreground, var(--muted, #6b7280));
+    margin-top: 2px;
+  }
+  .section-box {
+    background: var(--card, rgba(128,128,128,0.06));
+    border: 1px solid var(--border, rgba(128,128,128,0.22));
+    border-radius: var(--radius, 10px);
+    padding: 14px 16px;
+  }
+  .section-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .section-title {
+    font-size: 13.5px;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    margin: 0;
+  }
+  .section-sub {
+    font-size: 11.5px;
+    color: var(--muted-foreground, var(--muted, #6b7280));
+    margin: 2px 0 0 0;
+  }
+  .tabs {
+    display: inline-flex;
+    gap: 3px;
+    background: var(--secondary, rgba(128,128,128,0.12));
+    padding: 3px;
+    border-radius: calc(var(--radius, 8px) - 2px);
+  }
+  .tab-btn {
+    border: 0;
+    background: transparent;
+    color: var(--muted-foreground, var(--muted, #6b7280));
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 9px;
+    border-radius: calc(var(--radius, 8px) - 4px);
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+  }
+  .tab-btn[aria-selected="true"] {
+    background: var(--card, #ffffff);
+    color: var(--foreground, #111827);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 11px;
+    color: var(--muted-foreground, var(--muted, #6b7280));
+    margin-bottom: 8px;
+  }
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .swatch {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    display: inline-block;
+  }
+  .swatch-dash {
+    width: 14px;
+    height: 0;
+    border-top: 2px dashed var(--muted-foreground, #6b7280);
+    display: inline-block;
+  }
+  .chart-frame {
+    width: 100%;
+    overflow-x: auto;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    min-width: 560px;
+  }
+  .mono {
+    font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  }
+  .footnote {
+    font-size: 11px;
+    color: var(--muted-foreground, var(--muted, #6b7280));
+    margin-top: 8px;
+    line-height: 1.45;
+  }
+  @media (max-width: 600px) {
+    .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kpi-strip">
+    <div class="kpi-card">
+      <div class="kpi-label">Stage 1 · ADM Isotropy</div>
+      <div class="kpi-val">1.09% &rarr; 0.22%</div>
+      <div class="kpi-sub">L=32 &rarr; L=48 (4.94&times;), biref 8.4e-14</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Stage 2 · Blind Cloak</div>
+      <div class="kpi-val">95.78%</div>
+      <div class="kpi-sub">Auto R_rms/&radic;3, zero fitted knobs</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Living vs Frozen Gain</div>
+      <div class="kpi-val">1.38&times;&ndash;2.33&times;</div>
+      <div class="kpi-sub">All 6/6 Holm hypotheses 16/16</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Replay &amp; Lean Proofs</div>
+      <div class="kpi-val">0.0 diff · 8/8</div>
+      <div class="kpi-sub">646 values bit-exact · 0 sorry</div>
+    </div>
+  </div>
+
+  <!-- PANEL 1: STAGE 1 -->
+  <div class="section-box">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">Stage 1 Gate: 6-Direction Wave-Speed Isotropy &amp; Shell Birefringence</h2>
+        <p class="section-sub">Imposed Symanzik ADM converges O(k&#8308;) to c_pred = 0.99695; raw lattice bonds stay disclosed for CB-014B</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Stage 1 views">
+        <button class="tab-btn" id="s1-tab-iso" role="tab" aria-selected="true">6-Dir Wave Speeds</button>
+        <button class="tab-btn" id="s1-tab-biref" role="tab" aria-selected="false">Shell Birefringence</button>
+      </div>
+    </div>
+    <div id="s1-legend" class="legend"></div>
+    <div class="chart-frame">
+      <svg id="s1-svg" viewBox="0 0 680 232" height="232" role="img" aria-label="Stage 1 wave-speed isotropy and birefringence chart"></svg>
+    </div>
+    <div id="s1-note" class="footnote"></div>
+  </div>
+
+  <!-- PANEL 2: STAGE 2 -->
+  <div class="section-box">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">Stage 2 Active Control: Living Adaptive Lattice vs. CRN-Paired Frozen-K Twin (N = 16)</h2>
+        <p class="section-sub">Zero-drive-subtracted 16-world ensemble means (p_holm = 9.16e-5 on all 6 unified hypotheses)</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Stage 2 views">
+        <button class="tab-btn" id="s2-tab-defl" role="tab" aria-selected="true">GW+ Deflections</button>
+        <button class="tab-btn" id="s2-tab-gain" role="tab" aria-selected="false">Living / Frozen Gains</button>
+      </div>
+    </div>
+    <div id="s2-legend" class="legend"></div>
+    <div class="chart-frame">
+      <svg id="s2-svg" viewBox="0 0 680 310" height="310" role="img" aria-label="Stage 2 living versus frozen comparison chart"></svg>
+    </div>
+    <div id="s2-note" class="footnote"></div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const C = {
+    c1: "var(--chart-1, #2563eb)",
+    c2: "var(--chart-2, #0d9488)",
+    c3: "var(--chart-3, #d97706)",
+    c4: "var(--chart-4, #dc2626)",
+    c5: "var(--chart-5, #7c3aed)",
+    fg: "var(--foreground, #111827)",
+    muted: "var(--muted-foreground, var(--muted, #6b7280))",
+    border: "var(--border, rgba(128,128,128,0.28))"
+  };
+
+  function el(tag, attrs, text) {
+    const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (const [k, v] of Object.entries(attrs || {})) node.setAttribute(k, String(v));
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  // ---------------- PANEL 1 DATA ----------------
+  const dirs = ["(1,0,0)", "(1,1,0)", "(1,1,1)", "(2,1,0)", "(2,1,1)", "(3,2,1)"];
+  const cPred = 0.99695;
+  const s1Series = [
+    { name: "ADM Spin-2 (L=48, 0.22% aniso)", color: C.c1, dash: "", vals: [0.996916, 0.996924, 0.996931, 0.996444, 0.996536, 0.994726] },
+    { name: "ADM Spin-2 (L=32, 1.09% aniso)", color: C.c5, dash: "4 3", vals: [0.996754, 0.996771, 0.996788, 0.994336, 0.994767, 0.985913] },
+    { name: "Lebedev-26 Light (L=48, 8.25% max)", color: C.c2, dash: "", vals: [0.991981, 0.984856, 0.977793, 0.968823, 0.961034, 0.914738] },
+    { name: "Lebedev-26 Light (L=32, 17.78% max)", color: C.c3, dash: "4 3", vals: [0.985781, 0.969894, 0.954318, 0.934410, 0.917625, 0.819722] }
+  ];
+
+  const birefRows = [
+    { label: "Dual SC + BCC (unit-vec)", val: 200.0, tag: "200.0%", color: C.c4 },
+    { label: "Single FCC (CB-010, unit-vec)", val: 155.56, tag: "155.6%", color: C.c4 },
+    { label: "Dual SC + FCC (unit-vec)", val: 90.91, tag: "90.9%", color: C.c3 },
+    { label: "26-Nbr Raw Bond-Spring (CB-014B)", val: 16.95, tag: "16.95% (disclosed)", color: C.c5 },
+    { label: "Lebedev-26 Unit-Vec 5-Design", val: 0.0, tag: "3.6e-14%", color: C.c2 },
+    { label: "Staggered-Symanzik ADM (L=48)", val: 0.0, tag: "8.4e-14%", color: C.c1 }
+  ];
+
+  function renderS1(mode) {
+    const svg = document.getElementById("s1-svg");
+    const leg = document.getElementById("s1-legend");
+    const note = document.getElementById("s1-note");
+    svg.innerHTML = "";
+    leg.innerHTML = "";
+
+    if (mode === "iso") {
+      const m = { l: 58, r: 24, t: 16, b: 36 };
+      const W = 680, H = 232;
+      const pw = W - m.l - m.r, ph = H - m.t - m.b;
+      const yMin = 0.80, yMax = 1.01;
+      const xPos = i => m.l + (i / (dirs.length - 1)) * pw;
+      const yPos = v => m.t + ((yMax - v) / (yMax - yMin)) * ph;
+
+      // Grid
+      [0.80, 0.85, 0.90, 0.95, 1.00].forEach(yv => {
+        const y = yPos(yv);
+        svg.appendChild(el("line", { x1: m.l, x2: W - m.r, y1: y, y2: y, stroke: C.border, "stroke-width": 1 }));
+        svg.appendChild(el("text", { x: m.l - 8, y: y + 4, "text-anchor": "end", fill: C.muted, "font-size": 10.5, class: "mono" }, yv.toFixed(2)));
+      });
+      // c_pred reference
+      const yc = yPos(cPred);
+      svg.appendChild(el("line", { x1: m.l, x2: W - m.r, y1: yc, y2: yc, stroke: C.muted, "stroke-width": 1.2, "stroke-dasharray": "5 4" }));
+      svg.appendChild(el("text", { x: W - m.r - 2, y: yc - 5, "text-anchor": "end", fill: C.muted, "font-size": 10, class: "mono" }, "c_pred = 0.99695"));
+
+      // X axis labels
+      dirs.forEach((d, i) => {
+        const x = xPos(i);
+        svg.appendChild(el("line", { x1: x, x2: x, y1: m.t, y2: H - m.b, stroke: C.border, "stroke-width": 0.6, "stroke-dasharray": "2 3" }));
+        svg.appendChild(el("text", { x, y: H - m.b + 16, "text-anchor": "middle", fill: C.fg, "font-size": 10.5, class: "mono" }, d));
+      });
+      svg.appendChild(el("text", { x: m.l + pw / 2, y: H - 4, "text-anchor": "middle", fill: C.muted, "font-size": 10.5 }, "Propagation wavevector direction (k_x, k_y, k_z)"));
+      svg.appendChild(el("text", { x: 14, y: m.t + ph / 2, "text-anchor": "middle", fill: C.muted, "font-size": 10.5, transform: `rotate(-90 14 ${m.t + ph / 2})` }, "Centroid speed v"));
+
+      // Series lines & dots
+      s1Series.forEach(s => {
+        const pts = s.vals.map((v, i) => `${xPos(i).toFixed(1)},${yPos(v).toFixed(1)}`).join(" ");
+        svg.appendChild(el("polyline", { fill: "none", stroke: s.color, "stroke-width": 2.2, "stroke-dasharray": s.dash, points: pts }));
+        s.vals.forEach((v, i) => {
+          svg.appendChild(el("circle", { cx: xPos(i), cy: yPos(v), r: 3.4, fill: s.color }));
+        });
+        const item = document.createElement("span");
+        item.className = "legend-item";
+        item.innerHTML = `<span class="swatch" style="background:${s.color}"></span>${s.name}`;
+        leg.appendChild(item);
+      });
+      note.textContent = "Matched Symanzik scalar light overlaps ADM Spin-2 (L=48) to 3.03e-11%. DeWitt \u03b3 = -1/2 keeps constraint ratio 1.000000 vs. broken \u03b3 = 0 ghost blowup 7.2215\u00d7.";
+    } else {
+      const m = { l: 215, r: 108, t: 14, b: 28 };
+      const W = 680, H = 232;
+      const pw = W - m.l - m.r, ph = H - m.t - m.b;
+      const maxV = 210;
+      const rowH = ph / birefRows.length;
+
+      [0, 50, 100, 150, 200].forEach(xv => {
+        const x = m.l + (xv / maxV) * pw;
+        svg.appendChild(el("line", { x1: x, x2: x, y1: m.t, y2: H - m.b, stroke: C.border, "stroke-width": 1 }));
+        svg.appendChild(el("text", { x, y: H - 8, "text-anchor": "middle", fill: C.muted, "font-size": 10, class: "mono" }, xv + "%"));
+      });
+
+      birefRows.forEach((r, i) => {
+        const cy = m.t + i * rowH + rowH / 2;
+        const bh = Math.min(18, rowH * 0.56);
+        const bw = Math.max(r.val > 0 ? 3 : 2, (r.val / maxV) * pw);
+        svg.appendChild(el("text", { x: m.l - 10, y: cy + 4, "text-anchor": "end", fill: C.fg, "font-size": 11 }, r.label));
+        svg.appendChild(el("rect", { x: m.l, y: cy - bh / 2, width: bw, height: bh, rx: 3, fill: r.color, opacity: r.val === 0 ? 0.95 : 0.86 }));
+        svg.appendChild(el("text", { x: m.l + bw + 7, y: cy + 4, "text-anchor": "start", fill: C.fg, "font-size": 10.5, class: "mono" }, r.tag));
+      });
+
+      const item = document.createElement("span");
+      item.className = "legend-item";
+      item.innerHTML = `Polarization speed splitting |c_+ &minus; c_&times;| / c_avg along diagonal (1,1,0) — lower is cleaner`;
+      leg.appendChild(item);
+      note.textContent = "Unnormalized 26-neighbor bond springs still split by 16.95% on (1,1,0); CB-014 Stage 1 achieves machine-zero splitting (8.4e-14%) via the imposed staggered-Symanzik ADM operator while leaving microscopic bond-spring emergence open for CB-014B.";
+    }
+  }
+
+  // ---------------- PANEL 2 DATA ----------------
+  const deflRows = [
+    { label: "Outer-Shell Inner Shield (b=3.0)", live: -0.04259, frz: -0.03091, note: "1.38\u00d7 repulsive" },
+    { label: "Cooling Anti-Bowl (Z=s)", live: -0.03436, frz: -0.02467, note: "1.39\u00d7 (Z=1: -0.0168)" },
+    { label: "2\u00d7 Blind Over-Cool Flip", live: -0.02203, frz: -0.01561, note: "1.41\u00d7 flipped" },
+    { label: "Auto Blind Cloak (R_rms/\u221a3)", live: 0.00145, frz: 0.00092, note: "95.8% vs 95.6% cut" },
+    { label: "Outer-Shell Far Pull (b=8.5, \u03b3=1.15)", live: 0.00663, frz: 0.00449, note: "1.48\u00d7 attractive" },
+    { label: "TT Heating (A1 = 0.04)", live: 0.00968, frz: 0.00646, note: "1.50\u00d7" },
+    { label: "Full-E Skyrmion Bowl (E0+E2+E4)", live: 0.03426, frz: 0.02119, note: "1.62\u00d7 attractive" },
+    { label: "TT Heating (2 A1 = 0.08)", live: 0.04665, frz: 0.02896, note: "1.61\u00d7 (4.82\u00d7 vs A1)" }
+  ];
+
+  const gainRows = [
+    { label: "Outer-Shell M_def (\u03b3=1.00, \u03a3\u0394\u03b2=0)", ratio: 2.334, sub: "+2.183 vs +0.935" },
+    { label: "Outer-Shell M_def (\u03b3=1.15)", ratio: 1.728, sub: "+6.896 vs +3.991" },
+    { label: "Full-E Skyrmion Bowl (gw+)", ratio: 1.617, sub: "+0.0343 vs +0.0212" },
+    { label: "Doubled TT Heating (2 A1, gw+)", ratio: 1.611, sub: "+0.0466 vs +0.0290" },
+    { label: "TT Heating (A1, gw+)", ratio: 1.499, sub: "+0.0097 vs +0.0065" },
+    { label: "Free B=-1 Skyrmion Surfing (Ps / dy)", ratio: 1.463, sub: "-0.907 vs -0.620 (Ps 1.48\u00d7)" },
+    { label: "Outer-Shell Far Pull (b=8.5, \u03b3=1.15)", ratio: 1.477, sub: "+0.0066 vs +0.0045" },
+    { label: "2\u00d7 Over-Cool Flip (gw+)", ratio: 1.411, sub: "-0.0220 vs -0.0156" },
+    { label: "Cooling Anti-Bowl (gw+)", ratio: 1.393, sub: "-0.0344 vs -0.0247" },
+    { label: "Outer-Shell Inner Shield (b=3.0)", ratio: 1.378, sub: "-0.0426 vs -0.0309" }
+  ];
+
+  function renderS2(mode) {
+    const svg = document.getElementById("s2-svg");
+    const leg = document.getElementById("s2-legend");
+    const note = document.getElementById("s2-note");
+    svg.innerHTML = "";
+    leg.innerHTML = "";
+
+    if (mode === "defl") {
+      const m = { l: 215, r: 122, t: 22, b: 30 };
+      const W = 680, H = 310;
+      const pw = W - m.l - m.r, ph = H - m.t - m.b;
+      const minX = -0.050, maxX = 0.052;
+      const xPos = v => m.l + ((v - minX) / (maxX - minX)) * pw;
+      const x0 = xPos(0);
+      const rowH = ph / deflRows.length;
+
+      // Grid ticks
+      [-0.04, -0.02, 0, 0.02, 0.04].forEach(xv => {
+        const x = xPos(xv);
+        svg.appendChild(el("line", { x1: x, x2: x, y1: m.t, y2: H - m.b, stroke: xv === 0 ? C.fg : C.border, "stroke-width": xv === 0 ? 1.4 : 1, opacity: xv === 0 ? 0.65 : 1 }));
+        svg.appendChild(el("text", { x, y: H - 8, "text-anchor": "middle", fill: C.muted, "font-size": 10, class: "mono" }, (xv > 0 ? "+" : "") + xv.toFixed(2)));
+      });
+      svg.appendChild(el("text", { x: xPos(-0.025), y: 12, "text-anchor": "middle", fill: C.c2, "font-size": 10.5, "font-weight": 600 }, "\u2190 Repulsive (outward)"));
+      svg.appendChild(el("text", { x: xPos(0.026), y: 12, "text-anchor": "middle", fill: C.c4, "font-size": 10.5, "font-weight": 600 }, "Attractive (inward) \u2192"));
+
+      deflRows.forEach((r, i) => {
+        const yTop = m.t + i * rowH + 4;
+        const bh = Math.max(8, (rowH - 12) / 2);
+        const cy = m.t + i * rowH + rowH / 2;
+        svg.appendChild(el("text", { x: m.l - 10, y: cy + 3, "text-anchor": "end", fill: C.fg, "font-size": 10.8 }, r.label));
+
+        // Living bar (top)
+        const lx1 = Math.min(x0, xPos(r.live)), lw = Math.max(2, Math.abs(xPos(r.live) - x0));
+        svg.appendChild(el("rect", { x: lx1, y: yTop, width: lw, height: bh, rx: 2.5, fill: C.c1 }));
+        // Frozen bar (bottom)
+        const fx1 = Math.min(x0, xPos(r.frz)), fw = Math.max(2, Math.abs(xPos(r.frz) - x0));
+        svg.appendChild(el("rect", { x: fx1, y: yTop + bh + 2, width: fw, height: bh, rx: 2.5, fill: C.c3, opacity: 0.82 }));
+
+        svg.appendChild(el("text", { x: W - m.r + 8, y: cy + 3, "text-anchor": "start", fill: C.muted, "font-size": 10, class: "mono" }, r.note));
+      });
+
+      leg.innerHTML = `<span class="legend-item"><span class="swatch" style="background:${C.c1}"></span>Living lattice (dK/dt &ne; 0)</span>`
+        + `<span class="legend-item"><span class="swatch" style="background:${C.c3};opacity:0.85"></span>CRN-paired frozen-K twin (dK/dt = 0)</span>`;
+      note.textContent = "All deflections shown for gw+ (gw\u00d7 and light track identically under the shared harmonic operator). Every arm passed 16/16 independent thermal-seed worlds; post-run outgoing TT reprojection shifted deflections by 0.16%\u20135.12% with 0/16 sign flips.";
+    } else {
+      const m = { l: 215, r: 175, t: 16, b: 30 };
+      const W = 680, H = 310;
+      const pw = W - m.l - m.r, ph = H - m.t - m.b;
+      const maxX = 2.50;
+      const xPos = v => m.l + (v / maxX) * pw;
+      const rowH = ph / gainRows.length;
+
+      [0, 0.5, 1.0, 1.5, 2.0, 2.5].forEach(xv => {
+        const x = xPos(xv);
+        const isOne = xv === 1.0;
+        svg.appendChild(el("line", { x1: x, x2: x, y1: m.t, y2: H - m.b, stroke: isOne ? C.fg : C.border, "stroke-width": isOne ? 1.4 : 1, "stroke-dasharray": isOne ? "4 3" : "", opacity: isOne ? 0.7 : 1 }));
+        svg.appendChild(el("text", { x, y: H - 8, "text-anchor": "middle", fill: C.muted, "font-size": 10, class: "mono" }, xv.toFixed(1) + "\u00d7"));
+      });
+
+      gainRows.forEach((r, i) => {
+        const cy = m.t + i * rowH + rowH / 2;
+        const bh = Math.min(15, rowH * 0.58);
+        const bw = (r.ratio / maxX) * pw;
+        svg.appendChild(el("text", { x: m.l - 10, y: cy + 3.5, "text-anchor": "end", fill: C.fg, "font-size": 10.6 }, r.label));
+        svg.appendChild(el("rect", { x: m.l, y: cy - bh / 2, width: bw, height: bh, rx: 3, fill: r.ratio >= 2.0 ? C.c5 : C.c2, opacity: 0.88 }));
+        svg.appendChild(el("text", { x: m.l + bw + 6, y: cy + 3.5, "text-anchor": "start", fill: C.fg, "font-size": 10, class: "mono" }, `${r.ratio.toFixed(2)}\u00d7  ${r.sub}`));
+      });
+
+      leg.innerHTML = `<span class="legend-item"><span class="swatch" style="background:${C.c2}"></span>Living / Frozen ensemble-mean ratio (&gt; 1.0&times; = feedback boost)</span>`
+        + `<span class="legend-item"><span class="swatch-dash"></span>1.0&times; frozen-K parity baseline</span>`;
+      note.textContent = "Ratios compare 16-world ensemble means of living (dK/dt \u2260 0) over CRN-paired frozen-K twins. Free Skyrmion surfing (1.46\u00d7 dy / 1.48\u00d7 Ps) is certified under the inherited CB-011 response coupling (64/64 runs kept B = -1).";
+    }
+  }
+
+  function wireTabs(btnA, btnB, renderFn, modeA, modeB) {
+    btnA.addEventListener("click", () => {
+      btnA.setAttribute("aria-selected", "true");
+      btnB.setAttribute("aria-selected", "false");
+      renderFn(modeA);
+    });
+    btnB.addEventListener("click", () => {
+      btnB.setAttribute("aria-selected", "true");
+      btnA.setAttribute("aria-selected", "false");
+      renderFn(modeB);
+    });
+  }
+
+  wireTabs(document.getElementById("s1-tab-iso"), document.getElementById("s1-tab-biref"), renderS1, "iso", "biref");
+  wireTabs(document.getElementById("s2-tab-defl"), document.getElementById("s2-tab-gain"), renderS2, "defl", "gain");
+  renderS1("iso");
+  renderS2("defl");
+})();
+</script>
+</body>
+</html>

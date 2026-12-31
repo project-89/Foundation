@@ -1,0 +1,126 @@
+# CB-012B Result: Living-Bond Multi-Reservoir Thermodynamics & Cyclic Machines Confirmed (`V1 = PASS`, `V2 = PASS`), Quenched Loaded-Knot Lifting Mixed on Raw Single-Snapshot Noise (`V3 = FAIL`, `H3d` Cloaking `16/16` PASS; `OVERALL = PARTIAL_OR_FAIL`)
+
+## Plain-English Summary
+
+### 1. What hypothesis were we testing?
+In earlier Coherence Bridge experiments, we showed that cooling one patch of our living lattice stiffens the local bonds and lets a three-dimensional topological knot surf away from the cold spot—but whenever we measured two-temperature heat flow, the bonds were held frozen in place. Here we asked what happens when the bonds themselves are **genuinely alive and thermally fluctuating** while connected to real hot and cold heat reservoirs at the same time. Specifically, we tested three independent ideas side-by-side against strict frozen-bond controls:
+1. **Living heat flow & amplification (Pillar 1):** Do thermally breathing bonds obey exact energy conservation and the Second Law of Thermodynamics, carry their own direct channel of heat alongside the spins, and amplify a cold patch's stiffening halo well beyond what one-way non-living coupling produces?
+2. **Real microscopic cyclic machines (Pillar 2):** Can a living lattice run genuine cyclic refrigerators (moving more cold heat than the maintenance work put in) and purely thermal heat engines (extracting real mechanical work from a temperature difference alone), extract more work per cycle than frozen bonds while honestly respecting Carnot ceilings, and strictly forbid any "free work" in a matched-temperature rescaled refrigerator-plus-engine heat-budget accounting closure or across three temperatures?
+3. **Loaded topological knot surfing & active cloaking (Pillar 3):** When a three-dimensional knot is released on a single fixed, time-averaged stiffness snapshot from Pillar 1, can it climb uphill against a real opposing load force, beat one-way and far-from-transition baselines on every world, and have its gravitational pull cancelled by active cooling?
+
+### 2. Did it pass, fail, or come back mixed?
+**It came back cleanly mixed (`OVERALL = PARTIAL_OR_FAIL`) — with every single integrity check passing (`18/18`), Pillars 1 and 2 passing completely, and Pillar 3 split.**
+- **Pillar 1 (Living two-temperature heat flow & amplification) — PASS:** Every single one of the four registered tests passed on all sixteen out of sixteen independent worlds, including both the soft near-transition regime and the zero-bare-elasticity microscopic regime anchored to `CB-013`.
+- **Pillar 2 (Real microscopic cyclic refrigerators, engines, mixed & three-bath bounds, and zero-free-work accounting closure) — PASS:** All four registered tests passed—three on all sixteen worlds and the living-versus-frozen two-bath engine work test on fourteen of sixteen worlds.
+- **Pillar 3 (Loaded knot lifting & active cloaking on single quenched snapshots) — FAIL:** Active cooling cloaking passed cleanly on all sixteen worlds (cutting the knot's pull by three-quarters on average), and free surfing, overload reversal, flat-lattice falling, and near-over-far leverage all passed sixteen out of sixteen. However, the three tests requiring *unpaired* uphill work above the registered floor on each individual single-snapshot world passed on only eleven of sixteen worlds (twelve worlds produced strictly positive raw work, with one falling just short of the registered floor, and five worlds missed the preregistered cutoff altogether)—falling short of the statistical bar needed after correcting for twelve simultaneous tests.
+
+### 3. Mechanically, why did it behave that way?
+Every single outcome—both the passes and the failure—follows directly from the same living-lattice physics:
+- **Why Pillars 1 and 2 passed—and where living bonds honestly pay a cost:** When bonds breathe thermally alongside the spins, they open a real second pathway for heat to flow out of a cooled patch and feed back two-way into the spins, nearly doubling the stiffening bump compared to a one-way feed-forward lattice. Microscopic energy conservation held on every single cycle, and expected entropy production obeyed the Second Law: the endpoint-corrected Clausius flow was strictly positive on all sixteen worlds, while raw per-world medium entropy production fluctuated negative on seven of sixteen near-transition worlds, exactly as anticipated by the preregistered finite-window distinction. In cyclic two-bath heat engines, breathing bonds store and release extra alignment energy during each stroke—delivering a modest but statistically significant mechanical work gain over an equilibrium-clamped frozen lattice (a few percent near the transition across fourteen of sixteen worlds, and six percent in the microscopic zero-bare-elasticity regime across all sixteen worlds; compared against a descriptive midpoint-stiffness frozen lattice, the gain widens to nearly thirty percent). At the same time, bond relaxation is finite-time and irreversible, so living machines honestly pay an extra dissipation tax: lower efficiency and lower refrigeration performance than frozen twins, slightly less cold heat pumped by the living refrigerator in most worlds, slightly *less* work from the living three-temperature engine than from its frozen twin on every world, and—in a matched-temperature rescaled heat-budget accounting closure (a bookkeeping match of two separate cycles rather than a physically connected intermediate tank)—less than a fifth of the refrigerator's maintenance work recoverable by the engine, strictly obeying the machine-checked zero-free-work proofs.
+- **Why Pillar 3 missed on five of sixteen worlds:** Right near the thermal phase boundary where living amplification is strongest, a finite lattice naturally develops slow, wandering random stiffness hills even with zero cooling applied. When we measured *paired* differences against each world's own undriven baseline—as we did in Pillar 1, for free knot displacement, and for active cloaking—most of that shared random background variance (roughly nine-tenths of it) cancelled out, and all of those paired tests passed sixteen out of sixteen. In an **exploratory post-hoc diagnostic** (not part of the preregistered score and unable to overturn the failure), subtracting each world's undriven loaded baseline showed a consistent cooling-driven work lift on all sixteen worlds. By contrast, the three failed Pillar 3 gates tested *raw unpaired* uphill work on a single finite-time snapshot without subtracting the undriven background. On five of the sixteen worlds, the random undriven landscape happened to slope downhill at the knot's starting spot; combining that unfavorable background slope with the opposing load kept raw work below the preregistered floor on those five snapshots, even though the ensemble-average raw work was positive and more than four times larger than the one-way control.
+
+### 4. What does this tell us to try next?
+First, **keep `CB-012B`'s honest mixed verdict intact**—no retroactive moving of goalposts. The core thermodynamic question that motivated `CB-012B` is now decisively answered: a thermally living, self-adjusting lattice satisfies exact multi-reservoir thermodynamics, supports real cyclic refrigeration and work extraction with honest dissipation tradeoffs, and forbids perpetual-motion closure. For Pillar 3, the failure points to a concrete next test: operating near a phase boundary delivers strong average amplification, but single short snapshots carry sizable random background slopes. Any future loaded-knot work experiment should either preregister per-world baseline subtraction, average longer or larger reservoirs to quiet the background hills, or couple the knot dynamically to live thermalized bonds instead of a single fixed snapshot—while the broader program advances to the next frontier experiments in the blueprint (`CB-012C` / live 5D bulk-plus-wall simulation and `CB-014`).
+
+---
+
+## Technical Details & Receipts
+
+- **Experiment ID:** `CB-012B` (`protocol_version: 2.0.1`, fresh disjoint Philox-4x32-10 namespace `0xCB12B000`, confirmatory stages `{"p1_ness": 11, "p2_cyc": 12, "p3_sky": 13}`, fixed `N = 16` independent blocks, zero interim outcome peeking).
+- **Pre-Run Locked Commit:** `3d2b03bb87d5af4afb40b97fd19887b659fd1a04` (`clean_git_at_run = True`, `--require-clean-git` enforced automatically by `--confirmatory`, `pre_run_bundle_sha256 = 5551575259c1a2665c655e36d0e2d15841108f7c8eee8e29b2065687d97d45d8`, strict IEEE-754 C99 engine `-O3 -std=c99 -ffp-contract=off -Wall -Wextra -Werror` `c99_sha256 = 97a2f41b1aee3bf821bb842a081e02a9b1b28f0c673ad6a28231742515c91611`, total confirmatory wall time `1378.1 s` across 8 workers).
+- **Confirmatory Archive Commit:** `f466f2306ae775ed20eee97f3591b0e63a2b5d6f` (`0/7` pre-run bundle files touched after `3d2b03bb`).
+- **Formal Lean 4 Companion:** `LivingBondThermodynamics.lean` (`SHA-256 e6e87c2afd25b98ec68f44c005b632dccff9c1e33bb7b2040e48993b64906337`) compiled against pinned `foundation` Rung 4 worktree (`91182a9608e71e4e5f6417e0141caaf6c70080bb`) with `-DwarningAsError=true`; **`20/20` theorems verified**, `0 sorryAx`, standard axioms `[propext, Classical.choice, Quot.sound]` only, archived log `receipts/lean-012b.log` (`SHA-256 4fd46e6455a9da7147c47c7dd0e1bad020fd38d427ee06d50f9950aa4f0bd71c`, hash-bound inside `pre_run_bundle_sha256`).
+- **Multi-Model Audit & Certification Record:** Archived in `review-012b.md` — Pre-Run R1→R2 cleared (`gpt-6.3-astra [xhigh]` R2 `GO` `0 P0 / 0 P1 / 5 P2`; `claude-opus-5-5 [xhigh]` R2 `0 P0 / 1 P1` `H3b` floor closed in `v2.0.1` + verified rehearsal `receipts/cb-012b-rehearsal-v201/`); Post-Run unanimously certified **`PASS-WITH-NOTES` (`0 P0 / 0 P1`)** by BOTH `gpt-6.3-astra [xhigh]` (`6 P2`) and `claude-opus-5-5 [xhigh]` (`7 P2`), including independent bit-exact SHA-256 replay of `stage99.json`, `block_01.json`, and `block_16.json` from fresh C99 compiles of locked Git blobs.
+- **Canonical Verdicts (`G0_global = True`, `18/18` checks PASS; read-only `--audit-only --require-clean-git` returned `CB012B_AUDIT_OK`, `eval_exact_match = True`, `bundle_matches_disk = True`, `full_exact_match = True`, `max_p_holm_diff = 0.0`):**
+  - **`V1_living_ness_calorimetry`:** **`PASS`** (`4/4` Holm gates, all `16/16`)
+  - **`V2_cyclic_machines_and_closure`:** **`PASS`** (`4/4` Holm gates: three `16/16`, `H2b` `14/16`)
+  - **`V3_living_knot_load_surfing`:** **`FAIL`** (`1/4` Holm gates: `H3d` `16/16` PASS; `H3a`, `H3b`, `H3c` `11/16` FAIL)
+  - **`OVERALL`:** **`PARTIAL_OR_FAIL`**
+
+### 1. Pre-Admission Integrity Gate (`G0_global = True`, `18/18` PASS)
+
+| Check Group | Key Measured Value | Locked Threshold | Status |
+|---|---|---:|---|
+| Lean 4 companion (`LivingBondThermodynamics.lean`) | `20/20` theorems, `0 sorryAx`, `0 warnings` | `20/20`, sorry-free | **PASS** |
+| Dense off-grid `U_clr` Hermite table (`h = 0.002`) vs. 16-pt GL | max rel err `5.11e-15` (`77` pts) | `< 1e-12` (`>= 60` pts) | **PASS** |
+| Wood (1994) `S³` Gibbs sampler (`κ ∈ {0.5..30}`) | max `z_err = 1.55`, max norm `2.22e-16` | `z < 4.5`, norm `< 1e-12` | **PASS** |
+| MALA-CLR vs. symmetric MH equilibrium (`L = 8`) | `rel_diff_K = 0.70%`, `rel_diff_c = 0.15%`, FL `8.70e-14` | `< 1.5%`, FL `< 1e-10` | **PASS** |
+| Stage 99 paired living/frozen `κ_K ∈ {0, 0.003117, 0.1, 0.5}` | max FL `7.0e-13`, `G_core_frz = 0.0`, `JQ_frz_K = 0.0` | FL `< 1e-9`, frozen null | **PASS** |
+| Stage 99 deterministic Skyrmion controls (`B = -1 → -1`) | `flat_zero |dy|=7.20e-7`, `flat_load -0.0462`, `flat_over -2.7924`, `anti_load +0.1052`, `anti_over -1.5885` *(4 diagonals × 2 targets = 8 degrees all `-1`)* | exact signs, `dH_rel < 1e-6` | **PASS** |
+| Pillar 1 microscopic First Law / Clausius / norm / `1w` null labels | FL `2.43e-12`, Clausius `1.22e-11`, norm `4.44e-16`, `min_K_mean = 0.788` | `< 1e-9`, `< 1e-10`, `< 1e-12`, `> 0.40` | **PASS** |
+| Pillar 1 equilibrium nulls (`δ = 0`, `N = 16`) | `mean J_Q(0)`: NEAR `+0.025 (t=+0.67)`, FAR `+0.007 (t=+0.35)`, MICRO `-0.018 (t=-1.31)` | `|mean| < 0.150` | **PASS** |
+| Pillar 1 stationarity (endpoint `dH_cyc` & half-window) | `max |mean dH| = 0.176`, `drift_Gc = 5.6%`, `abs_diff_Ge = 0.00084` (`9.3%`), `drift_JQ = 3.3%` | `< 0.625`, `< 20%`, `< 0.008`, `< 15%` | **PASS** |
+| Pillar 2 First Law (micro & published) / identities / stiffness floor | micro FL `3.85e-12`, pub FL `1.34e-12`, id `1.33e-12`, `min_K_cyc = 1.076` (`frac<0.2 <= 2.19%`) | `< 1e-9`, `< 1e-10`, `> 0.40` | **PASS** |
+| Pillar 2 periodic steady-state stationarity (`8` living machines) | `max |mean dH| / |mean Q_ref| = 0.494%` (`0.004%..0.494%`) | `< 5.0%` | **PASS** |
+| Pillar 3 Skyrmion invariants (`16 × 13 = 208` runs) | `max dH_rel = 3.92e-08`, `max_ne = 3.33e-16`, `B = -1 → -1` (`208/208`) | `< 1e-6`, `< 1e-12`, `B = -1` | **PASS** |
+
+*Locked-protocol note:* `cb-012b.md` §3.1 referred to "all 16 tetrahedral diagonals" in Stage 99; `su2_engine.py` evaluates 4 body diagonals at 2 antipodal targets (`8` degrees total: `B_t1_diags` and `B_t2_diags`, all `-1`), and all 208 Pillar 3 runs preserve `B = -1 -> -1`.
+
+### 2. Unified Distribution-Free Holm–Bonferroni Family (`M = 12`, `N = 16`, Exact `binomtest` + IUT, $\alpha = 0.05$)
+
+*Bookkeeping vs. falsifiable-claim separation:* Clauses guaranteed by exact microscopic LDB (e.g., $\mathrm{COP} \le \mathrm{COP}_C$, $\eta \le \eta_C$, $\Sigma_{\mathrm{flow}}$ matching $J_Q$ sign, and algebraic closure $\Sigma_R, \Sigma_S > 0 \implies W_{\mathrm{coupled}} < W_{\mathrm{maint}}$) serve as consistency checks inside each conjunction; every gate's decisive scientific test rests on its falsifiable physical clauses (living-bond heat channel $J_Q^{(K)} > 0$, linear conductance, two-way living amplification over one-way/frozen controls, $\mathrm{COP} > 1$, positive thermal engine work, $Q_m > 20$, loaded knot work, and active cloaking suppression).
+
+| Gate | Pillar | Conjunction Hits | Binding Subclause(s) (`< 16/16`) | Raw IUT $p$ | Holm $p$ | Verdict |
+|---|---|---:|---|---:|---:|---|
+| **`H1a_living_second_law_and_bond_heat_channel`** | P1 | `16 / 16` | *(all 6 subclauses `16/16`)* | `1.526e-5` | **`1.831e-4`** | **PASS** |
+| **`H1b_linear_conductance_and_cb13_micro_ness`** | P1 | `16 / 16` | *(all 5 subclauses `16/16`)* | `1.526e-5` | **`1.831e-4`** | **PASS** |
+| **`H1c_two_way_living_amplification_and_exterior_halo`** | P1 | `16 / 16` | *(all 5 subclauses `16/16`)* | `1.526e-5` | **`1.831e-4`** | **PASS** |
+| **`H1d_living_skyrmion_cloak_calorimetry`** | P1 | `16 / 16` | *(all 5 subclauses `16/16`)* | `1.526e-5` | **`1.831e-4`** | **PASS** |
+| **`H2a_living_refrigerator_cop_gt_one`** | P2 | `16 / 16` | *(all 7 subclauses `16/16`)* | `1.526e-5` | **`1.831e-4`** | **PASS** |
+| **`H2b_thermal_surfing_engine_and_living_work_gain`** | P2 | `14 / 16` | `near_W_live_gt_frz`: `14/16` *(misses: Blocks 10, 14; other 6 subclauses `16/16`)* | `2.090e-3` | **`8.362e-3`** | **PASS** |
+| **`H2c_combined_refrigerate_then_surf_closure`** | P2 | `16 / 16` | *(all 3 subclauses `16/16`)* | `1.526e-5` | **`1.831e-4`** | **PASS** |
+| **`H2d_mixed_driven_load_and_three_bath_bound`** | P2 | `16 / 16` | *(all 5 subclauses `16/16`)* | `1.526e-5` | **`1.831e-4`** | **PASS** |
+| **`H3a_free_and_loaded_skyrmion_work_extraction`** | P3 | `11 / 16` | `loaded_dy_pos`: `11/16`, `loaded_W_pos`: `11/16` *(misses: Blocks 1, 2, 3, 8, 10; free/frz/over `16/16`)* | `1.051e-1` | **`3.152e-1`** | **FAIL** |
+| **`H3b_living_over_oneway_ff_load_work_amplification`** | P3 | `11 / 16` | `live_beats_1w_ff`: `11/16` *(misses: Blocks 1, 2, 3, 8, 10)* | `1.051e-1` | **`3.152e-1`** | **FAIL** |
+| **`H3c_near_over_far_load_work_and_leverage`** | P3 | `11 / 16` | `W_near_beats_far`: `11/16` *(misses: Blocks 1, 2, 3, 8, 10; dy_far/dy_ratio/L_dy `16/16`)* | `1.051e-1` | **`3.152e-1`** | **FAIL** |
+| **`H3d_living_skyrmion_cloaking_displacement_suppression`** | P3 | `16 / 16` | *(all 3 subclauses `16/16`)* | `1.526e-5` | **`1.831e-4`** | **PASS** |
+
+### 3. Key Measured Observables & Paired Living-vs-Frozen / One-Way Comparisons (`N = 16`)
+
+#### Pillar 1: Multi-Reservoir Living $(q, K)$ NESS Calorimetry (`L = 24`)
+*Physical-power scope:* `CB13_MICRO` ($\beta_H = 5.00, \kappa_K = 0.0$) anchors the microscopic `CB-013` zero-bare-$\kappa_K$ regime; `NEAR`/`FAR` ($\kappa_K = 0.50$) extend `CB-011`'s soft-regime living amplification to thermally fluctuating bonds, bridged by Stage 99's paired $\kappa_K \in \{0.0, 0.003117, 0.10, 0.50\}$ sweep.
+
+| Observable | Living (`mode = 2`) Mean $\pm$ SE | Paired Comparator Mean $\pm$ SE | Range / Notes |
+|---|---:|---:|---|
+| `NEAR` core stiffness bump $G_{\mathrm{core}}$ ($\delta = +0.10$) | $+0.04863 \pm 0.00194$ | `1w_ff`: $+0.02744 \pm 0.00114$ · `frz`: $0$ | Living / `1w_ff` = **`1.814 ± 0.099×`** (`16/16 > 1.25×`, Wilcoxon `1.53e-5`) |
+| `NEAR` disjoint exterior halo $G_{\mathrm{ext}}$ | $+0.00903 \pm 0.00115$ | `frz`: $0$ | `[+0.00207, +0.01732]` (`16/16 > 0.002`) |
+| `NEAR` heat channels $J_Q^{(q)}, J_Q^{(K)}, J_Q^{\mathrm{tot}}$ ($\delta = +0.10$) | $+0.6744 \pm 0.0322$ / $+0.1664 \pm 0.0222$ / $+0.8408 \pm 0.0386$ | `frz` $J_Q^{(K)} = 0$, $\rho_{\mathrm{near}} = 1.369 \pm 0.017$ | Direct living-bond channel carries **19.8%** of total heat (`16/16 > 0`) |
+| `NEAR` cooling vs. heating $\Sigma_{\mathrm{flow}}$ ($\pm 0.10$) | $+0.1934 \pm 0.0089$ (`+0.10`) / $+0.2292 \pm 0.0089$ (`-0.10`) | $J_Q(-0.10) = -0.996 \pm 0.039$ (`frz`: $-0.740 \pm 0.037$) | $\Sigma_{\mathrm{flow}} > 0$ `16/16` both polarities; raw $\Sigma_{\mathrm{med}}(+0.10) = +0.504 \pm 0.268$ (negative in 7/16 blocks, consistent with finite-window fluctuations) |
+| `NEAR` linear conductance & quadratic power ratio ($\delta = 0.10 / 0.05$) | $J_Q^{\mathrm{cv}}$ ratio **`1.867 ± 0.032`** | $P_{\mathrm{rev}}^{\mathrm{cv}}$ ratio **`3.733 ± 0.065`** | `16/16` inside `[1.55, 2.45]` & `[3.10, 4.90]` |
+| `FAR` ($\beta_H = 5.0, \kappa_K = 0.5$) & leverage $L_{\mathrm{core}}^{\mathrm{near}} / L_{\mathrm{core}}^{\mathrm{far}}$ | $G_{\mathrm{core}}^{\mathrm{far}} = +0.00703 \pm 0.00051$, $\rho_{\mathrm{far}} = 1.351 \pm 0.021$ | Leverage ratio **`65.7 ± 15.7×`** (med **`53.8×`**) | `[12.3×, 280.5×]` (`16/16 > 4.0×`) |
+| `CB13_MICRO` ($\beta_H = 5.0, \kappa_K = 0.0$) | $J_Q^{\mathrm{tot}} = +0.3153 \pm 0.0128$, $G_{\mathrm{core}} = +0.00551 \pm 0.00021$ | $J_Q^{(K)} = -0.0025 \pm 0.0077$ *(descriptive null at $\kappa_K = 0$)* | `16/16` positive $J_Q, \Sigma_{\mathrm{flow}}, G_{\mathrm{core}}$ |
+| Active Skyrmion cloak exterior field $G_{\mathrm{ext}}$ | `sky_only`: $-0.02174 \pm 0.00096$ | `sky_cloak`: $-0.01130 \pm 0.00142$ | `16/16` exterior well suppression + positive $J_Q, J_Q^{(K)}, \Sigma_{\mathrm{flow}}$ |
+
+#### Pillar 2: Real Microscopic Cyclic Living-Bond Machines (`L = 8`, Paired Living vs. Frozen-$K$)
+
+| Machine & Regime | Living (`living_K = 1`) Mean $\pm$ SE | Paired Frozen (`K_eq` / `K_mid`) Mean $\pm$ SE | Carnot Limit & Honest Tradeoff |
+|---|---:|---:|---|
+| **2A Fridge `NEAR`** ($\delta = 0.06$) | $Q_c = +156.24 \pm 2.19$, $W_{\mathrm{maint}} = +27.55 \pm 0.33$, **$\mathrm{COP} = 5.685 \pm 0.111$**, $\Delta K = 0.236 \pm 0.004$ | `K_eq`: $Q_c = 160.62$, $\mathrm{COP} = 9.013 \pm 0.163$ · `K_mid`: $Q_c = 122.84$, $\mathrm{COP} = 9.473 \pm 0.202$ | $\mathrm{COP}_C = 16.67$; `16/16` $\mathrm{COP} > 1$; living $Q_c > Q_{c,\mathrm{frz}}$ in only `3/16` blocks & higher dissipation ($\Sigma_{\mathrm{live}} > \Sigma_{\mathrm{frz}}$) |
+| **2A Fridge `CB13_MICRO`** ($\kappa_K = 0$) | **$\mathrm{COP} = 8.260 \pm 0.203$** | `K_eq`: $\mathrm{COP} = 9.293 \pm 0.189$ | $\mathrm{COP}_C = 16.67$; `16/16` $1 < \mathrm{COP} \le \mathrm{COP}_C$ |
+| **2B Engine `NEAR`** ($\delta = 0.35$) | **$W_{\mathrm{load}} = +45.49 \pm 0.26$**, $\eta = 0.1107 \pm 0.0007$, $\Delta K = 0.432 \pm 0.005$ | `K_eq`: $W = +44.17 \pm 0.21$ ($\eta = 0.1573$) · `K_mid` ($K \approx 1.48$): $W = +35.23 \pm 0.17$ ($\eta = 0.1487$) | $\eta_C = 0.2593$; **`14/16` `+3.0%` vs. `K_eq`** (Wilcoxon `7.63e-5`), **`16/16` `+29.1%` vs. descriptive `K_mid`** (`1.53e-5`), lower $\eta_{\mathrm{liv}}$ |
+| **2B Engine `CB13_MICRO`** ($\lambda_{\max}=1.8$) | **$W_{\mathrm{load}} = +25.92 \pm 0.11$**, $\eta = 0.1397 \pm 0.0007$, **$\Delta K = 0.1256 \pm 0.0025$** | `K_eq`: $W = +24.45 \pm 0.11$ ($\eta = 0.1638$) | $\eta_C = 0.2593$; **`16/16` `+6.0%` living work gain** & **`16/16` $\Delta K > 0.10$** |
+| **2C Matched Closure** ($\delta = 0.16$) | $W_{\mathrm{maint},R} = +57.22 \pm 0.36$, $W_{\mathrm{load}}^{\mathrm{coupled}} = +9.67 \pm 0.18$, **recovery `16.91 ± 0.32%`** | Frozen twin recovery **`36.25 ± 0.67%`** | *Matched-temperature rescaled heat-budget accounting closure (not a dynamically coupled finite-capacity intermediate reservoir);* `16/16` $0 < W_{\mathrm{coupled}} < W_{\mathrm{maint}}$ (finite-endpoint id err $\le 1.33 \times 10^{-12}$) |
+| **2D-Mixed** (single trajectory, $\delta = 0.16$) | $W_{\mathrm{net}} = -35.04 \pm 0.46$, margin to bound **`+50.35 ± 0.48`** | Frozen twin $W_{\mathrm{net}} = -23.98 \pm 0.35$ | `16/16` $W_{\mathrm{maint}} > 0, W_{\mathrm{load}} > 0, \Sigma_{\mathrm{flow}} > 0$ & bound holds |
+| **2D-3Bath Engine** ($T_c < T_m < T_h$) | **$Q_m = +83.19 \pm 2.33$** (`33.2%` of $Q_h = 250.76 \pm 2.39$), $W_{\mathrm{load}} = +35.72 \pm 0.15$ | Frozen twin $W_{\mathrm{load}} = +38.08 \pm 0.21$ | Bound RHS $+87.42 \pm 0.58$, margin **`+51.70 ± 0.62`** (`16/16` $Q_m > 20$ & bound holds; living delivers **`-6.2%`** less work than frozen in `0/16` blocks) |
+
+#### Pillar 3: Quenched-Landscape 3D $B = -1$ Skyrmion Load Surfing & Cloaking (`L = 24`, `dK/dt = 0` During Flight)
+*Quenched-landscape scope:* Each trajectory converts elastic potential energy from Pillar 1's fixed time-averaged snapshot $s_e = \bar{K}_e / K_{\mathrm{eq}}$ into conservative load potential $V_{\mathrm{load}}(q)$ (`max dH_rel = 3.9218e-8`; not a Carnot-bounded thermal engine during flight). Note also that Pillar 1's one-way feed-forward remote baseline sits `~3.35%` stiffer than `Keq_near` (with `living_inertia = 1`, uniform stiffness shifts both elastic force and local inertia, so its net effect on `W_1w` is non-monotonic and does not affect `H3b`'s `FAIL` verdict).
+
+| Observable | Mean $\pm$ SE (`N = 16`) | Median / Range | Block Hits & Diagnostic Note |
+|---|---:|---:|---|
+| Paired free displacement `dy_free_near` | $+0.3759 \pm 0.0207$ | $+0.3768$ · `[+0.228, +0.515]` | **`16/16`** (`> 0.08`) |
+| Paired free displacement `dy_free_far` & leverage `L_dy_near / L_dy_far` | $+0.0382 \pm 0.0059$ | med leverage **`98.7×`** (`[20.5×, 102733×]`) | **`16/16`** (`dy_near > 2.5 dy_far`, `L_dy > 6.0`) |
+| Unpaired loaded work `W_load_sky_live` (`F = 0.45`, raw snapshot) | **$+0.0854 \pm 0.0243$** | $+0.0933$ · `[-0.0503, +0.2693]` | **`12/16 > 0`, `11/16 > 0.015` (FAILS `H3a`/`H3b`/`H3c`)** — misses: Blocks 1 (`+0.00185`), 2, 3, 8, 10 |
+| Undriven loaded baseline `W_load_sky_near00` (`δ = 0`, raw snapshot) | $-0.0436 \pm 0.0222$ | $-0.0555$ · `[-0.1518, +0.1344]` | Single-snapshot critical slope noise $\pm 0.09$ around flat `-0.0462` |
+| **Exploratory post-hoc paired gain `W_live - W_near00`** *(non-scoring)* | **`+0.1290 ± 0.0071`** | **`[+0.0770, +0.1732]`** | **`16/16 > 0` (`t = +18.1`, removes ~91% variance, `r = 0.957`)** — explains failure without overturning `V3 = FAIL` |
+| One-way FF loaded work `W_load_sky_1w_ff` (`F = 0.45`) | $+0.0210 \pm 0.0116$ | $+0.0234$ · `[-0.0359, +0.1062]` | `10/16 > 0`; paired `W_live > W_1w_ff` in `14/16`, Wilcoxon **`p = 3.81e-4`** |
+| Paired frozen flat loaded / overloaded (`F = 0.45 / 3.50`) | $-0.04622$ / $-2.79243$ | exact deterministic | **`16/16`** falls backward; living overload `W_over = -1.757 ± 0.189` (**`16/16`** reverses) |
+| `FAR` loaded work `W_load_sky_far` (`F = 0.45`) | $-0.0297 \pm 0.0046$ | $-0.0272$ · `[-0.0660, +0.0029]` | Fails to overcome `F = 0.45` on 15/16 worlds |
+| **Active living cloaking (`H3d`, original `0.70` cutoff preserved)** | `dy_sky_only = -0.4428 ± 0.0246` → `dy_sky_cloak = -0.0915 ± 0.0228` | **Suppression `76.2 ± 2.9%`** (`[62.8%, 96.2%]`) | **`16/16` PASS (`p_holm = 1.831e-4`)** |
+
+### 4. Archived Provenance & Receipts
+- **Protocol & Formal Companion:** `cb-012b.md` (`v2.0.1`), `LivingBondThermodynamics.lean`, `receipts/lean-012b.log` (`SHA-256 4fd46e6455a9da7147c47c7dd0e1bad020fd38d427ee06d50f9950aa4f0bd71c`).
+- **Engine & Driver:** `thermo_engine.py`, `thermo_study.py` (`v2.0.1`), locked at clean commit `3d2b03bb87d5af4afb40b97fd19887b659fd1a04`.
+- **Confirmatory Raw Receipts (`f466f2306`):** `receipts/cb-012b/summary.json` (`SHA-256 60ae67a9027e74425695ef23152452c8b0746a3f1b83891bfa21213c69849ffc`), `receipts/cb-012b/stage99.json` (`SHA-256 854d5cae3a38a8d9cad09ea6401508c9f06ff00cb23517cdcd800fdd77c0aec9`), `receipts/cb-012b/block_01.json`..`block_16.json` (+ all `.sha256` sidecars), `receipts/run-012b.log` (`SHA-256 1ae11c8f74bbc3e5733355eecf74b961f8713e4dfd3e1c4c03b3efea532d2c6c`).
+- **Multi-Model Review Record:** `review-012b.md`.
+- **Preserved Pre-Run Rehearsal Archives (Untouched):** `receipts/cb-012b-rehearsal/` (`v1.0.0`), `receipts/cb-012b-rehearsal-r2/` (`v2.0.0` schedule probe), `receipts/cb-012b-rehearsal-v2/` (`v2.0.0`), `receipts/cb-012b-rehearsal-v201/` (`v2.0.1`).

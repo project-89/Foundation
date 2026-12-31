@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>After the surprise · Comparing corrections</title>
+<style>
+:root{
+  color-scheme:light dark;
+  --ink:var(--foreground,light-dark(#15272e,#f0f3f4));
+  --sub:color-mix(in srgb,var(--ink) 27%,var(--muted-foreground,light-dark(#425961,#c0cace)));
+  --line:color-mix(in srgb,var(--ink) 14%,transparent);
+  --past:var(--chart-4,light-dark(#8864b5,#bc98ed));
+  --wall:var(--chart-2,light-dark(#007d73,#69d2bf));
+  --inside:var(--chart-1,light-dark(#2c61c0,#84a9f0));
+}
+body{font:14px/1.45 var(--font-sans,system-ui,sans-serif);color:var(--ink);max-width:800px;margin:0 auto;font-variant-numeric:tabular-nums}
+header,footer,.head,nav,.row,.legend{display:flex;justify-content:space-between;align-items:center;gap:10px}
+header{flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:12px}
+nav{gap:16px}
+button,select{font:inherit;color:inherit;background:transparent;cursor:pointer}
+button{color:var(--sub);border:0;border-bottom:2px solid transparent;padding:8px 0}
+button[aria-pressed=true]{border-color:var(--wall);font-weight:650;color:var(--ink)}
+select{font-size:13px;margin:4px 0;border-radius:6px;border:1px solid var(--line);padding:4px}
+option{background:var(--background,Canvas);color:var(--ink)}
+h2{font-size:16px;line-height:1.35;margin:0}
+.head span,footer,.legend,aside{font-size:12px;color:var(--sub)}
+.head span,output{white-space:nowrap}
+#chart{height:190px;display:grid;align-content:space-evenly}
+.row{display:grid;grid-template-columns:126px 1fr 52px;align-items:center}
+.track{position:relative;height:16px;background:color-mix(in srgb,var(--ink) 6%,transparent);border-radius:3px}
+.bar{height:100%;border-radius:3px}
+.tick{height:26px;position:absolute;top:-5px;border-left:2px dashed var(--sub)}
+output{font-weight:620;text-align:right}
+.legend{justify-content:flex-start;display:flex;gap:8px;margin-bottom:10px}
+.legend:before{content:"";display:block;height:14px;border-left:2px dashed var(--sub)}
+aside{border-top:1px solid var(--line);padding-top:10px}
+footer{margin-top:8px;font-size:11px;flex-wrap:wrap}
+@media(max-width:500px){
+  .row{grid-template-columns:93px 1fr 42px;gap:8px;font-size:12px}
+  .head{display:block}header{gap:3px}nav{gap:14px}footer{gap:3px}
+  #chart{height:184px}
+}
+</style>
+</head>
+<body>
+<header>
+<nav aria-label="Correction strength">
+<button data-mode="large" aria-pressed="true">Large</button>
+<button data-mode="medium">Medium</button>
+<button data-mode="small">Natural scale</button>
+</nav>
+<select id="metric" aria-label="Measure">
+<option value="walls">Both walls in range</option>
+<option value="mse">Typical error</option>
+<option value="mean">Average in range</option>
+</select>
+</header>
+<section aria-live="polite">
+<div class="head"><h2 id="prompt"></h2><span id="unit"></span></div>
+<div id="chart"></div>
+<div class="legend" id="legend"></div>
+<aside id="note"></aside>
+</section>
+<footer><span id="dose"></span><span>CB-003S · Externally supported simulation</span></footer>
+<script>
+const d={"bounds":{"large":{"mse":0.00020054307446804314,"walls":10},"medium":{"mse":0.0002120985496963084,"walls":9},"small":{"mse":0.0002161757563419063,"walls":8}},"counts":{"interior":{"both":29,"neither":0,"opposed":93,"switched":63},"plan":{"both":0,"neither":0,"opposed":64,"switched":0},"wall":{"both":64,"neither":0,"opposed":128,"switched":64}},"policies":{"large_interior":{"batch_joint":[[6,6],[7,8],[8,6],[8,7]],"by_update":[12,11,11,11,11,11,11,11,11],"joint":[29,27],"legacy_target":false,"mean":17,"mse":0.00019786231153252516,"peak":0.02245971592617916,"peak_mean":0.020559370338340474,"per_sign":[[30,31],[27,32]],"walls":11},"large_plan":{"batch_joint":[[6,4],[8,8],[7,8],[8,5]],"by_update":[10,10,8,7,7,7,6,6,6],"joint":[29,25],"legacy_target":false,"mean":13,"mse":0.00021955275436722564,"peak":0.022853078902152813,"peak_mean":0.020916264697247697,"per_sign":[[29,32],[26,31]],"walls":6},"large_wall":{"batch_joint":[[6,6],[8,8],[8,8],[8,8]],"by_update":[14,13,13,13,13,13,13,13,13],"joint":[30,30],"legacy_target":false,"mean":20,"mse":0.00016811212504120725,"peak":0.021305220446254696,"peak_mean":0.01939582467321618,"per_sign":[[30,32],[30,32]],"walls":13},"medium_interior":{"batch_joint":[[6,6],[5,6],[8,5],[7,7]],"by_update":[6,3,3,3,3,3,3,3,3],"joint":[26,24],"legacy_target":false,"mean":13,"mse":0.0002371142275939627,"peak":0.023797020945240735,"peak_mean":0.022128881284108858,"per_sign":[[28,30],[25,31]],"walls":3},"medium_plan":{"batch_joint":[[7,5],[6,6],[7,7],[8,6]],"by_update":[5,4,4,4,4,4,4,4,4],"joint":[28,24],"legacy_target":false,"mean":12,"mse":0.00023268046692717336,"peak":0.023603535362747757,"peak_mean":0.02185877031378634,"per_sign":[[29,31],[25,31]],"walls":4},"medium_wall":{"batch_joint":[[7,6],[6,6],[8,7],[8,6]],"by_update":[6,4,4,4,3,3,3,3,3],"joint":[29,25],"legacy_target":false,"mean":12,"mse":0.00022648362553522418,"peak":0.023351257720098877,"peak_mean":0.02170160137092558,"per_sign":[[30,31],[26,31]],"walls":3},"sham":{"batch_joint":[[6,4],[7,6],[6,6],[7,7]],"by_update":[7,6,6,6,5,5,5,5,5],"joint":[26,23],"legacy_target":false,"mean":9,"mse":0.00023172033698269645,"peak":0.02392528536595824,"peak_mean":0.022209069163992862,"per_sign":[[26,32],[23,32]],"walls":5},"small_interior":{"batch_joint":[[6,5],[7,5],[8,7],[6,7]],"by_update":[6,5,5,3,3,3,3,3,3],"joint":[27,24],"legacy_target":false,"mean":13,"mse":0.00023415433864890903,"peak":0.02413006181196025,"peak_mean":0.022227540553947153,"per_sign":[[27,32],[24,32]],"walls":3},"small_plan":{"batch_joint":[[7,4],[6,5],[8,6],[7,7]],"by_update":[7,6,6,5,5,5,5,5,5],"joint":[28,22],"legacy_target":false,"mean":13,"mse":0.00023475649805405397,"peak":0.02414937019485692,"peak_mean":0.02222978403676221,"per_sign":[[29,31],[22,32]],"walls":5},"small_wall":{"batch_joint":[[7,5],[6,5],[8,6],[7,7]],"by_update":[7,6,6,4,4,4,4,4,4],"joint":[28,23],"legacy_target":false,"mean":13,"mse":0.00023153007630640553,"peak":0.024152167427566575,"peak_mean":0.022271651147062685,"per_sign":[[29,31],[23,32]],"walls":4}}};
+const el=id=>document.getElementById(id);
+const radii={large:'.04',medium:'.008',small:'.0014'};
+const keys=['wall','interior','plan','sham'];
+const labels=['Read walls','Read interior','Plan ahead','No correction'];
+const colors=['var(--wall)','var(--inside)','var(--past)','var(--sub)'];
+let size='large';
+function draw(){
+ const m=el('metric').value,loss=m==='mse',mid=m==='mean';
+ const unit=loss?'RMS error × 1,000 · Lower is better':'Starts out of 32 · Higher is better';
+ const fmt=x=>loss?(1000*Math.sqrt(x)).toFixed(2):String(x);
+ const cap=loss ? Math.max(.020,...Object.values(d.policies).map(p=>Math.sqrt(p.mse))) : 32;
+ const position=x=>100*(loss?Math.sqrt(x):x)/cap;
+ const bound=d.bounds[size][m];
+ el('prompt').textContent=loss?'How far were the walls from home?':mid?'Did the average stay in range?':'Did both walls stay in range?';
+ el('unit').textContent=unit;
+ el('chart').innerHTML=keys.map((key,i)=>{
+  const value=d.policies[key==='sham'?key:size+'_'+key][m];
+  const line=mid||i===3?'':'<div class="tick" style="left:'+position(bound)+'%"></div>';
+  return '<div class="row"><span>'+labels[i]+'</span><div class="track"><div class="bar" style="width:'+position(value)+'%;background:'+colors[i]+'"></div>'+line+'</div><output>'+fmt(value)+'</output></div>';
+ }).join('');
+ el('legend').style.display=mid?'none':'flex';
+ el('legend').textContent=mid?'':'Best possible advance direction with hindsight, '+fmt(bound)+(loss?'':' of 32')+'.';
+ el('note').textContent=(loss?'Error includes both walls and every late check. ':mid?'A wall can escape even while the average stays in range. ':'Each start must pass every late check for both surprises in both repeats. ')+(mid?'The target stays fixed.':'The dashed line lets each repeat pick its best direction after seeing the results, with one choice covering both surprises.');
+ el('dose').textContent='Imposed lag size '+radii[size]+(size==='small'?' · Based on the earlier median':'');
+ document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===size)));
+}
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>{size=b.dataset.mode;draw()});
+el('metric').onchange=draw;
+draw();
+</script>
+</body>
+</html>

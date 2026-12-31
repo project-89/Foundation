@@ -1,0 +1,135 @@
+{
+  "c99_source_sha256": "f2f5d96ee1da4946ff9077ec7e6f24972eec6c9154ecd5dfe11f65396671f658",
+  "experiment_id": "CB-015",
+  "git_head": "9d8b8ea7617b14572d7d6f5260a170d48224e2df",
+  "mode": "rehearsal",
+  "pre_run_bundle_sha256": "7bf5eff422206dceed69ac861c9a746b1b74d7b2e05aeb43da0872677f57f836",
+  "results": {
+    "beam_gauge_check": {
+      "D_clean": -0.0015767036069890994,
+      "D_pg": -0.0015767036069890342,
+      "dE_rel": 4.1898355010114795e-05,
+      "gauge_diff": 6.526897078362737e-17,
+      "non_tt_h": 0.002536387512297536,
+      "non_tt_pi": 0.002734371507220959
+    },
+    "discrete_laue_synthetic": {
+      "trP_closed": -2.4313884239290928e-14,
+      "trP_open": -669.5674496849214
+    },
+    "elapsed_sec": 9.182176113128662,
+    "hollow_shell_null": {
+      "a_in_filled": 0.0004873924739101583,
+      "a_in_hollow": -5.934708598154605e-07,
+      "ext_match_rel": 0.011899527596179703,
+      "in_ratio": 0.0012176446941297165
+    },
+    "max_fft_res": 1.0859637793136717e-16,
+    "ppn_rows": {
+      "ms2_0.0": {
+        "abs_err": 0.0,
+        "fft_res": 1.0859637793136717e-16,
+        "gamma_meas": 1.0,
+        "gamma_pred": 1.0,
+        "is_strict_min": true
+      },
+      "ms2_0.5": {
+        "abs_err": 1.1102230246251565e-16,
+        "fft_res": 1.0859637793136717e-16,
+        "gamma_meas": 0.6000000000000001,
+        "gamma_pred": 0.6,
+        "is_strict_min": true
+      },
+      "ms2_1.0": {
+        "abs_err": 0.0,
+        "fft_res": 1.0859637793136717e-16,
+        "gamma_meas": 0.3333333333333333,
+        "gamma_pred": 0.3333333333333333,
+        "is_strict_min": true
+      },
+      "ms2_2.0": {
+        "abs_err": 0.0,
+        "fft_res": 1.0859637793136717e-16,
+        "gamma_meas": 0.0,
+        "gamma_pred": 0.0,
+        "is_strict_min": true
+      }
+    },
+    "skyrmion": {
+      "B": -1,
+      "E0": 55.54766483701364,
+      "E2": 108.17226327134269,
+      "E4": 360.13248565510133,
+      "E_tot": 523.8524137634577,
+      "core_trP_sum": 162.3124255874523,
+      "max_grad": 9.980374115491244e-08,
+      "rel_err": 3.9107137085151813e-13,
+      "skin_trP_sum": -83.6350102230543,
+      "virial_residual": -85.31722787271775
+    },
+    "tension_sphere_benchmark": {
+      "L32_a_in_dust": -0.0008356411720484105,
+      "L32_a_in_ts": 0.0004873924739101583,
+      "L32_a_out_dust": -0.0009336128975609925,
+      "L32_a_out_ts": -0.0009344743301527258,
+      "L32_ext_match_rel": 0.000922687115809682,
+      "L32_voxel_laue_rel": 0.000916516740079065,
+      "L48_ext_match_rel": 0.000199037378406359,
+      "L48_voxel_laue_rel": 0.00019753013636215994,
+      "alpha1_m_edge": 0.3333333333333333,
+      "alpha1_m_edge_err": 0.0,
+      "alpha1_m_half": -0.028645833333333336,
+      "alpha1_m_half_err": 3.469446951953614e-18,
+      "alpha1_s_star": 0.6501151673435593,
+      "alpha1_s_star_err": 1.7685852782278744e-13,
+      "alpha1_wec_dec_ok": true,
+      "base_alpha080_s_star": 0.5954013567603768,
+      "base_alpha080_s_star_err": 2.220446049250313e-16,
+      "base_alpha080_wec_dec_ok": true,
+      "sub_alpha030_m_half": 0.020572916666666666,
+      "sub_alpha030_s_star": 0.0
+    },
+    "uclr_check": {
+      "h_min_bond": -5.601857917035946,
+      "max_der_err": 1.8977619475890606e-10,
+      "max_val_err": 2.6645352591003757e-15,
+      "min_hbond": 3.835706150923102e-06
+    },
+    "wood_s3_ok": true,
+    "wood_s3_rows": [
+      {
+        "exact_m1": 0.12371792827832075,
+        "kappa": 0.5,
+        "max_norm_err": 2.220446049250313e-16,
+        "max_orth_mean": 0.0008127192024929549,
+        "mean_t": 0.12812507424332864,
+        "z_err": 2.200316517386845
+      },
+      {
+        "exact_m1": 0.4331274267223117,
+        "kappa": 2.0,
+        "max_norm_err": 2.220446049250313e-16,
+        "max_orth_mean": 0.002575855999247364,
+        "mean_t": 0.4326048658034929,
+        "z_err": 0.3165286001572259
+      },
+      {
+        "exact_m1": 0.8192494103556204,
+        "kappa": 8.0,
+        "max_norm_err": 2.220446049250313e-16,
+        "max_orth_mean": 0.0028960601820319366,
+        "mean_t": 0.8197464903224899,
+        "z_err": 0.8268525821567092
+      },
+      {
+        "exact_m1": 0.9259877485828848,
+        "kappa": 20.0,
+        "max_norm_err": 2.220446049250313e-16,
+        "max_orth_mean": 0.0011194136394845468,
+        "mean_t": 0.9258417442661804,
+        "z_err": 0.5916132389097162
+      }
+    ]
+  },
+  "schema_version": "cb-015-v1.2.0"
+}

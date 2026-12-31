@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Coherence Lattice Bench v4.0 Blueprint</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+    color: var(--foreground, #111827);
+  }
+  .wrap {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+  @media (max-width: 560px) {
+    .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .kpi {
+    background: var(--card, rgba(128,128,128,0.08));
+    border: 1px solid var(--border, rgba(128,128,128,0.24));
+    border-radius: var(--radius, 10px);
+    padding: 11px 13px;
+  }
+  .kpi-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted-foreground, #6b7280);
+    margin-bottom: 4px;
+  }
+  .kpi-val {
+    font-family: var(--font-mono, ui-monospace, SFMono-Regular, monospace);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--foreground, #111827);
+  }
+  .kpi-sub {
+    font-size: 10.5px;
+    color: var(--muted-foreground, #6b7280);
+    margin-top: 3px;
+  }
+  .ok { color: var(--success, #16a34a); }
+  .warn { color: var(--warning, #d97706); }
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .tab-btn {
+    appearance: none;
+    border: 1px solid var(--border, rgba(128,128,128,0.3));
+    background: var(--secondary, rgba(128,128,128,0.1));
+    color: var(--secondary-foreground, var(--foreground, #111827));
+    border-radius: var(--radius, 8px);
+    padding: 7px 11px;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .tab-btn.active {
+    background: var(--primary, #2563eb);
+    color: var(--primary-foreground, #ffffff);
+    border-color: var(--primary, #2563eb);
+  }
+  .panel {
+    background: var(--card, rgba(128,128,128,0.06));
+    border: 1px solid var(--border, rgba(128,128,128,0.22));
+    border-radius: var(--radius, 10px);
+    padding: 16px;
+  }
+  .panel-title {
+    font-size: 14px;
+    font-weight: 700;
+    margin: 0 0 4px 0;
+  }
+  .panel-desc {
+    font-size: 12px;
+    color: var(--muted-foreground, #6b7280);
+    margin: 0 0 12px 0;
+    line-height: 1.45;
+  }
+  .two-col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  @media (max-width: 620px) {
+    .two-col { grid-template-columns: 1fr; }
+  }
+  .card-inner {
+    border: 1px solid var(--border, rgba(128,128,128,0.2));
+    border-radius: var(--radius, 8px);
+    padding: 12px;
+  }
+  .sub-h {
+    font-size: 12px;
+    font-weight: 700;
+    margin: 0 0 8px 0;
+  }
+  .chart-box {
+    width: 100%;
+    height: 220px;
+  }
+  svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    overflow: visible;
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 6px;
+    font-size: 10.5px;
+    color: var(--muted-foreground, #6b7280);
+  }
+  .leg-item { display: inline-flex; align-items: center; gap: 5px; }
+  .dot { width: 9px; height: 9px; border-radius: 2px; display: inline-block; }
+  .tbl-wrap { overflow-x: auto; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.5px;
+  }
+  th, td {
+    text-align: left;
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--border, rgba(128,128,128,0.2));
+  }
+  th {
+    font-size: 10.5px;
+    color: var(--muted-foreground, #6b7280);
+    font-weight: 600;
+  }
+  td.num {
+    font-family: var(--font-mono, ui-monospace, SFMono-Regular, monospace);
+    text-align: right;
+  }
+  .note {
+    font-size: 11px;
+    color: var(--muted-foreground, #6b7280);
+    margin-top: 8px;
+    line-height: 1.4;
+  }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kpi-row">
+    <div class="kpi">
+      <div class="kpi-label">KiCad 8 4-Layer Starters</div>
+      <div class="kpi-val ok">3/3 Cu-DRC OK</div>
+      <div class="kpi-sub">RF · Mobo · 2-Node Bond</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">ADF4351 PLL &amp; 2f LPF</div>
+      <div class="kpi-val">59.3° / 31.9 dB</div>
+      <div class="kpi-sub">128 ext. · 0.54 dB @ 924M</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Track 2 Analog CLR</div>
+      <div class="kpi-val">47.25° / 3.79×</div>
+      <div class="kpi-sub">Mixed ngspice-47 · 3.61× tanh ODE</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Torsion Metrology Floor</div>
+      <div class="kpi-val warn">10⁻¹⁰–10⁻⁹ N</div>
+      <div class="kpi-sub">25 µm W · 7-arm null battery</div>
+    </div>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="t1">1. 4-Layer PCB Floorplans</button>
+    <button class="tab-btn" data-tab="t2">2. RF, PLL &amp; Comb Specs</button>
+    <button class="tab-btn" data-tab="t3">3. Settling Speed vs CPU/GPU</button>
+    <button class="tab-btn" data-tab="t4">4. Force Systematics &amp; Reach</button>
+  </div>
+
+  <!-- TAB 1: PCB Floorplans -->
+  <div id="t1" class="panel">
+    <div class="panel-title">KiCad 8 4-Layer Prototype Starter Floorplans (Rev 4.0.3 — Route &amp; Native DRC Before Fab)</div>
+    <div class="panel-desc">Track 1 RF Node (35×35 mm, 56 parts, THT M50-3500642 J1) completes end-to-end 50 Ω RF/LPF/balun/mixer/loop paths inside 4L keepouts; Track 2 Analog CLR Bond (100×80 mm, 81 parts, split-plane ±5 V, 1N4148WS SOD-323 clamps, mixed ngspice-47 verified) realizes a 2-node reciprocal bond + copper-free V-score Q=15 coupon. Remaining low-speed / analog ratsnest requires KiCad 8/10 routing &amp; native ERC/DRC before fab.</div>
+    <div class="two-col">
+      <div class="card-inner">
+        <div class="sub-h">rf_node_v4 (35 × 35 mm · 4L · 56 Parts)</div>
+        <div class="chart-box" id="pcb-rf"></div>
+        <div class="legend">
+          <span class="leg-item"><span class="dot" style="background:var(--destructive,#dc2626)"></span>4L Loop Keepout</span>
+          <span class="leg-item"><span class="dot" style="background:var(--chart-1,#2563eb)"></span>PLL / Mixer / IF</span>
+          <span class="leg-item"><span class="dot" style="background:var(--chart-2,#16a34a)"></span>2f LPF &amp; Match</span>
+        </div>
+      </div>
+      <div class="card-inner">
+        <div class="sub-h">analog_clr_bond_v4 (100 × 80 mm · 4L · 81 Parts)</div>
+        <div class="chart-box" id="pcb-analog"></div>
+        <div class="legend">
+          <span class="leg-item"><span class="dot" style="background:var(--chart-1,#2563eb)"></span>100 kHz LC Nodes</span>
+          <span class="leg-item"><span class="dot" style="background:var(--chart-2,#16a34a)"></span>Living CLR &amp; Recip. OTA</span>
+          <span class="leg-item"><span class="dot" style="background:var(--chart-4,#ea580c)"></span>FREEZE_K &amp; Q=15 Coupon</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: RF, PLL & Comb -->
+  <div id="t2" class="panel hidden">
+    <div class="panel-title">Verified ADF4351 Loop Filter, 5th-Order 2f Filter &amp; 8-Color Zero-Collision Comb</div>
+    <div class="panel-desc">Local 128-corner extreme dev-carrier sweep proves ≥56.0° PM &amp; ≤88.2 µs 1% settling (Astra's 6,528-corner sampled sweep: ≥55.9° / ≤88.4 µs). Analytical 8-color diamond comb keeps 1st-neighbor beats in bins 4–10 (2.44–6.11 kHz) and 2nd-neighbor beats in bins 1–3; distant ≥3-hop transmitters reuse colors via 1/r³ falloff.</div>
+    <div class="two-col">
+      <div class="card-inner">
+        <div class="sub-h">5th-Order 2f LPF Attenuation (4.0p/10nH/7.2p/10nH/4.0p)</div>
+        <div class="chart-box" id="chart-lpf"></div>
+        <div class="legend">
+          <span class="leg-item"><span class="dot" style="background:var(--chart-1,#2563eb)"></span>Finite-Q Insertion Loss (dB)</span>
+          <span class="leg-item"><span class="dot" style="background:var(--chart-2,#16a34a)"></span>924 MHz ISM Pass (0.54 dB)</span>
+        </div>
+      </div>
+      <div class="card-inner">
+        <div class="sub-h">8-Color Diamond Comb IF Spectrum (524-Sample AD7924)</div>
+        <div class="chart-box" id="chart-comb"></div>
+        <div class="legend">
+          <span class="leg-item"><span class="dot" style="background:var(--chart-2,#16a34a)"></span>1st-Neighbor Bins (4–10)</span>
+          <span class="leg-item"><span class="dot" style="background:var(--muted-foreground,#6b7280)"></span>2nd-Neighbor Bins (1–3)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: Settling Speed vs CPU/GPU -->
+  <div id="t3" class="panel hidden">
+    <div class="panel-title">Physical Settling Speed: Analog Lattice vs. Measured M1 Max C &amp; Metal GPU</div>
+    <div class="panel-desc">Real compiled C and custom Metal GPU benchmarks (M1 Max, 31-run medians) vs. continuous-time living phase-model settling. Single-core C beats 100 kHz analog at N=16–128, crosses over near N=1024, while MHz-carrier analog settling scales ~100× faster for fixed-topology physics.</div>
+    <div class="two-col">
+      <div class="card-inner">
+        <div class="sub-h">Living Phase+K Settling Time vs. Size N (Log₁₀ µs)</div>
+        <div class="chart-box" id="chart-speed"></div>
+        <div class="legend">
+          <span class="leg-item"><span class="dot" style="background:var(--chart-1,#2563eb)"></span>Single-Core C</span>
+          <span class="leg-item"><span class="dot" style="background:var(--chart-3,#9333ea)"></span>Metal GPU</span>
+          <span class="leg-item"><span class="dot" style="background:var(--chart-4,#ea580c)"></span>100 kHz Analog</span>
+          <span class="leg-item"><span class="dot" style="background:var(--chart-2,#16a34a)"></span>10 MHz Proj.</span>
+        </div>
+      </div>
+      <div class="card-inner">
+        <div class="sub-h">Honest Speed vs. Quality: Analog CLR Gain &amp; Ising Trap Rate</div>
+        <div class="chart-box" id="chart-qual"></div>
+        <div class="legend">
+          <span class="leg-item"><span class="dot" style="background:var(--chart-2,#16a34a)"></span>Living CLR Dynamic Gain</span>
+          <span class="leg-item"><span class="dot" style="background:var(--warning,#d97706)"></span>Random-Start Ising Mean Cut %</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 4: Force Metrology Systematics -->
+  <div id="t4" class="panel hidden">
+    <div class="panel-title">Optical Torsion Pendulum Systematics Budget &amp; Reconciled Energy Reach</div>
+    <div class="panel-desc">25 µm × 500 mm tungsten pendulum (κ=1.20×10⁻⁸ N·m/rad, T₀=413.8 s, Hamamatsu S5980 @ 10 mHz) targets 10⁻¹⁰–10⁻⁹ N next to a powered sham. Mundane air drafts, radiation pressure, and electrostatics sit ABOVE the floor — making 7-arm shielding &amp; coherent-vs-scrambled modulation mandatory.</div>
+    <div class="two-col">
+      <div class="card-inner">
+        <div class="sub-h">Force Scales: Systematics vs. Detector Floor (Log₁₀ N)</div>
+        <div class="chart-box" id="chart-sys"></div>
+        <div class="legend">
+          <span class="leg-item"><span class="dot" style="background:var(--destructive,#dc2626)"></span>Uncontrolled Mundane Artifacts</span>
+          <span class="leg-item"><span class="dot" style="background:var(--chart-2,#16a34a)"></span>Detector Floors</span>
+        </div>
+      </div>
+      <div class="card-inner">
+        <div class="sub-h">Reconciled Scale &amp; Energy-Budget Summary (10⁻¹⁰ N)</div>
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr><th>Scale</th><th style="text-align:right">U_EM (SIM12)</th><th style="text-align:right">η_floor (1L / V_N)</th><th>Role</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>L=2 (16)</strong></td><td class="num">4.84 pJ</td><td class="num">36.9 / 113.7</td><td>Living &amp; analog bench</td></tr>
+              <tr><td><strong>L=4 (128)</strong></td><td class="num">38.8 pJ</td><td class="num">4.62 / 113.7</td><td>Collapse &amp; dry run</td></tr>
+              <tr><td><strong>L=8 (1024)</strong></td><td class="num">310 pJ</td><td class="num">0.58 / 113.7</td><td>Null bound &amp; falsify</td></tr>
+              <tr><td><strong>SIM-12 closed</strong></td><td class="num">δθ≤1.7e-11</td><td class="num">F≤4e-27 N</td><td>Below torsion floor</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note">Retired pathways permanently excluded: Portal 5 RF forecasts, Calc TL net free work, rigid 334 fm crystal. Sign policy: two-sided pre-registered analysis.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const C = {
+    fg: "var(--foreground, #111827)",
+    muted: "var(--muted-foreground, #6b7280)",
+    grid: "var(--border, rgba(128,128,128,0.25))",
+    c1: "var(--chart-1, #2563eb)",
+    c2: "var(--chart-2, #16a34a)",
+    c3: "var(--chart-3, #9333ea)",
+    c4: "var(--chart-4, #ea580c)",
+    red: "var(--destructive, #dc2626)",
+    warn: "var(--warning, #d97706)"
+  };
+
+  function el(tag, attrs, text) {
+    const n = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, String(v));
+    if (text !== undefined) n.textContent = text;
+    return n;
+  }
+
+  function makeSvg(id, w, h) {
+    const box = document.getElementById(id);
+    box.innerHTML = "";
+    const svg = el("svg", { viewBox: `0 0 ${w} ${h}`, preserveAspectRatio: "xMidYMid meet" });
+    box.appendChild(svg);
+    return svg;
+  }
+
+  // Tab 1 Left: Scaled 35x35 mm rf_node_v4 PCB Floorplan
+  (function () {
+    const W = 320, H = 210, S = 5.4, ox = 65, oy = 10;
+    const svg = makeSvg("pcb-rf", W, H);
+    const px = x => ox + x * S, py = y => oy + y * S;
+    svg.appendChild(el("rect", { x: px(0), y: py(0), width: 35*S, height: 35*S, rx: 4, fill: "none", stroke: C.fg, "stroke-width": 1.6 }));
+    // Keepouts + TX/RX loops
+    svg.appendChild(el("rect", { x: px(0.8), y: py(0.8), width: 18.4*S, height: 18.4*S, rx: 2, fill: C.red, "fill-opacity": 0.14, stroke: C.red, "stroke-dasharray": "4 2", "stroke-width": 1.2 }));
+    svg.appendChild(el("rect", { x: px(1.6), y: py(1.6), width: 16.8*S, height: 16.8*S, fill: "none", stroke: C.warn, "stroke-width": 2.2 }));
+    svg.appendChild(el("text", { x: px(10), y: py(9.5), "text-anchor": "middle", "font-size": 9.5, "font-weight": 700, fill: C.fg }, "TX LOOP 18×18"));
+    svg.appendChild(el("text", { x: px(10), y: py(12.2), "text-anchor": "middle", "font-size": 8, fill: C.red }, "4L Keepout"));
+
+    svg.appendChild(el("rect", { x: px(27.3), y: py(0.8), width: 7.0*S, height: 18.4*S, rx: 2, fill: C.red, "fill-opacity": 0.14, stroke: C.red, "stroke-dasharray": "4 2", "stroke-width": 1.2 }));
+    svg.appendChild(el("rect", { x: px(28.1), y: py(1.6), width: 5.4*S, height: 16.8*S, fill: "none", stroke: C.warn, "stroke-width": 2.0 }));
+    svg.appendChild(el("text", { x: px(30.8), y: py(10.5), "text-anchor": "middle", "font-size": 8, "font-weight": 700, fill: C.fg }, "RX"));
+
+    // 2f LPF & matching corridor
+    svg.appendChild(el("rect", { x: px(20.0), y: py(2.5), width: 6.4*S, height: 15.5*S, rx: 2, fill: C.c2, "fill-opacity": 0.18, stroke: C.c2, "stroke-width": 1.2 }));
+    svg.appendChild(el("text", { x: px(23.2), y: py(9.5), "text-anchor": "middle", "font-size": 7.5, "font-weight": 700, fill: C.fg }, "2f LPF"));
+    svg.appendChild(el("text", { x: px(23.2), y: py(12.2), "text-anchor": "middle", "font-size": 7, fill: C.muted }, "& Match"));
+
+    // Active RF/PLL/Mixer/IF blocks
+    const blocks = [
+      { x: 2.5, y: 20.5, w: 5.2, h: 8.5, col: C.c3, lbl: "LF" },
+      { x: 8.2, y: 21.5, w: 5.8, h: 6.0, col: C.c1, lbl: "ADF4351" },
+      { x: 17.5, y: 20.5, w: 7.8, h: 5.2, col: C.c1, lbl: "TC1+BAT15" },
+      { x: 26.2, y: 21.0, w: 7.2, h: 6.8, col: C.c1, lbl: "MCP6002" },
+      { x: 16.5, y: 28.5, w: 6.0, h: 4.8, col: C.c4, lbl: "LED" },
+      { x: 5.2, y: 30.8, w: 8.6, h: 3.4, col: C.fg, lbl: "J1 2×6" }
+    ];
+    blocks.forEach(b => {
+      svg.appendChild(el("rect", { x: px(b.x), y: py(b.y), width: b.w*S, height: b.h*S, rx: 2, fill: b.col, "fill-opacity": 0.22, stroke: b.col, "stroke-width": 1.2 }));
+      svg.appendChild(el("text", { x: px(b.x + b.w/2), y: py(b.y + b.h/2) + 3, "text-anchor": "middle", "font-size": 7.4, "font-weight": 600, fill: C.fg }, b.lbl));
+    });
+  })();
+
+  // Tab 1 Right: Scaled 100x80 mm analog_clr_bond_v4 Floorplan
+  (function () {
+    const W = 320, H = 210, S = 2.3, ox = 45, oy = 13;
+    const svg = makeSvg("pcb-analog", W, H);
+    const px = x => ox + x * S, py = y => oy + y * S;
+    svg.appendChild(el("rect", { x: px(0), y: py(0), width: 100*S, height: 80*S, rx: 4, fill: "none", stroke: C.fg, "stroke-width": 1.6 }));
+    // V-score line
+    svg.appendChild(el("line", { x1: px(0), y1: py(61), x2: px(100), y2: py(61), stroke: C.c4, "stroke-width": 1.4, "stroke-dasharray": "5 3" }));
+
+    // 2 LC nodes (N0 left, N1 right)
+    [[16,18,"N0 100k"],[84,18,"N1 100k"]].forEach(([x,y,lbl]) => {
+      svg.appendChild(el("rect", { x: px(x-11), y: py(y-8), width: 22*S, height: 16*S, rx: 3, fill: C.c1, "fill-opacity": 0.22, stroke: C.c1, "stroke-width": 1.2 }));
+      svg.appendChild(el("text", { x: px(x), y: py(y)+3, "text-anchor": "middle", "font-size": 8.5, "font-weight": 700, fill: C.fg }, lbl));
+    });
+    // Center analog blocks: U_ALC, U_SW (4053), U_BUF
+    [[36,24,"ALC"],[50,24,"4053"],[64,24,"BUF"]].forEach(([x,y,lbl]) => {
+      svg.appendChild(el("rect", { x: px(x-5.5), y: py(y-6), width: 11*S, height: 12*S, rx: 2, fill: C.c3, "fill-opacity": 0.22, stroke: C.c3, "stroke-width": 1.1 }));
+      svg.appendChild(el("text", { x: px(x), y: py(y)+3, "text-anchor": "middle", "font-size": 7.5, "font-weight": 600, fill: C.fg }, lbl));
+    });
+    // U_CLR + PNP mirror & U_CPL + 3-PNP mirror
+    [[44,45,"U_CLR+PNP"],[68,45,"U_CPL+3PNP"]].forEach(([x,y,lbl]) => {
+      svg.appendChild(el("rect", { x: px(x-10), y: py(y-7), width: 20*S, height: 14*S, rx: 3, fill: C.c2, "fill-opacity": 0.22, stroke: C.c2, "stroke-width": 1.2 }));
+      svg.appendChild(el("text", { x: px(x), y: py(y)+2.5, "text-anchor": "middle", "font-size": 6.4, "font-weight": 700, fill: C.fg }, lbl));
+    });
+    // TLV3202 left & RV_PRE / FREEZE_K right
+    svg.appendChild(el("rect", { x: px(9), y: py(37), width: 16*S, height: 13*S, rx: 2, fill: C.c1, "fill-opacity": 0.18, stroke: C.c1, "stroke-width": 1.1 }));
+    svg.appendChild(el("text", { x: px(17), y: py(44)+2, "text-anchor": "middle", "font-size": 6.6, "font-weight": 600, fill: C.fg }, "TLV3202"));
+    svg.appendChild(el("rect", { x: px(81), y: py(38), width: 15*S, height: 15*S, rx: 2, fill: C.c4, "fill-opacity": 0.24, stroke: C.c4, "stroke-width": 1.2 }));
+    svg.appendChild(el("text", { x: px(88.5), y: py(46)+2, "text-anchor": "middle", "font-size": 6.0, "font-weight": 700, fill: C.fg }, "FRZ+TRIM"));
+    // Bottom break-off Q=15 2w parametric coupon
+    svg.appendChild(el("rect", { x: px(3), y: py(64), width: 94*S, height: 13*S, rx: 3, fill: C.c4, "fill-opacity": 0.16, stroke: C.c4, "stroke-width": 1.2 }));
+    svg.appendChild(el("text", { x: px(50), y: py(71)+2, "text-anchor": "middle", "font-size": 8.0, "font-weight": 700, fill: C.fg }, "Break-Off Q=15 Varactor 2ω Coupon"));
+  })();
+
+  // Tab 2 Left: 5th-order 2f LPF attenuation
+  (function () {
+    const W = 320, H = 210, pl = 44, pr = 14, pt = 18, pb = 34;
+    const svg = makeSvg("chart-lpf", W, H);
+    const pts = [
+      { lbl: "916M", il: 0.525, pass: true },
+      { lbl: "924M", il: 0.537, pass: true },
+      { lbl: "1833M", il: 31.47, pass: false },
+      { lbl: "1848M", il: 31.91, pass: false },
+      { lbl: "2772M", il: 51.72, pass: false }
+    ];
+    const maxY = 60, pw = W - pl - pr, ph = H - pt - pb;
+    [0, 15, 30, 45, 60].forEach(v => {
+      const y = pt + ph * (1 - v / maxY);
+      svg.appendChild(el("line", { x1: pl, y1: y, x2: W - pr, y2: y, stroke: C.grid, "stroke-width": 1 }));
+      svg.appendChild(el("text", { x: pl - 6, y: y + 4, "text-anchor": "end", "font-size": 9.5, fill: C.muted }, `${v} dB`));
+    });
+    const y30 = pt + ph * (1 - 30 / maxY);
+    svg.appendChild(el("line", { x1: pl, y1: y30, x2: W - pr, y2: y30, stroke: C.red, "stroke-dasharray": "4 2", "stroke-width": 1.3 }));
+    const gw = pw / pts.length;
+    pts.forEach((p, i) => {
+      const bx = pl + i * gw + gw * 0.2, bw = gw * 0.6;
+      const bh = Math.max((p.il / maxY) * ph, 4);
+      svg.appendChild(el("rect", { x: bx, y: pt + ph - bh, width: bw, height: bh, rx: 3, fill: p.pass ? C.c2 : C.c1 }));
+      svg.appendChild(el("text", { x: bx + bw/2, y: pt + ph - bh - 4, "text-anchor": "middle", "font-size": 9, fill: C.fg }, `${p.il.toFixed(p.pass ? 2 : 1)}`));
+      svg.appendChild(el("text", { x: bx + bw/2, y: H - 12, "text-anchor": "middle", "font-size": 9.5, fill: C.fg }, p.lbl));
+    });
+  })();
+
+  // Tab 2 Right: 8-color diamond comb IF bins
+  (function () {
+    const W = 320, H = 210, pl = 42, pr = 14, pt = 18, pb = 34;
+    const svg = makeSvg("chart-comb", W, H);
+    const pw = W - pl - pr, ph = H - pt - pb;
+    // IF passband response envelope (MCP6002 gain 35.4x)
+    const freqs = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+    const maxY = 40;
+    [0, 10, 20, 30, 40].forEach(v => {
+      const y = pt + ph * (1 - v / maxY);
+      svg.appendChild(el("line", { x1: pl, y1: y, x2: W - pr, y2: y, stroke: C.grid, "stroke-width": 1 }));
+      svg.appendChild(el("text", { x: pl - 6, y: y + 4, "text-anchor": "end", "font-size": 9.5, fill: C.muted }, `${v}×`));
+    });
+    const gw = pw / freqs.length;
+    freqs.forEach((k, i) => {
+      const isNN = k >= 4;
+      const f = k * 610.65;
+      // Approximate 2-stage MCP6002 magnitude at bin k
+      const g = 35.4 / Math.sqrt(1 + (f / 8120) ** 2);
+      const bx = pl + i * gw + gw * 0.22, bw = gw * 0.56, bh = (g / maxY) * ph;
+      svg.appendChild(el("rect", { x: bx, y: pt + ph - bh, width: bw, height: bh, rx: 2, fill: isNN ? C.c2 : C.muted, "fill-opacity": isNN ? 0.9 : 0.45 }));
+      svg.appendChild(el("text", { x: bx + bw/2, y: H - 12, "text-anchor": "middle", "font-size": 9, fill: C.fg }, `k${k}`));
+    });
+    svg.appendChild(el("text", { x: pl + pw * 0.65, y: pt + 10, "text-anchor": "middle", "font-size": 9.5, "font-weight": 600, fill: C.c2 }, "1st-Nbr: 2.44–6.11 kHz"));
+  })();
+
+  // Tab 3 Left: Settling speed log10(us) vs N
+  (function () {
+    const W = 320, H = 210, pl = 44, pr = 14, pt = 18, pb = 34;
+    const svg = makeSvg("chart-speed", W, H);
+    const sizes = ["N=16", "N=128", "N=1024"];
+    const series = [
+      { col: C.c1, vals: [29, 355, 5568] },
+      { col: C.c3, vals: [923, 1199, 2860] },
+      { col: C.c4, vals: [1520, 2580, 5040] },
+      { col: C.c2, vals: [15.2, 25.8, 50.4] }
+    ];
+    const minL = 0.8, maxL = 4.2, pw = W - pl - pr, ph = H - pt - pb;
+    [1, 2, 3, 4].forEach(lv => {
+      const y = pt + ph * (1 - (lv - minL) / (maxL - minL));
+      svg.appendChild(el("line", { x1: pl, y1: y, x2: W - pr, y2: y, stroke: C.grid, "stroke-width": 1 }));
+      svg.appendChild(el("text", { x: pl - 6, y: y + 4, "text-anchor": "end", "font-size": 9.5, fill: C.muted }, `10^${lv}`));
+    });
+    const gw = pw / sizes.length;
+    sizes.forEach((lbl, i) => {
+      const gx = pl + i * gw + gw * 0.1;
+      const bw = (gw * 0.8) / series.length - 2;
+      series.forEach((s, si) => {
+        const lv = Math.log10(s.vals[i]);
+        const bh = Math.max(((lv - minL) / (maxL - minL)) * ph, 3);
+        svg.appendChild(el("rect", { x: gx + si * (bw + 2), y: pt + ph - bh, width: bw, height: bh, rx: 2, fill: s.col }));
+      });
+      svg.appendChild(el("text", { x: pl + i * gw + gw/2, y: H - 12, "text-anchor": "middle", "font-size": 10, fill: C.fg }, lbl));
+    });
+  })();
+
+  // Tab 3 Right: Analog CLR gain & Ising trap rate
+  (function () {
+    const W = 320, H = 210, pl = 98, pr = 40, pt = 14, pb = 28;
+    const svg = makeSvg("chart-qual", W, H);
+    const rows = [
+      { lbl: "CLR Slow 5Hz", val: 3.61, max: 4.0, col: C.c2, txt: "3.61×" },
+      { lbl: "CLR Fast 500Hz", val: 1.09, max: 4.0, col: C.c2, txt: "1.09×" },
+      { lbl: "Ising Cut N=16", val: 0.805*4, max: 4.0, col: C.warn, txt: "80.5% (5/16)" },
+      { lbl: "Ising Cut N=128", val: 0.708*4, max: 4.0, col: C.warn, txt: "70.8% (0/16)" },
+      { lbl: "Ising Cut N=1024", val: 0.726*4, max: 4.0, col: C.warn, txt: "72.6% (0/16)" }
+    ];
+    const pw = W - pl - pr, ph = H - pt - pb, rh = ph / rows.length;
+    rows.forEach((r, i) => {
+      const y = pt + i * rh + rh * 0.2, bh = rh * 0.56;
+      const wv = (r.val / r.max) * pw;
+      svg.appendChild(el("text", { x: pl - 6, y: y + bh * 0.72, "text-anchor": "end", "font-size": 9.5, fill: C.fg }, r.lbl));
+      svg.appendChild(el("rect", { x: pl, y: y, width: wv, height: bh, rx: 3, fill: r.col }));
+      svg.appendChild(el("text", { x: pl + wv + 5, y: y + bh * 0.72, "font-size": 9, fill: C.fg }, r.txt));
+    });
+  })();
+
+  // Tab 4 Left: Systematics vs Detector Floor (Log10 N)
+  (function () {
+    const W = 320, H = 210, pl = 92, pr = 42, pt = 14, pb = 28;
+    const svg = makeSvg("chart-sys", W, H);
+    const rows = [
+      { lbl: "Air 1 cm/s", logF: Math.log10(8.5e-9), bad: true, txt: "8.5e-9" },
+      { lbl: "Rad 1 W", logF: Math.log10(3.42e-9), bad: true, txt: "3.4e-9" },
+      { lbl: "1V Patch", logF: Math.log10(4.43e-10), bad: true, txt: "4.4e-10" },
+      { lbl: "140A Mag", logF: Math.log10(2.8e-10), bad: true, txt: "2.8e-10" },
+      { lbl: "Sham Floor", logF: -10.0, bad: false, txt: "1.0e-10" },
+      { lbl: "Ideal 1000s", logF: Math.log10(6.2e-15), bad: false, txt: "6.2e-15" }
+    ];
+    const minL = -16, maxL = -7.5, pw = W - pl - pr, ph = H - pt - pb;
+    [-15, -12, -9].forEach(lv => {
+      const x = pl + ((lv - minL) / (maxL - minL)) * pw;
+      svg.appendChild(el("line", { x1: x, y1: pt, x2: x, y2: pt + ph, stroke: C.grid, "stroke-width": 1 }));
+      svg.appendChild(el("text", { x: x, y: H - 8, "text-anchor": "middle", "font-size": 9.5, fill: C.muted }, `10^${lv} N`));
+    });
+    const rh = ph / rows.length;
+    rows.forEach((r, i) => {
+      const y = pt + i * rh + rh * 0.2, bh = rh * 0.56;
+      const wv = Math.max(((r.logF - minL) / (maxL - minL)) * pw, 4);
+      svg.appendChild(el("text", { x: pl - 6, y: y + bh * 0.72, "text-anchor": "end", "font-size": 9.5, fill: C.fg }, r.lbl));
+      svg.appendChild(el("rect", { x: pl, y: y, width: wv, height: bh, rx: 3, fill: r.bad ? C.red : C.c2 }));
+      svg.appendChild(el("text", { x: pl + wv + 5, y: y + bh * 0.72, "font-size": 9, fill: C.fg }, r.txt));
+    });
+  })();
+
+  const btns = document.querySelectorAll(".tab-btn");
+  btns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      btns.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const target = btn.getAttribute("data-tab");
+      document.querySelectorAll(".panel").forEach(p => p.classList.toggle("hidden", p.id !== target));
+    });
+  });
+})();
+</script>
+</body>
+</html>

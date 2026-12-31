@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>CB-014B Confirmatory Dashboard</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+    color: var(--foreground, #111827);
+  }
+  .wrap {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+  @media (max-width: 560px) {
+    .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .kpi {
+    background: var(--card, rgba(128,128,128,0.08));
+    border: 1px solid var(--border, rgba(128,128,128,0.25));
+    border-radius: var(--radius, 10px);
+    padding: 12px 14px;
+  }
+  .kpi-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted-foreground, #6b7280);
+    margin-bottom: 4px;
+  }
+  .kpi-val {
+    font-family: var(--font-mono, ui-monospace, SFMono-Regular, monospace);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--foreground, #111827);
+  }
+  .kpi-sub {
+    font-size: 11px;
+    color: var(--muted-foreground, #6b7280);
+    margin-top: 2px;
+  }
+  .badge-pass {
+    color: var(--success, #16a34a);
+    font-weight: 700;
+  }
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .tab-btn {
+    appearance: none;
+    border: 1px solid var(--border, rgba(128,128,128,0.3));
+    background: var(--secondary, rgba(128,128,128,0.1));
+    color: var(--secondary-foreground, var(--foreground, #111827));
+    border-radius: var(--radius, 8px);
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+  }
+  .tab-btn.active {
+    background: var(--primary, #2563eb);
+    color: var(--primary-foreground, #ffffff);
+    border-color: var(--primary, #2563eb);
+  }
+  .panel {
+    background: var(--card, rgba(128,128,128,0.06));
+    border: 1px solid var(--border, rgba(128,128,128,0.22));
+    border-radius: var(--radius, 10px);
+    padding: 16px;
+  }
+  .panel-title {
+    font-size: 14px;
+    font-weight: 700;
+    margin: 0 0 4px 0;
+  }
+  .panel-desc {
+    font-size: 12px;
+    color: var(--muted-foreground, #6b7280);
+    margin: 0 0 12px 0;
+    line-height: 1.45;
+  }
+  .two-col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  @media (max-width: 620px) {
+    .two-col { grid-template-columns: 1fr; }
+  }
+  .chart-box {
+    width: 100%;
+    height: 235px;
+  }
+  svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    overflow: visible;
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 8px;
+    font-size: 11px;
+    color: var(--muted-foreground, #6b7280);
+  }
+  .leg-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .swatch {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    display: inline-block;
+  }
+  .tbl-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 10px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+  th, td {
+    text-align: left;
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--border, rgba(128,128,128,0.2));
+    white-space: nowrap;
+  }
+  th {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--muted-foreground, #6b7280);
+  }
+  td.num, th.num {
+    text-align: right;
+    font-family: var(--font-mono, ui-monospace, SFMono-Regular, monospace);
+  }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kpi-row">
+    <div class="kpi">
+      <div class="kpi-label">Confirmatory Verdicts</div>
+      <div class="kpi-val"><span class="badge-pass">3/3 PASS</span></div>
+      <div class="kpi-sub">16/16 on all 5 Holm tests</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Excised 1/r Reach</div>
+      <div class="kpi-val">55.1× / 64.5×</div>
+      <div class="kpi-sub">Mean + / × (all ≥44×, bar 15×)</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Anti-Bowl Doubling</div>
+      <div class="kpi-val">2.04× / 1.97×</div>
+      <div class="kpi-sub">Live Z⁻¹=s vs Z⁻¹=1 (16 worlds)</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Maxwell Recovery</div>
+      <div class="kpi-val">0.3685 rad/t</div>
+      <div class="kpi-sub">γ=800 vs ω₀=0.3683 (solid 1.373)</div>
+    </div>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="p3" type="button">Pillar 3 · Lensing &amp; Reach</button>
+    <button class="tab-btn" data-tab="p1" type="button">Pillar 1 · Isotropy &amp; Fluidization</button>
+    <button class="tab-btn" data-tab="p2" type="button">Pillar 2 · 10-Field 1/r &amp; PPN</button>
+  </div>
+
+  <!-- TAB 1: PILLAR 3 -->
+  <div class="panel" id="tab-p3">
+    <h3 class="panel-title">Intrinsic 26-Bond-Spring Lensing, Exterior-Excised Reach &amp; Living Gain (N = 16)</h3>
+    <p class="panel-desc">
+      Real-time unprojected 6-component wavepackets propagate directly through each world's living per-bond stiffness (zero ADM operator, zero P_TT projection). Erasing the warm core (r &lt; 2.5) eliminates diffraction grazing yet leaves far-field emergent 1/r lensing 55.1× (+) and 64.5× (×) stronger on average than the Yukawa tail (≥44.0× in every world, at a conservatively shallower core depth 0.107 &lt; 0.164).
+    </p>
+    <div class="two-col">
+      <div>
+        <div class="kpi-label" style="margin-bottom:6px;">Exterior-Excised Reach Ratio Across 16 Worlds (Bar = 15×)</div>
+        <div class="chart-box" id="chart-p3-exc"></div>
+      </div>
+      <div>
+        <div class="kpi-label" style="margin-bottom:6px;">Living vs. Open-Loop Amplification Across Geometries (×)</div>
+        <div class="chart-box" id="chart-p3-gain"></div>
+      </div>
+    </div>
+    <div class="legend">
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-1, #2563eb)"></span>Plus (+) Polarization</span>
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-2, #0ea5e9)"></span>Cross (×) Polarization</span>
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-3, #10b981)"></span>Living / Open-Loop Gain</span>
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-4, #f59e0b)"></span>Preregistered Threshold</span>
+    </div>
+  </div>
+
+  <!-- TAB 2: PILLAR 1 -->
+  <div class="panel hidden" id="tab-p1">
+    <h3 class="panel-title">Lebedev-26 Zero-Birefringence Separation &amp; 3D ETD-Linear Maxwell Fluidization</h3>
+    <p class="panel-desc">
+      Only the 3-shell length-normalized Lebedev-26 7-design eliminates continuum (1,1,0) spin-2 birefringence (1.6×10⁻¹²% vs 50.1% dual-shell SC+FCC and 96.1% FCC). In the real-time 3D coupled Maxwell evolver (uniform s ≡ 1, ms² = 0.25, dt = 0.02), raising bond-relaxation rate γ_f collapses the solid mass gap (ω = 1.373 → 0.3685) and restores full gapless wavepacket travel (dx = 4.56 → 6.17).
+    </p>
+    <div class="two-col">
+      <div>
+        <div class="kpi-label" style="margin-bottom:6px;">Continuum (1,1,0) Speed Birefringence by Lattice (%)</div>
+        <div class="chart-box" id="chart-p1-biref"></div>
+      </div>
+      <div>
+        <div class="kpi-label" style="margin-bottom:6px;">3D Maxwell Shear Fluidization: Frequency ω &amp; Travel dx</div>
+        <div class="chart-box" id="chart-p1-maxwell"></div>
+      </div>
+    </div>
+    <div class="legend">
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-1, #2563eb)"></span>Directional Rayleigh / ω_sw</span>
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-2, #0ea5e9)"></span>Full Eigenvalue / Wavepacket dx</span>
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-3, #10b981)"></span>Exact Gapless Target ω₀</span>
+    </div>
+  </div>
+
+  <!-- TAB 3: PILLAR 2 -->
+  <div class="panel hidden" id="tab-p2">
+    <h3 class="panel-title">Calibrated 10-Field PPN Separation, Living Amplification &amp; Certified Audit Ledger</h3>
+    <p class="panel-desc">
+      Solving the exact 26-bond-spring 10-field equilibrium (C99 real-space residual 9.37×10⁻¹⁷) directly from each world's pure living excess energy separates Einstein (γ = 1.00005), Cauchy (0.71434), and solid (0.13103) regimes over r ∈ [3, 9], while living feedback amplifies far-field Φ(7) by 1.832× (warm core) and 1.792× (B = −1 Skyrmion).
+    </p>
+    <div class="two-col">
+      <div>
+        <div class="kpi-label" style="margin-bottom:6px;">Calibrated 10-Field PPN γ_slope Across Regimes (N = 16)</div>
+        <div class="chart-box" id="chart-p2-ppn"></div>
+      </div>
+      <div>
+        <div class="kpi-label" style="margin-bottom:6px;">Repulsive Anti-Bowl Deflection (−D_def × 10³, 16 Worlds)</div>
+        <div class="chart-box" id="chart-p2-anti"></div>
+      </div>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Hypothesis / Audit</th>
+            <th class="num">Result</th>
+            <th class="num">Mean ± SD (N = 16)</th>
+            <th class="num">Holm p</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>H1 · Living Shell Order &amp; Thermal Null</td>
+            <td class="num">16 / 16</td>
+            <td class="num">biref 0.622%, max Δx 0.54%</td>
+            <td class="num">7.63e-5</td>
+            <td class="badge-pass">PASS</td>
+          </tr>
+          <tr>
+            <td>H2a · 10-Field 1/r vs. Yukawa Screening</td>
+            <td class="num">16 / 16</td>
+            <td class="num">m_K 1.534, med reach 2,473×</td>
+            <td class="num">7.63e-5</td>
+            <td class="badge-pass">PASS</td>
+          </tr>
+          <tr>
+            <td>H2b · Living Φ(7) Gain &amp; PPN Regimes</td>
+            <td class="num">16 / 16</td>
+            <td class="num">1.832× / 1.792×, γ 1.00005</td>
+            <td class="num">7.63e-5</td>
+            <td class="badge-pass">PASS</td>
+          </tr>
+          <tr>
+            <td>H3a · Living Anti-Bowl, Doubling &amp; Knot</td>
+            <td class="num">16 / 16</td>
+            <td class="num">2.039× / 1.973×, gain 1.30–1.77×</td>
+            <td class="num">7.63e-5</td>
+            <td class="badge-pass">PASS</td>
+          </tr>
+          <tr>
+            <td>H3b · Far-Field 1/r Falloff &amp; Excised Reach</td>
+            <td class="num">16 / 16</td>
+            <td class="num">falloff 4.37/6.05×, exc 55.1/64.5×</td>
+            <td class="num">7.63e-5</td>
+            <td class="badge-pass">PASS</td>
+          </tr>
+          <tr>
+            <td>Certification · Lean 4 + Bit-Exact Replay</td>
+            <td class="num">8/8 · 792/792</td>
+            <td class="num">0 P0 / 0 P1 (Astra &amp; Opus 5.5)</td>
+            <td class="num">max |Δ| 0.0</td>
+            <td class="badge-pass">CERTIFIED</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const C1 = 'var(--chart-1, #2563eb)';
+  const C2 = 'var(--chart-2, #0ea5e9)';
+  const C3 = 'var(--chart-3, #10b981)';
+  const C4 = 'var(--chart-4, #f59e0b)';
+  const FG = 'var(--foreground, #111827)';
+  const MUT = 'var(--muted-foreground, #6b7280)';
+  const BRD = 'var(--border, rgba(128,128,128,0.28))';
+
+  const EXC_P = [55.98, 53.52, 56.34, 56.06, 61.82, 52.39, 51.32, 57.81, 59.5, 51.66, 51.74, 63.68, 55.04, 43.99, 52.75, 58.21];
+  const EXC_X = [65.05, 62.71, 65.76, 64.93, 72.03, 61.44, 59.15, 68.91, 68.85, 59.16, 60.48, 78.78, 63.92, 51.19, 62.75, 67.68];
+  const CA_LIV = [94.04, 92.35, 95.29, 93.29, 92.16, 95.0, 92.37, 95.04, 93.47, 95.01, 93.11, 93.42, 95.21, 93.54, 94.8, 95.33];
+  const CA_FRZ = [71.88, 71.42, 72.64, 72.36, 71.4, 72.6, 71.6, 73.37, 71.36, 72.34, 72.05, 71.97, 72.89, 72.35, 72.71, 72.94];
+  const CA_Z1  = [46.07, 45.44, 46.34, 45.63, 45.36, 46.6, 45.34, 46.54, 45.86, 46.45, 46.16, 45.81, 46.71, 46.0, 46.48, 46.61];
+
+  function el(tag, attrs, text) {
+    const n = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, String(v));
+    if (text !== undefined) n.textContent = text;
+    return n;
+  }
+
+  function makeSvg(containerId, vbW, vbH) {
+    const box = document.getElementById(containerId);
+    box.innerHTML = '';
+    const svg = el('svg', { viewBox: `0 0 ${vbW} ${vbH}`, preserveAspectRatio: 'xMidYMid meet' });
+    box.appendChild(svg);
+    return svg;
+  }
+
+  function drawAxes(svg, pad, w, h, yMax, ticks, unit) {
+    const plotW = w - pad.l - pad.r;
+    const plotH = h - pad.t - pad.b;
+    ticks.forEach(t => {
+      const y = pad.t + plotH * (1 - t / yMax);
+      svg.appendChild(el('line', { x1: pad.l, y1: y, x2: pad.l + plotW, y2: y, stroke: BRD, 'stroke-width': 1 }));
+      svg.appendChild(el('text', {
+        x: pad.l - 6, y: y + 3.5, 'text-anchor': 'end', fill: MUT, 'font-size': 10,
+        'font-family': 'var(--font-mono, monospace)'
+      }, `${t}${unit || ''}`));
+    });
+    svg.appendChild(el('line', { x1: pad.l, y1: pad.t + plotH, x2: pad.l + plotW, y2: pad.t + plotH, stroke: MUT, 'stroke-width': 1 }));
+    return { plotW, plotH };
+  }
+
+  // Chart P3-1: 16-world exterior-excised reach ratio
+  (function() {
+    const W = 330, H = 225, pad = { l: 36, r: 10, t: 14, b: 26 };
+    const svg = makeSvg('chart-p3-exc', W, H);
+    const yMax = 85;
+    const { plotW, plotH } = drawAxes(svg, pad, W, H, yMax, [0, 20, 40, 60, 80], '×');
+    const step = plotW / 16;
+    EXC_P.forEach((vp, i) => {
+      const vx = EXC_X[i];
+      const x0 = pad.l + i * step + 2;
+      const bw = Math.max(3, (step - 5) / 2);
+      const hp = (vp / yMax) * plotH;
+      const hx = (vx / yMax) * plotH;
+      svg.appendChild(el('rect', { x: x0, y: pad.t + plotH - hp, width: bw, height: hp, rx: 1.5, fill: C1 }));
+      svg.appendChild(el('rect', { x: x0 + bw + 1, y: pad.t + plotH - hx, width: bw, height: hx, rx: 1.5, fill: C2 }));
+      if ((i + 1) % 3 === 1 || i === 15) {
+        svg.appendChild(el('text', {
+          x: x0 + bw, y: pad.t + plotH + 14, 'text-anchor': 'middle', fill: MUT, 'font-size': 9.5,
+          'font-family': 'var(--font-mono, monospace)'
+        }, String(i + 1)));
+      }
+    });
+    const yBar = pad.t + plotH * (1 - 15 / yMax);
+    svg.appendChild(el('line', { x1: pad.l, y1: yBar, x2: pad.l + plotW, y2: yBar, stroke: C4, 'stroke-width': 1.8, 'stroke-dasharray': '4,3' }));
+    svg.appendChild(el('text', { x: pad.l + plotW, y: pad.t - 2, 'text-anchor': 'end', fill: C4, 'font-size': 9.5, 'font-weight': 700 }, 'Dashed bar = 15×'));
+  })();
+
+  // Chart P3-2: Living vs Open-Loop gains + doubling
+  (function() {
+    const W = 330, H = 225, pad = { l: 38, r: 10, t: 14, b: 36 };
+    const svg = makeSvg('chart-p3-gain', W, H);
+    const items = [
+      { lbl: 'Anti-Bowl', v: 1.301, bar: 1.20, col: C3 },
+      { lbl: 'Warm Core', v: 1.740, bar: 1.20, col: C3 },
+      { lbl: 'Skyrmion', v: 1.747, bar: 1.20, col: C3 },
+      { lbl: 'Far 1/r', v: 1.823, bar: 1.30, col: C3 },
+      { lbl: 'Doubling +', v: 2.039, bar: 1.75, col: C1 },
+      { lbl: 'Doubling ×', v: 1.973, bar: 1.75, col: C2 },
+    ];
+    const yMax = 2.4;
+    const { plotW, plotH } = drawAxes(svg, pad, W, H, yMax, [0, 0.6, 1.2, 1.8, 2.4], '×');
+    const step = plotW / items.length;
+    items.forEach((it, i) => {
+      const bw = Math.min(28, step * 0.56);
+      const x = pad.l + i * step + (step - bw) / 2;
+      const bh = (it.v / yMax) * plotH;
+      const y = pad.t + plotH - bh;
+      svg.appendChild(el('rect', { x, y, width: bw, height: bh, rx: 3, fill: it.col }));
+      const yb = pad.t + plotH * (1 - it.bar / yMax);
+      svg.appendChild(el('line', { x1: x - 3, y1: yb, x2: x + bw + 3, y2: yb, stroke: C4, 'stroke-width': 1.8 }));
+      svg.appendChild(el('text', {
+        x: x + bw / 2, y: y - 4, 'text-anchor': 'middle', fill: FG, 'font-size': 9.5, 'font-weight': 700,
+        'font-family': 'var(--font-mono, monospace)'
+      }, `${it.v.toFixed(2)}×`));
+      svg.appendChild(el('text', {
+        x: x + bw / 2, y: pad.t + plotH + 14, 'text-anchor': 'middle', fill: MUT, 'font-size': 9
+      }, it.lbl));
+    });
+  })();
+
+  // Chart P1-1: Birefringence separation
+  (function() {
+    const W = 330, H = 225, pad = { l: 42, r: 10, t: 14, b: 36 };
+    const svg = makeSvg('chart-p1-biref', W, H);
+    const items = [
+      { lbl: 'Leb-26', r: 0.0, e: 0.0 },
+      { lbl: 'Raw Live', r: 0.62, e: 0.65 },
+      { lbl: 'Unnorm', r: 17.23, e: 19.48 },
+      { lbl: 'SC+FCC', r: 50.08, e: 50.47 },
+      { lbl: 'FCC', r: 96.08, e: 96.13 },
+    ];
+    const yMax = 105;
+    const { plotW, plotH } = drawAxes(svg, pad, W, H, yMax, [0, 25, 50, 75, 100], '%');
+    const step = plotW / items.length;
+    items.forEach((it, i) => {
+      const bw = Math.min(18, step * 0.34);
+      const x0 = pad.l + i * step + (step - 2 * bw - 2) / 2;
+      const hr = Math.max(1.5, (it.r / yMax) * plotH);
+      const he = Math.max(1.5, (it.e / yMax) * plotH);
+      svg.appendChild(el('rect', { x: x0, y: pad.t + plotH - hr, width: bw, height: hr, rx: 2, fill: C1 }));
+      svg.appendChild(el('rect', { x: x0 + bw + 2, y: pad.t + plotH - he, width: bw, height: he, rx: 2, fill: C2 }));
+      svg.appendChild(el('text', {
+        x: x0 + bw + 1, y: pad.t + plotH - Math.max(hr, he) - 4, 'text-anchor': 'middle', fill: FG, 'font-size': 9, 'font-weight': 700,
+        'font-family': 'var(--font-mono, monospace)'
+      }, it.r < 0.01 ? '0.00%' : `${it.r.toFixed(1)}%`));
+      svg.appendChild(el('text', {
+        x: x0 + bw + 1, y: pad.t + plotH + 14, 'text-anchor': 'middle', fill: MUT, 'font-size': 9.5
+      }, it.lbl));
+    });
+  })();
+
+  // Chart P1-2: Maxwell fluidization omega & dx (normalized side-by-side)
+  (function() {
+    const W = 330, H = 225, pad = { l: 38, r: 10, t: 14, b: 36 };
+    const svg = makeSvg('chart-p1-maxwell', W, H);
+    const items = [
+      { lbl: 'Solid\nγ=0', w: 1.373, dx: 4.565 },
+      { lbl: 'Mid\nγ=100', w: 0.3693, dx: 6.205 },
+      { lbl: 'Fast\nγ=800', w: 0.3685, dx: 6.170 },
+      { lbl: 'Fluid\nms²=0', w: 0.3684, dx: 6.165 },
+    ];
+    // Plot both normalized to Fluid baseline = 1.00 (solid w=3.73x, dx=0.74x; fast w=1.00x, dx=1.00x)
+    const yMax = 4.0;
+    const { plotW, plotH } = drawAxes(svg, pad, W, H, yMax, [0, 1, 2, 3, 4], '×');
+    const step = plotW / items.length;
+    items.forEach((it, i) => {
+      const wr = it.w / 0.36834;
+      const dr = it.dx / 6.16503;
+      const bw = Math.min(22, step * 0.34);
+      const x0 = pad.l + i * step + (step - 2 * bw - 3) / 2;
+      const hw = (wr / yMax) * plotH;
+      const hd = (dr / yMax) * plotH;
+      svg.appendChild(el('rect', { x: x0, y: pad.t + plotH - hw, width: bw, height: hw, rx: 2, fill: C1 }));
+      svg.appendChild(el('rect', { x: x0 + bw + 3, y: pad.t + plotH - hd, width: bw, height: hd, rx: 2, fill: C2 }));
+      svg.appendChild(el('text', {
+        x: x0 + bw / 2, y: pad.t + plotH - hw - 4, 'text-anchor': 'middle', fill: FG, 'font-size': 9, 'font-weight': 700,
+        'font-family': 'var(--font-mono, monospace)'
+      }, `${wr.toFixed(2)}`));
+      svg.appendChild(el('text', {
+        x: x0 + bw + 3 + bw / 2, y: pad.t + plotH - hd - 4, 'text-anchor': 'middle', fill: MUT, 'font-size': 9,
+        'font-family': 'var(--font-mono, monospace)'
+      }, `${dr.toFixed(2)}`));
+      const parts = it.lbl.split('\n');
+      svg.appendChild(el('text', { x: x0 + bw + 1.5, y: pad.t + plotH + 13, 'text-anchor': 'middle', fill: MUT, 'font-size': 9.5 }, parts[0]));
+      svg.appendChild(el('text', { x: x0 + bw + 1.5, y: pad.t + plotH + 24, 'text-anchor': 'middle', fill: MUT, 'font-size': 8.5, 'font-family': 'var(--font-mono, monospace)' }, parts[1]));
+    });
+    const y1 = pad.t + plotH * (1 - 1.0 / yMax);
+    svg.appendChild(el('line', { x1: pad.l, y1: y1, x2: pad.l + plotW, y2: y1, stroke: C3, 'stroke-width': 1.4, 'stroke-dasharray': '4,3' }));
+  })();
+
+  // Chart P2-1: Calibrated 10-field PPN gamma separation
+  (function() {
+    const W = 330, H = 225, pad = { l: 38, r: 10, t: 14, b: 36 };
+    const svg = makeSvg('chart-p2-ppn', W, H);
+    const items = [
+      { lbl: 'Einstein\n22/175', v: 1.00005, col: C3 },
+      { lbl: 'Cauchy\n11/60', v: 0.71434, col: C1 },
+      { lbl: 'Solid\nms²=0.05', v: 0.13103, col: C4 },
+    ];
+    const yMax = 1.2;
+    const { plotW, plotH } = drawAxes(svg, pad, W, H, yMax, [0, 0.3, 0.6, 0.9, 1.2], '');
+    const step = plotW / items.length;
+    items.forEach((it, i) => {
+      const bw = Math.min(44, step * 0.48);
+      const x = pad.l + i * step + (step - bw) / 2;
+      const bh = (it.v / yMax) * plotH;
+      const y = pad.t + plotH - bh;
+      svg.appendChild(el('rect', { x, y, width: bw, height: bh, rx: 3, fill: it.col }));
+      svg.appendChild(el('text', {
+        x: x + bw / 2, y: y - 5, 'text-anchor': 'middle', fill: FG, 'font-size': 10, 'font-weight': 700,
+        'font-family': 'var(--font-mono, monospace)'
+      }, it.v.toFixed(4)));
+      const parts = it.lbl.split('\n');
+      svg.appendChild(el('text', { x: x + bw / 2, y: pad.t + plotH + 13, 'text-anchor': 'middle', fill: MUT, 'font-size': 9.5 }, parts[0]));
+      svg.appendChild(el('text', { x: x + bw / 2, y: pad.t + plotH + 24, 'text-anchor': 'middle', fill: MUT, 'font-size': 8.5, 'font-family': 'var(--font-mono, monospace)' }, parts[1]));
+    });
+    const yEin = pad.t + plotH * (1 - 1.0 / yMax);
+    svg.appendChild(el('line', { x1: pad.l, y1: yEin, x2: pad.l + plotW, y2: yEin, stroke: C3, 'stroke-width': 1.2, 'stroke-dasharray': '4,3' }));
+  })();
+
+  // Chart P2-2: 16-world anti-bowl deflection lines (Living Z=s, Open-Loop Frozen, Living Z=1)
+  (function() {
+    const W = 330, H = 225, pad = { l: 38, r: 10, t: 14, b: 36 };
+    const svg = makeSvg('chart-p2-anti', W, H);
+    const yMax = 110;
+    const { plotW, plotH } = drawAxes(svg, pad, W, H, yMax, [0, 25, 50, 75, 100], '');
+    const xs = Array.from({ length: 16 }, (_, i) => pad.l + (i + 0.5) * (plotW / 16));
+    function plotSeries(arr, col, lbl) {
+      const pts = arr.map((v, i) => `${xs[i].toFixed(1)},${(pad.t + plotH * (1 - v / yMax)).toFixed(1)}`).join(' ');
+      svg.appendChild(el('polyline', { points: pts, fill: 'none', stroke: col, 'stroke-width': 2 }));
+      arr.forEach((v, i) => {
+        svg.appendChild(el('circle', { cx: xs[i], cy: pad.t + plotH * (1 - v / yMax), r: 2.4, fill: col }));
+      });
+      const yEnd = pad.t + plotH * (1 - arr[15] / yMax);
+      svg.appendChild(el('text', { x: pad.l + plotW - 2, y: yEnd - 5, 'text-anchor': 'end', fill: col, 'font-size': 9.5, 'font-weight': 700 }, lbl));
+    }
+    plotSeries(CA_LIV, C1, 'Living Z⁻¹=s (94.0)');
+    plotSeries(CA_FRZ, C2, 'Open-Loop Frz (72.2)');
+    plotSeries(CA_Z1, C4, 'Living Z⁻¹=1 (46.1)');
+    [1, 4, 8, 12, 16].forEach(w => {
+      svg.appendChild(el('text', {
+        x: xs[w - 1], y: pad.t + plotH + 14, 'text-anchor': 'middle', fill: MUT, 'font-size': 9.5,
+        'font-family': 'var(--font-mono, monospace)'
+      }, `W${w}`));
+    });
+  })();
+
+  // Tab switcher
+  const btns = document.querySelectorAll('.tab-btn');
+  btns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      btns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('tab-' + btn.dataset.tab).classList.remove('hidden');
+    });
+  });
+})();
+</script>
+</body>
+</html>

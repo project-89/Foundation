@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CB-005: Unpinned Living Sources, Two-Body Recoil, Wake Drag &amp; Closed Momentum</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light dark;--ink:var(--foreground,light-dark(#152c38,#eef3f6));--sub:color-mix(in srgb,var(--ink) 52%,var(--muted-foreground,light-dark(#445a68,#adc0ce)));--line:color-mix(in srgb,var(--ink) 14%,transparent);--teal:var(--chart-2,light-dark(#007a6b,#5eead4));--blue:var(--chart-1,light-dark(#2563eb,#93c5fd));--purple:var(--chart-4,light-dark(#7c3aed,#c4b5fd));--amber:var(--chart-3,light-dark(#d97706,#fcd34d));--red:var(--destructive,light-dark(#dc2626,#f87171));--muted:color-mix(in srgb,var(--ink) 40%,transparent)}
+body{margin:0;color:var(--ink);font:13.5px/1.45 var(--font-sans,system-ui,-apple-system,sans-serif);font-variant-numeric:tabular-nums}
+nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:4px 16px;width:100%}
+header,footer,.head,.legend{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px}
+header{border-bottom:1px solid var(--line);padding-bottom:4px}
+button{font:inherit;background:transparent;color:var(--sub);cursor:pointer;padding:6px 2px;border:0;border-bottom:2px solid transparent}
+button[aria-pressed=true]{font-weight:650;color:var(--ink);border-color:var(--teal)}
+.head{margin:11px 0 6px}
+h2{color:var(--ink);font-size:15.5px;margin:0}
+.head,footer,aside,.legend{color:var(--sub);font-size:12px}
+#plot{display:grid;gap:10px;margin:8px 0 11px}
+.row{display:grid;grid-template-columns:188px minmax(60px,1fr) 108px;align-items:center;gap:8px}
+.split .row{grid-template-columns:116px minmax(50px,1fr) 46px;gap:7px}
+.card .row + .row{margin-top:7px}
+.lbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}
+.lbl b{color:var(--ink);font-weight:630}
+.track{position:relative;height:13px;background:color-mix(in srgb,var(--ink) 8%,transparent);border-radius:3px;overflow:hidden}
+.fill{position:absolute;top:0;height:100%;border-radius:3px}
+.zero-line{position:absolute;top:0;bottom:0;width:1.5px;background:color-mix(in srgb,var(--ink) 45%,transparent)}
+output{text-align:right;font-weight:640;font-size:11.5px;white-space:nowrap}
+.legend{justify-content:flex-start;gap:6px 12px;margin-bottom:4px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+svg.chart{width:100%;height:210px;display:block}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card{border:1px solid var(--line);border-radius:var(--radius,8px);padding:10px 12px;min-width:0}
+.card h3{margin:0 0 8px;font-size:12.5px;color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:2px 0}
+.kpi{border:1px solid var(--line);border-radius:var(--radius,7px);padding:8px 9px;min-width:0}
+.kpi .v{font-size:14px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi .k{font-size:11px;color:var(--sub);margin-top:2px;line-height:1.3}
+.badge{display:inline-block;padding:1px 5px;border-radius:4px;font-size:10.5px;font-weight:650}
+.ok{background:color-mix(in srgb,var(--teal) 16%,transparent);color:var(--teal)}
+.hold{background:color-mix(in srgb,var(--amber) 18%,transparent);color:var(--amber)}
+aside{border-top:1px solid var(--line);padding-top:8px;line-height:1.46}
+footer{font-size:11px;margin-top:8px;padding-top:6px;border-top:1px solid var(--line)}
+@media(max-width:600px){.row,.split .row{grid-template-columns:108px minmax(40px,1fr) 70px;font-size:11.5px}.split{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header>
+<nav aria-label="View">
+<button data-tab="active" aria-pressed="true">Active Mass (P1)</button>
+<button data-tab="recoil">Two-Body Recoil (P2A &amp; P3)</button>
+<button data-tab="wake">Wake Drag Turnover (P2B)</button>
+<button data-tab="closure">Field Momentum &amp; Gates</button>
+</nav>
+</header>
+<section aria-live="polite">
+<div class="head"><h2 id="question"></h2><span id="unit"></span></div>
+<div class="legend" id="legend"></div>
+<div id="plot"></div>
+<aside id="explain"></aside>
+</section>
+<footer><span>16 living L=24 blocks · 10/10 Holm tests pass (9× 16/16, 1× 13/16) · 7/9 gates (G3 blk-14 10.15%, G4 half-window noise)</span><span>CB-005 · Unpinned Sources &amp; Recoil</span></footer>
+<script>
+const D = __DATA__;
+let tab = 'active';
+
+function barRow(label, val, maxVal, color, text, isDiverging=false) {
+  let barHtml = '';
+  if (!isDiverging) {
+    const w = Math.max(0, Math.min(100, (Math.abs(val) / maxVal) * 100));
+    barHtml = `<div class="track"><div class="fill" style="left:0;width:${w.toFixed(2)}%;background:${color}"></div></div>`;
+  } else {
+    const mid = 50;
+    const w = Math.min(49, (Math.abs(val) / maxVal) * 48);
+    const left = val >= 0 ? mid : mid - w;
+    barHtml = `<div class="track"><div class="zero-line" style="left:${mid}%"></div><div class="fill" style="left:${left.toFixed(2)}%;width:${w.toFixed(2)}%;background:${color}"></div></div>`;
+  }
+  return `<div class="row"><span class="lbl">${label}</span>${barHtml}<output>${text}</output></div>`;
+}
+
+function renderActive() {
+  document.getElementById('question').textContent = 'Do equal-energy clocks with opposite makeup carve the same living bowl without any pinned source?';
+  document.getElementById('unit').textContent = '16 living blocks · src_mask ≡ 0 · E₀ = 0.020';
+  document.getElementById('legend').innerHTML =
+    `<span><i class="dot" style="background:var(--teal)"></i>Native Clock A (81.4% bond)</span>` +
+    `<span><i class="dot" style="background:var(--blue)"></i>Native Clock B (29.6% bond)</span>` +
+    `<span><i class="dot" style="background:var(--amber)"></i>Fixed-mass controls (M ≡ 1)</span>` +
+    `<span><i class="dot" style="background:var(--purple)"></i>Far stiff regime (t = 1.20)</span>`;
+
+  const ag = D.aggregates;
+  const pl = D.p1_probe_live;
+  const sh = D.p1_shells;
+
+  const r23_nA = 0.5 * (sh.nat_A.r2.mean + sh.nat_A.r3.mean);
+  const r23_nB = 0.5 * (sh.nat_B.r2.mean + sh.nat_B.r3.mean);
+  const r23_fA = 0.5 * (sh.fix_A.r2.mean + sh.fix_A.r3.mean);
+  const r23_fB = 0.5 * (sh.fix_B.r2.mean + sh.fix_B.r3.mean);
+  const r23_far = 0.5 * (sh.far_nat_A.r2.mean + sh.far_nat_A.r3.mean);
+
+  const kpis = `<div class="kpis">
+    <div class="kpi"><div class="v">${ag.p1_nat_ratio.mean.toFixed(3)} ± ${ag.p1_nat_ratio.se.toFixed(3)}</div><div class="k">Bowl ratio nat A / nat B (16/16)</div></div>
+    <div class="kpi"><div class="v">${ag.p1_fix_ratio.mean.toFixed(2)}×</div><div class="k">Fixed-mass split (theory 2.75×)</div></div>
+    <div class="kpi"><div class="v">${ag.p1_probe_nat_ratio.mean.toFixed(3)} ± ${ag.p1_probe_nat_ratio.se.toFixed(3)}</div><div class="k">Live-history K(t) probe drop ratio</div></div>
+    <div class="kpi"><div class="v">${ag.p1_near_far_ratio.mean.toFixed(1)}×</div><div class="k">Near vs far living boost (16/16)</div></div>
+  </div>`;
+
+  const leftCard = `<div class="card"><h3>Exterior Bowl Depth (r=2,3 · 10⁻⁴ ΔK)</h3>` +
+    barRow('<b>Native A</b> (81% bond)', r23_nA*1e4, 3.9, 'var(--teal)', (r23_nA*1e4).toFixed(2)) +
+    barRow('<b>Native B</b> (30% bond)', r23_nB*1e4, 3.9, 'var(--blue)', (r23_nB*1e4).toFixed(2)) +
+    barRow('Fixed A (M ≡ 1)', r23_fA*1e4, 3.9, 'var(--amber)', (r23_fA*1e4).toFixed(2)) +
+    barRow('Fixed B (M ≡ 1)', r23_fB*1e4, 3.9, 'var(--amber)', (r23_fB*1e4).toFixed(2)) +
+    barRow('Far Native A', r23_far*1e4, 3.9, 'var(--purple)', (r23_far*1e4).toFixed(2)) +
+    `</div>`;
+
+  const rightCard = `<div class="card"><h3>Live-History K(t) Probe Drop (10⁻³ sites)</h3>` +
+    barRow('<b>Native A</b> K(t)', pl.nat_A.mean*1e3, 1.35, 'var(--teal)', (pl.nat_A.mean*1e3).toFixed(3)) +
+    barRow('<b>Native B</b> K(t)', pl.nat_B.mean*1e3, 1.35, 'var(--blue)', (pl.nat_B.mean*1e3).toFixed(3)) +
+    barRow('Fixed A K(t)', pl.fix_A.mean*1e3, 1.35, 'var(--amber)', (pl.fix_A.mean*1e3).toFixed(3)) +
+    barRow('Fixed B K(t)', pl.fix_B.mean*1e3, 1.35, 'var(--amber)', (pl.fix_B.mean*1e3).toFixed(3)) +
+    `</div>`;
+
+  const W = 700, H = 188, L = 58, R = 18, T = 14, B = 28;
+  const pw = W - L - R, ph = H - T - B;
+  const shells = ['r1', 'r2', 'r3', 'r4', 'r5', 'r6'];
+  const logMin = -6.5, logMax = -2.3;
+  const xOf = i => L + (i / (shells.length - 1)) * pw;
+  const yOf = v => T + ((logMax - Math.max(logMin, Math.min(logMax, Math.log10(Math.max(1e-7, v))))) / (logMax - logMin)) * ph;
+  let svg = `<svg class="chart" style="height:188px" viewBox="0 0 ${W} ${H}" role="img" aria-label="Radial exterior bowl shells r1 to r6">`;
+  for (const p of [-6, -5, -4, -3]) {
+    const yy = yOf(Math.pow(10, p)).toFixed(1);
+    svg += `<line x1="${L}" y1="${yy}" x2="${W-R}" y2="${yy}" stroke="var(--line)" stroke-width="1"/>`;
+    svg += `<text x="${L-8}" y="${Number(yy)+4}" text-anchor="end" font-size="10.5" fill="var(--sub)">10^${p}</text>`;
+  }
+  const sLine = (key, col, w, dash='') => {
+    const pts = shells.map((s, i) => `${xOf(i).toFixed(1)},${yOf(sh[key][s].mean).toFixed(1)}`).join(' ');
+    return `<polyline fill="none" stroke="${col}" stroke-width="${w}" ${dash} points="${pts}"/>` +
+      shells.map((s, i) => `<circle cx="${xOf(i).toFixed(1)}" cy="${yOf(sh[key][s].mean).toFixed(1)}" r="3" fill="${col}"/>`).join('');
+  };
+  svg += sLine('far_nat_A', 'var(--purple)', 1.7, 'stroke-dasharray="4 3"');
+  svg += sLine('fix_B', 'var(--amber)', 1.7, 'stroke-dasharray="3 3"');
+  svg += sLine('fix_A', 'var(--amber)', 1.9);
+  svg += sLine('nat_B', 'var(--blue)', 2.4);
+  svg += sLine('nat_A', 'var(--teal)', 2.4, 'stroke-dasharray="6 3"');
+  shells.forEach((s, i) => {
+    svg += `<text x="${xOf(i).toFixed(1)}" y="${H-8}" text-anchor="middle" font-size="11" fill="var(--sub)">Shell ${s}</text>`;
+  });
+  svg += `<text x="${W-R-4}" y="${yOf(sh.nat_A.r4.mean)-12}" text-anchor="end" font-size="10.5" fill="var(--teal)" font-weight="600">Native A &amp; B overlap (1.003×)</text>`;
+  svg += `</svg>`;
+
+  document.getElementById('plot').innerHTML = kpis + `<div class="split">${leftCard}${rightCard}</div>` + svg;
+  document.getElementById('explain').textContent =
+    'With CB-004’s pinned origin star completely removed, two dynamically oscillating clocks storing opposite internal mixes of bond and rung energy carve nearly identical exterior living bowls (1.003 ± 0.003 across all 16 blocks) and pull a passive test probe dropped through their recorded live bond histories by the same amount (0.988 ± 0.003). Decoupling internal springs from the living bonds breaks active equivalence by 2.77×, matching the exact Euler ratio 2.747×.';
+}
+
+function renderRecoil() {
+  document.getElementById('question').textContent = 'Do two unpinned unequal free bodies pull each other inward and recoil in exact 2:1 ratio?';
+  document.getElementById('unit').textContent = 'Body A (E₀, μ=2.8) vs Body B (2E₀, μ=3.5) · d = 8.0';
+  document.getElementById('legend').innerHTML =
+    `<span><i class="dot" style="background:var(--teal)"></i>Closed Yoshida-4 raw |Δy_A/Δy_B| (16/16)</span>` +
+    `<span><i class="dot" style="background:var(--blue)"></i>Open CLR time-integrated inertia ratio (13/16)</span>` +
+    `<span><i class="dot" style="background:var(--amber)"></i>Open CLR raw |Δy_A/Δy_B| (includes diffusive lag)</span>` +
+    `<span><i class="dot" style="background:var(--red)"></i>Target exact 2:1 energy ratio</span>`;
+
+  const ag = D.aggregates;
+  const kpis = `<div class="kpis">
+    <div class="kpi"><div class="v">${ag.p3_closed_abs_dyA_over_dyB.mean.toFixed(4)} ± ${ag.p3_closed_abs_dyA_over_dyB.se.toFixed(4)}</div><div class="k">Closed raw |Δy_A/Δy_B| (16/16)</div></div>
+    <div class="kpi"><div class="v">${ag.p2_open_time_int_inertia_ratio.mean.toFixed(3)} ± ${ag.p2_open_time_int_inertia_ratio.se.toFixed(3)}</div><div class="k">Open time-int inertia (13/16)</div></div>
+    <div class="kpi"><div class="v">${(100*ag.p2_open_imbal.mean).toFixed(1)}% vs 100%</div><div class="k">Open vs non-recip imbalance</div></div>
+    <div class="kpi"><div class="v">${(100*(1-ag.p3_closed_fixB_dPA_ratio.mean)).toFixed(1)}%</div><div class="k">Fixed-B impulse collapse (16/16)</div></div>
+  </div>`;
+
+  // Per-block SVG comparing closed raw ratio vs open time-integrated inertia ratio vs open raw ratio around 2.0
+  const W = 780, H = 228, L = 52, R = 18, T = 16, B = 32;
+  const pw = W - L - R, ph = H - T - B;
+  const ymin = 1.0, ymax = 3.2;
+  const xOf = b => L + (b / 15) * pw;
+  const yOf = v => T + ((ymax - Math.max(ymin, Math.min(ymax, v))) / (ymax - ymin)) * ph;
+
+  let svg = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Per-block unequal-body recoil ratios">`;
+  for (const g of [1.0, 1.5, 2.0, 2.5, 3.0]) {
+    const yy = yOf(g).toFixed(1);
+    const dash = g === 2.0 ? 'stroke="var(--red)" stroke-width="1.5" stroke-dasharray="5 4"' : 'stroke="var(--line)" stroke-width="1"';
+    svg += `<line x1="${L}" y1="${yy}" x2="${W-R}" y2="${yy}" ${dash}/>`;
+    svg += `<text x="${L-7}" y="${Number(yy)+4}" text-anchor="end" font-size="11" fill="var(--sub)">${g.toFixed(1)}</text>`;
+  }
+  const poly = (key, col, w) => {
+    const pts = D.per_block.map(r => `${xOf(r.block).toFixed(1)},${yOf(r[key]).toFixed(1)}`).join(' ');
+    return `<polyline fill="none" stroke="${col}" stroke-width="${w}" points="${pts}"/>` +
+      D.per_block.map(r => `<circle cx="${xOf(r.block).toFixed(1)}" cy="${yOf(r[key]).toFixed(1)}" r="3.4" fill="${col}"/>`).join('');
+  };
+  svg += poly('p2_raw_ratio', 'var(--amber)', 1.5);
+  svg += poly('p2_inertia_ratio', 'var(--blue)', 2.0);
+  svg += poly('p3_ratio', 'var(--teal)', 2.4);
+  for (let b = 0; b < 16; b += 3) {
+    svg += `<text x="${xOf(b).toFixed(1)}" y="${H-10}" text-anchor="middle" font-size="11" fill="var(--sub)">Blk ${b}</text>`;
+  }
+  svg += `<text x="${xOf(15).toFixed(1)}" y="${H-10}" text-anchor="middle" font-size="11" fill="var(--sub)">Blk 15</text>`;
+  svg += `</svg>`;
+
+  const bars = `<div class="card"><h3>Control Verification (16-Block Means)</h3>` +
+    barRow('<b>Open mutual Δy_A</b> (inward)', ag.p2_open_dyA.mean*1e5, 3.5, 'var(--teal)', `+${(ag.p2_open_dyA.mean*1e5).toFixed(2)}×10⁻⁵`, true) +
+    barRow('<b>Open mutual Δy_B</b> (inward)', ag.p2_open_dyB.mean*1e5, 3.5, 'var(--blue)', `${(ag.p2_open_dyB.mean*1e5).toFixed(2)}×10⁻⁵`, true) +
+    barRow('Open action-reaction imbalance', ag.p2_open_imbal.mean, 1.0, 'var(--teal)', `${(100*ag.p2_open_imbal.mean).toFixed(2)}%`) +
+    barRow('Non-reciprocal control (fb_A=0)', 1.0, 1.0, 'var(--red)', `100.0%`) +
+    barRow('Fixed-B residual (open / closed)', ag.p2_open_fixB_dPA_ratio.mean, 1.0, 'var(--amber)', `${(100*ag.p2_open_fixB_dPA_ratio.mean).toFixed(1)}% / ${(100*ag.p3_closed_fixB_dPA_ratio.mean).toFixed(1)}%`) +
+    `</div>`;
+
+  document.getElementById('plot').innerHTML = kpis + svg + bars;
+  document.getElementById('explain').textContent =
+    'With zero direct A–B coupling, both free bodies accelerate strictly inward across all 16 blocks. In the closed autonomous Hamiltonian, raw independent centroid displacement locks onto 1.9978 ± 0.0037 (0.11% from exact 2.000). In the open thermal bath, diffusive retardation makes raw displacement slightly exceed 2:1 (2.26 ± 0.12), while normalizing by exact time-integrated momentum restores 2.052 ± 0.042. Turning off Body B’s native rung coupling collapses Body A’s pull by 92.9%.';
+}
+
+function renderWake() {
+  document.getElementById('question').textContent = 'Does a moving pulse experience non-monotonic viscoelastic wake drag at fixed thermal bath cadence?';
+  document.getElementById('unit').textContent = 'Signed reversal drag D(η) · 72 MC sweeps/epoch fixed at every η';
+  document.getElementById('legend').innerHTML =
+    `<span><i class="dot" style="background:var(--teal)"></i>Live 3D XY MC + Bessel CLR (16-block mean ± SE)</span>` +
+    `<span><i class="dot" style="background:var(--blue)"></i>Deterministic calibrated U_CLR comparator (G7)</span>` +
+    `<span><i class="dot" style="background:var(--amber)"></i>Interior resonance peak (η = 24)</span>`;
+
+  const ag = D.aggregates;
+  const dw = D.deterministic_controls.det_wake_comparator;
+  const kpis = `<div class="kpis">
+    <div class="kpi"><div class="v">${ag.p2_wake_turnover_ratio.mean.toFixed(2)}× ± ${ag.p2_wake_turnover_ratio.se.toFixed(2)}×</div><div class="k">Live MC turnover ratio (16/16)</div></div>
+    <div class="kpi"><div class="v">${dw.turnover_ratio.toFixed(2)}×</div><div class="k">Deterministic comparator (G7)</div></div>
+    <div class="kpi"><div class="v">${(100*dw.max_substep_rel_err).toFixed(2)}%</div><div class="k">2× substep convergence error</div></div>
+    <div class="kpi"><div class="v">72 sw/ep</div><div class="k">Fixed thermal cadence at all η</div></div>
+  </div>`;
+
+  const W = 780, H = 240, L = 62, R = 24, T = 18, B = 36;
+  const pw = W - L - R, ph = H - T - B;
+  const wc = D.wake_curve;
+  const logMin = Math.log10(0.25), logMax = Math.log10(216.0);
+  const ymax = 7.0e-5;
+  const xOf = eta => L + ((Math.log10(eta) - logMin) / (logMax - logMin)) * pw;
+  const yOf = v => T + ((ymax - Math.max(0, v)) / ymax) * ph;
+
+  let svg = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Wake drag versus relaxation rate eta">`;
+  for (let g = 0; g <= 7; g += 1) {
+    const val = g * 1e-5;
+    const yy = yOf(val).toFixed(1);
+    svg += `<line x1="${L}" y1="${yy}" x2="${W-R}" y2="${yy}" stroke="var(--line)" stroke-width="1"/>`;
+    if (g % 2 === 0 || g === 7) svg += `<text x="${L-8}" y="${Number(yy)+4}" text-anchor="end" font-size="11" fill="var(--sub)">${g}e-5</text>`;
+  }
+  const detPts = wc.map(r => `${xOf(r.eta).toFixed(1)},${yOf(r.det_drag).toFixed(1)}`).join(' ');
+  const mcPts = wc.map(r => `${xOf(r.eta).toFixed(1)},${yOf(r.mc_drag.mean).toFixed(1)}`).join(' ');
+  svg += `<polyline fill="none" stroke="var(--blue)" stroke-width="2" stroke-dasharray="6 4" points="${detPts}"/>`;
+  svg += `<polyline fill="none" stroke="var(--teal)" stroke-width="2.6" points="${mcPts}"/>`;
+  for (const r of wc) {
+    const xx = xOf(r.eta);
+    const ym = yOf(r.mc_drag.mean);
+    const yhi = yOf(r.mc_drag.mean + r.mc_drag.se);
+    const ylo = yOf(r.mc_drag.mean - r.mc_drag.se);
+    svg += `<line x1="${xx.toFixed(1)}" y1="${yhi.toFixed(1)}" x2="${xx.toFixed(1)}" y2="${ylo.toFixed(1)}" stroke="var(--teal)" stroke-width="1.8"/>`;
+    const col = r.eta === 24 ? 'var(--amber)' : 'var(--teal)';
+    svg += `<circle cx="${xx.toFixed(1)}" cy="${ym.toFixed(1)}" r="${r.eta===24?5.5:4}" fill="${col}"/>`;
+    svg += `<circle cx="${xx.toFixed(1)}" cy="${yOf(r.det_drag).toFixed(1)}" r="3.2" fill="var(--blue)"/>`;
+    svg += `<text x="${xx.toFixed(1)}" y="${H-12}" text-anchor="middle" font-size="11" fill="var(--sub)">η=${r.eta}</text>`;
+  }
+  svg += `</svg>`;
+
+  document.getElementById('plot').innerHTML = kpis + svg;
+  document.getElementById('explain').textContent =
+    'Holding the thermal bath strictly fixed at 72 coupled 3D XY sweeps per 0.25 epoch across every relaxation rate η, a moving native pulse suffers textbook non-monotonic viscoelastic wake drag: small at slow memory (η = 0.25, bowl barely forms), peaking near η = 24 where bond memory lags right behind the traveling wavepacket (trailing dipole +0.87), and fading again in the fast quasi-adiabatic limit (η = 216). Live MC tracks the independently calibrated U_CLR comparator closely (2.63× vs 2.61× turnover).';
+}
+
+function renderClosure() {
+  document.getElementById('question').textContent = 'Does living-bond field momentum P_K close total momentum — and why did 2 of 9 pre-admission gates hold?';
+  document.getElementById('unit').textContent = 'Closed Yoshida-4 radiation window t ∈ {0,2,4,6,8} · LOW_UMKLAPP_SPECTRAL_CLOSURE';
+  document.getElementById('legend').innerHTML =
+    `<span><i class="dot" style="background:var(--red)"></i>Matter-only imbalance P_A + P_B (3.85%)</span>` +
+    `<span><i class="dot" style="background:var(--purple)"></i>Living-bond field momentum P_K (equal &amp; opposite)</span>` +
+    `<span><i class="dot" style="background:var(--teal)"></i>Total closed P_A + P_B + P_K (2.99×10⁻⁶ · 13,836× closure)</span>`;
+
+  const ag = D.aggregates;
+  const ex = D.ledger_extrema;
+  const kpis = `<div class="kpis">
+    <div class="kpi"><div class="v">${ag.p3_closure_gain_factor.mean.toFixed(0)}×</div><div class="k">Mean momentum closure gain (16/16)</div></div>
+    <div class="kpi"><div class="v">${(100*D.static_val.exterior_r2_r5_rel_rms).toFixed(2)}%</div><div class="k">Weak static MC vs U_CLR (G3)</div></div>
+    <div class="kpi"><div class="v">${ex.max_p3_H_drift.toExponential(1)}</div><div class="k">Max closed energy drift (G8)</div></div>
+    <div class="kpi"><div class="v">${ex.max_p3_kick_err.toExponential(1)}</div><div class="k">Max kick-drift closure err (G9)</div></div>
+  </div>`;
+
+  const W = 780, H = 220, L = 66, R = 24, T = 18, B = 32;
+  const pw = W - L - R, ph = H - T - B;
+  const pwArr = D.p3_window;
+  const maxAbs = Math.max(...pwArr.map(r => Math.max(Math.abs(r.P_mat.mean), Math.abs(r.PK.mean)))) * 1.18;
+  const xOf = t => L + (t / 8.0) * pw;
+  const yOf = v => T + ((maxAbs - v) / (2 * maxAbs)) * ph;
+
+  let svg = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Radiation window momentum closure">`;
+  for (const frac of [-1, -0.5, 0, 0.5, 1]) {
+    const val = frac * maxAbs;
+    const yy = yOf(val).toFixed(1);
+    const st = frac === 0 ? 'stroke="var(--ink)" stroke-opacity="0.35" stroke-width="1.2"' : 'stroke="var(--line)" stroke-width="1"';
+    svg += `<line x1="${L}" y1="${yy}" x2="${W-R}" y2="${yy}" ${st}/>`;
+    svg += `<text x="${L-8}" y="${Number(yy)+4}" text-anchor="end" font-size="10.5" fill="var(--sub)">${val===0?'0':val.toExponential(1)}</text>`;
+  }
+  const line = (fn, col, w, dash='') => {
+    const pts = pwArr.map(r => `${xOf(r.t).toFixed(1)},${yOf(fn(r)).toFixed(1)}`).join(' ');
+    return `<polyline fill="none" stroke="${col}" stroke-width="${w}" ${dash} points="${pts}"/>` +
+      pwArr.map(r => `<circle cx="${xOf(r.t).toFixed(1)}" cy="${yOf(fn(r)).toFixed(1)}" r="3.6" fill="${col}"/>`).join('');
+  };
+  svg += line(r => r.P_mat.mean, 'var(--red)', 2.4);
+  svg += line(r => r.PK.mean, 'var(--purple)', 2.4, 'stroke-dasharray="6 4"');
+  svg += line(r => r.P_tot.mean, 'var(--teal)', 2.6);
+  for (const r of pwArr) svg += `<text x="${xOf(r.t).toFixed(1)}" y="${H-10}" text-anchor="middle" font-size="11" fill="var(--sub)">t = ${r.t}</text>`;
+  svg += `</svg>`;
+
+  const gateCards = `<div class="card"><h3>Preregistered Gate Status (Honest Pre-Admission Hold: 7/9 Pass · 10/10 Holm Pass)</h3>` +
+    `<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:12px">` +
+    Object.entries(D.gates).map(([k, v]) => {
+      const tag = v ? '<span class="badge ok">PASS</span>' : '<span class="badge hold">HOLD</span>';
+      let note = '';
+      if (k.startsWith('G3')) note = ` (15/16 blks &lt;10%; blk 14 = ${(100*ex.max_val_iso).toFixed(2)}%, mean ${(100*ex.mean_val_iso).toFixed(2)}%, static 2.15%)`;
+      if (k.startsWith('G4')) note = ` (Euler/jump &lt;2.4e-13; ${ex.n_blocks_stat_mis_ge_0p25}/16 blks &gt;25% 48-ep MC noise)`;
+      return `<div>${tag} <b>${k.split('_')[0]}</b>${note}</div>`;
+    }).join('') +
+    `</div></div>`;
+
+  document.getElementById('plot').innerHTML = kpis + svg + gateCards;
+  document.getElementById('explain').textContent =
+    'While living-bond waves are in flight between Body A and Body B, matter-only momentum P_A + P_B is visibly non-conserved (3.85% RMS), and the living-bond field momentum P_K carries the exact equal-and-opposite wave momentum — closing total spectral quasimomentum by 13,836× to 2.99×10⁻⁶ with plain unmodified energy drift ≤ 7×10⁻⁷. Strictly honoring preregistered admission rules without moving thresholds, formal verdicts remain held because 1 of 16 blocks nudged G3 to 10.15% (vs 10.0%) and 5 of 16 blocks had >25% 48-epoch thermal noise on Pillar 1 half-windows.';
+}
+
+function draw() {
+  document.querySelectorAll('nav button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tab === tab)));
+  if (tab === 'active') renderActive();
+  else if (tab === 'recoil') renderRecoil();
+  else if (tab === 'wake') renderWake();
+  else renderClosure();
+}
+document.querySelectorAll('nav button').forEach(b => b.addEventListener('click', () => { tab = b.dataset.tab; draw(); }));
+draw();
+</script>
+</body>
+</html>

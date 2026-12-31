@@ -1,0 +1,42 @@
+[CB-012A] Starting confirmatory (N=32, workers=8, ns=0xCB12A000)
+[CB-012A] Stage 99 deterministic complete in 6.45s: sky_grad=2.25e-08, flat_dy=7.20e-07, an_mirror_err=2.19e-04
+[CB-012A] Completed 01/32 (block_id=03, wall=116.1s)
+[CB-012A] Completed 02/32 (block_id=01, wall=116.4s)
+[CB-012A] Completed 03/32 (block_id=08, wall=116.0s)
+[CB-012A] Completed 04/32 (block_id=07, wall=116.5s)
+[CB-012A] Completed 05/32 (block_id=04, wall=116.8s)
+[CB-012A] Completed 06/32 (block_id=05, wall=116.8s)
+[CB-012A] Completed 07/32 (block_id=02, wall=116.9s)
+[CB-012A] Completed 08/32 (block_id=06, wall=117.2s)
+[CB-012A] Completed 09/32 (block_id=09, wall=97.5s)
+[CB-012A] Completed 10/32 (block_id=15, wall=96.9s)
+[CB-012A] Completed 11/32 (block_id=11, wall=97.5s)
+[CB-012A] Completed 12/32 (block_id=14, wall=97.2s)
+[CB-012A] Completed 13/32 (block_id=13, wall=97.7s)
+[CB-012A] Completed 14/32 (block_id=10, wall=98.2s)
+[CB-012A] Completed 15/32 (block_id=12, wall=98.5s)
+[CB-012A] Completed 16/32 (block_id=16, wall=98.0s)
+[CB-012A] Completed 17/32 (block_id=17, wall=93.7s)
+[CB-012A] Completed 18/32 (block_id=18, wall=93.8s)
+[CB-012A] Completed 19/32 (block_id=23, wall=93.8s)
+[CB-012A] Completed 20/32 (block_id=24, wall=93.8s)
+[CB-012A] Completed 21/32 (block_id=19, wall=95.4s)
+[CB-012A] Completed 22/32 (block_id=20, wall=95.3s)
+[CB-012A] Completed 23/32 (block_id=21, wall=95.0s)
+[CB-012A] Completed 24/32 (block_id=22, wall=94.9s)
+[CB-012A] Completed 25/32 (block_id=26, wall=82.7s)
+[CB-012A] Completed 26/32 (block_id=25, wall=83.5s)
+[CB-012A] Completed 27/32 (block_id=27, wall=83.0s)
+[CB-012A] Completed 28/32 (block_id=28, wall=82.8s)
+[CB-012A] Completed 29/32 (block_id=32, wall=82.8s)
+[CB-012A] Completed 30/32 (block_id=30, wall=83.1s)
+[CB-012A] Completed 31/32 (block_id=31, wall=83.3s)
+[CB-012A] Completed 32/32 (block_id=29, wall=83.8s)
+[CB-012A] COMPLETE (confirmatory) in 394.4s: verdict=DRIFT_RESOLVED G0=True
+  G1_cooling_push: p_raw=2.328e-10 p_holm=1.397e-09
+  G2_warming_pull: p_raw=2.328e-10 p_holm=1.397e-09
+  G3_far_pos_and_near_over_far: p_raw=2.328e-10 p_holm=1.397e-09
+  G4_signed_symmetry_tost: p_raw=2.328e-10 p_holm=1.397e-09
+  G5a_crn_drift_correlation: p_raw=5.173e-15 p_holm=3.621e-14
+  G5b_squared_residual_location: p_raw=2.049e-08 p_holm=4.098e-08
+  G6_intrinsic_asymmetry: p_raw=9.632e-01 p_holm=9.632e-01

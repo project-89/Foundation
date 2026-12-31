@@ -1,0 +1,107 @@
+{
+  "bundle_digests": {
+    "ResonantCouplingEnergyBridge.lean": "fd14757007210c1a947795fe733f91e7224f96add9b00ad9d0501b7e34fe243e",
+    "cb-016.md": "e784b20ec3164730dcb4ddea965276c8ba2668e431e5fcb8dcf7176a9bf70882",
+    "receipts/lean-016.log": "906369fe2cae1d37bbca8cdb6625cf277df1562eb3722a74730f735a6d3406c1",
+    "resonant_energy_engine.py": "4acad35641e446c0881b12907be521e0dbf0f92ed759b69c76d648ec04fac708",
+    "resonant_energy_study.py": "8a3a5f15a535543b046b3b0757eb64b3856bfdfdad31ad3f172908dbb4a804a6"
+  },
+  "c99_source_sha256": "7bd3a94e95e26a3f4e88d12f1b11051c7793f568e4572df98a6999cde826d38c",
+  "descriptive_means": {
+    "R_chi_mean": 1.4168596231736243,
+    "arr_coh_ratio_mean": 4.6596644787879935e-05,
+    "chi_s_frz_mean": 0.9417446141126524,
+    "chi_s_live_mean": 1.3343271784967285,
+    "eta_min_torsion_srf_prop_mean": 1.8856287640027052e-21,
+    "h_p_frz_crit_mean": 0.13184424597577132,
+    "h_p_live_crit_mean": 0.18680580498954202,
+    "max_K_all": 10.22448642595893,
+    "max_bath_fl": 4.935330970818904e-15,
+    "max_ne_all": 3.3306690738754696e-16,
+    "max_wave_fl": 0.007419737686177695,
+    "max_z_drift": 0.0004898388034972188,
+    "mem_tail_frz_mean": 0.08604297391509519,
+    "mem_tail_live_mean": 0.10909052230679897,
+    "min_K_all": 7.4513629493880496,
+    "mix_live_vs_frz_mean": 1.2204784829961108,
+    "mix_selectivity_mean": 264.80258157552316,
+    "p_ratio_120_10_mean": 0.08246807774707485,
+    "p_th_ratio_live_over_frz_mean": 0.49814719206828306,
+    "par_gain_sub_mean": 634897643891420.9,
+    "par_ign_ratio_mean": 10305.678889135363,
+    "par_tot_diss_over_pump_mean": 0.9927202444799168,
+    "piezo_P_th_live_W_mean": 0.7824877795040508,
+    "rep_live_vs_frz_mean": 1.1925977131429961,
+    "rep_vs_dc_mean": 0.9383956327594168,
+    "rep_vs_single_mean": 16.101183431709405,
+    "res_vs_off_q40_mean": 756.0576709208021,
+    "res_vs_scram_q40_mean": 85.70697287988347,
+    "shell_purity_abv_mean": 0.9992311946631525,
+    "srf_wallplug_gain_prop_mean": 1421.1649513638556,
+    "trk_recovery_ratio_mean": 78.4036429255675,
+    "yig_P_th_live_mW_mean": 24.907359603414154
+  },
+  "elapsed_sec": 95.25,
+  "g0_gates": {
+    "g0_all_finite": true,
+    "g0_analytic_parametric_threshold_and_manley_rowe": true,
+    "g0_analytic_q_scaling_and_coherent_array": false,
+    "g0_deterministic_si_energy_walls_and_cryo_budget": true,
+    "g0_first_law_and_equilibration": true,
+    "g0_isotropic_leb26_laplacian_and_conservation": true,
+    "g0_living_bath_collapse_free": true,
+    "g0_per_block_wave_energy_conservation": true,
+    "g0_u_clr_quadrature": true,
+    "g0_wood_s3_sampler": true
+  },
+  "git_clean": false,
+  "git_head": "034cc68156b3256ba486932ef6d034e886c3f10c",
+  "hypotheses": {
+    "H1_p1_continuous_q_power_reduction_and_coherent_array": {
+      "k": 0,
+      "n": 4,
+      "p_holm": 1.0,
+      "p_raw": 1.0,
+      "pass": false
+    },
+    "H2_p1_living_self_detuning_and_phase_locked_recovery": {
+      "k": 4,
+      "n": 4,
+      "p_holm": 0.3125,
+      "p_raw": 0.0625,
+      "pass": false
+    },
+    "H3_p2_laser_like_parametric_threshold_and_living_ignition": {
+      "k": 0,
+      "n": 4,
+      "p_holm": 1.0,
+      "p_raw": 1.0,
+      "pass": false
+    },
+    "H4_p2_two_tone_harmonic_mixing_and_repeated_pulse_clr_memory": {
+      "k": 0,
+      "n": 4,
+      "p_holm": 1.0,
+      "p_raw": 1.0,
+      "pass": false
+    },
+    "H5_p3_living_energy_budget_and_real_world_coupling_leverage": {
+      "k": 4,
+      "n": 4,
+      "p_holm": 0.3125,
+      "p_raw": 0.0625,
+      "pass": false
+    }
+  },
+  "mode": "rehearsal",
+  "n_blocks": 4,
+  "namespace": "0xCB169000",
+  "pre_run_bundle_sha256": "2e8e8785719c31b3c2cc020290e2e728d0db09af5d7acd48d5e78982e7313fb5",
+  "schema_version": "cb-016-v1.0.0",
+  "verdicts": {
+    "G0_global": "FAIL",
+    "V1_p1_resonant_q_buildup_coherent_array_and_living_tracking": "FAIL",
+    "V2_p2_laser_parametric_ignition_harmonic_mixing_and_clr_memory": "FAIL",
+    "V3_p3_real_world_si_energy_walls_and_living_hardware_leverage": "FAIL"
+  }
+}

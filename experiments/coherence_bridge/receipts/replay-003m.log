@@ -1,0 +1,36 @@
+{'head': '0c7af3d212a517b421fe2c1a533513924d55f079', 'pre_run_bundle_sha256': '56590e977ea474535489b7146403f194a0d23288cec0173e079c2ffc415b6caa', 'foundation': '76e72d8a6d0d240e688a1642cf198a71c2f2f4cf', 'source_sha256': 'd0ed6abbff324f766837bddfbae499dfd68daad1cb2f900c209832ca2adc48c3', 'python': '3.11.7', 'clang': 'Apple clang version 17.0.0 (clang-1700.6.4.2)', 'numpy': '2.4.6', 'scipy': '1.17.1', 'mpmath': '1.3.0'}
+Recorded world-0-0.npz
+Recorded world-0-5.npz
+Recorded world-0-4.npz
+Recorded world-0-7.npz
+Recorded world-0-1.npz
+Recorded world-0-2.npz
+Recorded world-0-3.npz
+Recorded world-0-6.npz
+Recorded world-1-1.npz
+Recorded world-1-0.npz
+Recorded world-1-4.npz
+Recorded world-1-5.npz
+Recorded world-1-2.npz
+Recorded world-1-3.npz
+Recorded world-1-6.npz
+Recorded world-1-7.npz
+Recorded world-2-0.npz
+Recorded world-2-1.npz
+Recorded world-2-4.npz
+Recorded world-2-2.npz
+Recorded world-2-5.npz
+Recorded world-2-3.npz
+Recorded world-2-6.npz
+Recorded world-2-7.npz
+Recorded world-3-1.npz
+Recorded world-3-0.npz
+Recorded world-3-4.npz
+Recorded world-3-2.npz
+Recorded world-3-5.npz
+Recorded world-3-3.npz
+Recorded world-3-6.npz
+Recorded world-3-7.npz
+{'engine': True, 'response': True, 'paths': True, 'ledger': True, 'equal_work': True} {'full': {'treatment': 'full_filter', 'tests': {'held': {'wins': 9, 'losses': 4, 'ties': 19, 'p': 0.1334228515625, 'adjusted': 0.6671142578125}, 'scatter': {'wins': 16, 'losses': 16, 'ties': 0, 'p': 0.5699749670457095, 'adjusted': 1.0}, 'peak_gap': {'wins': 17, 'losses': 15, 'ties': 0, 'p': 0.4300250329542905, 'adjusted': 1.0}}, 'directions': False, 'passed': False}, 'elastic': {'treatment': 'full_filter', 'tests': {'held': {'wins': 6, 'losses': 8, 'ties': 18, 'p': 0.78802490234375, 'adjusted': 1.0}, 'scatter': {'wins': 11, 'losses': 21, 'ties': 0, 'p': 0.9749487701337785, 'adjusted': 1.0}, 'peak_gap': {'wins': 23, 'losses': 9, 'ties': 0, 'p': 0.010030803503468633, 'adjusted': 0.060184821020811796}}, 'directions': False, 'passed': False}, 'thin_filter': {'treatment': 'full_filter', 'tests': {'held': {'wins': 12, 'losses': 0, 'ties': 20, 'p': 0.000244140625, 'adjusted': 0.001953125}, 'scatter': {'wins': 26, 'losses': 6, 'ties': 0, 'p': 0.0002675263676792383, 'adjusted': 0.001953125}, 'peak_gap': {'wins': 30, 'losses': 2, 'ties': 0, 'p': 1.2316741049289703e-07, 'adjusted': 1.1085066944360733e-06}}, 'directions': True, 'passed': True}}
+Rebuilt starts, matched work, ledgers, living paths, late recovery and adjusted tests.
+Matched all 36 files byte for byte.

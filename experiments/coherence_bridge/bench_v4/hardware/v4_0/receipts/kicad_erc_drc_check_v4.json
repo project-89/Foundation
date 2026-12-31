@@ -1,0 +1,75 @@
+{
+  "schema": "kicad-v4.0.3-geometric-drc-0p127mm-and-parity",
+  "all_pass": true,
+  "boards": [
+    {
+      "board": "rf_node_v4",
+      "dimensions_mm": [
+        35.0,
+        35.0
+      ],
+      "n_components": 56,
+      "sch_sexpr_valid": true,
+      "sch_sexpr_nodes": 5447,
+      "sch_symbols_oob": [],
+      "sch_pin_wire_mismatches": [],
+      "pcb_sexpr_valid": true,
+      "pcb_sexpr_nodes": 3426,
+      "smd_paste_present": true,
+      "duplicate_refs": [],
+      "courtyard_overlaps": [],
+      "out_of_bounds_pads": [],
+      "keepout_violations": [],
+      "copper_shorts_drc_0p127mm": [],
+      "bom_parity": true,
+      "cpl_parity": true,
+      "pass": true
+    },
+    {
+      "board": "motherboard_v4",
+      "dimensions_mm": [
+        120.0,
+        80.0
+      ],
+      "n_components": 50,
+      "sch_sexpr_valid": true,
+      "sch_sexpr_nodes": 9021,
+      "sch_symbols_oob": [],
+      "sch_pin_wire_mismatches": [],
+      "pcb_sexpr_valid": true,
+      "pcb_sexpr_nodes": 4054,
+      "smd_paste_present": true,
+      "duplicate_refs": [],
+      "courtyard_overlaps": [],
+      "out_of_bounds_pads": [],
+      "keepout_violations": [],
+      "copper_shorts_drc_0p127mm": [],
+      "bom_parity": true,
+      "cpl_parity": true,
+      "pass": true
+    },
+    {
+      "board": "analog_clr_bond_v4",
+      "dimensions_mm": [
+        100.0,
+        80.0
+      ],
+      "n_components": 81,
+      "sch_sexpr_valid": true,
+      "sch_sexpr_nodes": 7937,
+      "sch_symbols_oob": [],
+      "sch_pin_wire_mismatches": [],
+      "pcb_sexpr_valid": true,
+      "pcb_sexpr_nodes": 4304,
+      "smd_paste_present": true,
+      "duplicate_refs": [],
+      "courtyard_overlaps": [],
+      "out_of_bounds_pads": [],
+      "keepout_violations": [],
+      "copper_shorts_drc_0p127mm": [],
+      "bom_parity": true,
+      "cpl_parity": true,
+      "pass": true
+    }
+  ]
+}

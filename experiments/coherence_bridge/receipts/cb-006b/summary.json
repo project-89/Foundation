@@ -1,0 +1,206 @@
+{
+  "all_gates_pass": true,
+  "alpha": 0.05,
+  "gates": {
+    "G1_engine_and_primitives": true,
+    "G2_living_fixed_points_and_stability": true,
+    "G3_calibration_and_helicity": true,
+    "G5_flying_probe_controls": true,
+    "G6_clock_and_ruler_controls": true
+  },
+  "holm_p": {
+    "H1_helicity_partial_gamma": 0.0001068115234375,
+    "H2_null_dual_bending_and_tangent": 0.0001068115234375,
+    "H3_flying_massive_wep_and_dual_tangent": 0.0001068115234375,
+    "H4_opposite_sign_massive_transit_flip": 0.0001068115234375,
+    "H5_resting_freefall_wep_and_lapse": 0.0001068115234375,
+    "H6_compact_cavity_clock_split": 0.0001068115234375,
+    "H7_physical_yukawa_ruler_and_local_c": 0.0001068115234375
+  },
+  "holm_pass": {
+    "H1_helicity_partial_gamma": true,
+    "H2_null_dual_bending_and_tangent": true,
+    "H3_flying_massive_wep_and_dual_tangent": true,
+    "H4_opposite_sign_massive_transit_flip": true,
+    "H5_resting_freefall_wep_and_lapse": true,
+    "H6_compact_cavity_clock_split": true,
+    "H7_physical_yukawa_ruler_and_local_c": true
+  },
+  "metric_stats": {
+    "clk_dual_split_ratio": {
+      "max": 1.3842865312706807,
+      "mean": 1.3842855691109912,
+      "min": 1.3842838974341385,
+      "sd": 7.941150958272372e-07
+    },
+    "clk_lapse_split_ratio": {
+      "max": 1.0055549808043407,
+      "mean": 1.00361681043203,
+      "min": 1.0021312355314016,
+      "sd": 0.0009969164035208591
+    },
+    "delta_XY_eq_path": {
+      "max": 0.4099651130777834,
+      "mean": 0.3943953712672762,
+      "min": 0.38206504323572693,
+      "sd": 0.009853052525526408
+    },
+    "delta_XY_fixed_beta": {
+      "max": 0.2963495427458105,
+      "mean": 0.28562984798659763,
+      "min": 0.27297017016117675,
+      "sd": 0.007191755534867137
+    },
+    "ff_dual_vs_lapse_err": {
+      "max": 0.020419140516314646,
+      "mean": 0.020365182754341103,
+      "min": 0.020324724225442233,
+      "sd": 2.707851586363676e-05
+    },
+    "ff_wep_rel_diff_dual": {
+      "max": 0.011041880944385053,
+      "mean": 0.011024083836285978,
+      "min": 0.01101034834208906,
+      "sd": 9.809301790044334e-06
+    },
+    "heavy_dT12_dual": {
+      "max": 1.0596370827897772e-05,
+      "mean": 6.966967720511974e-06,
+      "min": 8.00813218404528e-07,
+      "sd": 2.790510412197265e-06
+    },
+    "heavy_dT12_lapse": {
+      "max": -2.1638816235736158e-05,
+      "mean": -2.3292503441574297e-05,
+      "min": -2.4528958661562683e-05,
+      "sd": 8.302942678133825e-07
+    },
+    "heavy_dT18_dual": {
+      "max": 1.1437845728323737e-05,
+      "mean": 7.860995144604033e-06,
+      "min": 1.7096383118087033e-06,
+      "sd": 2.788144861996836e-06
+    },
+    "heavy_dT18_lapse": {
+      "max": -2.0942356755426772e-05,
+      "mean": -2.2553066422403845e-05,
+      "min": -2.373487627949089e-05,
+      "sd": 8.199636156446116e-07
+    },
+    "mass_born_dual_err": {
+      "max": 0.0017978828797223369,
+      "mean": 0.001623093290951258,
+      "min": 0.0015095196151792077,
+      "sd": 8.060302170318679e-05
+    },
+    "mass_dual_over_born_lapse": {
+      "max": 1.27242562670239,
+      "mean": 1.2662386802529921,
+      "min": 1.2580286225028707,
+      "sd": 0.0042291030645662244
+    },
+    "null_dT18_dual_over_lapse": {
+      "max": 15.295253110617844,
+      "mean": 5.643868414708587,
+      "min": 3.847735315079248,
+      "sd": 2.8482467348549187
+    },
+    "null_daP_born_dual_err": {
+      "max": 0.0012744103222809163,
+      "mean": 0.0011606480447979147,
+      "min": 0.001092366972867924,
+      "sd": 5.2348185211946556e-05
+    },
+    "null_daP_dual": {
+      "max": -3.361986726398576e-05,
+      "mean": -3.6486261100198146e-05,
+      "min": -3.962228984926848e-05,
+      "sd": 1.3759362944564804e-06
+    },
+    "null_daP_dual_over_lapse": {
+      "max": 1.6124517746959985,
+      "mean": 1.5918391951881694,
+      "min": 1.566381415478972,
+      "sd": 0.013417833548666323
+    },
+    "null_daP_lapse": {
+      "max": -2.1432306505063257e-05,
+      "mean": -2.2916890574312445e-05,
+      "min": -2.4613030700766944e-05,
+      "sd": 7.18818917439033e-07
+    },
+    "ruler_bowl_contraction_dual": {
+      "max": -0.0004171856573138419,
+      "mean": -0.0004402452345721741,
+      "min": -0.0004606742413983178,
+      "sd": 1.3675162020363943e-05
+    },
+    "ruler_bowl_contraction_lapse": {
+      "max": -0.00036421696672688794,
+      "mean": -0.00038626604121792005,
+      "min": -0.0004060365071000322,
+      "sd": 1.2182714907525117e-05
+    },
+    "ruler_c_fixed_slope_dual": {
+      "max": 0.49993699567266664,
+      "mean": 0.49993697298619166,
+      "min": 0.49993693230865155,
+      "sd": 2.0644566950266565e-08
+    },
+    "ruler_c_local_slope_dual": {
+      "max": 0.003635103150724202,
+      "mean": 0.0036338206941261587,
+      "min": 0.0036312035483786896,
+      "sd": 1.2259852210556971e-06
+    },
+    "ruler_slope_dual": {
+      "max": 0.4963057287602707,
+      "mean": 0.49630315229206534,
+      "min": 0.4963018890427349,
+      "sd": 1.2055090728837544e-06
+    },
+    "ruler_slope_lapse": {
+      "max": 2.8294187327679217e-13,
+      "mean": -3.766011022431446e-14,
+      "min": -3.807540131138475e-13,
+      "sd": 1.6988674128300537e-13
+    },
+    "wep_fly_rel_diff": {
+      "max": 0.046468334767219975,
+      "mean": 0.03710109965897745,
+      "min": 0.02815266144702271,
+      "sd": 0.0050348725519692465
+    }
+  },
+  "n_blocks": 16,
+  "n_holm_pass": 7,
+  "raw_p": {
+    "H1_helicity_partial_gamma": 1.52587890625e-05,
+    "H2_null_dual_bending_and_tangent": 1.52587890625e-05,
+    "H3_flying_massive_wep_and_dual_tangent": 1.52587890625e-05,
+    "H4_opposite_sign_massive_transit_flip": 1.52587890625e-05,
+    "H5_resting_freefall_wep_and_lapse": 1.52587890625e-05,
+    "H6_compact_cavity_clock_split": 1.52587890625e-05,
+    "H7_physical_yukawa_ruler_and_local_c": 1.52587890625e-05
+  },
+  "scope_labels": {
+    "active_mass_scope": "TOLMAN_LIKE_MATTER_SECTOR_ACTIVE_COUPLING_SELF_BOUND_LAUE_STRESS_OPEN",
+    "constitutive_inertia_scope": "CONSTITUTIVE_DUAL_SUFFICIENT_UNIQUE_WITH_FIXED_RUNG_AND_LINEAR_BOND_MICROSCOPIC_ORIGIN_OPEN",
+    "microscopic_hamiltonian_spin_bath_closure": "EFFECTIVE_FREE_ENERGY_CLOSED_MICROSCOPIC_SPIN_INERTIA_OPEN",
+    "momentum_scope": "LOW_UMKLAPP_SPECTRAL_CLOSURE_INCLUDING_KINETIC_FLOW_B_RESIDUAL",
+    "wave_operator_scope": "LOCAL_DISPERSION_METRIC_EQUIVALENT_WEIGHTED_KG_Z_EQ_S_MINIMAL_COUPLING_OPEN"
+  },
+  "verdicts": {
+    "V1_microscopic_xy_helicity_audit": "PASS",
+    "V2_constitutive_living_inertia_geometry_and_rulers": "PASS"
+  },
+  "wins": {
+    "H1_helicity_partial_gamma": 16,
+    "H2_null_dual_bending_and_tangent": 16,
+    "H3_flying_massive_wep_and_dual_tangent": 16,
+    "H4_opposite_sign_massive_transit_flip": 16,
+    "H5_resting_freefall_wep_and_lapse": 16,
+    "H6_compact_cavity_clock_split": 16,
+    "H7_physical_yukawa_ruler_and_local_c": 16
+  }
+}

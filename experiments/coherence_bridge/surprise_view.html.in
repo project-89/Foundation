@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>After the surprise · Comparing corrections</title>
+<style>
+:root{
+  color-scheme:light dark;
+  --ink:var(--foreground,light-dark(#15272e,#f0f3f4));
+  --sub:color-mix(in srgb,var(--ink) 27%,var(--muted-foreground,light-dark(#425961,#c0cace)));
+  --line:color-mix(in srgb,var(--ink) 14%,transparent);
+  --past:var(--chart-4,light-dark(#8864b5,#bc98ed));
+  --wall:var(--chart-2,light-dark(#007d73,#69d2bf));
+  --inside:var(--chart-1,light-dark(#2c61c0,#84a9f0));
+}
+body{font:14px/1.45 var(--font-sans,system-ui,sans-serif);color:var(--ink);max-width:800px;margin:0 auto;font-variant-numeric:tabular-nums}
+header,footer,.head,nav,.row,.legend{display:flex;justify-content:space-between;align-items:center;gap:10px}
+header{flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:12px}
+nav{gap:16px}
+button,select{font:inherit;color:inherit;background:transparent;cursor:pointer}
+button{color:var(--sub);border:0;border-bottom:2px solid transparent;padding:8px 0}
+button[aria-pressed=true]{border-color:var(--wall);font-weight:650;color:var(--ink)}
+select{font-size:13px;margin:4px 0;border-radius:6px;border:1px solid var(--line);padding:4px}
+option{background:var(--background,Canvas);color:var(--ink)}
+h2{font-size:16px;line-height:1.35;margin:0}
+.head span,footer,.legend,aside{font-size:12px;color:var(--sub)}
+.head span,output{white-space:nowrap}
+#chart{height:190px;display:grid;align-content:space-evenly}
+.row{display:grid;grid-template-columns:126px 1fr 52px;align-items:center}
+.track{position:relative;height:16px;background:color-mix(in srgb,var(--ink) 6%,transparent);border-radius:3px}
+.bar{height:100%;border-radius:3px}
+.tick{height:26px;position:absolute;top:-5px;border-left:2px dashed var(--sub)}
+output{font-weight:620;text-align:right}
+.legend{justify-content:flex-start;display:flex;gap:8px;margin-bottom:10px}
+.legend:before{content:"";display:block;height:14px;border-left:2px dashed var(--sub)}
+aside{border-top:1px solid var(--line);padding-top:10px}
+footer{margin-top:8px;font-size:11px;flex-wrap:wrap}
+@media(max-width:500px){
+  .row{grid-template-columns:93px 1fr 42px;gap:8px;font-size:12px}
+  .head{display:block}header{gap:3px}nav{gap:14px}footer{gap:3px}
+  #chart{height:184px}
+}
+</style>
+</head>
+<body>
+<header>
+<nav aria-label="Correction strength">
+<button data-mode="large" aria-pressed="true">Large</button>
+<button data-mode="medium">Medium</button>
+<button data-mode="small">Natural scale</button>
+</nav>
+<select id="metric" aria-label="Measure">
+<option value="walls">Both walls in range</option>
+<option value="mse">Typical error</option>
+<option value="mean">Average in range</option>
+</select>
+</header>
+<section aria-live="polite">
+<div class="head"><h2 id="prompt"></h2><span id="unit"></span></div>
+<div id="chart"></div>
+<div class="legend" id="legend"></div>
+<aside id="note"></aside>
+</section>
+<footer><span id="dose"></span><span>CB-003S · Externally supported simulation</span></footer>
+<script>
+const d=/*DATA*/null;
+const el=id=>document.getElementById(id);
+const radii={large:'.04',medium:'.008',small:'.0014'};
+const keys=['wall','interior','plan','sham'];
+const labels=['Read walls','Read interior','Plan ahead','No correction'];
+const colors=['var(--wall)','var(--inside)','var(--past)','var(--sub)'];
+let size='large';
+function draw(){
+ const m=el('metric').value,loss=m==='mse',mid=m==='mean';
+ const unit=loss?'RMS error × 1,000 · Lower is better':'Starts out of 32 · Higher is better';
+ const fmt=x=>loss?(1000*Math.sqrt(x)).toFixed(2):String(x);
+ const cap=loss ? Math.max(.020,...Object.values(d.policies).map(p=>Math.sqrt(p.mse))) : 32;
+ const position=x=>100*(loss?Math.sqrt(x):x)/cap;
+ const bound=d.bounds[size][m];
+ el('prompt').textContent=loss?'How far were the walls from home?':mid?'Did the average stay in range?':'Did both walls stay in range?';
+ el('unit').textContent=unit;
+ el('chart').innerHTML=keys.map((key,i)=>{
+  const value=d.policies[key==='sham'?key:size+'_'+key][m];
+  const line=mid||i===3?'':'<div class="tick" style="left:'+position(bound)+'%"></div>';
+  return '<div class="row"><span>'+labels[i]+'</span><div class="track"><div class="bar" style="width:'+position(value)+'%;background:'+colors[i]+'"></div>'+line+'</div><output>'+fmt(value)+'</output></div>';
+ }).join('');
+ el('legend').style.display=mid?'none':'flex';
+ el('legend').textContent=mid?'':'Best possible advance direction with hindsight, '+fmt(bound)+(loss?'':' of 32')+'.';
+ el('note').textContent=(loss?'Error includes both walls and every late check. ':mid?'A wall can escape even while the average stays in range. ':'Each start must pass every late check for both surprises in both repeats. ')+(mid?'The target stays fixed.':'The dashed line lets each repeat pick its best direction after seeing the results, with one choice covering both surprises.');
+ el('dose').textContent='Imposed lag size '+radii[size]+(size==='small'?' · Based on the earlier median':'');
+ document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===size)));
+}
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>{size=b.dataset.mode;draw()});
+el('metric').onchange=draw;
+draw();
+</script>
+</body>
+</html>

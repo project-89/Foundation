@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>CB-013B Live 5D Bulk-Plus-Wall Confirmatory Results</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+    color: var(--foreground, #111827);
+    line-height: 1.4;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .section-box {
+    background: var(--card, rgba(128,128,128,0.06));
+    border: 1px solid var(--border, rgba(128,128,128,0.22));
+    border-radius: var(--radius, 10px);
+    padding: 16px;
+  }
+  .section-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-size: 14px;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    margin: 0;
+  }
+  .section-sub {
+    font-size: 12px;
+    color: var(--muted-foreground, var(--muted, #6b7280));
+    margin: 2px 0 0 0;
+  }
+  .tabs {
+    display: inline-flex;
+    gap: 4px;
+    background: var(--secondary, rgba(128,128,128,0.1));
+    padding: 3px;
+    border-radius: calc(var(--radius, 8px) - 2px);
+  }
+  .tab-btn {
+    border: 0;
+    background: transparent;
+    color: var(--muted-foreground, var(--muted, #6b7280));
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: calc(var(--radius, 8px) - 4px);
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+  }
+  .tab-btn[aria-selected="true"] {
+    background: var(--card, #ffffff);
+    color: var(--foreground, #111827);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 11.5px;
+    color: var(--muted-foreground, var(--muted, #6b7280));
+    margin-bottom: 10px;
+  }
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .swatch {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    display: inline-block;
+  }
+  .swatch-dash {
+    width: 14px;
+    height: 0;
+    border-top: 2px dashed var(--warning, #d97706);
+    display: inline-block;
+  }
+  .chart-frame {
+    width: 100%;
+    overflow-x: auto;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    min-width: 560px;
+  }
+  .mono {
+    font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  }
+  .matrix-wrap {
+    margin-top: 12px;
+    overflow-x: auto;
+  }
+  table.sign-matrix {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+  }
+  table.sign-matrix th, table.sign-matrix td {
+    padding: 5px 5px;
+    border-bottom: 1px solid var(--border, rgba(128,128,128,0.2));
+    text-align: left;
+    white-space: nowrap;
+  }
+  table.sign-matrix th {
+    font-size: 10px;
+    font-weight: 650;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    color: var(--muted-foreground, var(--muted, #6b7280));
+  }
+  .label-halo {
+    paint-order: stroke;
+    stroke: var(--card, #ffffff);
+    stroke-width: 3.5px;
+    stroke-linejoin: round;
+  }
+  table.sign-matrix tr:last-child td { border-bottom: 0; }
+  .pill {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 650;
+    font-family: var(--font-mono, ui-monospace, monospace);
+  }
+  .pill-pos {
+    background: color-mix(in srgb, var(--success, #16a34a) 16%, transparent);
+    color: var(--success, #16a34a);
+  }
+  .pill-neg {
+    background: color-mix(in srgb, var(--destructive, #dc2626) 16%, transparent);
+    color: var(--destructive, #dc2626);
+  }
+  .pill-split {
+    background: color-mix(in srgb, var(--warning, #d97706) 18%, transparent);
+    color: var(--warning, #d97706);
+  }
+  .tag {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 600;
+    margin-left: 4px;
+    background: var(--secondary, rgba(128,128,128,0.14));
+    color: var(--muted-foreground, var(--muted, #6b7280));
+  }
+  .tag-primary {
+    background: color-mix(in srgb, var(--primary, #2563eb) 16%, transparent);
+    color: var(--primary, #2563eb);
+  }
+  .tag-fail {
+    background: color-mix(in srgb, var(--destructive, #dc2626) 15%, transparent);
+    color: var(--destructive, #dc2626);
+  }
+  .footnote {
+    font-size: 11px;
+    color: var(--muted-foreground, var(--muted, #6b7280));
+    margin-top: 8px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <!-- PANEL A: PILLAR 1 LIVE ALPHA_PERP -->
+  <div class="section-box">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">Pillar 1 · Live 5D Vertical Bridge Response (α⊥) vs. CB-013 Static 0.50 Assumption</h2>
+        <p class="section-sub">N = 16 confirmatory worlds · Living bulk+wall disproves a single universal vertical coupling (&gt;25× separation on horizontal currents)</p>
+      </div>
+    </div>
+    <div class="legend">
+      <span class="legend-item"><span class="swatch" style="background:var(--chart-1,#2563eb)"></span>Canonical 4-Diamond × [0..5] (live bulk)</span>
+      <span class="legend-item"><span class="swatch" style="background:var(--chart-2,#0d9488)"></span>4D-Hypercubic × [0..5] (live bulk)</span>
+      <span class="legend-item"><span class="swatch" style="background:var(--warning,#d97706)"></span>Frozen-bulk control (CB-013 hand-typed)</span>
+      <span class="legend-item"><span class="swatch-dash"></span>CB-013 static α⊥ = 0.50 reference</span>
+    </div>
+    <div class="chart-frame">
+      <svg id="chart-p1" viewBox="0 0 680 250" height="250" role="img" aria-label="Pillar 1 alpha_perp comparison chart"></svg>
+    </div>
+  </div>
+
+  <!-- PANEL B: PILLAR 3 ALL 7 OPERATORS -->
+  <div class="section-box">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">Pillar 3 · Live 5D Curvature-Response Slopes Across All 7 Operators (N = 16 Medians)</h2>
+        <p class="section-sub">CRN-paired frozen-all-K DiD subtraction · Primary locked physical-wall operators stay unanimously positive across all 3 drives</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Driving regime">
+        <button class="tab-btn" role="tab" aria-selected="true" data-drive="coh_vs_scram">Coh vs. Scram</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-drive="heat">Wall Heat</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-drive="plaq5d">5D Twist</button>
+      </div>
+    </div>
+    <div class="legend">
+      <span class="legend-item"><span class="swatch" style="background:var(--success,#16a34a)"></span>HK Boson (+ slope)</span>
+      <span class="legend-item"><span class="swatch" style="background:var(--chart-1,#2563eb)"></span>PV Boson (+ slope)</span>
+      <span class="legend-item"><span class="swatch" style="background:var(--destructive,#dc2626)"></span>HK Boson (− slope)</span>
+      <span class="legend-item"><span class="swatch" style="background:var(--warning,#d97706)"></span>PV Boson (− slope)</span>
+    </div>
+    <div class="chart-frame">
+      <svg id="chart-p3" viewBox="0 0 680 278" height="278" role="img" aria-label="Pillar 3 curvature slope comparison chart"></svg>
+    </div>
+
+    <div class="matrix-wrap">
+      <table class="sign-matrix">
+        <thead>
+          <tr>
+            <th>Operator</th>
+            <th>Role &amp; L5=1 Control</th>
+            <th>Coh vs. Scram</th>
+            <th>Wall Heat</th>
+            <th>5D Twist</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="mono">micro_H_Z_phys</td>
+            <td><span class="tag tag-primary">Primary</span> PASS (≈9.5e-11)</td>
+            <td><span class="pill pill-pos">16/16 +/+</span></td>
+            <td><span class="pill pill-pos">16/16 +/+</span></td>
+            <td><span class="pill pill-pos">16/16 +/+</span></td>
+          </tr>
+          <tr>
+            <td class="mono">bare_clock</td>
+            <td><span class="tag tag-primary">Primary</span> PASS (≈7.6e-11)</td>
+            <td><span class="pill pill-pos">16/16 +/+</span></td>
+            <td><span class="pill pill-pos">16/16 +/+</span></td>
+            <td><span class="pill pill-pos">16/16 +/+</span></td>
+          </tr>
+          <tr>
+            <td class="mono">ep</td>
+            <td><span class="tag tag-primary">Primary</span> PASS (≈3.1e-11)</td>
+            <td><span class="pill pill-pos">16/16 +/+</span></td>
+            <td><span class="pill pill-pos">16/16 +/+</span></td>
+            <td><span class="pill pill-pos">16/16 +/+</span></td>
+          </tr>
+          <tr>
+            <td class="mono">cov_5d</td>
+            <td><span class="tag">Comparator</span> PASS (≈5.3e-11)</td>
+            <td><span class="pill pill-pos">16/16 +/+</span></td>
+            <td><span class="pill pill-split">SPLIT +/−</span></td>
+            <td><span class="pill pill-split">SPLIT +/−</span></td>
+          </tr>
+          <tr>
+            <td class="mono">micro_H_Z_meanclk</td>
+            <td><span class="tag">Comparator</span> PASS (≈9.5e-11)</td>
+            <td><span class="pill pill-split">SPLIT −/+</span></td>
+            <td><span class="pill pill-pos">16/16 +/+</span></td>
+            <td><span class="pill pill-split">SPLIT −/+</span></td>
+          </tr>
+          <tr>
+            <td class="mono">p2_can</td>
+            <td><span class="tag">CB-013</span> PASS (0.0 trivial)</td>
+            <td><span class="pill pill-neg">16/16 −/−</span></td>
+            <td><span class="pill pill-neg">16/16 −/−</span></td>
+            <td><span class="pill pill-neg">16/16 −/−</span></td>
+          </tr>
+          <tr>
+            <td class="mono">bare_coord</td>
+            <td><span class="tag tag-fail">Fails L5=1</span> VIOL (3.8e-4)</td>
+            <td><span class="pill pill-neg">16/16 −/−</span></td>
+            <td><span class="pill pill-neg">16/16 −/−</span></td>
+            <td><span class="pill pill-neg">16/16 −/−</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="footnote">Note: PV channels for <span class="mono">micro_H_Z_phys</span>, <span class="mono">bare_clock</span>, and <span class="mono">micro_H_Z_meanclk</span> are algebraically identical via exact <span class="mono">det Z</span> cancellation (verified to 1.21e-7). Both boson and Lichnerowicz-proxy channels share the exact same sign in every block across all 7 operators.</p>
+  </div>
+</div>
+
+<script>
+(function () {
+  const ns = "http://www.w3.org/2000/svg";
+  function el(tag, attrs, text) {
+    const node = document.createElementNS(ns, tag);
+    for (const [k, v] of Object.entries(attrs || {})) node.setAttribute(k, String(v));
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  // --- PANEL A: Pillar 1 alpha_perp ---
+  const p1Rows = [
+    { label: "4-Diamond · Horizontal Flux", val: 0.04584, pen: "pen1 0.18%", color: "var(--chart-1, #2563eb)" },
+    { label: "Hypercubic · Coherent Flux",  val: 0.01937, pen: "pen1 ~0%",   color: "var(--chart-2, #0d9488)" },
+    { label: "4-Diamond · Wall Heat",       val: 0.42660, pen: "pen1 10.3%", color: "var(--chart-1, #2563eb)" },
+    { label: "Hypercubic · Wall Heat",      val: 0.44671, pen: "pen1 13.8%", color: "var(--chart-2, #0d9488)" },
+    { label: "CB-013 Frozen-Bulk Control",  val: 0.50000, pen: "pen1 0.0%",  color: "var(--warning, #d97706)", dashed: true },
+    { label: "4-Diamond · 5D Twist",        val: 0.64471, pen: "pen1 2.9%",  color: "var(--chart-1, #2563eb)" },
+    { label: "Hypercubic · 5D Twist",       val: 0.86722, pen: "pen1 2.1%",  color: "var(--chart-2, #0d9488)" },
+  ];
+
+  const svg1 = document.getElementById("chart-p1");
+  const m1 = { left: 196, right: 112, top: 14, bottom: 32 };
+  const W1 = 680, H1 = 250;
+  const plotW1 = W1 - m1.left - m1.right;
+  const plotH1 = H1 - m1.top - m1.bottom;
+  const xMax1 = 1.0;
+  const x1 = v => m1.left + (v / xMax1) * plotW1;
+
+  // Grid ticks
+  [0, 0.25, 0.5, 0.75, 1.0].forEach(t => {
+    const xx = x1(t);
+    svg1.appendChild(el("line", {
+      x1: xx, y1: m1.top, x2: xx, y2: m1.top + plotH1,
+      stroke: t === 0.5 ? "var(--warning, #d97706)" : "var(--border, rgba(128,128,128,0.22))",
+      "stroke-width": t === 0.5 ? 1.7 : 1,
+      "stroke-dasharray": t === 0.5 ? "5 4" : ""
+    }));
+    svg1.appendChild(el("text", {
+      x: xx, y: m1.top + plotH1 + 18,
+      "text-anchor": "middle",
+      fill: t === 0.5 ? "var(--warning, #d97706)" : "var(--muted-foreground, var(--muted, #6b7280))",
+      "font-size": 11,
+      "font-weight": t === 0.5 ? 700 : 500,
+      class: "mono"
+    }, t === 0.5 ? "0.50 (CB-013)" : t.toFixed(2)));
+  });
+
+  const rowH1 = plotH1 / p1Rows.length;
+  p1Rows.forEach((r, i) => {
+    const cy = m1.top + (i + 0.5) * rowH1;
+    const bh = 18;
+    svg1.appendChild(el("text", {
+      x: m1.left - 10, y: cy + 4,
+      "text-anchor": "end",
+      fill: "var(--foreground, #111827)",
+      "font-size": 11.5,
+      "font-weight": r.dashed ? 650 : 500
+    }, r.label));
+
+    const bw = Math.max(4, x1(r.val) - m1.left);
+    svg1.appendChild(el("rect", {
+      x: m1.left, y: cy - bh / 2, width: bw, height: bh, rx: 3,
+      fill: r.color, opacity: r.dashed ? 0.78 : 0.9
+    }));
+    svg1.appendChild(el("text", {
+      x: m1.left + bw + 7, y: cy + 4,
+      "text-anchor": "start",
+      fill: "var(--foreground, #111827)",
+      "font-size": 11,
+      class: "mono label-halo"
+    }, `${r.val.toFixed(4)} (${r.pen})`));
+  });
+
+  // --- PANEL B: Pillar 3 all 7 operators ---
+  const p3Data = {
+    coh_vs_scram: [
+      { op: "micro_H_Z_phys",    role: "Primary",    hk: +4.616e-4, pv: +1.803e-4 },
+      { op: "bare_clock",        role: "Primary",    hk: +3.123e-4, pv: +1.803e-4 },
+      { op: "ep",                role: "Primary",    hk: +8.973e-5, pv: +1.026e-4 },
+      { op: "cov_5d",            role: "Comparator", hk: +1.500e-4, pv: +5.151e-5 },
+      { op: "micro_H_Z_meanclk", role: "Comparator", hk: -1.306e-4, pv: +1.803e-4 },
+      { op: "p2_can",            role: "Heuristic",  hk: -1.771e-6, pv: -2.778e-6 },
+      { op: "bare_coord",        role: "Fails L5=1", hk: -2.766e-4, pv: -1.276e-4 },
+    ],
+    heat: [
+      { op: "micro_H_Z_phys",    role: "Primary",    hk: +4.217e-4, pv: +9.678e-5 },
+      { op: "bare_clock",        role: "Primary",    hk: +2.358e-4, pv: +9.678e-5 },
+      { op: "ep",                role: "Primary",    hk: +5.396e-5, pv: +5.694e-5 },
+      { op: "cov_5d",            role: "Comparator", hk: +1.083e-4, pv: -9.391e-6 },
+      { op: "micro_H_Z_meanclk", role: "Comparator", hk: +4.224e-4, pv: +9.678e-5 },
+      { op: "p2_can",            role: "Heuristic",  hk: -3.400e-5, pv: -5.168e-5 },
+      { op: "bare_coord",        role: "Fails L5=1", hk: -3.300e-4, pv: -1.966e-4 },
+    ],
+    plaq5d: [
+      { op: "micro_H_Z_phys",    role: "Primary",    hk: +4.180e-4, pv: +8.873e-5 },
+      { op: "bare_clock",        role: "Primary",    hk: +2.464e-4, pv: +8.873e-5 },
+      { op: "ep",                role: "Primary",    hk: +3.329e-5, pv: +1.704e-5 },
+      { op: "cov_5d",            role: "Comparator", hk: +8.149e-5, pv: -3.906e-5 },
+      { op: "micro_H_Z_meanclk", role: "Comparator", hk: -3.988e-5, pv: +8.873e-5 },
+      { op: "p2_can",            role: "Heuristic",  hk: -5.481e-5, pv: -8.424e-5 },
+      { op: "bare_coord",        role: "Fails L5=1", hk: -3.358e-4, pv: -2.147e-4 },
+    ],
+  };
+
+  function fmtSci(v) {
+    const sign = v >= 0 ? "+" : "−";
+    const a = Math.abs(v);
+    if (a >= 1e-4) return `${sign}${(a * 1e4).toFixed(2)}e-4`;
+    if (a >= 1e-5) return `${sign}${(a * 1e5).toFixed(2)}e-5`;
+    return `${sign}${(a * 1e6).toFixed(2)}e-6`;
+  }
+
+  function renderP3(driveKey) {
+    const svg = document.getElementById("chart-p3");
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    const rows = p3Data[driveKey];
+    const m = { left: 146, right: 74, top: 18, bottom: 32 };
+    const W = 680, H = 278;
+    const plotW = W - m.left - m.right;
+    const plotH = H - m.top - m.bottom;
+    const xMin = -4.9e-4, xMax = +5.6e-4;
+    const sx = v => m.left + ((v - xMin) / (xMax - xMin)) * plotW;
+    const x0 = sx(0);
+
+    // Subtle divider between Primary (0..2) and Comparators (3..6)
+    const rowH = plotH / rows.length;
+    const divY = m.top + 3 * rowH;
+    svg.appendChild(el("line", {
+      x1: 8, y1: divY, x2: W - 8, y2: divY,
+      stroke: "var(--border, rgba(128,128,128,0.35))",
+      "stroke-width": 1, "stroke-dasharray": "3 3"
+    }));
+
+    // Vertical grid
+    [-4e-4, -2e-4, 0, +2e-4, +4e-4].forEach(t => {
+      const xx = sx(t);
+      svg.appendChild(el("line", {
+        x1: xx, y1: m.top, x2: xx, y2: m.top + plotH,
+        stroke: t === 0 ? "var(--foreground, #111827)" : "var(--border, rgba(128,128,128,0.2))",
+        "stroke-width": t === 0 ? 1.4 : 1,
+        opacity: t === 0 ? 0.55 : 1
+      }));
+      const lbl = t === 0 ? "0" : (t > 0 ? `+${(t * 1e4).toFixed(0)}e-4` : `−${(Math.abs(t) * 1e4).toFixed(0)}e-4`);
+      svg.appendChild(el("text", {
+        x: xx, y: m.top + plotH + 18,
+        "text-anchor": "middle",
+        fill: "var(--muted-foreground, var(--muted, #6b7280))",
+        "font-size": 10.5,
+        class: "mono"
+      }, lbl));
+    });
+
+    // Direction header labels
+    svg.appendChild(el("text", {
+      x: (m.left + x0) / 2, y: 11, "text-anchor": "middle",
+      fill: "var(--destructive, #dc2626)", "font-size": 10, "font-weight": 650
+    }, "← NEGATIVE SLOPE"));
+    svg.appendChild(el("text", {
+      x: (x0 + W - m.right) / 2, y: 11, "text-anchor": "middle",
+      fill: "var(--success, #16a34a)", "font-size": 10, "font-weight": 650
+    }, "POSITIVE SLOPE →"));
+
+    rows.forEach((r, i) => {
+      const yTop = m.top + i * rowH;
+      const cy = yTop + rowH / 2;
+      svg.appendChild(el("text", {
+        x: m.left - 8, y: cy + 3.5,
+        "text-anchor": "end",
+        fill: "var(--foreground, #111827)",
+        "font-size": 11.5,
+        "font-weight": r.role === "Primary" ? 700 : 500,
+        class: "mono"
+      }, r.op));
+
+      const barH = 10;
+      // HK bar (upper)
+      const xHK = sx(r.hk);
+      const wHK = Math.max(2.5, Math.abs(xHK - x0));
+      svg.appendChild(el("rect", {
+        x: r.hk >= 0 ? x0 : x0 - wHK, y: cy - barH - 1, width: wHK, height: barH, rx: 2,
+        fill: r.hk >= 0 ? "var(--success, #16a34a)" : "var(--destructive, #dc2626)", opacity: 0.92
+      }));
+      svg.appendChild(el("text", {
+        x: r.hk >= 0 ? x0 + wHK + 4 : x0 - wHK - 4,
+        y: cy - 2.5,
+        "text-anchor": r.hk >= 0 ? "start" : "end",
+        fill: "var(--muted-foreground, var(--muted, #6b7280))",
+        "font-size": 9.5,
+        class: "mono"
+      }, `HK ${fmtSci(r.hk)}`));
+
+      // PV bar (lower)
+      const xPV = sx(r.pv);
+      const wPV = Math.max(2.5, Math.abs(xPV - x0));
+      svg.appendChild(el("rect", {
+        x: r.pv >= 0 ? x0 : x0 - wPV, y: cy + 1, width: wPV, height: barH, rx: 2,
+        fill: r.pv >= 0 ? "var(--chart-1, #2563eb)" : "var(--warning, #d97706)", opacity: 0.92
+      }));
+      svg.appendChild(el("text", {
+        x: r.pv >= 0 ? x0 + wPV + 4 : x0 - wPV - 4,
+        y: cy + barH,
+        "text-anchor": r.pv >= 0 ? "start" : "end",
+        fill: "var(--muted-foreground, var(--muted, #6b7280))",
+        "font-size": 9.5,
+        class: "mono"
+      }, `PV ${fmtSci(r.pv)}`));
+    });
+  }
+
+  renderP3("coh_vs_scram");
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach(b => b.setAttribute("aria-selected", "false"));
+      btn.setAttribute("aria-selected", "true");
+      renderP3(btn.dataset.drive);
+    });
+  });
+})();
+</script>
+</body>
+</html>

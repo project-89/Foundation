@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forecasting the center and steering the walls</title>
+<style>
+:root{color-scheme:light dark;--ink:var(--foreground,light-dark(#152c38,#eef3f6));--sub:color-mix(in srgb,var(--ink) 30%,var(--muted-foreground,light-dark(#445a68,#adc0ce)));--line:color-mix(in srgb,var(--ink) 14%,transparent);--live:var(--chart-2,light-dark(#007a6b,#67dbc6));--memory:var(--chart-1,light-dark(#2e59bc,#98baff));--repeat:var(--chart-4,light-dark(#8651ae,#c9a4ec))}
+body{max-width:800px;margin:0 auto;color:var(--ink);font:14px/1.4 var(--font-sans,system-ui,sans-serif);font-variant-numeric:tabular-nums}
+header,nav,footer,.head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:5px 16px}
+header{border-bottom:1px solid var(--line)}
+select,button{font:inherit;background:transparent;color:var(--ink);cursor:pointer}
+button{padding:7px 0;border:0;border-bottom:2px solid transparent;color:var(--sub)}
+button[aria-pressed=true]{font-weight:650;color:var(--ink);border-color:var(--live)}
+select{font-size:13px;border-radius:6px;border:1px solid var(--line);padding:4px;margin:4px 0}
+option{background:var(--background,Canvas);color:var(--ink)}
+.head{margin:13px 0 5px}
+h2{color:var(--ink);font-size:16px;margin:0}.head,footer,aside{color:var(--sub);font-size:12px}
+#plot{display:grid;height:194px;align-items:center}
+.row{display:grid;grid-template-columns:142px 1fr 58px;align-items:center;gap:8px}
+.track{height:13px;background:color-mix(in srgb,var(--ink) 6%,transparent);border-radius:2px}
+.fill{height:100%;border-radius:2px}
+output{text-align:right;font-weight:630;font-size:13px}
+aside{border-top:1px solid var(--line);padding-top:9px}
+footer{font-size:11px;margin-top:9px}
+[hidden]{display:none!important}
+@media(max-width:485px){.row{grid-template-columns:110px 1fr 44px;gap:5px;font-size:12px}header,.head,footer{gap:3px 9px}.track{height:11px}}
+</style>
+</head>
+<body>
+<header>
+<nav aria-label="Comparison">
+<button data-tab="estimate">Find the center</button>
+<button data-tab="recover">Hold the walls</button>
+</nav>
+<select id="when" aria-label="Forecast origin">
+<option value="pooled">Both readings</option>
+<option value="4">After 4 updates</option>
+<option value="8">After 8 updates</option>
+</select>
+<select id="metric" aria-label="Measure" hidden>
+<option value="walls">Both walls</option>
+<option value="mean">Center only</option>
+<option value="mse">Wall error</option>
+</select>
+</header>
+<section aria-live="polite">
+<div class="head"><h2 id="question"></h2><span id="unit"></span></div>
+<div id="plot"></div>
+<aside id="explain"></aside>
+</section>
+<footer><span>32 starts · Opposite pushes · Two releases</span><span>CB-003U · Supported simulation</span></footer>
+<script>
+const d={"changes":{"vs_plan":[70,65],"vs_refresh":[46,24],"without_center":[10,5],"without_memory":[46,24],"without_skew":[42,18]},"forecast":{"4":{"cross":1.6576040135708393e-06,"improve":53,"mse":{"fresh":4.946231716564969e-06,"learned":6.096877326149157e-06,"stale":9.474940618790844e-06},"n":128,"overshoot":15,"penalty":2.8082496231550254e-06,"right":68},"8":{"cross":-2.1192274698832902e-07,"improve":58,"mse":{"fresh":3.2876137430462904e-06,"learned":4.2198027743474274e-06,"stale":5.207993841695602e-06},"n":128,"overshoot":3,"penalty":7.202662843128076e-07,"right":61},"pooled":{"cross":7.228406332912552e-07,"improve":111,"mse":{"fresh":4.11692272980563e-06,"learned":5.158340050248292e-06,"stale":7.341467230243222e-06},"n":256,"overshoot":18,"penalty":1.7642579537339168e-06,"right":129}},"policies":{"adaptive":{"batch_joint":[[7,8],[8,8],[7,8],[8,8]],"by_update":[16,15,14,14,14,14,14,14,14],"first_mse":0.00018464287262957572,"instant":[16,17,17,16,20,21,22,24,24],"joint":[30,32],"legacy_target":false,"mean":20,"mse":0.00014561502852329037,"peak":0.020983531718023418,"peak_mean":0.01925711183733886,"per_sign":[[30,32],[32,32]],"walls":14},"broad":{"batch_joint":[[8,8],[8,8],[8,7],[8,8]],"by_update":[16,16,16,15,15,14,14,14,14],"first_mse":0.00018505528709919657,"instant":[16,19,21,22,25,23,25,27,26],"joint":[32,31],"legacy_target":false,"mean":21,"mse":0.00014591680727942628,"peak":0.02073746465815942,"peak_mean":0.019062978727065145,"per_sign":[[32,32],[31,32]],"walls":14},"coast4":{"batch_joint":[[4,8],[8,7],[7,7],[6,6]],"by_update":[13,13,12,11,11,11,11,11,11],"first_mse":0.00021297500061965175,"instant":[13,15,16,16,18,16,17,17,16],"joint":[25,28],"legacy_target":false,"mean":15,"mse":0.00018950793369897144,"peak":0.021880207512120598,"peak_mean":0.02037200711601868,"per_sign":[[28,29],[28,32]],"walls":11},"coast8":{"batch_joint":[[4,8],[8,7],[7,8],[8,8]],"by_update":[16,16,15,14,14,14,13,13,12],"first_mse":0.00019567229478666977,"instant":[16,18,18,19,20,20,21,21,19],"joint":[27,31],"legacy_target":false,"mean":19,"mse":0.0001647280646736668,"peak":0.02125012086632724,"peak_mean":0.01960689877267452,"per_sign":[[27,32],[32,31]],"walls":12},"plan":{"batch_joint":[[7,8],[8,7],[8,8],[8,8]],"by_update":[14,13,11,11,11,11,11,11,10],"first_mse":0.00018608543270122007,"instant":[14,14,17,19,19,22,22,27,26],"joint":[31,31],"legacy_target":false,"mean":20,"mse":0.00015042913885290464,"peak":0.021029948119899687,"peak_mean":0.019248320885874987,"per_sign":[[31,32],[31,32]],"walls":10},"refresh":{"batch_joint":[[8,8],[8,7],[8,8],[8,8]],"by_update":[15,14,13,12,12,12,12,12,12],"first_mse":0.00018289087386865773,"instant":[15,15,18,17,20,21,23,26,26],"joint":[32,31],"legacy_target":false,"mean":18,"mse":0.0001444239738139674,"peak":0.020871267670304595,"peak_mean":0.01915107653757204,"per_sign":[[32,32],[31,32]],"walls":12},"sham":{"batch_joint":[[4,8],[7,6],[5,6],[7,6]],"by_update":[4,4,4,4,4,4,4,3,3],"first_mse":0.0002652326292222029,"instant":[4,7,8,6,9,9,9,9,13],"joint":[23,26],"legacy_target":false,"mean":8,"mse":0.00023586457826988908,"peak":0.023715462339624755,"peak_mean":0.022113364032110075,"per_sign":[[25,30],[28,30]],"walls":3},"single":{"batch_joint":[[6,8],[8,8],[8,8],[8,8]],"by_update":[19,19,18,17,16,15,15,15,15],"first_mse":0.00019062818567185656,"instant":[19,20,24,22,23,24,23,24,25],"joint":[30,32],"legacy_target":false,"mean":23,"mse":0.00016040599371745792,"peak":0.020695562659522746,"peak_mean":0.01907082992488972,"per_sign":[[30,32],[32,32]],"walls":15}}};
+const el=id=>document.getElementById(id);
+const forecasts=[['stale','Earlier forecast','sub'],['fresh','Fresh reading','live'],['learned','Fresh + memory','memory']];
+const policies=[['sham','No correction','sub'],['single','Single correction','sub'],['broad','Repeat direction','repeat'],['plan','Planned steering','repeat'],['refresh','Fresh reading','live'],['adaptive','Fresh + memory','memory']];
+let tab='estimate';
+function draw(){
+ const est=tab==='estimate',when=el('when').value,metric=el('metric').value;
+ const error=est||metric==='mse';
+ el('when').hidden=!est;el('metric').hidden=est;
+ el('question').textContent=est?'How close was the forecast?':error?'How far from home?':metric==='mean'?'Did the center stay in range?':'Did both walls stay in range?';
+ el('unit').textContent=error?'Mean squared error × 10⁶ · Lower is better':'Starts out of 32 · Higher is better';
+ const rows=est?forecasts:policies;
+ const value=k=>est?d.forecast[when].mse[k]:d.policies[k][metric];
+ const scale=est?Math.max(...Object.values(d.forecast).flatMap(f=>Object.values(f.mse))):error?Math.max(...rows.map(([k])=>value(k))):32;
+ el('plot').innerHTML=rows.map(([k,title,color])=>{
+   const number=value(k);
+   const text=error?(number*1e6).toFixed(2):String(number);
+   return '<div class="row"><span>'+title+'</span><div class="track"><div class="fill" style="background:var(--'+color+');width:'+(number*100/scale)+'%"></div></div><output>'+text+'</output></div>';
+ }).join('');
+ el('explain').textContent=est?'Each forecast predicts the midpoint at update 12. A matching copy receives no more corrections, giving us the answer. Memory adds a running estimate of earlier prediction errors.':'All active strategies add the same total lag storage. Each stay requires every check from updates 12 to 20, both pushes and both releases. The target never moves.';
+ document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===tab)));
+}
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;draw()});
+el('when').onchange=el('metric').onchange=draw;
+draw();
+</script>
+</body>
+</html>

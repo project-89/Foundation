@@ -1,0 +1,90 @@
+<!doctype html><html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CB-003R · Stored state and wall motion</title>
+<style>
+:root{color-scheme:light dark;--ink:var(--foreground,light-dark(#142432,#eee));--sub:color-mix(in srgb,var(--ink) 25%,var(--muted-foreground,light-dark(#455a66,#b5c0c8)));--rule:color-mix(in srgb,var(--ink) 14%,var(--border,light-dark(#dae0e3,#273038)));--blue:var(--chart-1,light-dark(#1759c1,#88aaff));--jade:var(--chart-2,light-dark(#007e72,#58d0c4));--violet:var(--chart-4,light-dark(#7548a3,#d4aaff))}
+body{max-width:800px;margin:0 auto;color:var(--ink);font:14px/1.45 var(--font-sans,system-ui,sans-serif);font-variant-numeric:tabular-nums}
+button{color:var(--sub);font:inherit;border:0;border-bottom:2px solid transparent;background:transparent;cursor:pointer;padding:7px 0}
+button[aria-pressed=true]{color:var(--ink);font-weight:650;border-bottom-color:var(--blue)}
+nav,#keys,footer{display:flex;flex-wrap:wrap;gap:6px 17px;align-items:center}
+nav{border-bottom:1px solid var(--rule)}
+h2{font-size:16px;line-height:1.2;margin:14px 0 6px}p{margin:5px 0 10px}
+#keys,aside,footer{font-size:12px;color:var(--sub)}
+i{width:16px;display:inline-block;vertical-align:middle;margin-right:6px;border-bottom:3px solid}
+svg{width:100%;height:222px;display:block}
+svg text{font:11px var(--font-sans,system-ui,sans-serif);fill:var(--sub)}
+aside{border-top:1px solid var(--rule);padding-top:9px}
+footer{justify-content:space-between;margin-top:10px;font-size:11px}
+[hidden]{display:none!important}
+#bars{height:222px;display:grid;align-items:center}
+.row{display:grid;grid-template-columns:minmax(84px,26%) 1fr 45px;align-items:center;gap:9px}
+.track{height:12px;background:color-mix(in srgb,var(--rule) 38%,transparent);border-radius:2px;overflow:hidden;margin:4px 0}
+.track div{height:100%}.row span:last-child{text-align:right;font-size:12px;line-height:1.35}
+@media(max-width:450px){nav{font-size:13px;gap:4px 13px}.row{font-size:12px;gap:6px}}
+</style>
+<nav aria-label="Measure">
+<button data-tab="response">Wall response</button>
+<button data-tab="memory">Memory</button>
+<button data-tab="recovery">Recovery</button>
+</nav>
+<h2 id="q"></h2><p id="note"></p>
+<div id="keys"></div>
+<svg id="plot" role="img"></svg><div id="bars" hidden></div>
+<aside id="explain"></aside>
+<footer><span>CB-003R · Supported simulation</span><span>32 starting states · 4 matched histories per start</span></footer>
+<script>
+const d=/*DATA*/null;
+const $=id=>document.getElementById(id);
+const colors=['var(--blue)','var(--jade)','var(--violet)'];
+const notes={
+response:['How far did the walls move in response?','Mean wall shift from opposite writes, in thousandths of a coupling unit.',['Broad pattern','Alternating control','Predicted broad response'],'Each point is half the difference between the positive and negative writes, averaged over starts. The dotted line marks the planned test time. Both patterns add the same amount to storage.'],
+memory:['Where does the stored signal go?','Share of the original broad pattern in the slow partners.',['Total remaining','Direct carry','From intervening motion'],'Direct carry is the part left if the visible path is held fixed. The other part comes from subsequent motion of the live couplings. The curves measure pattern amplitude. The dashed and blue lines overlap as the direct trace fades.'],
+recovery:['Did the correction help the walls stay in range?','Starts passing every late check in both releases and push directions.',['Each wall','Wall average'],'The correction aims against the initial error at the time of the write. The alternating control uses the same sign rule. The unchanged branch receives no write. Higher counts mean more reliable recovery.']
+};
+let tab='response';
+function lines(){
+ const svg=$('plot'),width=svg.clientWidth,mem=tab==='memory';
+ if(!width)return;
+ const curves=mem?[d.measured.slow[0],d.direct,d.measured.history[0]]:[d.measured.walls[0],d.measured.walls[1],d.predicted[0]];
+ const vals=curves.map(c=>c.map(v=>v*(mem?100:1000)));
+ const a=Math.min(0,...vals.flat()),b=Math.max(.01,...vals.flat()),raw=(b-a)/4,step=Math.pow(10,Math.floor(Math.log10(raw)));
+ const gap=mem?25:step*[1,1.5,2,2.5,4,5,6,8,10].find(v=>v*step>=raw);
+ const low=mem?0:Math.floor(a/gap)*gap,high=mem?100:Math.ceil(b/gap)*gap;
+ const x=i=>44+(width-64)*i/16,y=v=>172-149*(v-low)/(high-low);
+ let html='';
+ for(let j=0;j<=Math.round((high-low)/gap);j++){
+   const v=low+j*gap,yy=y(v);
+   html+='<path d="M44 '+yy+' H'+(width-20)+'" stroke="var(--rule)" stroke-width="'+(Math.abs(v)<1e-8?1.5:.7)+'"/><text x="37" y="'+(yy+4)+'" text-anchor="end">'+(mem?v+'%':Number(v.toFixed(3)))+'</text>';
+ }
+ for(let i=0;i<=16;i+=width>480?2:4)html+='<text text-anchor="middle" x="'+x(i)+'" y="190">'+i+'</text>';
+ html+='<text text-anchor="middle" x="'+x(8)+'" y="210">Updates after the write</text>';
+ if(!mem)html+='<path d="M'+x(8)+' 16 V174" stroke="var(--sub)" stroke-dasharray="2 3"/>';
+ for(let j of (mem?[0,1,2]:[2,1,0])){
+  const points=vals[j].map((v,i)=>x(i)+','+y(v)).join(' ');
+  html+='<polyline fill="none" stroke="'+colors[j]+'" stroke-width="'+(j===0?2.6:2)+'" points="'+points+'" stroke-linejoin="round" stroke-dasharray="'+(j===2?'6 4':'none')+'"/>';
+  vals[j].forEach((v,i)=>{
+   let r=!mem&&i===8?4:2;
+   html+='<circle cx="'+x(i)+'" cy="'+y(v)+'" r="'+r+'" fill="'+colors[j]+'"><title>'+notes[tab][2][j]+' · update '+i+' · '+v.toFixed(mem?3:4)+(mem?'%':'')+'</title></circle>'
+  });
+ }
+ svg.innerHTML=html;svg.setAttribute('aria-label',notes[tab][0]+' '+notes[tab][1]);
+}
+function draw(){
+ if(!d)return;
+ const info=notes[tab],hold=tab==='recovery';
+ document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===tab)));
+ $('q').textContent=info[0];$('note').textContent=info[1];$('explain').textContent=info[3];
+ $('keys').innerHTML=info[2].map((s,i)=>'<span><i style="border-color:'+colors[i]+';border-bottom-style:'+(i===2?'dashed':'solid')+'"></i>'+s+'</span>').join('');
+ $('plot').hidden=hold;$('plot').style.display=hold?'none':'block';$('bars').hidden=!hold;
+ if(!hold){lines();return}
+ $('bars').innerHTML=[['correct','Correction'],['sham','Unchanged'],['weak','Alternating'],['opposite','Opposite']].map(([k,name])=>{
+   const p=d.policies[k],counts=[p.walls,p.mean];
+   return '<div class="row"><span>'+name+'</span><div>'+counts.map((n,i)=>'<div class="track"><div style="width:'+100*n/32+'%;background:'+colors[i]+'"></div></div>').join('')+'</div><span>'+counts.map((n,i)=>'<div style="color:'+colors[i]+'">'+n+' / 32</div>').join('')+'</span></div>';
+ }).join('');
+}
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;draw()});
+window.addEventListener('resize',()=>{if(d&&tab!=='recovery')lines()});
+draw();
+</script>
+</html>

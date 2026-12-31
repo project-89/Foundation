@@ -1,0 +1,29 @@
+[CB-014B] mode=confirmatory, N=16, ns=0xcb14b000, head=de0e69840d9f, clean=True, bundle=f46cfdbec4c68244
+[CB-014B] Running Stage 99 deterministic suite...
+[CB-014B] Stage 99 completed in 200.4s.
+[CB-014B] Running 16 independent worlds across 8 workers...
+  block_01: completed (346.7s)
+  block_02: completed (348.9s)
+  block_03: completed (349.2s)
+  block_04: completed (347.7s)
+  block_05: completed (347.4s)
+  block_06: completed (349.3s)
+  block_07: completed (349.0s)
+  block_08: completed (347.1s)
+  block_09: completed (323.1s)
+  block_10: completed (325.2s)
+  block_11: completed (323.6s)
+  block_12: completed (324.8s)
+  block_13: completed (323.3s)
+  block_14: completed (322.6s)
+  block_15: completed (324.1s)
+  block_16: completed (323.2s)
+
+[CB-014B] COMPLETE in 895.3s!
+  G0_global: 13/13 -> {'g0_wood_s3_sampler': True, 'g0_u_clr_quadrature': True, 'g0_full_bz_ghost_and_doubler_freedom': True, 'g0_birefringence_architecture_separation': True, 'g0_6dir_intrinsic_spin2_dispersion_and_finitesize': True, 'g0_real_time_maxwell_viscoelastic_fluidization': True, 'g0_intrinsic_10field_1overr_cauchy_and_realspace_residual': True, 'g0_inhomogeneous_pcg_schur_lensing_and_einstein_doubling': True, 'g0_skyrmion_full_energy': True, 'g0_first_law_and_equilibration': True, 'g0_living_bath_collapse_free': True, 'g0_per_block_pcg_and_energy_stability': True, 'g0_all_finite': True}
+  H1_p1_living_equilibrium_shell_order_and_intrinsic_null: 16/16 (p_raw=1.526e-05, p_holm=7.629e-05, pass=True)
+  H2a_p2_intrinsic_1overr_outreaches_living_yukawa_screening: 16/16 (p_raw=1.526e-05, p_holm=7.629e-05, pass=True)
+  H2b_p2_living_amplification_and_einstein_vs_cauchy_solid_ppn: 16/16 (p_raw=1.526e-05, p_holm=7.629e-05, pass=True)
+  H3a_p3_living_antibowl_and_skyrmion_intrinsic_spin2_lensing: 16/16 (p_raw=1.526e-05, p_holm=7.629e-05, pass=True)
+  H3b_p3_far_field_intrinsic_1overr_lensing_vs_yukawa_reach: 16/16 (p_raw=1.526e-05, p_holm=7.629e-05, pass=True)
+  Verdicts: {'V1_p1_living_lebedev26_intrinsic_spin2_substrate': 'PASS', 'V2_p2_intrinsic_1overr_gravity_and_cauchy_breaking_ppn': 'PASS', 'V3_p3_living_control_of_intrinsic_bond_spring_spin2_lensing': 'PASS'}

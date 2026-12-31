@@ -4,7 +4,7 @@
 
 Foundation is the mathematical backbone and open laboratory of [Coherence Lattice](https://coherence.greenloom.org/). We study networks of oscillators whose connections change as they interact. An experience can end, the oscillators can fall quiet, and the pattern of connections can still change how the network responds next time. We want to know when that trace becomes useful knowledge, when it disappears, and what it costs to keep.
 
-The [Lean 4 library](generated/registry.yaml) contains **4,117 machine-checked proofs**. A result about a single connection can become a premise in a proof about a whole network. Lean checks each inference, so researchers working on memory, geometry or molecular structure can see exactly which assumptions they share and where their models diverge.
+The [Lean 4 library](generated/registry.yaml) contains **4,293 machine-checked proofs**. A result about a single connection can become a premise in a proof about a whole network. Lean checks each inference, so researchers working on memory, geometry or molecular structure can see exactly which assumptions they share and where their models diverge.
 
 The [experimental record](experiments/README.md) shows what happened when we put those ideas to the test. We keep the questions, runnable models, comparisons, raw results, independent reviews and failed attempts together. You can follow an idea from its first equation to the experiment that made us reconsider it.
 
@@ -40,6 +40,7 @@ Pick a question. The links lead to the study materials, including controls and c
 | **Waves and materials** · How do equations for wave motion translate into a structure we can fabricate? | [Acoustic lattice design and geometry checks](experiments/lattice_physics/exp_lp025_zero_kleinman_analog_gr_cad.py) · [Physics ledger](experiments/lattice_physics/README.md) |
 | **Chemical bonding** · What changes when the bonds in a molecular model can adjust during a reaction? | [Formal model](Foundation/Rung2_Matter_3D/LivingCovalentBondingAndReactionPathwayGeometry.lean) · [Simulation](experiments/lattice_physics/exp_lp096_living_covalent_bonding_and_cgc.py) · [Results](experiments/lattice_physics/results/exp_lp096_results.json) |
 | **Protein folding** · How well do simulated folds match measured structures when the model receives only the sequence? | [Peptide geometry](Foundation/Rung3_Biology/LivingPeptideCliffordRotorsAndKineticAnnealing.lean) · [Blind tests](experiments/lattice_physics/exp_lp099_living_pdb_protein_folding.py) · [Results including the failed G08 check](experiments/lattice_physics/results/exp_lp099_results.json#L101509) |
+| **Emergent gravity & hardware (`Coherence Bridge`)** · What survives when dynamic bonds couple to spin-2 waves, tension spheres, calorimetry, and a tabletop analog bond? | [Rung 4 formal spine](Foundation/Rung4_Gravity_DynK/CoherenceBridge.lean) · [47-stage archive & Bench v4.0.3](experiments/coherence_bridge/README.md) · [Paper 07H](papers/07h_living_coherence_bridge_and_active_control/main.pdf) · [Paper 07I](papers/07i_living_gravity_frontier_cb012a_cb016/main.pdf) |
 
 **Search the [experiment registry](experiments/README.md#search-the-registry)** by study identifier, filename or registered question. For example, run `python3 -I -S scripts/experiments.py --search d313` from the repository root to find a [claim withheld after a control failed](#read-the-research-record). The search uses Git and Python and runs no experiments.
 
@@ -62,7 +63,7 @@ The theorem concerns a finite graph of unit-amplitude oscillators with the same 
 - **Explore it** · The [interactive proof explorer](https://coherence.greenloom.org/lean/) offers another route through the mathematics. Its published snapshot may differ from your checkout.
 - **Verify it** · Follow the [Lean build instructions](CONTRIBUTING.md#verify-the-mathematics). The [compiled registry](generated/registry.yaml) records each declaration, status and axiom basis. The [bridge audit](generated/BRIDGE_AUDIT.md) describes its relationship to the underlying laws.
 
-The [registry](generated/registry.yaml) lists **4,118 entries**. Lean checked 4,117 proofs, and [one imported value](Foundation/Rung1_EM_2D/Critical.lean) is explicitly marked as assumed. The audit found no `sorry` placeholders and only the [standard allowlisted axioms](AXIOM_ALLOWLIST.txt). The larger conjecture remains open.
+The [registry](generated/registry.yaml) lists **4,294 entries**. Lean checked 4,293 proofs, and [one imported value](Foundation/Rung1_EM_2D/Critical.lean) is explicitly marked as assumed. The audit found no `sorry` placeholders and only the [standard allowlisted axioms](AXIOM_ALLOWLIST.txt). The larger conjecture remains open.
 
 ## Teach an oscillator network
 

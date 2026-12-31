@@ -1,0 +1,109 @@
+{
+  "bundle_file_digests": {
+    "GaplessSpin2LivingGravity.lean": "cd456874134adf027271ae421776bacbc9e8ad07cfed29abb9c98c77a11f0db8",
+    "cb-014.md": "ac373290c6e11598793edb3e9502258ec0012774ad7be56f6904fc094b3729a9",
+    "receipts/lean-014.log": "691c693357ec55bcba10e2edabcb87770ba6e23420241d29ee47cde50b4a575f",
+    "spin2_gapless_engine.py": "c5283fd577b0e245075e9aa12813c914890d9f75fcc8be19a04e3b0d6fb805b8",
+    "spin2_gapless_study.py": "825d067c439e63fb154b79dd96b9331558673ab3c9725789ef466a89017e0d54"
+  },
+  "c99_source_sha256": "518908579c5bf3c46ef45667dbfaffbc34edc71336b59025bdbe6dc3b865b2eb",
+  "clean_git_at_run": false,
+  "evaluation": {
+    "G0_stage1": true,
+    "G0_stage1_checks": {
+      "adm_flat_algebra_c_crosscheck_and_bz_spectrum": true,
+      "clean_git_confirmatory": true,
+      "dewitt_vs_broken_ghost_control": true,
+      "exact_stage1_block_count": true,
+      "spherical_design_unit_vector_separation": true,
+      "stage1_adm_finitesize_L32_to_L48": true,
+      "stage1_block_ids_contiguous": true,
+      "stage1_cache_binding_exact": true,
+      "stage1_light_6dir_convergence_and_clock_ruler": true,
+      "stage1_per_block_collapse_and_norm": true,
+      "stage1_sidecars_and_no_abs_paths": true,
+      "wood_s3_sampler": true
+    },
+    "G0_stage2": null,
+    "G0_stage2_checks": null,
+    "descriptive_means": {},
+    "hypotheses": {
+      "H1a_s1_lebedev26_living_equilibrium_and_order": {
+        "admitted_stage1": false,
+        "p_holm": 1.0,
+        "p_raw": 0.25,
+        "p_stage1_conservative": 1.0,
+        "passed": false,
+        "subtests": {
+          "clr_fixed_point_match": {
+            "k": 2,
+            "n": 2,
+            "p_raw": 0.25
+          },
+          "collapse_free": {
+            "k": 2,
+            "n": 2,
+            "p_raw": 0.25
+          },
+          "shell_order_sc_fcc_bcc": {
+            "k": 2,
+            "n": 2,
+            "p_raw": 0.25
+          },
+          "thermal_order_far_gt_near": {
+            "k": 2,
+            "n": 2,
+            "p_raw": 0.25
+          }
+        }
+      },
+      "H2a_s2_living_antibowl_and_einstein_doubling_gw_light": {
+        "not_executed": true,
+        "p_holm": 1.0,
+        "p_raw": 1.0,
+        "passed": false
+      },
+      "H2b_s2_blind_skyrmion_cloaking_and_overcool_inversion": {
+        "not_executed": true,
+        "p_holm": 1.0,
+        "p_raw": 1.0,
+        "passed": false
+      },
+      "H2c_s2_free_skyrmion_surfing_living_over_frozen": {
+        "not_executed": true,
+        "p_holm": 1.0,
+        "p_raw": 1.0,
+        "passed": false
+      },
+      "H2d_s2_outer_shell_shielding_and_stiffness_deficit_budget": {
+        "not_executed": true,
+        "p_holm": 1.0,
+        "p_raw": 1.0,
+        "passed": false
+      },
+      "H2e_s2_prescribed_tt_energy_heating_and_scaling": {
+        "not_executed": true,
+        "p_holm": 1.0,
+        "p_raw": 1.0,
+        "passed": false
+      }
+    },
+    "stage2_executed": false,
+    "verdicts": {
+      "V1_stage1_gapless_isotropic_spin2": "FAIL",
+      "V2_stage2_living_spin2_control_and_backreaction": "BLOCKED_BY_STAGE1_FAIL"
+    }
+  },
+  "experiment_id": "CB-014",
+  "git_head": "0ec423c4051bad90a337c1f11f8fb7d4ac31f6ec",
+  "mode": "rehearsal",
+  "n_blocks": 2,
+  "pre_run_bundle_sha256": "624db2256f46fc39d21c8933972e102038fa47a139ed25826240361275a90cdf",
+  "rehearsal_stage2_dryrun": false,
+  "schema_version": "2.0.0",
+  "stages": {
+    "p1_leb26": 91,
+    "p2_stage2_live": 92
+  },
+  "total_elapsed_sec": 60.70894908905029
+}

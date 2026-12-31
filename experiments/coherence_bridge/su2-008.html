@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>CB-008 Confirmatory Explorer — Unified SU(2) Living Substrate &amp; Gravitating 3D Skyrmion</title>
+<style>
+:root {
+  --cb-fg: var(--foreground, #0f172a);
+  --cb-muted: var(--muted-foreground, #475569);
+  --cb-card: var(--card, #ffffff);
+  --cb-border: var(--border, #e2e8f0);
+  --cb-sec: var(--secondary, #f1f5f9);
+  --cb-teal: var(--chart-1, #0f766e);
+  --cb-blue: var(--chart-2, #0284c7);
+  --cb-amber: var(--warning, #d97706);
+  --cb-warn-bg: var(--warning-surface, rgba(217, 119, 6, 0.12));
+  --cb-rad: var(--radius, 10px);
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif); color: var(--cb-fg); line-height: 1.48; }
+.wrap { width: 100%; }
+.meta-line { font-size: 0.83rem; color: var(--cb-muted); margin: 0 0 12px; }
+.kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+.kpi { background: var(--cb-card); border: 1px solid var(--cb-border); border-radius: var(--cb-rad); padding: 12px 14px; }
+.kpi .lbl { font-size: 0.71rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--cb-muted); font-weight: 600; }
+.kpi .val { font-size: 1.22rem; font-weight: 800; margin: 2px 0; color: var(--cb-teal); }
+.kpi .val.warn { color: var(--cb-amber); }
+.kpi .sub { font-size: 0.74rem; color: var(--cb-muted); }
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.tab-btn { border: 1px solid var(--cb-border); background: var(--cb-card); color: var(--cb-fg); padding: 7px 11px; border-radius: var(--cb-rad); font-weight: 600; font-size: 0.80rem; cursor: pointer; }
+.tab-btn.active { background: var(--primary, #0f766e); color: var(--primary-foreground, #ffffff); border-color: var(--primary, #0f766e); }
+.panel { display: none; }
+.panel.active { display: block; }
+.grid1 { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 12px; }
+@media (max-width: 520px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
+.card { background: var(--cb-card); border: 1px solid var(--cb-border); border-radius: var(--cb-rad); padding: 16px; margin-bottom: 12px; }
+.card h2 { margin: 0 0 8px; font-size: 0.96rem; color: var(--cb-fg); }
+.card p { margin: 0 0 8px; font-size: 0.84rem; color: var(--cb-muted); }
+.chart-title { font-size: 12.0px; font-weight: 700; fill: var(--cb-fg); }
+.axis-lbl { font-size: 10.5px; font-weight: 600; fill: var(--cb-muted); }
+.tick-lbl { font-size: 9.4px; fill: var(--cb-muted); }
+.cat-lbl { font-size: 9.8px; font-weight: 600; fill: var(--cb-fg); }
+.val-lbl { font-size: 9.8px; font-weight: 700; fill: var(--cb-fg); }
+.err-bar { stroke: var(--cb-fg); stroke-width: 1.5; }
+.grid-line { stroke: var(--cb-border); stroke-width: 1; }
+.tbl-wrap { width: 100%; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.80rem; min-width: 520px; }
+th, td { padding: 7px 9px; border-bottom: 1px solid var(--cb-border); text-align: left; vertical-align: top; }
+th { background: var(--cb-sec); font-weight: 700; color: var(--cb-fg); }
+.mono { font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace); font-size: 0.77rem; }
+.badge { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 0.71rem; font-weight: 700; white-space: nowrap; }
+.badge.pass { background: rgba(16, 185, 129, 0.16); color: #10b981; }
+.badge.warn { background: var(--cb-warn-bg); color: var(--cb-amber); }
+.callout { background: var(--cb-warn-bg); border-left: 3px solid var(--cb-amber); padding: 11px 14px; border-radius: var(--cb-rad); font-size: 0.83rem; color: var(--cb-fg); margin-bottom: 12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="meta-line">16 independent 3D SU(2) ≅ S³ thermal living-lattice blocks (namespace 0xCB08, lock commit 190864606, zero U(1) substrate) • 26/26 Lean 4 theorems • 12.57B+ certified slice-sampler calls</p>
+
+  <div class="kpis">
+    <div class="kpi"><div class="lbl">Stochastic Family</div><div class="val">9 / 9 PASS</div><div class="sub">All 16/16 • p_Holm = 1.37×10⁻⁴</div></div>
+    <div class="kpi"><div class="lbl">Integrity Gates</div><div class="val warn">7 / 9 PASS</div><div class="sub">G2 2/96 bowls &amp; G4 1.013e-12 held</div></div>
+    <div class="kpi"><div class="lbl">SU(2) Living Amp</div><div class="val">2.544×</div><div class="sub">δ_SU2 = 0.321 • 0 U(1) substrate</div></div>
+    <div class="kpi"><div class="lbl">3D Skyrmion Bending</div><div class="val">1.95× / 2.21×</div><div class="sub">b = 7.0 • Bilayer &amp; Cubic AFM</div></div>
+    <div class="kpi"><div class="lbl">Active Tolman Split</div><div class="val">2.250 vs 0.885</div><div class="sub">Rad/Sky (th 2.252) vs H_K4 (th 0.887)</div></div>
+    <div class="kpi"><div class="lbl">Closed SU(2) Recoil</div><div class="val">64.9k× / 20.3M×</div><div class="sub">H7 2:1 Recoil &amp; H8 Coherent Bath</div></div>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab-btn active" onclick="showTab(0)">1. SU(2) &amp; Star Gravity</button>
+    <button class="tab-btn" onclick="showTab(1)">2. Gravitating Skyrmion</button>
+    <button class="tab-btn" onclick="showTab(2)">3. Closed SU(2) Recoil</button>
+    <button class="tab-btn" onclick="showTab(3)">4. Gates &amp; Receipts</button>
+  </div>
+
+  <section class="panel active" id="tab-0">
+    <div class="grid1">
+      <div class="card"><svg viewBox="0 0 620 235" style="width:100%;height:235px;display:block" role="img" aria-label="H1 16-block SU(2) amplification">
+<text x="54" y="18" class="chart-title">Pillar I (H1): 3D SU(2) Living Amplification Across 16 Blocks (t=2.90 vs 5.00)</text>
+<text x="14" y="120.5" transform="rotate(-90 14 120.5)" class="axis-lbl" text-anchor="middle">dK_near / dK_far</text>
+<line x1="54" y1="31" x2="69" y2="31" stroke="#0f766e" stroke-width="2"/>
+<text x="73" y="35" fill="#0f766e" font-size="10.0" font-weight="600">Mean 2.544× ± 0.083×</text>
+<line x1="209" y1="31" x2="224" y2="31" stroke="#d97706" stroke-dasharray="4,3" stroke-width="2"/>
+<text x="228" y="35" fill="#d97706" font-size="10.0" font-weight="600">Prereg H1 threshold 2.00× (16/16 pass)</text>
+<line x1="54" y1="197.0" x2="602" y2="197.0" class="grid-line"/>
+<text x="46" y="200.5" class="tick-lbl" text-anchor="end">1.5×</text>
+<line x1="54" y1="142.4" x2="602" y2="142.4" class="grid-line"/>
+<text x="46" y="145.9" class="tick-lbl" text-anchor="end">2.0×</text>
+<line x1="54" y1="87.7" x2="602" y2="87.7" class="grid-line"/>
+<text x="46" y="91.2" class="tick-lbl" text-anchor="end">2.5×</text>
+<line x1="54" y1="44.0" x2="602" y2="44.0" class="grid-line"/>
+<text x="46" y="47.5" class="tick-lbl" text-anchor="end">2.9×</text>
+<line x1="54" y1="142.4" x2="602" y2="142.4" stroke="#d97706" stroke-dasharray="5,4" stroke-width="1.5"/>
+<line x1="54" y1="82.9" x2="602" y2="82.9" stroke="#0f766e" stroke-dasharray="3,3" stroke-width="1.3" opacity="0.75"/>
+<rect x="60.5" y="80.0" width="21.2" height="117.0" rx="3" fill="#0f766e" opacity="0.86"/>
+<text x="71.1" y="221.0" class="tick-lbl" text-anchor="middle">B01</text>
+<rect x="94.8" y="84.0" width="21.2" height="113.0" rx="3" fill="#0f766e" opacity="0.86"/>
+<text x="105.4" y="221.0" class="tick-lbl" text-anchor="middle">B02</text>
+<rect x="129.0" y="79.2" width="21.2" height="117.8" rx="3" fill="#0f766e" opacity="0.86"/>
+<text x="139.6" y="221.0" class="tick-lbl" text-anchor="middle">B03</text>
+<rect x="163.3" y="93.4" width="21.2" height="103.6" rx="3" fill="#0f766e" opacity="0.86"/>
+<text x="173.9" y="221.0" class="tick-lbl" text-anchor="middle">B04</text>
+<rect x="197.5" y="104.5" width="21.2" height="92.5" rx="3" fill="#0f766e" opacity="0.86"/>
+<text x="208.1" y="221.0" class="tick-lbl" text-anchor="middle">B05</text>
+<rect x="231.8" y="84.3" width="21.2" height="112.7" rx="3" fill="#0f766e" opacity="0.86"/>
+<text x="242.4" y="221.0" class="tick-lbl" text-anchor="middle">B06</text>
+<rect x="266.0" y="75.5" width="21.2" height="121.5" rx="3" fill="#0f766e" opacity="0.86"/>
+<text x="276.6" y="221.0" class="tick-lbl" text-anchor="middle">B07</text>
+<rect x="300.3" y="80.4" width="21.2" height="116.6" rx="3" fill="#0f766e" opacity="0.86"/>
+<text x="310.9" y="221.0" class="tick-lbl" text-anchor="middle">B08</text>
+<rect x="334.5" y="83.7" width="21.2" height="113.3" rx="3" fill="#0f766e" opacity="0.86"/>
+<text x="345.1" y="221.0" class="tick-lbl" text-anchor="middle">B09</text>
+<rect x="368.8" y="75.3" width="21.2" height="121.7" rx="3" fill="#0f766e" opacity="0.86"/>
+<text x="379.4" y="221.0" class="tick-lbl" text-anchor="middle">B10</text>
+<rect x="403.0" y="75.2" width="21.2" height="121.8" rx="3" fill="#0f766e" opacity="0.86"/>
+<text x="413.6" y="221.0" class="tick-lbl" text-anchor="middle">B11</text>
+<rect x="437.3" y="66.5" width="21.2" height="130.5" rx="3" fill="#0f766e" opacity="0.86"/>
+<text x="447.9" y="221.0" class="tick-lbl" text-anchor="middle">B12</text>
+<rect x="471.5" y="87.9" width="21.2" height="109.1" rx="3" fill="#0f766e" opacity="0.86"/>
+<text x="482.1" y="221.0" class="tick-lbl" text-anchor="middle">B13</text>
+<rect x="505.8" y="94.6" width="21.2" height="102.4" rx="3" fill="#0f766e" opacity="0.86"/>
+<text x="516.4" y="221.0" class="tick-lbl" text-anchor="middle">B14</text>
+<rect x="540.0" y="77.7" width="21.2" height="119.3" rx="3" fill="#0f766e" opacity="0.86"/>
+<text x="550.6" y="221.0" class="tick-lbl" text-anchor="middle">B15</text>
+<rect x="574.3" y="84.6" width="21.2" height="112.4" rx="3" fill="#0f766e" opacity="0.86"/>
+<text x="584.9" y="221.0" class="tick-lbl" text-anchor="middle">B16</text>
+</svg></div>
+      <div class="card"><svg viewBox="0 0 620 255" style="width:100%;height:255px;display:block" role="img" aria-label="Pillar II (H2a/H2b): Spin(3) Bending — Full Star vs 6-Bond-Excluded Exterior">
+<text x="56" y="18" class="chart-title">Pillar II (H2a/H2b): Spin(3) Bending — Full Star vs 6-Bond-Excluded Exterior</text>
+<text x="15" y="125.5" transform="rotate(-90 15 125.5)" class="axis-lbl" text-anchor="middle">Deflection ratio</text>
+<line x1="56" y1="32" x2="71" y2="32" stroke="#d97706" stroke-dasharray="4,3" stroke-width="2"/>
+<text x="75" y="36" fill="#d97706" font-size="10.0" font-weight="600">H2 threshold 1.40×</text>
+<line x1="190.2" y1="32" x2="205.2" y2="32" stroke="#0f766e" stroke-dasharray="4,3" stroke-width="2"/>
+<text x="209.2" y="36" fill="#0f766e" font-size="10.0" font-weight="600">Ext-6 threshold 1.50×</text>
+<line x1="342.1" y1="32" x2="357.1" y2="32" stroke="#64748b" stroke-dasharray="4,3" stroke-width="2"/>
+<text x="361.1" y="36" fill="#64748b" font-size="10.0" font-weight="600">Minimal-KG / Frozen 1.0×</text>
+<line x1="56" y1="203.0" x2="602" y2="203.0" class="grid-line"/>
+<text x="48" y="206.5" class="tick-lbl" text-anchor="end">0.00</text>
+<line x1="56" y1="167.8" x2="602" y2="167.8" class="grid-line"/>
+<text x="48" y="171.3" class="tick-lbl" text-anchor="end">0.50</text>
+<line x1="56" y1="132.5" x2="602" y2="132.5" class="grid-line"/>
+<text x="48" y="136.0" class="tick-lbl" text-anchor="end">1.00</text>
+<line x1="56" y1="97.3" x2="602" y2="97.3" class="grid-line"/>
+<text x="48" y="100.8" class="tick-lbl" text-anchor="end">1.50</text>
+<line x1="56" y1="62.1" x2="602" y2="62.1" class="grid-line"/>
+<text x="48" y="65.6" class="tick-lbl" text-anchor="end">2.00</text>
+<line x1="56" y1="104.4" x2="602" y2="104.4" stroke="#d97706" stroke-dasharray="5,4" stroke-width="1.5"/>
+<line x1="56" y1="97.3" x2="602" y2="97.3" stroke="#0f766e" stroke-dasharray="5,4" stroke-width="1.5"/>
+<line x1="56" y1="132.5" x2="602" y2="132.5" stroke="#64748b" stroke-dasharray="5,4" stroke-width="1.5"/>
+<rect x="82.6" y="94.2" width="56.0" height="108.8" rx="4" fill="#0f766e" opacity="0.88"/>
+<line x1="110.6" y1="92.8" x2="110.6" y2="95.6" class="err-bar"/>
+<line x1="105.6" y1="92.8" x2="115.6" y2="92.8" class="err-bar"/>
+<line x1="105.6" y1="95.6" x2="115.6" y2="95.6" class="err-bar"/>
+<text x="110.6" y="86.8" class="val-lbl" text-anchor="middle">1.544×</text>
+<text x="110.6" y="231.0" class="cat-lbl" text-anchor="middle">Bilayer Full</text>
+<text x="110.6" y="244.0" class="tick-lbl" text-anchor="middle">b = 3.4 (L/F)</text>
+<rect x="191.8" y="80.8" width="56.0" height="122.2" rx="4" fill="#0d9488" opacity="0.88"/>
+<line x1="219.8" y1="79.4" x2="219.8" y2="82.3" class="err-bar"/>
+<line x1="214.8" y1="79.4" x2="224.8" y2="79.4" class="err-bar"/>
+<line x1="214.8" y1="82.3" x2="224.8" y2="82.3" class="err-bar"/>
+<text x="219.8" y="73.4" class="val-lbl" text-anchor="middle">1.734×</text>
+<text x="219.8" y="231.0" class="cat-lbl" text-anchor="middle">Bilayer Ext-6</text>
+<text x="219.8" y="244.0" class="tick-lbl" text-anchor="middle">6 src bonds = K_eq</text>
+<rect x="301.0" y="94.4" width="56.0" height="108.6" rx="4" fill="#0284c7" opacity="0.88"/>
+<line x1="329.0" y1="92.6" x2="329.0" y2="96.2" class="err-bar"/>
+<line x1="324.0" y1="92.6" x2="334.0" y2="92.6" class="err-bar"/>
+<line x1="324.0" y1="96.2" x2="334.0" y2="96.2" class="err-bar"/>
+<text x="329.0" y="86.6" class="val-lbl" text-anchor="middle">1.541×</text>
+<text x="329.0" y="231.0" class="cat-lbl" text-anchor="middle">Cubic Full</text>
+<text x="329.0" y="244.0" class="tick-lbl" text-anchor="middle">AFM / Min-KG</text>
+<rect x="410.2" y="74.8" width="56.0" height="128.2" rx="4" fill="#2563eb" opacity="0.88"/>
+<line x1="438.2" y1="72.5" x2="438.2" y2="77.1" class="err-bar"/>
+<line x1="433.2" y1="72.5" x2="443.2" y2="72.5" class="err-bar"/>
+<line x1="433.2" y1="77.1" x2="443.2" y2="77.1" class="err-bar"/>
+<text x="438.2" y="66.5" class="val-lbl" text-anchor="middle">1.819×</text>
+<text x="438.2" y="231.0" class="cat-lbl" text-anchor="middle">Cubic Ext-6</text>
+<text x="438.2" y="244.0" class="tick-lbl" text-anchor="middle">6 src bonds = K_eq</text>
+<rect x="519.4" y="90.0" width="56.0" height="113.0" rx="4" fill="#7c3aed" opacity="0.88"/>
+<line x1="547.4" y1="89.4" x2="547.4" y2="90.7" class="err-bar"/>
+<line x1="542.4" y1="89.4" x2="552.4" y2="89.4" class="err-bar"/>
+<line x1="542.4" y1="90.7" x2="552.4" y2="90.7" class="err-bar"/>
+<text x="547.4" y="83.4" class="val-lbl" text-anchor="middle">1.603×</text>
+<text x="547.4" y="231.0" class="cat-lbl" text-anchor="middle">Bilayer Mass</text>
+<text x="547.4" y="244.0" class="tick-lbl" text-anchor="middle">Massive / Null</text>
+</svg></div>
+      <div class="card">
+        <h2>Pillar I &amp; II Highlights — Pure 3D SU(2) Substrate, Strict 6-Bond Exterior &amp; Live Passage</h2>
+        <p>Removing the 6 origin-star source bonds removes 30.0% (bilayer) / 34.4% (cubic) direct overlap and <b>strengthens</b> the living-to-frozen bending ratio from 1.544× to <b>1.734×</b> (bilayer) and 1.541× to <b>1.819×</b> (dimer-free cubic AFM). Local light speed closes to <b>c_local = 0.999972</b> (Yukawa ruler 0.49630 + Spin(3) clock 0.49900; frozen ruler 1.67×10⁻¹²). Across 8 independent seeds of live continuing-CLR passage (G5), exact replay matches to <b>0.0</b>, live vs frozen-average agrees within <b>4.21%</b> (&lt;5%), and the probe-feedback-on twin preserves step energy to <b>2.51×10⁻¹⁴</b>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="tab-1">
+    <div class="grid1">
+      <div class="card"><svg viewBox="0 0 620 255" style="width:100%;height:255px;display:block" role="img" aria-label="Pillar III (H5): Unpinned 4-Way Active Tolman Split on Live SU(2) (E₀ = 0.05)">
+<text x="56" y="18" class="chart-title">Pillar III (H5): Unpinned 4-Way Active Tolman Split on Live SU(2) (E₀ = 0.05)</text>
+<text x="15" y="125.5" transform="rotate(-90 15 125.5)" class="axis-lbl" text-anchor="middle">Total bowl depth dK_tot</text>
+<line x1="56" y1="32" x2="71" y2="32" stroke="#0f766e" stroke-dasharray="4,3" stroke-width="2"/>
+<text x="75" y="36" fill="#0f766e" font-size="10.0" font-weight="600">Exact H₀ = 0.4441 × Rad</text>
+<line x1="219.70000000000002" y1="32" x2="234.70000000000002" y2="32" stroke="#d97706" stroke-dasharray="4,3" stroke-width="2"/>
+<text x="238.70000000000002" y="36" fill="#d97706" font-size="10.0" font-weight="600">Exact H_K4 = 1.1270 × Rad</text>
+<line x1="56" y1="203.0" x2="602" y2="203.0" class="grid-line"/>
+<text x="48" y="206.5" class="tick-lbl" text-anchor="end">0.00</text>
+<line x1="56" y1="159.9" x2="602" y2="159.9" class="grid-line"/>
+<text x="48" y="163.4" class="tick-lbl" text-anchor="end">0.20</text>
+<line x1="56" y1="116.9" x2="602" y2="116.9" class="grid-line"/>
+<text x="48" y="120.4" class="tick-lbl" text-anchor="end">0.40</text>
+<line x1="56" y1="73.8" x2="602" y2="73.8" class="grid-line"/>
+<text x="48" y="77.3" class="tick-lbl" text-anchor="end">0.60</text>
+<line x1="56" y1="152.0" x2="602" y2="152.0" stroke="#0f766e" stroke-dasharray="5,4" stroke-width="1.5"/>
+<line x1="56" y1="73.4" x2="602" y2="73.4" stroke="#d97706" stroke-dasharray="5,4" stroke-width="1.5"/>
+<rect x="96.2" y="88.0" width="56.0" height="115.0" rx="4" fill="#0284c7" opacity="0.88"/>
+<line x1="124.2" y1="87.9" x2="124.2" y2="88.2" class="err-bar"/>
+<line x1="119.2" y1="87.9" x2="129.2" y2="87.9" class="err-bar"/>
+<line x1="119.2" y1="88.2" x2="129.2" y2="88.2" class="err-bar"/>
+<text x="124.2" y="81.9" class="val-lbl" text-anchor="middle">0.5340</text>
+<text x="124.2" y="231.0" class="cat-lbl" text-anchor="middle">Live Spin(3) Rad</text>
+<text x="124.2" y="244.0" class="tick-lbl" text-anchor="middle">Relativistic (act=1.00)</text>
+<rect x="232.8" y="146.6" width="56.0" height="56.4" rx="4" fill="#6366f1" opacity="0.88"/>
+<line x1="260.8" y1="146.5" x2="260.8" y2="146.6" class="err-bar"/>
+<line x1="255.8" y1="146.5" x2="265.8" y2="146.5" class="err-bar"/>
+<line x1="255.8" y1="146.6" x2="265.8" y2="146.6" class="err-bar"/>
+<text x="260.8" y="140.5" class="val-lbl" text-anchor="middle">0.2621</text>
+<text x="260.8" y="231.0" class="cat-lbl" text-anchor="middle">Live Spin(3) Clock</text>
+<text x="260.8" y="244.0" class="tick-lbl" text-anchor="middle">rad/clk = 2.037×</text>
+<rect x="369.2" y="151.9" width="56.0" height="51.1" rx="4" fill="#0f766e" opacity="0.88"/>
+<line x1="397.2" y1="151.8" x2="397.2" y2="152.1" class="err-bar"/>
+<line x1="392.2" y1="151.8" x2="402.2" y2="151.8" class="err-bar"/>
+<line x1="392.2" y1="152.1" x2="402.2" y2="152.1" class="err-bar"/>
+<text x="397.2" y="145.8" class="val-lbl" text-anchor="middle">0.2373</text>
+<text x="397.2" y="231.0" class="cat-lbl" text-anchor="middle">3D S³ Skyrmion H₀</text>
+<text x="397.2" y="244.0" class="tick-lbl" text-anchor="middle">rad/sky = 2.250×</text>
+<rect x="505.8" y="73.2" width="56.0" height="129.8" rx="4" fill="#d97706" opacity="0.88"/>
+<line x1="533.8" y1="72.6" x2="533.8" y2="73.7" class="err-bar"/>
+<line x1="528.8" y1="72.6" x2="538.8" y2="72.6" class="err-bar"/>
+<line x1="528.8" y1="73.7" x2="538.8" y2="73.7" class="err-bar"/>
+<text x="533.8" y="66.6" class="val-lbl" text-anchor="middle">0.6032</text>
+<text x="533.8" y="231.0" class="cat-lbl" text-anchor="middle">Equal-E H_K4 Ctrl</text>
+<text x="533.8" y="244.0" class="tick-lbl" text-anchor="middle">rad/k4 = 0.885×</text>
+</svg></div>
+      <div class="card"><svg viewBox="0 0 620 255" style="width:100%;height:255px;display:block" role="img" aria-label="Pillar III (H6/G6): Bending Around Skyrmion's OWN SU(2) Bowl (b = 7.0)">
+<text x="56" y="18" class="chart-title">Pillar III (H6/G6): Bending Around Skyrmion's OWN SU(2) Bowl (b = 7.0)</text>
+<text x="15" y="125.5" transform="rotate(-90 15 125.5)" class="axis-lbl" text-anchor="middle">Deflection ratio</text>
+<line x1="56" y1="32" x2="71" y2="32" stroke="#d97706" stroke-dasharray="4,3" stroke-width="2"/>
+<text x="75" y="36" fill="#d97706" font-size="10.0" font-weight="600">H6 threshold 1.50×</text>
+<line x1="190.2" y1="32" x2="205.2" y2="32" stroke="#64748b" stroke-dasharray="4,3" stroke-width="2"/>
+<text x="209.2" y="36" fill="#64748b" font-size="10.0" font-weight="600">Frozen / Min-KG 1.0×</text>
+<line x1="56" y1="203.0" x2="602" y2="203.0" class="grid-line"/>
+<text x="48" y="206.5" class="tick-lbl" text-anchor="end">0.00</text>
+<line x1="56" y1="173.2" x2="602" y2="173.2" class="grid-line"/>
+<text x="48" y="176.7" class="tick-lbl" text-anchor="end">0.50</text>
+<line x1="56" y1="143.4" x2="602" y2="143.4" class="grid-line"/>
+<text x="48" y="146.9" class="tick-lbl" text-anchor="end">1.00</text>
+<line x1="56" y1="113.6" x2="602" y2="113.6" class="grid-line"/>
+<text x="48" y="117.1" class="tick-lbl" text-anchor="end">1.50</text>
+<line x1="56" y1="83.8" x2="602" y2="83.8" class="grid-line"/>
+<text x="48" y="87.3" class="tick-lbl" text-anchor="end">2.00</text>
+<line x1="56" y1="54.0" x2="602" y2="54.0" class="grid-line"/>
+<text x="48" y="57.5" class="tick-lbl" text-anchor="end">2.50</text>
+<line x1="56" y1="113.6" x2="602" y2="113.6" stroke="#d97706" stroke-dasharray="5,4" stroke-width="1.5"/>
+<line x1="56" y1="143.4" x2="602" y2="143.4" stroke="#64748b" stroke-dasharray="5,4" stroke-width="1.5"/>
+<rect x="76.0" y="86.6" width="51.0" height="116.4" rx="4" fill="#0f766e" opacity="0.88"/>
+<line x1="101.5" y1="86.6" x2="101.5" y2="86.6" class="err-bar"/>
+<line x1="96.5" y1="86.6" x2="106.5" y2="86.6" class="err-bar"/>
+<line x1="96.5" y1="86.6" x2="106.5" y2="86.6" class="err-bar"/>
+<text x="101.5" y="80.6" class="val-lbl" text-anchor="middle">1.953×</text>
+<text x="101.5" y="231.0" class="cat-lbl" text-anchor="middle">Skyrmion Bi</text>
+<text x="101.5" y="244.0" class="tick-lbl" text-anchor="middle">L/F (N=16)</text>
+<rect x="167.0" y="71.0" width="51.0" height="132.0" rx="4" fill="#0284c7" opacity="0.88"/>
+<line x1="192.5" y1="71.0" x2="192.5" y2="71.1" class="err-bar"/>
+<line x1="187.5" y1="71.0" x2="197.5" y2="71.0" class="err-bar"/>
+<line x1="187.5" y1="71.1" x2="197.5" y2="71.1" class="err-bar"/>
+<text x="192.5" y="65.0" class="val-lbl" text-anchor="middle">2.214×</text>
+<text x="192.5" y="231.0" class="cat-lbl" text-anchor="middle">Skyrmion Cub</text>
+<text x="192.5" y="244.0" class="tick-lbl" text-anchor="middle">AFM/mKG</text>
+<rect x="258.0" y="94.4" width="51.0" height="108.6" rx="4" fill="#7c3aed" opacity="0.88"/>
+<line x1="283.5" y1="94.4" x2="283.5" y2="94.4" class="err-bar"/>
+<line x1="278.5" y1="94.4" x2="288.5" y2="94.4" class="err-bar"/>
+<line x1="278.5" y1="94.4" x2="288.5" y2="94.4" class="err-bar"/>
+<text x="283.5" y="88.4" class="val-lbl" text-anchor="middle">1.822×</text>
+<text x="283.5" y="231.0" class="cat-lbl" text-anchor="middle">Skyrmion Mass</text>
+<text x="283.5" y="244.0" class="tick-lbl" text-anchor="middle">Mass/Null</text>
+<rect x="349.0" y="93.8" width="51.0" height="109.2" rx="4" fill="#14b8a6" opacity="0.88"/>
+<text x="374.5" y="87.8" class="val-lbl" text-anchor="middle">1.832×</text>
+<text x="374.5" y="231.0" class="cat-lbl" text-anchor="middle">Core r≤5</text>
+<text x="374.5" y="244.0" class="tick-lbl" text-anchor="middle">38.9% share</text>
+<rect x="440.0" y="81.4" width="51.0" height="121.6" rx="4" fill="#0ea5e9" opacity="0.88"/>
+<text x="465.5" y="75.4" class="val-lbl" text-anchor="middle">2.040×</text>
+<text x="465.5" y="231.0" class="cat-lbl" text-anchor="middle">Halo r>5</text>
+<text x="465.5" y="244.0" class="tick-lbl" text-anchor="middle">61.1% share</text>
+<rect x="531.0" y="106.9" width="51.0" height="96.1" rx="4" fill="#64748b" opacity="0.88"/>
+<text x="556.5" y="100.9" class="val-lbl" text-anchor="middle">1.612×</text>
+<text x="556.5" y="231.0" class="cat-lbl" text-anchor="middle">Eq-g Star</text>
+<text x="556.5" y="244.0" class="tick-lbl" text-anchor="middle">Matched Σg</text>
+</svg></div>
+      <div class="card">
+        <h2>3D S³ Skyrmion Mesh Refinement, Two-Way Mutual Co-Relaxation &amp; Conformal Check (G6 / G7)</h2>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Diagnostic</th><th>Result</th><th>Physical Meaning</th></tr></thead>
+            <tbody>
+              <tr><td><b>L=24, a=1.00</b> (canonical)</td><td class="mono">act₀=0.4441 • min_adm=0.580 • B=−1 (all 4×2)</td><td>Compact self-bound degree-1 Skyrmion; 89.1% active source inside r_mid ≤ 7.0</td></tr>
+              <tr><td><b>L=32, a=1.00</b> (finite-vol)</td><td class="mono">act₀=0.4454 • min_adm=0.581 • B=−1 (all 4×2)</td><td>Box-size shift tiny (+0.0013); finite-lattice spacing dominates virial offset</td></tr>
+              <tr><td><b>L=32, a=0.75</b> (continuum)</td><td class="mono">act₀=0.4718 • min_adm=0.778 • shrink=0.504</td><td>Fixed physical volume cuts |act₀ − 0.500| in half toward continuum Derrick 1/2</td></tr>
+              <tr><td><b>Two-way co-relaxation</b></td><td class="mono">ΔE_bind=−1.37e-6 • ΔE₁₂=1.15e-9 • ΔK₁₂=7.24e-6</td><td>Alternating q→g→K→q converges with negative self-binding, drift 0.0069 sites, B=−1</td></tr>
+              <tr><td><b>4-arm conformal (b=7.0)</b></td><td class="mono">Arm1==Arm0 1.99e-7 • Arm0/Arm3=1.975×</td><td>Arm2 (2.51e-5) &lt; Arm3 (2.59e-5): conformal curvature potential Vᵢ is slightly repulsive</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="tab-2">
+    <div class="grid1">
+      <div class="card"><svg viewBox="0 0 620 255" style="width:100%;height:255px;display:block" role="img" aria-label="Pillar IV (H7, H8 & G9): Log₁₀ Momentum Closure Gain on SU(2) U_CLR">
+<text x="56" y="18" class="chart-title">Pillar IV (H7, H8 & G9): Log₁₀ Momentum Closure Gain on SU(2) U_CLR</text>
+<text x="15" y="125.5" transform="rotate(-90 15 125.5)" class="axis-lbl" text-anchor="middle">log₁₀(Closure gain)</text>
+<line x1="56" y1="32" x2="71" y2="32" stroke="#d97706" stroke-dasharray="4,3" stroke-width="2"/>
+<text x="75" y="36" fill="#d97706" font-size="10.0" font-weight="600">Prereg H7/H8 min 10³ (1000×)</text>
+<line x1="249.20000000000002" y1="32" x2="264.20000000000005" y2="32" stroke="#ef4444" stroke-dasharray="4,3" stroke-width="2"/>
+<text x="268.20000000000005" y="36" fill="#ef4444" font-size="10.0" font-weight="600">G9 aliasing failure cap < 20×</text>
+<line x1="56" y1="203.0" x2="602" y2="203.0" class="grid-line"/>
+<text x="48" y="206.5" class="tick-lbl" text-anchor="end">0.00</text>
+<line x1="56" y1="167.8" x2="602" y2="167.8" class="grid-line"/>
+<text x="48" y="171.3" class="tick-lbl" text-anchor="end">2.00</text>
+<line x1="56" y1="132.5" x2="602" y2="132.5" class="grid-line"/>
+<text x="48" y="136.0" class="tick-lbl" text-anchor="end">4.00</text>
+<line x1="56" y1="97.3" x2="602" y2="97.3" class="grid-line"/>
+<text x="48" y="100.8" class="tick-lbl" text-anchor="end">6.00</text>
+<line x1="56" y1="62.1" x2="602" y2="62.1" class="grid-line"/>
+<text x="48" y="65.6" class="tick-lbl" text-anchor="end">8.00</text>
+<line x1="56" y1="150.2" x2="602" y2="150.2" stroke="#d97706" stroke-dasharray="5,4" stroke-width="1.5"/>
+<line x1="56" y1="180.1" x2="602" y2="180.1" stroke="#ef4444" stroke-dasharray="5,4" stroke-width="1.5"/>
+<rect x="119.0" y="118.4" width="56.0" height="84.6" rx="4" fill="#0f766e" opacity="0.88"/>
+<line x1="147.0" y1="116.6" x2="147.0" y2="120.2" class="err-bar"/>
+<line x1="142.0" y1="116.6" x2="152.0" y2="116.6" class="err-bar"/>
+<line x1="142.0" y1="120.2" x2="152.0" y2="120.2" class="err-bar"/>
+<text x="147.0" y="110.6" class="val-lbl" text-anchor="middle">10^4.80</text>
+<text x="147.0" y="231.0" class="cat-lbl" text-anchor="middle">H7 Two-Flavor Recoil</text>
+<text x="147.0" y="244.0" class="tick-lbl" text-anchor="middle">64,881× mean (16/16)</text>
+<rect x="301.0" y="74.3" width="56.0" height="128.7" rx="4" fill="#0284c7" opacity="0.88"/>
+<line x1="329.0" y1="73.9" x2="329.0" y2="74.6" class="err-bar"/>
+<line x1="324.0" y1="73.9" x2="334.0" y2="73.9" class="err-bar"/>
+<line x1="324.0" y1="74.6" x2="334.0" y2="74.6" class="err-bar"/>
+<text x="329.0" y="67.9" class="val-lbl" text-anchor="middle">10^7.31</text>
+<text x="329.0" y="231.0" class="cat-lbl" text-anchor="middle">H8 Coherent Bath Pulse</text>
+<text x="329.0" y="244.0" class="tick-lbl" text-anchor="middle">20.3M× mean (16/16)</text>
+<rect x="483.0" y="202.1" width="56.0" height="1.0" rx="4" fill="#ef4444" opacity="0.88"/>
+<text x="511.0" y="196.1" class="val-lbl" text-anchor="middle">0.86×</text>
+<text x="511.0" y="231.0" class="cat-lbl" text-anchor="middle">G9 Aliasing Fixture</text>
+<text x="511.0" y="244.0" class="tick-lbl" text-anchor="middle">0.86× (Nyq=0.73, dP=0.06)</text>
+</svg></div>
+      <div class="card"><svg viewBox="0 0 620 225" style="width:100%;height:225px;display:block" role="img" aria-label="H7 packet-position vs live-energy centroid shifts">
+<text x="16" y="18" class="chart-title">H7 Dual Centroids (×10⁻⁶ sites): Packet Position vs Instantaneous Live-K₃ Energy</text>
+<text x="317.0" y="33" class="tick-lbl" text-anchor="middle">0 (initial center)</text>
+<line x1="161.7" y1="40" x2="161.7" y2="193" class="grid-line"/>
+<text x="161.7" y="213" class="tick-lbl" text-anchor="middle">-0.8</text>
+<line x1="239.4" y1="40" x2="239.4" y2="193" class="grid-line"/>
+<text x="239.4" y="213" class="tick-lbl" text-anchor="middle">-0.4</text>
+<line x1="317.0" y1="40" x2="317.0" y2="193" class="err-bar"/>
+<text x="317.0" y="213" class="tick-lbl" text-anchor="middle">+0.0</text>
+<line x1="394.6" y1="40" x2="394.6" y2="193" class="grid-line"/>
+<text x="394.6" y="213" class="tick-lbl" text-anchor="middle">+0.4</text>
+<line x1="472.3" y1="40" x2="472.3" y2="193" class="grid-line"/>
+<text x="472.3" y="213" class="tick-lbl" text-anchor="middle">+0.8</text>
+<text x="144" y="63.1" class="cat-lbl" text-anchor="end">Packet Pos Δy_A (light)</text>
+<rect x="317.0" y="48.4" width="149.3" height="21.4" rx="3" fill="#0f766e" opacity="0.88"/>
+<text x="492.0" y="63.1" class="val-lbl" text-anchor="start">+0.769 (2.001:1)</text>
+<text x="144" y="101.4" class="cat-lbl" text-anchor="end">Packet Pos Δy_B (heavy)</text>
+<rect x="242.4" y="86.7" width="74.6" height="21.4" rx="3" fill="#0d9488" opacity="0.88"/>
+<text x="492.0" y="101.4" class="val-lbl" text-anchor="start">−0.384 (inward)</text>
+<text x="144" y="139.6" class="cat-lbl" text-anchor="end">Live-E Centroid Δy_A</text>
+<rect x="221.7" y="124.9" width="95.3" height="21.4" rx="3" fill="#d97706" opacity="0.88"/>
+<text x="492.0" y="139.6" class="val-lbl" text-anchor="start">−0.491 (opposite)</text>
+<text x="144" y="177.9" class="cat-lbl" text-anchor="end">Live-E Centroid Δy_B</text>
+<rect x="317.0" y="163.2" width="47.6" height="21.4" rx="3" fill="#f59e0b" opacity="0.88"/>
+<text x="492.0" y="177.9" class="val-lbl" text-anchor="start">+0.245 (s(y)<1)</text>
+</svg></div>
+      <div class="card">
+        <h2>Pillar IV Summary — Calibrated SU(2) U_CLR Potential (Zero U(1) Potential)</h2>
+        <p>Using exclusively CB-008's calibrated 3×3 SU(2) susceptibility potential U_CLR^(SU2)(K): (1) <b>H7</b> two-flavor mutual recoil closes total momentum <b>64,881×</b> (min 42,330×, max 93,992×), hits exact 2:1 canonical momentum/energy (<b>1.9998</b>) and inward packet-position displacement (<b>2.0006</b>), while the instantaneous live-K₃ energy centroid shifts cleanly in the opposite direction (<b>2.0019</b>) because negative gravitational binding s(y)&lt;1 reduces energy density on each packet's near face. (2) <b>H8</b> non-aliasing coherent bath transfer (bath |m|≤1, pulse m_y∈{2,3}, readout {2,3,4}) closes momentum <b>20.33M×</b> with instantaneous Pdot residual <b>4.42×10⁻⁶</b> (&lt;10⁻⁴), uptake balance <b>5.19×10⁻⁹</b>, and zero bond uptake when bonds are frozen (fb_off = 0.0).</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="tab-3">
+    <div class="callout">
+      <b>Strict Preregistration Discipline (Zero Post-Hoc Goalpost Moving):</b> All 9 primary hypotheses swept <b>16/16</b> (p_Holm = 1.37×10⁻⁴), all 4 secondary criteria passed, and <b>7/9</b> gates cleared cleanly. Two numerical gate margins strictly held under locked commit <span class="mono">190864606</span>: (1) <b>G2</b> single-block stationarity on 2 of 96 bowls (<span class="mono">block_05=0.126, block_13=0.114</span> &gt; 0.08 strictly on the smallest-signal <span class="mono">star_near</span> bowl, while ensemble-mean stationarity passed at 1.69% &lt; 3% and all 80 other bowls stayed ≤0.026); (2) <b>G4</b> algebraic Euler identity hit <span class="mono">1.013e-12</span> vs <span class="mono">1.000e-12</span> on 1 of 5,760 epochs (<span class="mono">block_08 rad</span>) purely from IEEE-754 float64 addition order across 41,472 bonds while all 4 finite-difference gradient checks passed ≤7.85e-7.
+    </div>
+    <div class="card">
+      <h2>Preregistered Integrity Gates (G1..G9)</h2>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Gate</th><th>Scope</th><th>Status</th><th>16-Block Confirmatory Evidence</th></tr></thead>
+          <tbody><tr><td class="mono"><b>G1</b></td><td>Primitives, Certified Slice & Lean</td><td><span class="badge pass">PASS</span></td><td>Bessel 3.55e-15 • 12.57B+ slice calls (0 bad, 0 cap, width 9.9996e-14) • 4 tangents ≤4.26e-7 • Y4 equiv 0.0 • Pdot FD 2.02e-8 • Lean 26/26</td></tr>
+<tr><td class="mono"><b>G2</b></td><td>SU(2) Calibration & Equilibration</td><td><span class="badge warn">HELD</span></td><td>FP res 1.11e-16 • min K/K_eq 0.9912 • δ_SU2 0.321 • ens stat 1.69% (<3%) • 94/96 bowls <0.08; 2/16 weak star_near blocks (B05=0.126, B13=0.114) > 0.08</td></tr>
+<tr><td class="mono"><b>G3</b></td><td>Uniform Dispersion & Quartic Sign</td><td><span class="badge pass">PASS</span></td><td>Bilayer + cubic max slope err 5.22e-5 (<2e-3) • opposite quartic +0.00358 vs −0.03613 (err 4.33e-5)</td></tr>
+<tr><td class="mono"><b>G4</b></td><td>Active Tolman & Source Derivatives</td><td><span class="badge warn">HELD</span></td><td>All 4 dir-FD grads ≤7.85e-7 • H_K4 eqE 0.0 • jump 1.65e-13 • 0.5× E₀ = 0.49996 • 1/5760 epochs (B08 rad) IEEE-754 sum order Euler 1.013e-12 > 1.000e-12</td></tr>
+<tr><td class="mono"><b>G5</b></td><td>8-Seed Live Continuing-CLR Passage</td><td><span class="badge pass">PASS</span></td><td>Replay 0.0 • 8-seed live vs frozen-avg 4.21% (<5%) • Arm D fb-on jump 2.51e-14 • anti-bowl −0.9977 • dt/2 0.089%/0.806% • all 16×16 flights dH≤5.98e-5</td></tr>
+<tr><td class="mono"><b>G6</b></td><td>3D Skyrmion, Co-Relax & Refinement</td><td><span class="badge pass">PASS</span></td><td>3 meshes B=−1 (4 Kuhn diags, 2 targets) • min_adm 0.580→0.778 • cont shrink 0.504 • co-relax ΔE=1.15e-9 • decomp sup 5.27e-5 • taper/box ≤0.44%</td></tr>
+<tr><td class="mono"><b>G7</b></td><td>Yukawa Ruler & Skyrmion Conformal</td><td><span class="badge pass">PASS</span></td><td>CG res 1.15e-14 • analytic cosh err 1.11e-5 (<1e-3) • |L32−L24| 6.85e-12 (<1e-6) • Skyrmion conformal Arm1==Arm0 1.99e-7</td></tr>
+<tr><td class="mono"><b>G8</b></td><td>Closed SU(2) Y4 Symplectic</td><td><span class="badge pass">PASS</span></td><td>Order-4 gain 16.02× • T-rev 2.89e-15 • +12 shift 2.10e-16 • iso P drift 3.66e-19 • max dH 3.30e-8</td></tr>
+<tr><td class="mono"><b>G9</b></td><td>Spectral, H7+H8 Pdot & Aliasing</td><td><span class="badge pass">PASS</span></td><td>max_nyq 7.80e-8 • s_hi 9.67e-5 • Pdot H7=6.84e-6, H8=4.42e-6 (<1e-4) • Alias fixture dP_mat=0.0604, nyq=0.732, gain=0.858×</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <h2>9-Test Holm-Bonferroni Family (Exact One-Sided Binomial Sign Test, N = 16)</h2>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>Pillar</th><th>Wins</th><th>p_Holm</th><th>Status</th><th>16-Block Confirmatory Summary</th></tr></thead>
+          <tbody><tr><td class="mono" style="white-space:nowrap"><b>H1</b></td><td class="mono">V1</td><td class="mono" style="white-space:nowrap">16/16</td><td class="mono" style="white-space:nowrap">1.37e-4</td><td><span class="badge pass">PASS</span></td><td>Near/far amp = 2.544× (>2.0×), δ_SU2 = 0.321</td></tr>
+<tr><td class="mono" style="white-space:nowrap"><b>H2a</b></td><td class="mono">V2</td><td class="mono" style="white-space:nowrap">16/16</td><td class="mono" style="white-space:nowrap">1.37e-4</td><td><span class="badge pass">PASS</span></td><td>Star Bi L/F = 1.544× • Ext-6 L/F = 1.734× • M/N = 1.603×</td></tr>
+<tr><td class="mono" style="white-space:nowrap"><b>H2b</b></td><td class="mono">V2</td><td class="mono" style="white-space:nowrap">16/16</td><td class="mono" style="white-space:nowrap">1.37e-4</td><td><span class="badge pass">PASS</span></td><td>Star Cub/MinKG = 1.541× • Ext-6 Cub/MinKG = 1.819×</td></tr>
+<tr><td class="mono" style="white-space:nowrap"><b>H3</b></td><td class="mono">V2</td><td class="mono" style="white-space:nowrap">16/16</td><td class="mono" style="white-space:nowrap">1.37e-4</td><td><span class="badge pass">PASS</span></td><td>c_local = 0.999972 • Ruler L32 = 0.49630 (frz 1.67e-12)</td></tr>
+<tr><td class="mono" style="white-space:nowrap"><b>H5</b></td><td class="mono">V3</td><td class="mono" style="white-space:nowrap">16/16</td><td class="mono" style="white-space:nowrap">1.37e-4</td><td><span class="badge pass">PASS</span></td><td>Rad/Sky = 2.2500× (th 2.2519) • Rad/Clk = 2.0374× • Rad/K4 = 0.8854× (th 0.8873)</td></tr>
+<tr><td class="mono" style="white-space:nowrap"><b>H6a</b></td><td class="mono">V3</td><td class="mono" style="white-space:nowrap">16/16</td><td class="mono" style="white-space:nowrap">1.37e-4</td><td><span class="badge pass">PASS</span></td><td>Skyrmion b=7.0 Bi L/F = 1.9528× • L/|B| = 41.3× • M/N = 1.8218×</td></tr>
+<tr><td class="mono" style="white-space:nowrap"><b>H6b</b></td><td class="mono">V3</td><td class="mono" style="white-space:nowrap">16/16</td><td class="mono" style="white-space:nowrap">1.37e-4</td><td><span class="badge pass">PASS</span></td><td>Skyrmion b=7.0 Cubic AFM / Min-KG = 2.2135× (zero pinned star)</td></tr>
+<tr><td class="mono" style="white-space:nowrap"><b>H7</b></td><td class="mono">V4</td><td class="mono" style="white-space:nowrap">16/16</td><td class="mono" style="white-space:nowrap">1.37e-4</td><td><span class="badge pass">PASS</span></td><td>Closed SU(2) 2:1 recoil: min gain 42,330× (mean 64,881×) • p/E₀ = 1.9998 • pos = 2.0006 • live-E = 2.0019</td></tr>
+<tr><td class="mono" style="white-space:nowrap"><b>H8</b></td><td class="mono">V4</td><td class="mono" style="white-space:nowrap">16/16</td><td class="mono" style="white-space:nowrap">1.37e-4</td><td><span class="badge pass">PASS</span></td><td>Closed SU(2) bath pulse: min gain 18.68M× (mean 20.33M×) • Pdot ≤ 4.42e-6 • uptake 5.19e-9 • fb_off = 0.0</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Cryptographic Provenance &amp; Formal Proof Receipts</h2>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Artifact</th><th>Digest / Status</th></tr></thead>
+          <tbody>
+            <tr><td>Pre-run lock commit (<span class="mono">LOCK_HEAD_008</span>)</td><td class="mono">19086460688f98bdaa565caea773615df3f9c7b9</td></tr>
+            <tr><td>Raw 16-block archive commit</td><td class="mono">3c3dc6bc08be23be20382d9cb7abcdf2801e75c8</td></tr>
+            <tr><td>Locked <span class="mono">pre_run_bundle_sha256</span></td><td class="mono">56dc189590956add1ebd704fcde11704cc2839a5660bdb816c1094e03ec7652c</td></tr>
+            <tr><td>Embedded C99 <span class="mono">C99_SHA256</span></td><td class="mono">9f099ca0299809ebcc619ee9d72630b97f2d2d0334ff8b2158012419cd3424bb</td></tr>
+            <tr><td>Lean 4 (<span class="mono">UnifiedSU2Substrate.lean</span> / <span class="mono">lean-008.log</span>)</td><td class="mono">26/26 theorems, 0 sorry, standard axioms only • log f0ce20dfd94e964f884b6fee…</td></tr>
+            <tr><td>Archive audit &amp; independent 16-block replay</td><td class="mono">CB008_AUDIT_OK (--require-clean-git) • CB008_BIT_EXACT_REPLAY_OK (diff=0 across all 35 files, 1960.2s)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</div>
+<script>
+function showTab(idx) {
+  document.querySelectorAll('.tab-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+  document.querySelectorAll('.panel').forEach((p, i) => p.classList.toggle('active', i === idx));
+}
+</script>
+</body>
+</html>
