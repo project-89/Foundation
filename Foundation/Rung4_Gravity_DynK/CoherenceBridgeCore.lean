@@ -1,8 +1,9 @@
 /-
 Foundation Rung 4 (`gravity/dyn-K`) — Coherence Bridge Core Trunk-Intake Aggregator.
-Imports strictly the 18 reusable `Core/` living-lattice physics modules
-(`17` lock-introduced + `1` post-lock `Feedback`; `248` public theorem/lemma decls + `1` private helper;
-`77` registered public `NodeMeta` nodes; zero imports from `SlabControl/`).
+Imports strictly the 24 reusable `Core/` living-lattice physics modules
+(`18` CB-001..CB-011 modules + `6` CB-012B..CB-016 frontier modules;
+`312` public theorem/lemma decls + `17` private helpers = `329` total;
+`124` registered public `NodeMeta` nodes in `Core/`; zero imports from `SlabControl/`).
 Intended entry point for `[FND]` Foundation Lean Steward Mode B trunk deduplication.
 -/
 

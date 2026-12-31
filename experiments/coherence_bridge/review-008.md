@@ -21,9 +21,9 @@ All five substantive findings and all four minor precision notes were repaired, 
 ## Technical Details & Receipts
 
 ### Review Threads
-- **Design Review:** [Astra physics & design review for CB-008](t3-thread://v2/ca1e0d6c-caa5-40a8-bc9c-c907a214af4f/thread:delegated-task:command%3Amcp%3Aa704db56-ddd2-40f0-8eba-a87317b978c7%3Adelegate-task%3Acb008-astra-design-review-1)
-- **Round 1 Scientific Audit (`HOLD — 1 P0, 4 P1, 4 P2`):** [Astra R1 pre-run scientific audit for CB-008](t3-thread://v2/ca1e0d6c-caa5-40a8-bc9c-c907a214af4f/thread:delegated-task:command%3Amcp%3Aa704db56-ddd2-40f0-8eba-a87317b978c7%3Adelegate-task%3Acb008-astra-r1-prerun-audit)
-- **Round 2 Final Verification (`GO — 0 P0, 0 P1, 2 wording-only P2`):** [Astra R2 final pre-run verification for CB-008](t3-thread://v2/ca1e0d6c-caa5-40a8-bc9c-c907a214af4f/thread:delegated-task:command%3Amcp%3A06430453-b1fc-4498-aa4b-b40fc657a845%3Adelegate-task%3Acb008-astra-r2-prerun-verify)
+- **Design Review:** Astra physics & design review for CB-008 (archived audit thread)
+- **Round 1 Scientific Audit (`HOLD — 1 P0, 4 P1, 4 P2`):** Astra R1 pre-run scientific audit for CB-008 (archived audit thread)
+- **Round 2 Final Verification (`GO — 0 P0, 0 P1, 2 wording-only P2`):** Astra R2 final pre-run verification for CB-008 (archived audit thread)
 
 ### Complete R1 -> R2 Disposition Table
 

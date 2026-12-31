@@ -23,9 +23,9 @@ Every single Round 1 blocker was resolved cleanly, verified on a fresh disjoint 
 ## Technical Details & Receipts
 
 ### Review Threads (Verbatim Links)
-- **Design Review (`PROCEED AFTER FIXES`):** [Astra physics & design review for CB-011](t3-thread://v2/ca1e0d6c-caa5-40a8-bc9c-c907a214af4f/thread:delegated-task:command%3Amcp%3Ad8dc6d6e-50d2-4496-9c8a-4fc07bec245d%3Adelegate-task%3Acb011-astra-design-review-1)
-- **Round 1 Scientific Audit (`HOLD-FOR-FIXES — 1 P0, 5 P1, 4 P2`):** [Astra R1 pre-run scientific audit for CB-011](t3-thread://v2/ca1e0d6c-caa5-40a8-bc9c-c907a214af4f/thread:delegated-task:command%3Amcp%3A55ab6bb4-ee52-4ba2-80fa-cbb7ba3e49ea%3Adelegate-task%3Acb011-astra-r1-prerun-audit)
-- **Round 2 Final Verification (`GO — 0 P0, 0 P1, 3 P2`):** [Astra R2 pre-run verification for CB-011](t3-thread://v2/ca1e0d6c-caa5-40a8-bc9c-c907a214af4f/thread:delegated-task:command%3Amcp%3A1ca8cc34-3b54-4b1d-95f4-c620ff1acff6%3Adelegate-task%3Acb011-astra-r2-prerun-verify)
+- **Design Review (`PROCEED AFTER FIXES`):** Astra physics & design review for CB-011 (archived audit thread)
+- **Round 1 Scientific Audit (`HOLD-FOR-FIXES — 1 P0, 5 P1, 4 P2`):** Astra R1 pre-run scientific audit for CB-011 (archived audit thread)
+- **Round 2 Final Verification (`GO — 0 P0, 0 P1, 3 P2`):** Astra R2 pre-run verification for CB-011 (archived audit thread)
 
 ### Complete Design -> R1 -> R2 Disposition Table
 

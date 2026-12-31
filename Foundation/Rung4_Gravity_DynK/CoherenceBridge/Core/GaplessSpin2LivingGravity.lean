@@ -664,8 +664,8 @@ def node_isaacson_tt_stress_energy_gauge_invariance_and_scaling : NodeMeta :=
 def node_curved_living_gw_light_universality_and_monopole_budget : NodeMeta :=
   { decl := ``curved_living_gw_light_universality_and_monopole_budget,
     rung := 4, kind := .proven, root := .unrooted,
-    imports := ["MODEL: optical-metric GW and light rays; SCOPE: universal curved GW/light deflection and monopole budget", "PROVENANCE: lock-introduced (CB-014, sha256=cd456874134adf02)"],
-    title := "CB-014 — Curved living-lattice GW/light universality and monopole budget",
+    imports := ["MODEL: algebraic Z=s optical-speed & additive monopole budget; SCOPE: log-slowing ratio identity and linear excess bookkeeping (curved PDE deflection measured numerically in Stage 2)", "PROVENANCE: lock-introduced (CB-014, sha256=cd456874134adf02)"],
+    title := "CB-014 — Algebraic Z=s log-slowing and additive monopole budget identities",
     paper := "Paper 07I / Foundation:experiments/coherence_bridge/GaplessSpin2LivingGravity.lean" }
 
 end RegisteredNodes

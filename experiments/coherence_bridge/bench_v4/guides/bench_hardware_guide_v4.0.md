@@ -12,7 +12,7 @@ supersedes: bench_hardware_guide_v3.3.md
 
 > **Core Philosophy:** *No AI, No Neural Networks — All Physics, Mathematics, and Geometry.*
 > **Living-Lattice Discipline:** Every configuration runs on a genuinely **living, self-adjusting coupled-oscillator lattice (`dK/dt ≠ 0`)** paired via a dedicated **hardware & firmware `FREEZE_K` switch (`dK/dt = 0`)** against an identical open-loop frozen-bond control.
-> **Co-Engineered & Cross-Verified:** Antigravity + `codex / gpt-6.3-astra [xhigh]` ([co-design thread](t3-thread://v2/ca1e0d6c-caa5-40a8-bc9c-c907a214af4f/thread:delegated-task:command%3Amcp%3A3c4179b8-651d-41eb-af2a-9acbf9bc0168%3Adelegate-task%3Abench-v4-astra-codesign-r1-codex)). Historical `v3.0`–`v3.3` guides remain archived untouched.
+> **Co-Engineered & Cross-Verified:** Antigravity + `codex / gpt-6.3-astra [xhigh]` (co-design thread (archived audit thread)). Historical `v3.0`–`v3.3` guides remain archived untouched.
 > **Companion Supplement:** [analog_fast_settling_and_applications_v4.0.md](./analog_fast_settling_and_applications_v4.0.md) (Track 2 pure-analog fast-settling PCB, real CPU/GPU speed benchmarks, and full applications catalog).
 
 ---

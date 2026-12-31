@@ -677,8 +677,8 @@ def node_fluidized_metric_ppn_gamma_and_solid_shear_obstruction : NodeMeta :=
 def node_yukawa_screening_vs_massless_1overr_ratio_bound : NodeMeta :=
   { decl := ``yukawa_screening_vs_massless_1overr_ratio_bound,
     rung := 4, kind := .proven, root := .mathematics,
-    imports := ["MODEL: massive Yukawa vs massless 1/r kernel; SCOPE: explicit far-field reach ratio lower bound", "PROVENANCE: lock-introduced (CB-015, sha256=9f9b67d6a07c5e88)"],
-    title := "CB-015 — Yukawa screening vs massless 1/r far-field ratio bound",
+    imports := ["MODEL: massive Yukawa vs massless 1/r kernel; SCOPE: strict monotonic decay and eventual upper bound exp(-m*r) < eps on screened-to-1/r ratio", "PROVENANCE: lock-introduced (CB-015, sha256=9f9b67d6a07c5e88)"],
+    title := "CB-015 — Yukawa-to-1/r ratio monotonic decay and eventual upper bound",
     paper := "Paper 07I / Foundation:experiments/coherence_bridge/LivingTensionSphereAndMetricBridge.lean" }
 
 def node_thermal_cavity_second_law_and_tension_gap_bookkeeping : NodeMeta :=

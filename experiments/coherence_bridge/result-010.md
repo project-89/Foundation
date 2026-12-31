@@ -147,7 +147,7 @@ One of those single-block misses is actually a badge of honor for our pre-run sc
 
 ### 7. Independent Review Record & Interactive Explorer
 
-- **Design Review:** [Astra physics & design review for CB-010](t3-thread://v2/ca1e0d6c-caa5-40a8-bc9c-c907a214af4f/thread:delegated-task:command%3Amcp%3Aca22f331-ab16-4717-bd74-5eea1bab2a29%3Adelegate-task%3Acb010-astra-design-review-1)
-- **Round 1 Scientific Audit:** [Astra R1 pre-run scientific audit for CB-010](t3-thread://v2/ca1e0d6c-caa5-40a8-bc9c-c907a214af4f/thread:delegated-task:command%3Amcp%3Ab41862cd-f056-4fbe-88e1-c42f36e08bfb%3Adelegate-task%3Acb010-astra-r1-prerun-audit)
-- **Round 2 Final Verification (`GO`):** [Astra R2 pre-run verification for CB-010](t3-thread://v2/ca1e0d6c-caa5-40a8-bc9c-c907a214af4f/thread:delegated-task:command%3Amcp%3Af4dbd344-3223-46dc-8aea-996f79dd310c%3Adelegate-task%3Acb010-astra-r2-prerun-verify)
+- **Design Review:** Astra physics & design review for CB-010 (archived audit thread)
+- **Round 1 Scientific Audit:** Astra R1 pre-run scientific audit for CB-010 (archived audit thread)
+- **Round 2 Final Verification (`GO`):** Astra R2 pre-run verification for CB-010 (archived audit thread)
 - **Interactive 4-Tab Explorer:** [spin2-010.html](spin2-010.html)

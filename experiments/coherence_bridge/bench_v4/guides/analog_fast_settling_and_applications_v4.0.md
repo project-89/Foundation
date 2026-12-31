@@ -77,7 +77,7 @@ A full 16-node, 32-undirected-bond reciprocal living mesh needs `64` directional
 
 ## 2. Physical Settling-Speed Benchmarks: Analog Lattice vs. Single-Core C & Metal GPU
 
-Every digital timing below is cited from **Astra's co-design benchmark** run directly on this **Apple M1 Max** (`float32`, `10 µs` Euler steps, median of `31` warmed runs, `< 7.2 × 10⁻⁷` CPU/GPU agreement, compiled optimized C + custom Metal GPU kernel; see [Bench v4.0 Hardware, PCB, Physics & Metrology Co-Design (Astra)](t3-thread://v2/ca1e0d6c-caa5-40a8-bc9c-c907a214af4f/thread:delegated-task:command%3Amcp%3A3c4179b8-651d-41eb-af2a-9acbf9bc0168%3Adelegate-task%3Abench-v4-astra-codesign-r1-codex)):
+Every digital timing below is cited from **Astra's co-design benchmark** run directly on this **Apple M1 Max** (`float32`, `10 µs` Euler steps, median of `31` warmed runs, `< 7.2 × 10⁻⁷` CPU/GPU agreement, compiled optimized C + custom Metal GPU kernel; see Bench v4.0 Hardware, PCB, Physics & Metrology Co-Design (Astra) (archived audit thread)):
 
 ### 2.1 Wall-Clock Settling Time (`100 kHz` Analog Phase Model vs. Digital Integrators)
 | Task | Lattice Size `N` | `100 kHz` Analog Model | Projected `10 MHz` Analog (`100×` faster carrier) | Single-Core Optimized C (M1 Max) | Metal GPU Kernel (M1 Max) |

@@ -21,9 +21,9 @@ After building the full CB-009 stack and verifying all four decoupled integrity 
 ## Technical Details & Receipts
 
 ### Review Threads
-- **Design Review (`GO for control, HOLD on thermodynamic overclaim`):** [Astra physics & design review for CB-009](t3-thread://v2/ca1e0d6c-caa5-40a8-bc9c-c907a214af4f/thread:delegated-task:command%3Amcp%3A341e798c-64f4-446f-80b3-767dd59e1ddb%3Adelegate-task%3Acb009-astra-design-review-1b)
-- **Round 1 Scientific Audit (`CONDITIONAL GO — 0 P0, 1 P1, 5 P2`):** [Astra R1 pre-run scientific audit for CB-009](t3-thread://v2/ca1e0d6c-caa5-40a8-bc9c-c907a214af4f/thread:delegated-task:command%3Amcp%3A323d5f94-c57b-427b-933f-9619f81a2300%3Adelegate-task%3Acb009-astra-r1-prerun-audit)
-- **Round 2 Final Verification (`GO — 0 P0, 0 P1, 1 minor P2`):** [Astra R2 pre-run verification for CB-009](t3-thread://v2/ca1e0d6c-caa5-40a8-bc9c-c907a214af4f/thread:delegated-task:command%3Amcp%3A98163750-38f2-4db4-ae32-5447503bdca9%3Adelegate-task%3Acb009-astra-r2-prerun-verify)
+- **Design Review (`GO for control, HOLD on thermodynamic overclaim`):** Astra physics & design review for CB-009 (archived audit thread)
+- **Round 1 Scientific Audit (`CONDITIONAL GO — 0 P0, 1 P1, 5 P2`):** Astra R1 pre-run scientific audit for CB-009 (archived audit thread)
+- **Round 2 Final Verification (`GO — 0 P0, 0 P1, 1 minor P2`):** Astra R2 pre-run verification for CB-009 (archived audit thread)
 
 ### Complete Design -> R1 -> R2 Disposition Table
 

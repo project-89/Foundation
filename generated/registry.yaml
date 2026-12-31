@@ -33104,9 +33104,9 @@ nodes:
     kind: proven
     axiom_basis: [propext, Classical.choice, Quot.sound]
     sorry: false
-    title: "CB-014 — Curved living-lattice GW/light universality and monopole budget"
+    title: "CB-014 — Algebraic Z=s log-slowing and additive monopole budget identities"
     root: unrooted
-    imports: ["MODEL: optical-metric GW and light rays; SCOPE: universal curved GW/light deflection and monopole budget", "PROVENANCE: lock-introduced (CB-014, sha256=cd456874134adf02)"]
+    imports: ["MODEL: algebraic Z=s optical-speed & additive monopole budget; SCOPE: log-slowing ratio identity and linear excess bookkeeping (curved PDE deflection measured numerically in Stage 2)", "PROVENANCE: lock-introduced (CB-014, sha256=cd456874134adf02)"]
   - decl: Foundation.Rung4.CoherenceBridge.Core.GaplessSpin2LivingGravity.dewitt_adm_constraint_conservation_and_ghost_obstruction
     rung: 4
     kind: proven
@@ -33200,9 +33200,9 @@ nodes:
     kind: proven
     axiom_basis: [propext, Classical.choice, Quot.sound]
     sorry: false
-    title: "CB-014B — Microscopic bond-coupling 1/r kernel and PPN gamma = 1 selection"
+    title: "CB-014B — Microscopic 3D Ricci identity, calibrated 2-mode 1/q^2 kernel, and PPN gamma = 1"
     root: unrooted
-    imports: ["MODEL: non-central volumetric coupling beta_vol*=22/175; SCOPE: exact 1/r potential and PPN gamma=5/7 -> 1 selection", "PROVENANCE: lock-introduced (CB-014B, sha256=ca6e67ab0c41bd5f)"]
+    imports: ["MODEL: 26-bond linearized 3D Ricci identity + calibrated 2-mode conformal-lapse reduction; SCOPE: exact Fourier 1/q^2 stationary scaling (corresponding to 1/r in 3D) and PPN gamma = 5/7 -> 1 iff beta_vol = 22/175", "PROVENANCE: lock-introduced (CB-014B, sha256=ca6e67ab0c41bd5f)"]
   - decl: Foundation.Rung4.CoherenceBridge.Core.IntrinsicFluidizedSpin2Emergence.microscopic_schur_complement_spectrum_and_cauchy_breaking
     rung: 4
     kind: proven
@@ -33288,9 +33288,9 @@ nodes:
     kind: proven
     axiom_basis: [propext, Classical.choice, Quot.sound]
     sorry: false
-    title: "CB-012B — CliffordCLR gradient-flow dissipation identity and positive mobility"
+    title: "CB-012B — Algebraic CliffordCLR mobility-factorization identity"
     root: unrooted
-    imports: ["MODEL: CliffordCLR gradient-flow form; SCOPE: positive-mobility free-energy dissipation identity", "PROVENANCE: lock-introduced (CB-012B, sha256=e6e87c2afd25b98e)"]
+    imports: ["MODEL: algebraic CliffordCLR drift factorization; SCOPE: algebraic mobility factorization identity (positivity 0 < eta*R proved separately in clifford_clr_mobility_pos)", "PROVENANCE: lock-introduced (CB-012B, sha256=e6e87c2afd25b98e)"]
   - decl: Foundation.Rung4.CoherenceBridge.Core.LivingBondThermodynamics.cloak_cop_carnot_bound
     rung: 4
     kind: proven
@@ -33408,9 +33408,9 @@ nodes:
     kind: proven
     axiom_basis: [propext, Classical.choice, Quot.sound]
     sorry: false
-    title: "CB-015 — Yukawa screening vs massless 1/r far-field ratio bound"
+    title: "CB-015 — Yukawa-to-1/r ratio monotonic decay and eventual upper bound"
     root: mathematics
-    imports: ["MODEL: massive Yukawa vs massless 1/r kernel; SCOPE: explicit far-field reach ratio lower bound", "PROVENANCE: lock-introduced (CB-015, sha256=9f9b67d6a07c5e88)"]
+    imports: ["MODEL: massive Yukawa vs massless 1/r kernel; SCOPE: strict monotonic decay and eventual upper bound exp(-m*r) < eps on screened-to-1/r ratio", "PROVENANCE: lock-introduced (CB-015, sha256=9f9b67d6a07c5e88)"]
   - decl: Foundation.Rung4.CoherenceBridge.Core.MicroscopicInertia.bilayer_linear_precession_elimination
     rung: 4
     kind: proven

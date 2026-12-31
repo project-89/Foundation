@@ -126,9 +126,9 @@ Because all 4 preregistered composite pillar verdicts (`V1..V4`) require `all_ga
 - **Held Gate `G4` (`max_euler = 1.01336e-12 > 1.000e-12` on `1/5,760` epochs; all other `G4` sub-checks PASS):** All 4 independent directional finite-difference gradient checks pass (`sky 1.72e-7`, `k4 2.79e-8`, `rad 7.85e-7`, `clk 3.16e-7 < 1e-6`), `k4_eqE = 0.0`, `max_jump = 1.65e-13 < 1e-7`, `norm_err < 1e-12`, and `0.5× E_0 = 0.499956`. Across `16 × 360 = 5,760` active `rad` epochs, `Kg_alg = sum_e K3[e] * g_inst[e]` (summed in direction-major order over `41,472` bonds) vs `Eg + Ep` (summed in site-major order) is algebraically identical term-by-term; pure IEEE-754 float64 addition-order rounding hit `1.01336e-12` in one epoch of `block_08` (literally `1.34 × 10^-14` above `1e-12`).
 
 ### 5. Review Trail, Interactive Explorer & Artifacts
-- Design review: [Astra physics & design review for CB-008](t3-thread://v2/ca1e0d6c-caa5-40a8-bc9c-c907a214af4f/thread:delegated-task:command%3Amcp%3Aa704db56-ddd2-40f0-8eba-a87317b978c7%3Adelegate-task%3Acb008-astra-design-review-1)
-- Pre-run audit R1 (`HOLD`): [Astra R1 pre-run scientific audit for CB-008](t3-thread://v2/ca1e0d6c-caa5-40a8-bc9c-c907a214af4f/thread:delegated-task:command%3Amcp%3Aa704db56-ddd2-40f0-8eba-a87317b978c7%3Adelegate-task%3Acb008-astra-r1-prerun-audit)
-- Pre-run verification R2 (`GO — 0 P0, 0 P1`): [Astra R2 final pre-run verification for CB-008](t3-thread://v2/ca1e0d6c-caa5-40a8-bc9c-c907a214af4f/thread:delegated-task:command%3Amcp%3A06430453-b1fc-4498-aa4b-b40fc657a845%3Adelegate-task%3Acb008-astra-r2-prerun-verify)
+- Design review: Astra physics & design review for CB-008 (archived audit thread)
+- Pre-run audit R1 (`HOLD`): Astra R1 pre-run scientific audit for CB-008 (archived audit thread)
+- Pre-run verification R2 (`GO — 0 P0, 0 P1`): Astra R2 final pre-run verification for CB-008 (archived audit thread)
 - Protocol, review, & interactive explorer: [cb-008.md](cb-008.md), [review-008.md](review-008.md), [su2-008.html](su2-008.html)
 - Formal Lean 4 proof & log: [UnifiedSU2Substrate.lean](UnifiedSU2Substrate.lean), [receipts/lean-008.log](receipts/lean-008.log)
 - Raw 16-block receipts & replay log: [receipts/cb-008/manifest.json](receipts/cb-008/manifest.json), [receipts/cb-008/summary.json](receipts/cb-008/summary.json), [receipts/replay-008.log](receipts/replay-008.log)

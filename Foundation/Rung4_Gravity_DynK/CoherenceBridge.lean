@@ -1,9 +1,10 @@
 /-
 Foundation Rung 4 (`gravity/dyn-K`) — Coherence Bridge Unified Aggregator.
-Imports `CoherenceBridgeCore` (24 `Core` trunk modules (18 CB-001..CB-011 + 6 CB-012B..CB-016))
+Imports `CoherenceBridgeCore` (24 `Core` trunk modules: 18 CB-001..CB-011 + 6 CB-012B..CB-016)
 plus all 43 `SlabControl` / exploratory keep-local companions
-(43 lock-introduced + 17 post-lock + 1 exploratory = 67 modules;
-578 public theorem/lemma decls + 14 private helpers = 592 total).
+(49 lock-introduced + 17 post-lock + 1 exploratory = 67 modules;
+578 public theorem/lemma decls + 30 private helpers = 608 total;
+171 registered Rung-4 `NodeMeta` nodes: 124 `Core` + 47 `SlabControl`).
 -/
 
 -- Core reusable living-lattice physics & response-geometry aggregator (24 modules)

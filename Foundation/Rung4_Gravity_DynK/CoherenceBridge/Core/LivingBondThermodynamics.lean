@@ -412,8 +412,8 @@ def node_refrigerate_then_surf_zero_free_work : NodeMeta :=
 def node_clifford_clr_gradient_flow_identity : NodeMeta :=
   { decl := ``clifford_clr_gradient_flow_identity,
     rung := 4, kind := .proven, root := .unrooted,
-    imports := ["MODEL: CliffordCLR gradient-flow form; SCOPE: positive-mobility free-energy dissipation identity", "PROVENANCE: lock-introduced (CB-012B, sha256=e6e87c2afd25b98e)"],
-    title := "CB-012B — CliffordCLR gradient-flow dissipation identity and positive mobility",
+    imports := ["MODEL: algebraic CliffordCLR drift factorization; SCOPE: algebraic mobility factorization identity (positivity 0 < eta*R proved separately in clifford_clr_mobility_pos)", "PROVENANCE: lock-introduced (CB-012B, sha256=e6e87c2afd25b98e)"],
+    title := "CB-012B — Algebraic CliffordCLR mobility-factorization identity",
     paper := "Paper 07I / Foundation:experiments/coherence_bridge/LivingBondThermodynamics.lean" }
 
 end RegisteredNodes

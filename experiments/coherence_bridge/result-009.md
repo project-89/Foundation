@@ -131,7 +131,7 @@ Across sixteen fresh, completely independent living three-dimensional rotation l
 | `paced_L2` | `0.0256` | `0.8466` | `+11.381 ± 0.066` | `3.071 ± 0.016` | Full window: `3.12×` best burst (`1.0033 × √28 · L1`) |
 
 ### 6. Independent Review Record
-- Design Review: [Astra physics & design review for CB-009](t3-thread://v2/ca1e0d6c-caa5-40a8-bc9c-c907a214af4f/thread:delegated-task:command%3Amcp%3A341e798c-64f4-446f-80b3-767dd59e1ddb%3Adelegate-task%3Acb009-astra-design-review-1b)
-- Round 1 Scientific Audit: [Astra R1 pre-run scientific audit for CB-009](t3-thread://v2/ca1e0d6c-caa5-40a8-bc9c-c907a214af4f/thread:delegated-task:command%3Amcp%3A323d5f94-c57b-427b-933f-9619f81a2300%3Adelegate-task%3Acb009-astra-r1-prerun-audit)
-- Round 2 Final Verification: [Astra R2 pre-run verification for CB-009](t3-thread://v2/ca1e0d6c-caa5-40a8-bc9c-c907a214af4f/thread:delegated-task:command%3Amcp%3A98163750-38f2-4db4-ae32-5447503bdca9%3Adelegate-task%3Acb009-astra-r2-prerun-verify)
+- Design Review: Astra physics & design review for CB-009 (archived audit thread)
+- Round 1 Scientific Audit: Astra R1 pre-run scientific audit for CB-009 (archived audit thread)
+- Round 2 Final Verification: Astra R2 pre-run verification for CB-009 (archived audit thread)
 - Interactive Explorer: `ctrl-009.html`

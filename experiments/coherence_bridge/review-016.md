@@ -14,12 +14,12 @@ Complete independent read-only review trail for **`CB-016` (`v2.0.2`)** across t
 
 | Stage | Reviewer | Model / Effort | Verdict | P0 | P1 | P2 | Verbatim Thread Link |
 |---|---|---|---|---:|---:|---:|---|
-| Pre-Run R1 | Astra | `gpt-6.3-astra` (`xhigh`) | **NO-GO** | 1 | 4 | 4 | [CB-016 Pre-Run R1 Astra Scientific Audit](t3-thread://v2/ca1e0d6c-caa5-40a8-bc9c-c907a214af4f/thread:delegated-task:command%3Amcp%3Aeec95517-8391-4afb-88b5-42ec6dbb0e17%3Adelegate-task%3Acb016-prerun-astra-r1) |
-| Pre-Run R1 | Opus 5.5 | `claude-opus-5-5` (`xhigh`) | **GO-WITH-REVISIONS** | 0 | 2 | 11 | [CB-016 Pre-Run R1 Opus 5.5 Scientific Audit](t3-thread://v2/ca1e0d6c-caa5-40a8-bc9c-c907a214af4f/thread:delegated-task:command%3Amcp%3Aeec95517-8391-4afb-88b5-42ec6dbb0e17%3Adelegate-task%3Acb016-prerun-opus-r1) |
-| Pre-Run R2 | Astra | `gpt-6.3-astra` (`xhigh`) | **GO** | 0 | 0 | 4 | [CB-016 Pre-Run R2 Astra Final Verification](t3-thread://v2/ca1e0d6c-caa5-40a8-bc9c-c907a214af4f/thread:delegated-task:command%3Amcp%3A39677513-1666-4c0b-acbb-6ab63eca33cc%3Adelegate-task%3Acb016-prerun-astra-r2) |
-| Pre-Run R2 | Opus 5.5 | `claude-opus-5-5` (`xhigh`) | **GO** | 0 | 0 | 6 | [CB-016 Pre-Run R2 Opus 5.5 Final Verification](t3-thread://v2/ca1e0d6c-caa5-40a8-bc9c-c907a214af4f/thread:delegated-task:command%3Amcp%3A39677513-1666-4c0b-acbb-6ab63eca33cc%3Adelegate-task%3Acb016-prerun-opus-r2) |
-| Post-Run Cert | Astra | `gpt-6.3-astra` (`xhigh`) | **PASS-WITH-NOTES** | 0 | 0 | 5 | [CB-016 Post-Run Astra Certification](t3-thread://v2/ca1e0d6c-caa5-40a8-bc9c-c907a214af4f/thread:delegated-task:command%3Amcp%3Acef445da-5801-4a79-945e-28720c4e2e55%3Adelegate-task%3Acb016-postrun-astra-r1) |
-| Post-Run Cert | Opus 5.5 | `claude-opus-5-5` (`xhigh`) | **PASS-WITH-NOTES** | 0 | 0 | 9 | [CB-016 Post-Run Opus 5.5 Certification](t3-thread://v2/ca1e0d6c-caa5-40a8-bc9c-c907a214af4f/thread:delegated-task:command%3Amcp%3Acef445da-5801-4a79-945e-28720c4e2e55%3Adelegate-task%3Acb016-postrun-opus-r1) |
+| Pre-Run R1 | Astra | `gpt-6.3-astra` (`xhigh`) | **NO-GO** | 1 | 4 | 4 | CB-016 Pre-Run R1 Astra Scientific Audit (archived audit thread) |
+| Pre-Run R1 | Opus 5.5 | `claude-opus-5-5` (`xhigh`) | **GO-WITH-REVISIONS** | 0 | 2 | 11 | CB-016 Pre-Run R1 Opus 5.5 Scientific Audit (archived audit thread) |
+| Pre-Run R2 | Astra | `gpt-6.3-astra` (`xhigh`) | **GO** | 0 | 0 | 4 | CB-016 Pre-Run R2 Astra Final Verification (archived audit thread) |
+| Pre-Run R2 | Opus 5.5 | `claude-opus-5-5` (`xhigh`) | **GO** | 0 | 0 | 6 | CB-016 Pre-Run R2 Opus 5.5 Final Verification (archived audit thread) |
+| Post-Run Cert | Astra | `gpt-6.3-astra` (`xhigh`) | **PASS-WITH-NOTES** | 0 | 0 | 5 | CB-016 Post-Run Astra Certification (archived audit thread) |
+| Post-Run Cert | Opus 5.5 | `claude-opus-5-5` (`xhigh`) | **PASS-WITH-NOTES** | 0 | 0 | 9 | CB-016 Post-Run Opus 5.5 Certification (archived audit thread) |
 
 ## Round 1 → Round 2 Substantive Scientific Resolution (`v1.0.1` → `v2.0.2`)
 1. **Static-susceptibility proxy & inertia convention (`Astra P0-1`, `Opus P1-1`):** Replaced the static `Δβ = +0.06` proxy in `H3`/`H4` with direct real-time sinusoidal driving of the 3D `SU(2) + CliffordCLR` bath at both slow passband (`P_osc = 400`, `A_live = 0.1747` vs `A_frz = 0.1113`, `R_dyn = 1.5694×`, `φ = -66.29° vs -41.54°`) and fast stopband (`P_osc = 24`, `A_live = 0.0119`, `R_dyn = 1.0909×`), formally proved the first-order gain–bandwidth roll-off law in Lean Theorem 4 Part 6, added explicit `param_mode = 4` uniform common-factor `H(t) = m(t) H_0` zero-pumping negative control in `G0.5` (`E_final/E_init = 9.59e-9`), and explicitly framed `H3.3`/`H4.1` as a conditional two-stage elastic stiffness-channel transfer demonstration.

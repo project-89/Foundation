@@ -11,10 +11,10 @@
 
 | Round | Referee | Verdict | P0 / P1 / P2 | Thread Link |
 |---|---|---|---|---|
-| **Pre-Run R1** | `codex / gpt-6.3-astra [xhigh]` | **`HOLD-FOR-FIXES`** | `4 P0 / 8 P1 / 3 P2` | [CB-013 Pre-Run R1 Astra audit](t3-thread://v2/ca1e0d6c-caa5-40a8-bc9c-c907a214af4f/thread:delegated-task:command%3Amcp%3Aa152d217-b396-4ccb-88ef-ac29fcbead30%3Adelegate-task%3Acb013-prerun-astra-r1) |
-| **Pre-Run R1** | `claudeAgent / claude-opus-5-5 [xhigh]` | **`HOLD-FOR-FIXES`** | `1 P0 / 4 P1 / 12 P2` | [CB-013 Pre-Run R1 Opus 5.5 audit](t3-thread://v2/ca1e0d6c-caa5-40a8-bc9c-c907a214af4f/thread:delegated-task:command%3Amcp%3Aa152d217-b396-4ccb-88ef-ac29fcbead30%3Adelegate-task%3Acb013-prerun-opus-r1) |
-| **Pre-Run R2** | `codex / gpt-6.3-astra [xhigh]` | **`GO`** | `0 P0 / 0 P1 / 2 P2` | [CB-013 Pre-Run R2 Astra verification](t3-thread://v2/ca1e0d6c-caa5-40a8-bc9c-c907a214af4f/thread:delegated-task:command%3Amcp%3A4e64f141-cbb0-4049-be5b-608a62d451b9%3Adelegate-task%3Acb013-prerun-astra-r2) |
-| **Pre-Run R2** | `claudeAgent / claude-opus-5-5 [xhigh]` | **`GO`** | `0 P0 / 0 P1 / 6 P2` | [CB-013 Pre-Run R2 Opus 5.5 verification](t3-thread://v2/ca1e0d6c-caa5-40a8-bc9c-c907a214af4f/thread:delegated-task:command%3Amcp%3A4e64f141-cbb0-4049-be5b-608a62d451b9%3Adelegate-task%3Acb013-prerun-opus-r2) |
+| **Pre-Run R1** | `codex / gpt-6.3-astra [xhigh]` | **`HOLD-FOR-FIXES`** | `4 P0 / 8 P1 / 3 P2` | CB-013 Pre-Run R1 Astra audit (archived audit thread) |
+| **Pre-Run R1** | `claudeAgent / claude-opus-5-5 [xhigh]` | **`HOLD-FOR-FIXES`** | `1 P0 / 4 P1 / 12 P2` | CB-013 Pre-Run R1 Opus 5.5 audit (archived audit thread) |
+| **Pre-Run R2** | `codex / gpt-6.3-astra [xhigh]` | **`GO`** | `0 P0 / 0 P1 / 2 P2` | CB-013 Pre-Run R2 Astra verification (archived audit thread) |
+| **Pre-Run R2** | `claudeAgent / claude-opus-5-5 [xhigh]` | **`GO`** | `0 P0 / 0 P1 / 6 P2` | CB-013 Pre-Run R2 Opus 5.5 verification (archived audit thread) |
 
 ### Summary of Genuine Scientific Defects Caught in R1 & Closed in `v2.0.0` (Verified `PASS` in R2)
 1. **Pillar 2 initialization bugs (Astra P0.1):** Fixed missing factor of 2 in `beta = t_o4 / (2 * K_eq)` (restoring true `t_o4 = 3.20`) and fixed site-major vs. direction-major `(3, L, L, L)` layout in `make_su2_bowl_source_dirmajor`, establishing a collapse-free operating point (`amp = 0.008, rad = 2.0`, `min_K = 1.2424 >> 0.40`).
@@ -29,8 +29,8 @@
 
 | Referee | Verdict | P0 / P1 / P2 | Bit-Exact Replay | Thread Link |
 |---|---|---|---|---|
-| `codex / gpt-6.3-astra [xhigh]` | **`PASS-WITH-NOTES`** | `0 P0 / 0 P1 / 4 P2` | `block_01`: **`0.0`** max abs diff (`204/204` floats, `0` bit mismatches, canonical SHA `895e7fa97cd82c9d...`) | [CB-013 Post-Run Astra certification audit](t3-thread://v2/ca1e0d6c-caa5-40a8-bc9c-c907a214af4f/thread:delegated-task:command%3Amcp%3A127bd452-b488-4f24-b1c5-4de32361f31c%3Adelegate-task%3Acb013-postrun-astra-r1) |
-| `claudeAgent / claude-opus-5-5 [xhigh]` | **`PASS-WITH-NOTES`** | `0 P0 / 0 P1 / 7 P2` | `block_01` (`209` fields) AND `stage99` (`549` fields): **`0.0`** max abs diff | [CB-013 Post-Run Opus 5.5 certification audit](t3-thread://v2/ca1e0d6c-caa5-40a8-bc9c-c907a214af4f/thread:delegated-task:command%3Amcp%3A127bd452-b488-4f24-b1c5-4de32361f31c%3Adelegate-task%3Acb013-postrun-opus-r1) |
+| `codex / gpt-6.3-astra [xhigh]` | **`PASS-WITH-NOTES`** | `0 P0 / 0 P1 / 4 P2` | `block_01`: **`0.0`** max abs diff (`204/204` floats, `0` bit mismatches, canonical SHA `895e7fa97cd82c9d...`) | CB-013 Post-Run Astra certification audit (archived audit thread) |
+| `claudeAgent / claude-opus-5-5 [xhigh]` | **`PASS-WITH-NOTES`** | `0 P0 / 0 P1 / 7 P2` | `block_01` (`209` fields) AND `stage99` (`549` fields): **`0.0`** max abs diff | CB-013 Post-Run Opus 5.5 certification audit (archived audit thread) |
 
 ### Post-Run Non-Blocking P2 Dispositions (All Closed in Final `result-013.md`)
 - **Astra P2.1 / Opus P2-1, P2-2:** Clarified finite-$\omega$ (`3.27%`) vs. including-DC (`4.18%`) spin susceptibility error; explicitly documented ungated FCC $\kappa_{R,\times}$ error (`+11.66%`, `1.67` anisotropy vs. `1.47`) alongside $\kappa_{R,+}$ (`-1.73%`); explicitly noted resolved systematic offsets inside tolerances for $\overline{\kappa}_K^{\mathrm{band}}$ (`+9.49%`, `0.16 SE` inside 10% bound, `~3.0 SE` above band target), mediation (`+3.97%`), clock ratio (`0.99780`), and light slowing (`2.0235`).

@@ -1017,8 +1017,8 @@ def node_microscopic_schur_complement_spectrum_and_cauchy_breaking : NodeMeta :=
 def node_microscopic_ricci_bond_coupling_exact_1overr_and_ppn_gamma : NodeMeta :=
   { decl := ``microscopic_ricci_bond_coupling_exact_1overr_and_ppn_gamma,
     rung := 4, kind := .proven, root := .unrooted,
-    imports := ["MODEL: non-central volumetric coupling beta_vol*=22/175; SCOPE: exact 1/r potential and PPN gamma=5/7 -> 1 selection", "PROVENANCE: lock-introduced (CB-014B, sha256=ca6e67ab0c41bd5f)"],
-    title := "CB-014B — Microscopic bond-coupling 1/r kernel and PPN gamma = 1 selection",
+    imports := ["MODEL: 26-bond linearized 3D Ricci identity + calibrated 2-mode conformal-lapse reduction; SCOPE: exact Fourier 1/q^2 stationary scaling (corresponding to 1/r in 3D) and PPN gamma = 5/7 -> 1 iff beta_vol = 22/175", "PROVENANCE: lock-introduced (CB-014B, sha256=ca6e67ab0c41bd5f)"],
+    title := "CB-014B — Microscopic 3D Ricci identity, calibrated 2-mode 1/q^2 kernel, and PPN gamma = 1",
     paper := "Paper 07I / Foundation:experiments/coherence_bridge/IntrinsicFluidizedSpin2Emergence.lean" }
 
 def node_solid_shear_mass_gap_and_ppn_obstruction : NodeMeta :=
