@@ -658,5 +658,9 @@ import Foundation.Rung2_Matter_3D.FourDClosedLoopGainControlledBtiCubicUmbrellaA
 import Foundation.Rung2_Matter_3D.FourDAllColdGainCalibrationFittedCenterAlignmentAndLivingVolumeFlowLaw
 import Foundation.Rung2_Matter_3D.FourDMinimaxDualBranchEquirejectionAndThreeArmContinuumFlowLaw
 
+-- Geometry of Number (Riemann/Euler formal scout handoff FND-RIEMANN-GEOMETRY)
+import Foundation.Rung0_Substrate.GeometryOfNumber.Registry
+import Foundation.Rung2_Matter_3D.GeometryOfNumber.Registry
+
 -- Rung 4 (gravity/dyn-K): Coherence Bridge unified formal spine (67 modules, CB-001..CB-016)
 import Foundation.Rung4_Gravity_DynK.CoherenceBridge

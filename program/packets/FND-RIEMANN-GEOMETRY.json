@@ -1,0 +1,57 @@
+{
+  "$schema": "../schema/packet.schema.json",
+  "artifacts": [],
+  "claim_ids": [
+    "FND-ARITHMETIC-PRODUCT"
+  ],
+  "history": [
+    {
+      "actor": "foundation-intake-author",
+      "at": "2026-12-16T17:58:36.036350Z",
+      "event_id": "20261216T175836Z-FND-RIEMANN-GEOMETRY-decision-5c6612f66080",
+      "initial": true,
+      "reason": "Scope the pinned geometry-of-number proof migration and its arithmetic product bridges. Preserve the formal work limit and reserve all promotion for independent review.",
+      "stage": "scout"
+    }
+  ],
+  "id": "FND-RIEMANN-GEOMETRY",
+  "lane": "foundation",
+  "next_action": "Hand the checked branch to the Lean Steward. After predecessor integration and formal capacity are available, propose the packet and request independent review of the exact candidate.",
+  "objective": "Recheck the final Platonic Manifolds inventory from 75febf39fda682137d836db662630be3caa73ea7 and derive the relationship of its product score to the Foundation laws.",
+  "prerequisites": [],
+  "priority": "P1",
+  "roles": {
+    "author": "codex-riemann-author",
+    "integrator": "lean-steward",
+    "referee": "fresh-riemann-referee"
+  },
+  "stage": "scout",
+  "success_criteria": [
+    "Each unique receipt declaration maps to one checked Foundation theorem",
+    "The matrix, Clifford, triad and free capital identities use matching signs and normalization",
+    "The registry, import graph, root flags and axiom bases pass the owner checks"
+  ],
+  "title": "Geometry of number and the arithmetic product bond",
+  "work_kind": "formal",
+  "write_scope": [
+    "program/packets/FND-RIEMANN-GEOMETRY.json",
+    "program/claims/FND-ARITHMETIC-PRODUCT.json",
+    "program/events/*-FND-RIEMANN-GEOMETRY-*.json",
+    "program/events/*-OPS-INTAKE-handoff-*.json",
+    "Foundation.lean",
+    "Foundation/Rung0_Substrate/GeometryOfNumber",
+    "Foundation/Rung2_Matter_3D/GeometryOfNumber",
+    "docs/geometry_of_number",
+    "docs/referee_transcripts/RIEMANN_GEOMETRY_OF_NUMBER.md",
+    "generated/BRIDGE_AUDIT.md",
+    "generated/bridge_audit.json",
+    "generated/living_mind_inventory.json",
+    "generated/living_mind_status.md",
+    "generated/program_graph.json",
+    "generated/program_status.md",
+    "generated/registry.yaml",
+    "experiments/lm_core/reconciliation/formal_map/formal_declaration_map.json",
+    "experiments/lm_core/reconciliation/formal_map/formal_declaration_map.tsv",
+    "experiments/lm_core/reconciliation/FORMAL_DECLARATION_MAP_2026-08-07.md"
+  ]
+}

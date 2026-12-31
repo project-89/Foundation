@@ -1,0 +1,30 @@
+{
+  "actor": "foundation-intake-author",
+  "at": "2026-12-16T17:58:36.766072Z",
+  "branch": "research/riemann-geometry-of-number",
+  "commit": "fb86ad59d75fda51f38f0cddfd2f5b42963b94b6",
+  "content_sha256": "d0930df179caa296732d143c23502a706df6d47c6ebfc2e5fefbfd0fd08e8496",
+  "id": "20261216T175836Z-OPS-INTAKE-handoff-d0930df179ca",
+  "kind": "handoff",
+  "packet": "OPS-INTAKE",
+  "payload": {
+    "dirty_paths": [
+      "?? program/claims/FND-ARITHMETIC-PRODUCT.json",
+      "?? program/events/20261216T175836Z-FND-RIEMANN-GEOMETRY-decision-5c6612f66080.json",
+      "?? program/packets/FND-RIEMANN-GEOMETRY.json"
+    ],
+    "model": "unspecified",
+    "next_actions": [
+      "Lease the packet to the implementation author and recheck the Lean library."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20261216T175717Z-foundation-intake-author-53cbdfce",
+    "status": "complete",
+    "summary": "Scoped the arithmetic product claim and migration as a formal scout. No claim or review was promoted.",
+    "validation": [
+      "Read the pinned notebook receipts and inspected active work limits."
+    ]
+  },
+  "schema_version": 1
+}

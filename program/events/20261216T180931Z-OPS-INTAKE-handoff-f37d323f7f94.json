@@ -1,0 +1,28 @@
+{
+  "actor": "foundation-intake-author",
+  "at": "2026-12-16T18:09:31.711337Z",
+  "branch": "research/riemann-geometry-of-number",
+  "commit": "e3dc7e98f1fa92b187182d7a4990b6225b7fe550",
+  "content_sha256": "f37d323f7f94e02981937cfe0c819516c4811ccdc3e25810ec681ee25ca77908",
+  "id": "20261216T180931Z-OPS-INTAKE-handoff-f37d323f7f94",
+  "kind": "handoff",
+  "packet": "OPS-INTAKE",
+  "payload": {
+    "dirty_paths": [
+      "M program/packets/FND-RIEMANN-GEOMETRY.json"
+    ],
+    "model": "unspecified",
+    "next_actions": [
+      "Use the existing generator after the Lean registry commit."
+    ],
+    "provider": "openai",
+    "role": "author",
+    "session": "20261216T180918Z-foundation-intake-author-eb505aeb",
+    "status": "complete",
+    "summary": "Added only the three declaration index outputs of the official readiness check to the packet. All unrelated predecessor history remains outside its write scope.",
+    "validation": [
+      "The pre-registry formal map check reported all three outputs stale. The index generator labels the projection creditless."
+    ]
+  },
+  "schema_version": 1
+}

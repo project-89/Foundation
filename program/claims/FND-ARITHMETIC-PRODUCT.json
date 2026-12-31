@@ -1,0 +1,45 @@
+{
+  "$schema": "../schema/claim.schema.json",
+  "assumptions": [
+    "Unit complex phases in a common frame",
+    "Positive couplings and coordination at the evaluation time",
+    "Nonnegative learning rate and the stated differentiable laws"
+  ],
+  "depends_on": [],
+  "evidence": [
+    {
+      "kind": "reference-law",
+      "path": "Foundation/Rung0_Substrate/JointCoherenceAscent.lean",
+      "status": "present"
+    },
+    {
+      "kind": "formal-scope",
+      "path": "docs/geometry_of_number/README.md",
+      "status": "present"
+    }
+  ],
+  "formalization": {
+    "certs": [],
+    "lean_decls": [
+      "Foundation.GeometryOfNumber.clifford_product_table",
+      "Foundation.GeometryOfNumber.matrix_product_table",
+      "Foundation.GeometryOfNumber.product_ascent",
+      "Foundation.GeometryOfNumber.product_ascent_nonneg",
+      "Foundation.GeometryOfNumber.product_clr",
+      "Foundation.GeometryOfNumber.product_half_weight",
+      "Foundation.GeometryOfNumber.tableCapital_derivative",
+      "Foundation.GeometryOfNumber.tableCapital_eq_freeCapital",
+      "Foundation.GeometryOfNumber.triEnergy_phase_gradient"
+    ]
+  },
+  "id": "FND-ARITHMETIC-PRODUCT",
+  "lane": "foundation",
+  "next_obligation": "Independently check the product correspondence, role multiplicities, energy signs and cost derivative before program promotion.",
+  "object_identity": "One physical weight per triple and one phase per site. The first operand occupies a moving link slot.",
+  "priority": "P1",
+  "scope": "Continuous local identity only. A discrete solver, convergence and selection of an arithmetic code require independent evidence.",
+  "statement": "For a fixed table of product roles, the signed incidence phase flow and alignment-driven bonds give an instantaneous free capital balance that includes every occurrence of a shared site.",
+  "status": "frontier",
+  "strongest_falsifier": "An allowed table with a repeated operand or a cancelling role where the actual derivative differs from the proposed balance.",
+  "title": "Arithmetic product alignment and maintenance on a finite table"
+}
