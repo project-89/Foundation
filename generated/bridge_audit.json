@@ -1,20 +1,20 @@
 {"totals_by_semantic_tier":
  {"unrooted": 403,
-  "standalone_mathematics": 2789,
-  "spine_law_strict": 618,
-  "spine_conjunction_bundle": 170,
+  "standalone_mathematics": 2793,
+  "spine_law_strict": 620,
+  "spine_conjunction_bundle": 172,
   "scaffold": 39,
   "primitive_mention_only": 51,
   "eft_interface_bridged": 102,
   "controller": 163},
  "summary_by_rung":
- [{"total": 3625,
+ [{"total": 3633,
    "rung": 0,
    "by_semantic_tier":
    {"unrooted": 303,
-    "standalone_mathematics": 2340,
-    "spine_law_strict": 614,
-    "spine_conjunction_bundle": 148,
+    "standalone_mathematics": 2344,
+    "spine_law_strict": 616,
+    "spine_conjunction_bundle": 150,
     "scaffold": 39,
     "primitive_mention_only": 51,
     "eft_interface_bridged": 0,
@@ -440,6 +440,24 @@
    "kind": "proven",
    "decl":
    "Foundation.Rung0.FactualCapExclusionAffinePhaseAndRecurrentOscillatorLaws.reset_oneshot_c0_argmax_equivalence_vs_recurrent_oscillator_separation"},
+  {"total_conjuncts": 2,
+   "title":
+   "INTERVAL POSITIVITY INVARIANCE & MONOTONE 3-SECTOR ASCENT ON [0, T]: discharges K_e(t) > 0 automatically via |c_e| ≤ 1 and clr_coupling_pos, proving exponential lower barrier and MonotoneOn of faithfulGaugeCapital across [0, T]",
+   "spine_conjuncts": 0,
+   "rung": 0,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung0.FaithfulGaugeCoherenceCapital.faithful_gauge_clr_ascent_on_interval"},
+  {"total_conjuncts": 1,
+   "title":
+   "POINTWISE 3-SECTOR + FULL InfoNCE FREE COHERENCE CAPITAL ASCENT: dF_faithful/dt equals Σ‖v_Q‖² + Σ η_R ‖Ω_a‖_F² + Σ η_K R₀(K_e)(U'_r(K_e) - c_e)² ≥ 0 along the coupled Space + SO(D) Gauge + Foundation CLR + full InfoNCE flow",
+   "spine_conjuncts": 0,
+   "rung": 0,
+   "root": "rooted",
+   "kind": "proven",
+   "decl":
+   "Foundation.Rung0.FaithfulGaugeCoherenceCapital.faithful_gauge_clr_ascent_pointwise"},
   {"total_conjuncts": 5,
    "title":
    "SPINE-ROOTED CHOICE-FREE QUATERNION BASE/FIBER LOHE PRESERVATION: zero-holonomy O(4) linear isometries transport B₀ choice-freely, intertwine loheRHS on all unit states, keep base-driven loheRHS confined with fiberProj = 0, and factor through a hub U",
@@ -8192,7 +8210,7 @@
    "root": "rooted",
    "kind": "proven",
    "decl": "Foundation.Rung0.bareCoupling_does_not_determine_topology"}],
- "node_count": 4335,
+ "node_count": 4343,
  "eft_interface_bridged_nodes":
  [{"total_conjuncts": 21,
    "title":
