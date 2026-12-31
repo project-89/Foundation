@@ -1518,6 +1518,24 @@
   },
   "claims": [
     {
+      "depends_on": [],
+      "id": "FND-ARITHMETIC-PRODUCT",
+      "lane": "foundation",
+      "lean_decls": [
+        "Foundation.GeometryOfNumber.clifford_product_table",
+        "Foundation.GeometryOfNumber.matrix_product_table",
+        "Foundation.GeometryOfNumber.product_ascent",
+        "Foundation.GeometryOfNumber.product_ascent_nonneg",
+        "Foundation.GeometryOfNumber.product_clr",
+        "Foundation.GeometryOfNumber.product_half_weight",
+        "Foundation.GeometryOfNumber.tableCapital_derivative",
+        "Foundation.GeometryOfNumber.tableCapital_eq_freeCapital",
+        "Foundation.GeometryOfNumber.triEnergy_phase_gradient"
+      ],
+      "priority": "P1",
+      "status": "frontier"
+    },
+    {
       "depends_on": [
         "LM-BODY-RECIPROCAL"
       ],
@@ -1928,7 +1946,7 @@
       "status": "frontier"
     }
   ],
-  "event_count": 2634,
+  "event_count": 2639,
   "living_mind_intake_record_count": 3,
   "packets": [
     {
@@ -1984,6 +2002,17 @@
       "prerequisites": [],
       "priority": "P0",
       "stage": "proposed",
+      "work_kind": "formal"
+    },
+    {
+      "claim_ids": [
+        "FND-ARITHMETIC-PRODUCT"
+      ],
+      "id": "FND-RIEMANN-GEOMETRY",
+      "lane": "foundation",
+      "prerequisites": [],
+      "priority": "P1",
+      "stage": "scout",
       "work_kind": "formal"
     },
     {
