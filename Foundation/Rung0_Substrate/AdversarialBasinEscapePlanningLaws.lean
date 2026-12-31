@@ -2,13 +2,16 @@
 Rung 0 (substrate) — ADVERSARIAL BASIN-ESCAPE PLANNING, LIVING RELATIONAL SEPARATION,
 NORMALIZED SOFT-RETURN WAVE DUALITY, SELECTIVE DEPTH RISK, AND PARENT NONINTERFERENCE LAWS.
 
-Formalizes the locked §4 Rung-0 proof contract in
-`docs/PURE_PHYSICS_PLANNING_BASIN_ESCAPE_AND_OTHELLO_DESIGN.md` (companion specification:
-`docs/ADVERSARIAL_BASIN_ESCAPE_PLANNING_LAWS.md`) as three kernel-certified public Rung-0 theorems
-(`root := .mathematics` / `standalone_mathematics`, zero conjunction-bundle piggybacking,
-while directly instantiating `Spine.clr`, `JointCoherenceAscent.R0_pos_lt_self`,
-`TimeAsDepthAndAdaptiveSettling.oscContAmp`, and
-`ProspectiveBasinCorrelatedSurvivalAndRimStability.prospective_multibasin_reafferent_dip_and_recovery_ascent`):
+Formalizes the locked §4 Rung-0 proof contract in the parent mother-repository document
+`docs/PURE_PHYSICS_PLANNING_BASIN_ESCAPE_AND_OTHELLO_DESIGN.md` (companion `foundation/`
+specification: `docs/ADVERSARIAL_BASIN_ESCAPE_PLANNING_LAWS.md`) as three kernel-certified public
+Rung-0 theorems (`root := .mathematics` / `standalone_mathematics`, zero conjunction-bundle
+piggybacking, directly referencing `Spine.clr`, `TimeAsDepthAndAdaptiveSettling.oscContAmp`,
+`ProspectiveBasinCorrelatedSurvivalAndRimStability.networkFreeCap` / `openLawBondStep` /
+`reafferentTwoCompartmentProfileTraj`, and `RecursiveCoherenceReturnLaws.avg` / `cellMass` /
+`condMean` in their statements, and invoking `JointCoherenceAscent.R0_pos_lt_self` and
+`ProspectiveBasinCorrelatedSurvivalAndRimStability.prospective_multibasin_reafferent_dip_and_recovery_ascent`
+in their proofs):
 
   1. `living_relational_separation_and_grade_two_recovery` (§4.1)
   2. `adversarial_wave_duality_valley_and_stopping` (§4.2)
@@ -203,18 +206,26 @@ structure PlanMachine (V E A : ℕ) where
 def cleanScratch {V E A : ℕ} (p : ParentState V E) : ScratchMem V E A :=
   { z := p.phi, k := p.K, pref := fun _ => 0, active := false }
 
-/-- Internal deliberation constructors (zero authority to modify `parent`). -/
+/-- Bond-derived root action preference readout from scratch coupling strength `k` against
+threshold `7 / 8`: prefers action `0` while `k 0 > 7 / 8` and reverses to action `1` once
+living anti-aligned `Spine.clr` relaxation weakens `k 0 < 7 / 8`. -/
+def scratchBondPref (k : Fin 1 → ℝ) : Fin 2 → ℝ :=
+  ![k 0 - 7 / 8, 7 / 8 - k 0]
+
+/-- Internal deliberation constructors (zero authority to modify `parent`). Note: `adversarialReturn`
+evaluates a readout directly on the live scratch state `(st.scratch.z, st.scratch.k)`. -/
 inductive InternalOp (V E A : ℕ) : Type
   | birth (cost : ℝ)
   | expansion (resp : OpaqueResp) (z' : Fin V → ℝ) (cost : ℝ)
   | relaxation (z' : Fin V → ℝ) (k' : Fin E → ℝ) (cost : ℝ)
-  | adversarialReturn (pref' : Fin A → ℝ) (cost : ℝ)
+  | adversarialReturn (readout : (Fin V → ℝ) → (Fin E → ℝ) → Fin A → ℝ) (cost : ℝ)
   | hold (cost : ℝ)
   | reject (cost : ℝ)
   | exhaustion (cost : ℝ)
   | discard (cost : ℝ)
 
-/-- External authenticated real-world constructors (sole authorized writers to `parent`). -/
+/-- External trusted real-world constructors (sole authorized writers to `parent`; authentication
+and outcome provenance are interface premises enforced outside this algebraic state machine). -/
 inductive ExternalOp (V E : ℕ) : Type
   | realAdmission (phi' : Fin V → ℝ) (K' : Fin E → ℝ) (cost : ℝ)
   | externalCommit (K' : Fin E → ℝ) (cost : ℝ)
@@ -252,9 +263,9 @@ def stepInternal {V E A : ℕ} (op : InternalOp V E A) (st : PlanMachine V E A) 
       { st with
         scratch := { st.scratch with z := z', k := k' }
         dose := st.dose + c }
-  | .adversarialReturn pref' c =>
+  | .adversarialReturn readout c =>
       { st with
-        scratch := { st.scratch with pref := pref' }
+        scratch := { st.scratch with pref := readout st.scratch.z st.scratch.k }
         dose := st.dose + c }
   | .hold c =>
       { st with dose := st.dose + c }
@@ -377,8 +388,8 @@ frozen-rate and identical-exposure negative controls):
 4. **Living `Spine.clr` Witness (`JointCoherenceAscent.R0_pos_lt_self`) & Negative Controls:**
    With unit seeds, `η = 1/4, λ = 1/4`, `p = 1 + clr(1/4, 1/4, 0, 1)` and `m = 1 + clr(1/4, 1/4, π, 1)`:
    `0 < m < 1`, `0 < p`, `p - m = R₀(1)/2 > 0`, the grade-2 score `-(p - m)xy` separates XOR with
-   exact margin `R₀(1)/2` at threshold `0`, while `η = 0` and identical-exposure banks both give
-   exact contrast `0` and zero separation margin. -/
+   exact margin `R₀(1)/2` at threshold `0`, while `η = 0` and identical-exposure (`cos θ₁ = cos θ₂`)
+   banks both give zero living contrast and an identically zero induced grade-2 score. -/
 theorem living_relational_separation_and_grade_two_recovery :
     -- (1) Zero mixed finite difference, XOR impossibility, & preservation under strictly increasing calibration
     ((∀ (b : ℝ) (f g : ℝ → ℝ) (x₁ x₂ y₁ y₂ : ℝ),
@@ -404,11 +415,14 @@ theorem living_relational_separation_and_grade_two_recovery :
              φ (additiveBinary b f g 1 1) ≤ θ - δ ∧ φ (additiveBinary b f g (-1) (-1)) ≤ θ - δ) ∧
           ¬ (θ + δ ≤ φ (additiveBinary b f g 1 1) ∧ θ + δ ≤ φ (additiveBinary b f g (-1) (-1)) ∧
              φ (additiveBinary b f g 1 (-1)) ≤ θ - δ ∧ φ (additiveBinary b f g (-1) 1) ≤ θ - δ))) ∧
-    -- (2) Independent role-odd & role-even channels, odd/even decomposition & orthogonality
+    -- (2) Independent role-odd & role-even channels, unique odd/even decomposition & orthogonality
     ((∀ (F : ℝ → ℝ → ℝ),
         let F_odd : ℝ → ℝ → ℝ := fun x y => (F x y - F (-x) (-y)) / 2
         let F_even : ℝ → ℝ → ℝ := fun x y => (F x y + F (-x) (-y)) / 2
         IsRoleOdd F_odd ∧ IsRoleEven F_even ∧ (∀ x y, F x y = F_odd x y + F_even x y) ∧
+        (∀ G_odd G_even : ℝ → ℝ → ℝ,
+          IsRoleOdd G_odd → IsRoleEven G_even → (∀ x y, F x y = G_odd x y + G_even x y) →
+          G_odd = F_odd ∧ G_even = F_even) ∧
         (∀ x y, F x y - F (-x) (-y) = 2 * F_odd x y) ∧
         (∀ x y, F_even x y - F_even (-x) (-y) = 0)) ∧
      (∀ (w F_odd F_even : ℝ → ℝ → ℝ) (S : Finset ℝ),
@@ -454,6 +468,7 @@ theorem living_relational_separation_and_grade_two_recovery :
      let score : ℝ → ℝ → ℝ := fun x y => -(p - m) * bivectorContract (x • e0) (y • e1) e0 e1
      let p_frozen : ℝ := 1 + Spine.clr 0 (1 / 4) 0 1
      let m_frozen : ℝ := 1 + Spine.clr 0 (1 / 4) Real.pi 1
+     let score_frozen : ℝ → ℝ → ℝ := fun x y => -(p_frozen - m_frozen) * bivectorContract (x • e0) (y • e1) e0 e1
      0 < m ∧ m < 1 ∧ 0 < p ∧
      p - m = Foundation.Bessel.R0 1 / 2 ∧
      0 < p - m ∧
@@ -463,7 +478,12 @@ theorem living_relational_separation_and_grade_two_recovery :
      score 1 1 = -(Foundation.Bessel.R0 1 / 2) ∧
      score (-1) (-1) = -(Foundation.Bessel.R0 1 / 2) ∧
      p_frozen - m_frozen = 0 ∧
-     (∀ θ : ℝ, (1 + Spine.clr (1 / 4) (1 / 4) θ 1) - (1 + Spine.clr (1 / 4) (1 / 4) θ 1) = 0)) := by
+     (∀ x y : ℝ, score_frozen x y = 0) ∧
+     (∀ θ₁ θ₂ : ℝ, Real.cos θ₁ = Real.cos θ₂ →
+       let p_same : ℝ := 1 + Spine.clr (1 / 4) (1 / 4) θ₁ 1
+       let m_same : ℝ := 1 + Spine.clr (1 / 4) (1 / 4) θ₂ 1
+       p_same - m_same = 0 ∧
+       ∀ x y : ℝ, -(p_same - m_same) * bivectorContract (x • e0) (y • e1) e0 e1 = 0)) := by
   refine ⟨⟨?_, ?_, ?_⟩, ⟨?_, ?_, ?_⟩, ⟨?_, ?_, ?_⟩, ?_⟩
   · -- (1a) Zero mixed finite difference
     intro b f g x₁ x₂ y₁ y₂
@@ -504,10 +524,22 @@ theorem living_relational_separation_and_grade_two_recovery :
   · -- (2a) Unique odd/even decomposition & role-odd isolation
     intro F
     dsimp only
-    refine ⟨fun x y => ?_, fun x y => ?_, fun x y => ?_, fun x y => ?_, fun x y => ?_⟩
+    refine ⟨fun x y => ?_, fun x y => ?_, fun x y => ?_, ?_, fun x y => ?_, fun x y => ?_⟩
     · simp only [neg_neg]; ring
     · simp only [neg_neg]; ring
     · ring
+    · intro G_odd G_even hGo hGe hsum
+      constructor
+      · funext x y
+        have h1 := hsum x y
+        have h2 := hsum (-x) (-y)
+        rw [hGo x y, hGe x y] at h2
+        linarith
+      · funext x y
+        have h1 := hsum x y
+        have h2 := hsum (-x) (-y)
+        rw [hGo x y, hGe x y] at h2
+        linarith
     · ring
     · simp only [neg_neg]; ring
   · -- (2b) Exact orthogonality of role-odd & role-even channels under role-symmetric weights
@@ -597,11 +629,16 @@ theorem living_relational_separation_and_grade_two_recovery :
     have hpf : 1 + Spine.clr 0 (1 / 4) 0 1 = 1 := by unfold Spine.clr; ring
     have hmf : 1 + Spine.clr 0 (1 / 4) Real.pi 1 = 1 := by unfold Spine.clr; ring
     refine ⟨by linarith, by linarith, by linarith, hdiff, by linarith,
-      fun x y => by rw [hfact], ?_, ?_, ?_, ?_, by linarith, fun θ => sub_self _⟩
+      fun x y => by rw [hfact], ?_, ?_, ?_, ?_, by linarith, ?_, ?_⟩
     · rw [hfact, hdiff]; ring
     · rw [hfact, hdiff]; ring
     · rw [hfact, hdiff]; ring
     · rw [hfact, hdiff]; ring
+    · intro x y; rw [hpf, hmf]; ring
+    · intro θ₁ θ₂ hcos
+      have hsame : (1 + Spine.clr (1 / 4) (1 / 4) θ₁ 1) - (1 + Spine.clr (1 / 4) (1 / 4) θ₂ 1) = 0 := by
+        unfold Spine.clr; rw [hcos]; ring
+      exact ⟨hsame, fun x y => by rw [hsame]; ring⟩
 
 end Target1
 
@@ -731,32 +768,56 @@ private lemma hardBackup_lipschitz (actor : Actor) {k : ℕ}
 
 private lemma softBackup_local_bounds (actor : Actor) (τ : ℝ) (hτ : 0 < τ) {k : ℕ}
     (p q : Fin (k + 1) → ℝ) (hp : ∀ a, 0 < p a) (hs : ∑ a, p a = 1) :
-    (∃ j : Fin (k + 1), j ∈ optActions actor q ∧
+    (∀ j : Fin (k + 1), j ∈ optActions actor q →
+      actor.sign * q j + τ * Real.log (p j) ≤ actor.sign * softBackup actor τ p q ∧
+      actor.sign * softBackup actor τ p q ≤ actor.sign * q j ∧
+      actor.sign * q j = actor.sign * hardBackup actor q ∧
       |softBackup actor τ p q - hardBackup actor q| ≤ τ * Real.log (1 / p j)) ∧
+    (optActions actor q).Nonempty ∧
     (∀ pmin : ℝ, 0 < pmin → (∀ a, pmin ≤ p a) →
       |softBackup actor τ p q - hardBackup actor q| ≤ τ * Real.log (1 / pmin)) := by
-  have hcase : ∃ j : Fin (k + 1), j ∈ optActions actor q ∧
+  have hall : ∀ j : Fin (k + 1), j ∈ optActions actor q →
+      actor.sign * q j + τ * Real.log (p j) ≤ actor.sign * softBackup actor τ p q ∧
+      actor.sign * softBackup actor τ p q ≤ actor.sign * q j ∧
+      actor.sign * q j = actor.sign * hardBackup actor q ∧
       |softBackup actor τ p q - hardBackup actor q| ≤ τ * Real.log (1 / p j) := by
+    intro j hj
+    have hwave : actor.sign * softBackup actor τ p q = wave τ p (fun a => actor.sign * q a) := by
+      unfold softBackup; rw [← mul_assoc, actor_sign_mul_self, one_mul]
+    have hb := wave_softBounds τ hτ p (fun a => actor.sign * q a) j hp hs hj
+    rw [← hwave] at hb
+    have hhard : actor.sign * q j = actor.sign * hardBackup actor q := by
+      cases actor
+      · simp only [Actor.sign, one_mul, hardBackup]
+        apply le_antisymm
+        · exact Finset.le_sup' q (Finset.mem_univ j)
+        · rw [Finset.sup'_le_iff]; intro b _
+          simpa [Actor.sign] using hj b
+      · simp only [Actor.sign, neg_one_mul, hardBackup]
+        congr 1
+        apply le_antisymm
+        · rw [Finset.le_inf'_iff]; intro b _
+          have := hj b; simp only [Actor.sign, neg_one_mul] at this; linarith
+        · exact Finset.inf'_le q (Finset.mem_univ j)
+    have habs : |softBackup actor τ p q - hardBackup actor q| ≤ τ * Real.log (1 / p j) := by
+      have heq : |softBackup actor τ p q - hardBackup actor q| =
+          |actor.sign * softBackup actor τ p q - actor.sign * hardBackup actor q| := by
+        have : actor.sign * softBackup actor τ p q - actor.sign * hardBackup actor q =
+            actor.sign * (softBackup actor τ p q - hardBackup actor q) := by ring
+        rw [this, abs_mul, abs_actor_sign, one_mul]
+      have hlog : Real.log (1 / p j) = -Real.log (p j) := by rw [one_div, Real.log_inv]
+      rw [heq, ← hhard, hlog, abs_le]
+      exact ⟨by linarith [hb.1], by linarith [hb.2]⟩
+    exact ⟨hb.1, hb.2, hhard, habs⟩
+  have hne : (optActions actor q).Nonempty := by
     cases actor
     · obtain ⟨j, _, hj⟩ := Finset.exists_mem_eq_sup' Finset.univ_nonempty q
-      have hmax : ∀ a, q a ≤ q j := fun a => by rw [← hj]; exact Finset.le_sup' q (Finset.mem_univ a)
-      have hb := wave_softBounds τ hτ p q j hp hs hmax
-      refine ⟨j, fun a => by simp only [Actor.sign, one_mul]; exact hmax a, ?_⟩
-      simp only [softBackup, hardBackup, Actor.sign, one_mul, hj]
-      have hlog : Real.log (1 / p j) = -Real.log (p j) := by rw [one_div, Real.log_inv]
-      rw [hlog, abs_le]
-      exact ⟨by linarith [hb.1], by linarith [hb.2]⟩
+      exact ⟨j, fun b => by simp only [Actor.sign, one_mul]; rw [← hj]; exact Finset.le_sup' q (Finset.mem_univ b)⟩
     · obtain ⟨j, _, hj⟩ := Finset.exists_mem_eq_inf' Finset.univ_nonempty q
-      have hmin : ∀ a, q j ≤ q a := fun a => by rw [← hj]; exact Finset.inf'_le q (Finset.mem_univ a)
-      have hnegmax : ∀ a, -q a ≤ -q j := fun a => neg_le_neg (hmin a)
-      have hb := wave_softBounds τ hτ p (fun a => -q a) j hp hs hnegmax
-      refine ⟨j, fun a => by simp only [Actor.sign, neg_one_mul]; exact hnegmax a, ?_⟩
-      simp only [softBackup, hardBackup, Actor.sign, neg_one_mul, hj]
-      have hlog : Real.log (1 / p j) = -Real.log (p j) := by rw [one_div, Real.log_inv]
-      rw [hlog, abs_le]
-      exact ⟨by linarith [hb.2], by linarith [hb.1]⟩
-  refine ⟨hcase, fun pmin hpmin hfloor => ?_⟩
-  obtain ⟨j, _, hbd⟩ := hcase
+      exact ⟨j, fun b => by simp only [Actor.sign, neg_one_mul]; rw [← hj]; exact neg_le_neg (Finset.inf'_le q (Finset.mem_univ b))⟩
+  refine ⟨hall, hne, fun pmin hpmin hfloor => ?_⟩
+  obtain ⟨j, hj⟩ := hne
+  have hbd := (hall j hj).2.2.2
   have hlogle : Real.log (1 / p j) ≤ Real.log (1 / pmin) :=
     Real.log_le_log (div_pos one_pos (hp j)) (one_div_le_one_div_of_le hpmin (hfloor j))
   exact hbd.trans (mul_le_mul_of_nonneg_left hlogle hτ.le)
@@ -856,7 +917,7 @@ private lemma softVal_hardVal_uniform_bound {d : ℕ} (T : AdvTree d) (pmin τ :
     have hlip := softBackup_lipschitz actor τ hτ base
       (fun a => softVal τ (child a)) (fun a => hardVal (child a)) hpos
       ((d' : ℝ) * τ * Real.log (1 / pmin)) (fun a => ih a (hch a))
-    have hloc := (softBackup_local_bounds actor τ hτ base (fun a => hardVal (child a)) hpos hsum).2
+    have hloc := (softBackup_local_bounds actor τ hτ base (fun a => hardVal (child a)) hpos hsum).2.2
       pmin hpmin0 hfloor
     simp only [softVal, hardVal]
     calc |softBackup actor τ base (fun a => softVal τ (child a)) -
@@ -960,6 +1021,23 @@ private lemma clampFlow_exact (actor : Actor) {k : ℕ} (p q : Fin (k + 1) → �
     congr 3
     refine Finset.sum_congr rfl fun b _ => ?_
     congr 2; ring
+
+private lemma clampAmp_relabel_swap (actor : Actor) {k : ℕ}
+    (p p' q q' : Fin (k + 1) → ℝ) (π : Fin (k + 1) ≃ Fin (k + 1))
+    (hp : ∀ a, p' (π a) = p a) (hq : ∀ a, q' (π a) = -q a) (t : ℝ) (a : Fin (k + 1)) :
+    clampAmp actor.flip p' q' t (π a) = clampAmp actor p q t a ∧
+    (clampAmp actor.flip p' q' t (π a)) ^ 2 = (clampAmp actor p q t a) ^ 2 := by
+  have hZ : clampPartition actor.flip p' q' t = clampPartition actor p q t := by
+    unfold clampPartition
+    rw [← Equiv.sum_comp π]
+    refine Finset.sum_congr rfl fun b _ => ?_
+    have hexp : t * (-actor.sign * -q b) = t * (actor.sign * q b) := by ring
+    rw [hp b, hq b, actor_sign_flip, hexp]
+  have hamp : clampAmp actor.flip p' q' t (π a) = clampAmp actor p q t a := by
+    unfold clampAmp
+    have hexp : (t / 2) * (-actor.sign * -q a) = (t / 2) * (actor.sign * q a) := by ring
+    rw [hp a, hq a, actor_sign_flip, hZ, hexp]
+  exact ⟨hamp, by rw [hamp]⟩
 
 private lemma soft_pos_not_forced_win :
     let T_loss : AdvTree 1 :=
@@ -1067,11 +1145,15 @@ theorem adversarial_wave_duality_valley_and_stopping :
         hardVal T_pass = hardVal T ∧ softVal τ T_pass = softVal τ T) ∧
      (∀ (actor : Actor) {k : ℕ} (τ c : ℝ) (p : Fin (k + 1) → ℝ), 0 < τ → ∑ a, p a = 1 →
         softBackup actor τ p (fun _ => c) = c)) ∧
-    -- (2) Local sharp bounds, 1-Lipschitz stability, d τ log(1/p_min) bound, τ → 0⁺ convergence, winner preservation, & symmetric-tie non-invariance
+    -- (2) Directed local sharp bounds for all j ∈ optActions, 1-Lipschitz stability, d τ log(1/p_min) bound, τ → 0⁺ convergence, winner preservation, & symmetric-tie non-invariance
     ((∀ (actor : Actor) {k : ℕ} (τ : ℝ) (p q : Fin (k + 1) → ℝ),
         0 < τ → (∀ a, 0 < p a) → ∑ a, p a = 1 →
-        (∃ j : Fin (k + 1), j ∈ optActions actor q ∧
+        (∀ j : Fin (k + 1), j ∈ optActions actor q →
+          actor.sign * q j + τ * Real.log (p j) ≤ actor.sign * softBackup actor τ p q ∧
+          actor.sign * softBackup actor τ p q ≤ actor.sign * q j ∧
+          actor.sign * q j = actor.sign * hardBackup actor q ∧
           |softBackup actor τ p q - hardBackup actor q| ≤ τ * Real.log (1 / p j)) ∧
+        (optActions actor q).Nonempty ∧
         (∀ pmin : ℝ, 0 < pmin → (∀ a, pmin ≤ p a) →
           |softBackup actor τ p q - hardBackup actor q| ≤ τ * Real.log (1 / pmin))) ∧
      (∀ (actor : Actor) {k : ℕ} (τ ε : ℝ) (p q₁ q₂ : Fin (k + 1) → ℝ),
@@ -1089,8 +1171,8 @@ theorem adversarial_wave_duality_valley_and_stopping :
       let π_swap : Fin 2 ≃ Fin 2 := Equiv.swap 0 1
       optActions .own q_tie = Set.univ ∧
       ¬ ∃ sel : (Fin 2 → ℝ) → Fin 2, ∀ q : Fin 2 → ℝ, sel (q ∘ π_swap) = π_swap.symm (sel q))) ∧
-    -- (3) Clamped-amplitude normalized oscillator tangent flow & bridge to TimeAsDepthAndAdaptiveSettling.oscContAmp
-    (∀ (actor : Actor) {k : ℕ} (p q : Fin (k + 1) → ℝ),
+    -- (3) Clamped-amplitude normalized oscillator tangent flow, Boltzmann weight role-exchange equivariance, & oscContAmp bridge
+    ((∀ (actor : Actor) {k : ℕ} (p q : Fin (k + 1) → ℝ),
         (∀ a, 0 < p a) → ∑ a, p a = 1 →
         (∀ a, clampAmp actor p q 0 a = Real.sqrt (p a)) ∧
         clampLogZ actor p q 0 = 0 ∧
@@ -1105,6 +1187,10 @@ theorem adversarial_wave_duality_valley_and_stopping :
         (∀ t a, clampAmp actor p q t a =
           oscContAmp p (fun b => actor.sign * q b) (t / 2) a) ∧
         (∀ τ : ℝ, 0 < τ → actor.sign * τ * clampLogZ actor p q (1 / τ) = softBackup actor τ p q)) ∧
+     (∀ (actor : Actor) {k : ℕ} (p p' q q' : Fin (k + 1) → ℝ) (π : Fin (k + 1) ≃ Fin (k + 1)),
+        (∀ a, p' (π a) = p a) → (∀ a, q' (π a) = -q a) →
+        ∀ t a, clampAmp actor.flip p' q' t (π a) = clampAmp actor p q t a ∧
+               (clampAmp actor.flip p' q' t (π a)) ^ 2 = (clampAmp actor p q t a) ^ 2)) ∧
     -- (4) Minimal 2×2 contingent-plan valley witness, positive-temp non-certificate, & paired living changing-bond witness
     ((let V_now : ℝ := 1 / 10
       let V_imm : Fin 2 → ℝ := ![3 / 5, -(2 / 5)]
@@ -1139,19 +1225,20 @@ theorem adversarial_wave_duality_valley_and_stopping :
         let physRecoverB : Fin 2 → Fin 2 → (Fin 4 → ℝ) := fun r c =>
           if c = r then singleSiteAlignStep gBasin k₀ (physDepartB r) 2 else physDepartB r
         let k_myopic : Fin 3 → ℝ := openLawBondStep P (1 / 10) 10 (fun _ => 1) gBasin φ₀ k₀
-        let k₂ : Fin 3 → ℝ := openLawBondStep P (1 / 10) 10 (fun _ => 1) gBasin (physRecoverB 0 0) k₀
-        -- Same physical departure for both B replies, charged work = 2, two legal continuation labels selecting recovery
+        let k₂ : Fin 2 → Fin 3 → ℝ := fun r =>
+          openLawBondStep P (1 / 10) 10 (fun _ => 1) gBasin (physRecoverB r r) k₀
+        -- Same physical departure for both B replies, charged work = 2, two legal continuation labels selecting recovery,
+        -- and live bond consolidation strictly ascending, moving k₂ r ≠ k₀, and beating myopic update for BOTH r : Fin 2
         physDepartB 0 = physDepartB 1 ∧
         (∀ r : Fin 2,
           M_B r r = 1 ∧ M_B r (1 - r) = -1 ∧
           networkFreeCap P gBasin 10 (physDepartB r) k₀ = networkFreeCap P gBasin 10 φ₀ k₀ - 2 ∧
           networkFreeCap P gBasin 10 φ₀ k₀ - networkFreeCap P gBasin 10 (physDepartB r) k₀ = 2 ∧
           networkFreeCap P gBasin 10 (physRecoverB r r) k₀ = networkFreeCap P gBasin 10 φ₀ k₀ + 4 ∧
-          networkFreeCap P gBasin 10 (physRecoverB r (1 - r)) k₀ = networkFreeCap P gBasin 10 φ₀ k₀ - 2) ∧
-        -- Live bond consolidation strictly ascends, moves k₂ ≠ k₀, beats myopic update, & cut=1 isolates external bonds
-        networkFreeCap P gBasin 10 (physRecoverB 0 0) k₀ < networkFreeCap P gBasin 10 (physRecoverB 0 0) k₂ ∧
-        k₂ ≠ k₀ ∧
-        networkFreeCap P gBasin 10 φ₀ k_myopic < networkFreeCap P gBasin 10 (physRecoverB 0 0) k₂ ∧
+          networkFreeCap P gBasin 10 (physRecoverB r (1 - r)) k₀ = networkFreeCap P gBasin 10 φ₀ k₀ - 2 ∧
+          networkFreeCap P gBasin 10 (physRecoverB r r) k₀ < networkFreeCap P gBasin 10 (physRecoverB r r) (k₂ r) ∧
+          k₂ r ≠ k₀ ∧
+          networkFreeCap P gBasin 10 φ₀ k_myopic < networkFreeCap P gBasin 10 (physRecoverB r r) (k₂ r)) ∧
         (∀ {E_ext E_int n m : ℕ} (η_ext η_int : ℝ)
           (A : Matrix (Fin n) (Fin m) ℂ) (c_vec : ℕ → Fin n → ℂ)
           (reg : Fin E_ext → Fin m) (lam_ext : Fin E_ext → ℝ) (lam_int : Fin E_int → ℝ)
@@ -1250,9 +1337,9 @@ theorem adversarial_wave_duality_valley_and_stopping :
       fin_cases x
       · simp [Equiv.swap_apply_left] at hfix
       · simp [Equiv.swap_apply_right] at hfix
-  · -- (3) Clamped-amplitude normalized oscillator tangent flow & oscContAmp bridge
-    intro actor k p q hp hs
-    exact clampFlow_exact actor p q hp hs
+  · -- (3) Clamped-amplitude normalized oscillator tangent flow, Boltzmann weight equivariance, & oscContAmp bridge
+    refine ⟨fun actor k p q hp hs => clampFlow_exact actor p q hp hs,
+      fun actor k p p' q q' π hp hq t a => clampAmp_relabel_swap actor p p' q q' π hp hq t a⟩
   · -- (4a) Minimal 2×2 contingent-plan valley witness
     dsimp only
     let M_A : Fin 2 → Fin 2 → ℝ := ![![1, -1], ![-1, -1]]
@@ -1327,16 +1414,19 @@ theorem adversarial_wave_duality_valley_and_stopping :
       intro heq
       rw [heq] at hFk2
       exact lt_irrefl _ hFk2
-    refine ⟨rfl, ?_, hFk2, hne_k, hFmyo, ?_⟩
+    refine ⟨rfl, ?_, ?_⟩
     · intro r
       have h1r : (1 - r : Fin 2) ≠ r := by fin_cases r <;> decide
       have hMB_same : (![![1, -1], ![-1, 1]] : Fin 2 → Fin 2 → ℝ) r r = 1 := by
         fin_cases r <;> simp
       have hMB_diff : (![![1, -1], ![-1, 1]] : Fin 2 → Fin 2 → ℝ) r (1 - r) = -1 := by
         fin_cases r <;> simp
-      refine ⟨hMB_same, hMB_diff, hF1, by linarith, ?_, ?_⟩
+      refine ⟨hMB_same, hMB_diff, hF1, by linarith, ?_, ?_, ?_, ?_, ?_⟩
       · simp only [↓reduceIte]; exact hF2
       · simp only [if_neg h1r]; exact hF1
+      · simp only [↓reduceIte]; exact hFk2
+      · simp only [↓reduceIte]; exact hne_k
+      · simp only [↓reduceIte]; exact hFmyo
     · intro E_ext E_int n m η_ext η_int A c_vec reg lam_ext lam_int Δφ_int st₀ hc T
       exact (prospective_multibasin_reafferent_dip_and_recovery_ascent.1 P η_ext η_int A c_vec reg
         lam_ext lam_int Δφ_int st₀ hc).1 T
@@ -1385,7 +1475,7 @@ private lemma selRisk_sub_const {ι : Type} [Fintype ι] (w L₀ L₁ c g : ι �
   refine Finset.sum_congr rfl fun i _ => ?_
   ring
 
-private lemma selRisk_eq_gateSpec_bool {ι : Type} [Fintype ι] (w L₀ L₁ c : ι → ℝ) (g : ι → Bool) :
+private lemma selRisk_eq_bool_selected_loss {ι : Type} [Fintype ι] (w L₀ L₁ c : ι → ℝ) (g : ι → Bool) :
     selRisk w L₀ L₁ c (fun i => if g i then 1 else 0) =
       avg w (fun i => if g i then L₁ i + c i else L₀ i) := by
   unfold selRisk depthBenefit avg
@@ -1440,7 +1530,8 @@ private lemma selRisk_cell_decomp {ι κ : Type} [Fintype ι] [Fintype κ] [Deci
 
 private lemma runInternal_invariants {V E A : ℕ} (ops : List (InternalOp V E A)) (st : PlanMachine V E A) :
     (runInternal ops st).parent = st.parent ∧
-    (runInternal ops st).dose = st.dose + (ops.map InternalOp.cost).sum := by
+    (runInternal ops st).dose = st.dose + (ops.map InternalOp.cost).sum ∧
+    ((∀ op ∈ ops, 0 ≤ op.cost) → st.dose ≤ (runInternal ops st).dose) := by
   induction ops generalizing st with
   | nil => simp [runInternal]
   | cons op rest ih =>
@@ -1448,10 +1539,14 @@ private lemma runInternal_invariants {V E A : ℕ} (ops : List (InternalOp V E A
       cases op <;> rfl
     have h2 : (stepInternal op st).dose = st.dose + op.cost := by
       cases op <;> rfl
-    obtain ⟨hp, hd⟩ := ih (stepInternal op st)
-    refine ⟨hp.trans h1, ?_⟩
-    simp only [runInternal, List.map_cons, List.sum_cons, hd, h2]
-    ring
+    obtain ⟨hp, hd, hmono⟩ := ih (stepInternal op st)
+    refine ⟨hp.trans h1, ?_, ?_⟩
+    · simp only [runInternal, List.map_cons, List.sum_cons, hd, h2]
+      ring
+    · intro hnn
+      have hstep : st.dose ≤ (stepInternal op st).dose := by
+        rw [h2]; linarith [hnn op (List.mem_cons_self ..)]
+      exact hstep.trans (hmono fun o ho => hnn o (List.mem_cons_of_mem op ho))
 
 private lemma runInternal_append {V E A : ℕ} (ops₁ ops₂ : List (InternalOp V E A))
     (st : PlanMachine V E A) :
@@ -1461,31 +1556,43 @@ private lemma runInternal_append {V E A : ℕ} (ops₁ ops₂ : List (InternalOp
   | cons op _ ih => exact ih (stepInternal op st)
 
 /-- **Target III (`selective_depth_risk_and_parent_noninterference`, §4.3, `.mathematics`):**
-Establishes the exact selective-depth risk biconditionals, unequal-cost matched randomized baseline,
-optimal unconstrained cell decision rule, all three concrete role-mirrored nonvacuity/harm witnesses
-(positive selective gain, reversed-loss harm, and omitted-reply model-error harm under nontrivial
-action swap), and full inductive parent noninterference over the 10-constructor planning state machine:
-1. **Selective-Depth Risk Biconditionals, Matched `q` & Optimal Cell Policy:** Connects `selRisk`
-   exactly to `gateSpec`; proves all three exact biconditionals (`R(g) < R(0) ↔ E[g D] > 0`,
-   `R(g) < R(1) ↔ E[(1 - g) D] < 0`, `R(g) < R(q) ↔ E[(g - q) D] > 0`); proves exact expected-cost
-   matching `q = E[g c] / E[c] ∈ [0, 1]` for general unequal costs (`E[c] > 0`); and proves exact
-   optimality (weak and strict) of the cell-mean sign rule `g_opt(k) = 1{E[D | H = k] > 0}`.
-2. **Concrete Role-Mirrored Nonvacuity & Failure Witnesses:**
+Establishes the exact selective-depth risk biconditionals, Boolean selected-loss identity,
+unequal-cost matched randomized baseline, optimal unconstrained cell decision rule, all three
+concrete action-level role-mirrored nonvacuity/harm witnesses (positive selective gain,
+reversed-loss harm, and omitted-reply model-error harm under nontrivial action bijection
+`Equiv.swap 0 1`), and full inductive parent noninterference over the 10-constructor planning
+state machine:
+1. **Selective-Depth Risk Biconditionals, Boolean Selected-Loss Identity, Matched `q` & Optimal
+   Cell Policy:** Proves all three exact biconditionals (`R(g) < R(0) ↔ E[g D] > 0`,
+   `R(g) < R(1) ↔ E[(1 - g) D] < 0`, `R(g) < R(q) ↔ E[(g - q) D] > 0`), the exact Boolean
+   selected-loss expectation identity (`selRisk` on a `{0, 1}`-indicator equals
+   `E[if gb then L₁ + c else L₀]`), exact expected-cost matching `q = E[g c] / E[c] ∈ [0, 1]`
+   for general unequal costs (`E[c] > 0`), and weak/strict optimality of the cell-mean sign rule
+   `g_opt(k) = 1{E[D | H = k] > 0}`.
+2. **Concrete Action-Level Role-Mirrored Nonvacuity & Failure Witnesses (`π = Equiv.swap 0 1`):**
    - Positive witness (`L₀ = (1,0,0,0), L₁ = (0,0,0,0), c = 1/4`): `R(g) = 1/16 < R(0) = R(1) = R(1/4) = 1/4`,
-     both on `Fin 4` and on the equally weighted `Bool × Fin 4` role-mirrored copy;
-   - Reversed-loss negative witness (`L₀ = 0, L₁ = (1,0,0,0)`): the exact same gate hurts (`5/16 > 0`);
-   - Omitted-reply model-error witness (role-mirrored via nontrivial action bijection `Equiv.swap 0 1`):
-     safe shallow draw `0` vs. risky `(1, -1)` where omitting `-1` predicts `+1` and realizes `-1 < 0`.
+     both on `Fin 4` and on the equally weighted `Bool × Fin 4` role-mirrored action-loss table
+     (carrying explicit action bijection `π`, role-equivariant `lossMirr` & policies `act₀, act₁`,
+     and all baseline equalities);
+   - Reversed-loss negative witness (swapping shallow/deep policies on the same action-loss table):
+     `R(g) = 5/16 > R(0) = 0` (and `R(1/4) = 1/8`, `R(1) = 1/2`), hurting on both `Fin 4` and `Bool × Fin 4`;
+   - Omitted-reply model-error witness (role-mirrored via `Equiv.swap 0 1`): safe shallow draw `0`
+     vs. risky `(1, -1)` where omitting `-1` predicts `+1` and realizes `-1 < 0`.
 3. **Inductive Parent Noninterference Over Explicit 10-Constructor State Machine:** Structural
    induction over every finite list of internal ops (`birth`, `expansion`, `relaxation`,
    `adversarialReturn`, `hold`, `reject`, `exhaustion`, `discard`) proving exact parent projection
-   invariance (`parent' = parent`, zero fresh `authEpoch`), exact dose additivity, and exact restoration
-   of `(parent, scratch, trace)` after `discard`; paired with a concrete living `Spine.clr` witness
-   where scratch `k` strictly moves and root action preference reverses while `parent` is untouched,
-   an explicit `illegalFeedbackStep` breaking the invariant, and an authenticated `externalCommit`
-   legitimately moving `parent.K` and incrementing `authEpoch`. -/
+   invariance (`parent' = parent`, zero fresh `authEpoch`), exact dose additivity (and monotonicity
+   when step costs are nonnegative), and exact restoration of `(parent, scratch, trace)` after
+   `discard` from a clean resting state (`st.scratch = cleanScratch st.parent ∧ st.trace = []`);
+   paired with a causal living `Spine.clr` witness (starting from `cleanScratch p₀`, consistent
+   anti-aligned phases `z_anti = ![0, π]`, common bond-derived readout `scratchBondPref` showing
+   live `η = 1/4` moves scratch `k` and reverses preference while the matched frozen `η = 0`
+   control with identical readout/phases/dose does NOT reverse preference, plus exact discard
+   restoration on the witness itself), an explicit `illegalFeedbackStep` breaking invariance,
+   and trusted external `externalCommit`/`realAdmission` witnesses moving `parent` and incrementing
+   `authEpoch` (authentication and outcome provenance are interface premises). -/
 theorem selective_depth_risk_and_parent_noninterference :
-    -- (1) Exact selRisk biconditionals, gateSpec identity, unequal-cost matched q, & optimal cell decision
+    -- (1) Exact selRisk biconditionals, Boolean selected-loss identity, unequal-cost matched q, & optimal cell decision
     ((∀ {ι : Type} [Fintype ι] (w L₀ L₁ c g : ι → ℝ) (q : ℝ),
         let D := depthBenefit L₀ L₁ c
         (selRisk w L₀ L₁ c g < selRisk w L₀ L₁ c (fun _ => 0) ↔ 0 < avg w (fun i => g i * D i)) ∧
@@ -1509,7 +1616,7 @@ theorem selective_depth_risk_and_parent_noninterference :
         (∀ g_H : κ → ℝ, (∀ k, 0 ≤ g_H k ∧ g_H k ≤ 1) →
           (∃ k : κ, 0 < cellMass w H k ∧ condMean w D H k ≠ 0 ∧ g_H k ≠ g_opt k) →
           selRisk w L₀ L₁ c (fun i => g_opt (H i)) < selRisk w L₀ L₁ c (fun i => g_H (H i))))) ∧
-    -- (2) Concrete role-mirrored nonvacuity witnesses (positive selective depth, reversed-loss harm, & omitted-reply model error)
+    -- (2) Concrete action-level role-mirrored nonvacuity witnesses (positive selective depth, reversed-loss harm, & omitted-reply model error)
     ((let w4 : Fin 4 → ℝ := fun _ => 1 / 4
       let L₀ : Fin 4 → ℝ := ![1, 0, 0, 0]
       let L₁ : Fin 4 → ℝ := ![0, 0, 0, 0]
@@ -1517,7 +1624,16 @@ theorem selective_depth_risk_and_parent_noninterference :
       let g4 : Fin 4 → ℝ := ![1, 0, 0, 0]
       let L₀_rev : Fin 4 → ℝ := ![0, 0, 0, 0]
       let L₁_rev : Fin 4 → ℝ := ![1, 0, 0, 0]
+      let π : Fin 2 ≃ Fin 2 := Equiv.swap 0 1
+      let lossBase : Fin 4 → Fin 2 → ℝ := fun s a => if s = 0 ∧ a = 0 then 1 else 0
+      let lossMirr : Bool → Fin 4 → Fin 2 → ℝ := fun r s a => if r then lossBase s (π a) else lossBase s a
+      let act₀ : Bool → Fin 4 → Fin 2 := fun r _ => if r then π 0 else 0
+      let act₁ : Bool → Fin 4 → Fin 2 := fun r _ => if r then π 1 else 1
       let w8 : Bool × Fin 4 → ℝ := fun _ => 1 / 8
+      let L₀_m : Bool × Fin 4 → ℝ := fun p => lossMirr p.1 p.2 (act₀ p.1 p.2)
+      let L₁_m : Bool × Fin 4 → ℝ := fun p => lossMirr p.1 p.2 (act₁ p.1 p.2)
+      let c8 : Bool × Fin 4 → ℝ := fun p => c4 p.2
+      let g8 : Bool × Fin 4 → ℝ := fun p => g4 p.2
       -- 4-state positive witness: 1/16 < 1/4 = 1/4 = 1/4
       selRisk w4 L₀ L₁ c4 g4 = 1 / 16 ∧
       selRisk w4 L₀ L₁ c4 (fun _ => 0) = 1 / 4 ∧
@@ -1526,10 +1642,21 @@ theorem selective_depth_risk_and_parent_noninterference :
       -- 4-state reversed-loss negative witness: 5/16 > 0
       selRisk w4 L₀_rev L₁_rev c4 g4 = 5 / 16 ∧
       selRisk w4 L₀_rev L₁_rev c4 (fun _ => 0) = 0 ∧
-      -- 8-state equally weighted role-mirrored positive & reversed-loss witnesses
-      selRisk w8 (fun p => L₀ p.2) (fun p => L₁ p.2) (fun p => c4 p.2) (fun p => g4 p.2) = 1 / 16 ∧
-      selRisk w8 (fun p => L₀ p.2) (fun p => L₁ p.2) (fun p => c4 p.2) (fun _ => 1 / 4) = 1 / 4 ∧
-      selRisk w8 (fun p => L₀_rev p.2) (fun p => L₁_rev p.2) (fun p => c4 p.2) (fun p => g4 p.2) = 5 / 16) ∧
+      -- Explicit action-level role correspondence on Bool × Fin 4 with nontrivial bijection π = Equiv.swap 0 1
+      (∀ r s a, lossMirr (!r) s (π a) = lossMirr r s a) ∧
+      (∀ r s, act₀ (!r) s = π (act₀ r s)) ∧
+      (∀ r s, act₁ (!r) s = π (act₁ r s)) ∧
+      (∀ r s, L₀_m (!r, s) = L₀_m (r, s) ∧ L₁_m (!r, s) = L₁_m (r, s)) ∧
+      -- 8-state role-mirrored positive witness with ALL baselines: 1/16 < 1/4 = 1/4 = 1/4
+      selRisk w8 L₀_m L₁_m c8 g8 = 1 / 16 ∧
+      selRisk w8 L₀_m L₁_m c8 (fun _ => 0) = 1 / 4 ∧
+      selRisk w8 L₀_m L₁_m c8 (fun _ => 1) = 1 / 4 ∧
+      selRisk w8 L₀_m L₁_m c8 (fun _ => 1 / 4) = 1 / 4 ∧
+      -- 8-state role-mirrored reversed-loss negative witness (swapped policies) with ALL baselines
+      selRisk w8 L₁_m L₀_m c8 g8 = 5 / 16 ∧
+      selRisk w8 L₁_m L₀_m c8 (fun _ => 0) = 0 ∧
+      selRisk w8 L₁_m L₀_m c8 (fun _ => 1 / 4) = 1 / 8 ∧
+      selRisk w8 L₁_m L₀_m c8 (fun _ => 1) = 1 / 2) ∧
      -- Role-mirrored omitted-reply model-error harm witness with nontrivial action bijection Equiv.swap 0 1
      (let π : Fin 2 ≃ Fin 2 := Equiv.swap 0 1
       let U_base : Fin 2 → Fin 2 → ℝ := fun a => if a = 0 then ![0, 0] else ![1, -1]
@@ -1545,11 +1672,12 @@ theorem selective_depth_risk_and_parent_noninterference :
       worstVal false 1 = -1 ∧ worstVal false 0 = 0 ∧
       U_model true 1 < U_model true 0 ∧
       worstVal true 0 = -1 ∧ worstVal true 1 = 0)) ∧
-    -- (3) Inductive parent noninterference, dose additivity, discard restoration, living scratch-reversal witness, illegal feedback, & external commit
+    -- (3) Inductive parent noninterference, dose additivity/monotonicity, clean-start discard restoration, causal living vs frozen scratch witness, illegal feedback, & external commit
     ((∀ {V E A : ℕ} (ops : List (InternalOp V E A)) (st : PlanMachine V E A),
         (runInternal ops st).parent = st.parent ∧
         (runInternal ops st).parent.authEpoch = st.parent.authEpoch ∧
-        (runInternal ops st).dose = st.dose + (ops.map InternalOp.cost).sum) ∧
+        (runInternal ops st).dose = st.dose + (ops.map InternalOp.cost).sum ∧
+        ((∀ op ∈ ops, 0 ≤ op.cost) → st.dose ≤ (runInternal ops st).dose)) ∧
      (∀ {V E A : ℕ} (ops : List (InternalOp V E A)) (st : PlanMachine V E A) (c_disc : ℝ),
         st.scratch = cleanScratch st.parent → st.trace = [] →
         let st' := runInternal (ops ++ [.discard c_disc]) st
@@ -1557,34 +1685,64 @@ theorem selective_depth_risk_and_parent_noninterference :
         st'.dose = st.dose + (ops.map InternalOp.cost).sum + c_disc) ∧
      (let p₀ : ParentState 2 1 := { phi := ![0, Real.pi], K := ![1], authEpoch := 0 }
       let st₀ : PlanMachine 2 1 2 :=
-        { parent := p₀, scratch := { z := p₀.phi, k := p₀.K, pref := ![3 / 5, -(2 / 5)], active := false },
-          dose := 0, trace := [] }
-      let k_live : Fin 1 → ℝ := ![1 + Spine.clr (1 / 4) (1 / 4) Real.pi 1]
-      let ops : List (InternalOp 2 1 2) :=
-        [.birth (1 / 10),
-         .expansion ⟨1, 1, .opp, false, none⟩ ![0, 0] (1 / 10),
-         .relaxation ![Real.pi, Real.pi] k_live (1 / 10),
-         .adversarialReturn ![-1, 1] (1 / 10)]
-      let st_mid := runInternal ops st₀
+        { parent := p₀, scratch := cleanScratch p₀, dose := 0, trace := [] }
+      let z_anti : Fin 2 → ℝ := ![0, Real.pi]
+      let readout : (Fin 2 → ℝ) → (Fin 1 → ℝ) → Fin 2 → ℝ := fun _ k => scratchBondPref k
+      let kStep : ℝ → Fin 1 → ℝ := fun η =>
+        ![p₀.K 0 + Spine.clr η (1 / 4) (z_anti 1 - z_anti 0) (p₀.K 0)]
+      let ops_base : List (InternalOp 2 1 2) :=
+        [.birth (1 / 10), .adversarialReturn readout (1 / 10)]
+      let ops_branch : ℝ → List (InternalOp 2 1 2) := fun η =>
+        ops_base ++
+        [.expansion ⟨1, 1, .opp, false, none⟩ z_anti (1 / 10),
+         .relaxation z_anti (kStep η) (1 / 10),
+         .adversarialReturn readout (1 / 10)]
+      let k_live : Fin 1 → ℝ := kStep (1 / 4)
+      let k_frozen : Fin 1 → ℝ := kStep 0
+      let st_base := runInternal ops_base st₀
+      let st_live := runInternal (ops_branch (1 / 4)) st₀
+      let st_frozen := runInternal (ops_branch 0) st₀
+      let st_live_disc := runInternal (ops_branch (1 / 4) ++ [.discard (1 / 10)]) st₀
       let st_bad := illegalFeedbackStep k_live (1 / 10) st₀
       let st_ext := stepPlan (.external (.externalCommit k_live (1 / 10))) st₀
       let st_adm := stepPlan (.external (.realAdmission ![Real.pi, 0] k_live (1 / 10))) st₀
-      -- Nonempty internal deliberation: scratch k strictly moves via Spine.clr, preference reverses, parent untouched
+      -- Clean start & consistent anti-aligned scratch phase difference Δ = π
+      st₀.scratch = cleanScratch p₀ ∧ st₀.trace = [] ∧
+      z_anti 1 - z_anti 0 = Real.pi ∧
+      -- Baseline shallow readout prefers action 0 before relaxation
+      st_base.scratch.pref = scratchBondPref p₀.K ∧
+      st_base.scratch.pref 1 < st_base.scratch.pref 0 ∧
+      st_base.parent = p₀ ∧
+      -- Live η = 1/4 run: Spine.clr moves scratch k, bond-derived readout reverses preference, parent untouched
       0 < k_live 0 ∧ k_live 0 ≠ p₀.K 0 ∧
-      st₀.scratch.pref 1 < st₀.scratch.pref 0 ∧
-      st_mid.scratch.pref 0 < st_mid.scratch.pref 1 ∧
-      st_mid.scratch.k = k_live ∧
-      st_mid.parent = p₀ ∧
-      st_mid.dose = 2 / 5 ∧
+      st_live.scratch.z = z_anti ∧
+      st_live.scratch.k = k_live ∧
+      st_live.scratch.pref = scratchBondPref st_live.scratch.k ∧
+      st_live.scratch.pref 0 < st_live.scratch.pref 1 ∧
+      st_live.parent = p₀ ∧ st_live.parent.authEpoch = p₀.authEpoch ∧
+      st_live.dose = 1 / 2 ∧
+      -- Matched frozen η = 0 control (identical st₀, z_anti, readout, trace, dose): k fixed & preference does NOT reverse
+      k_frozen = p₀.K ∧
+      st_frozen.scratch.z = z_anti ∧
+      st_frozen.scratch.k = p₀.K ∧
+      st_frozen.scratch.pref = scratchBondPref st_frozen.scratch.k ∧
+      st_frozen.scratch.pref 1 < st_frozen.scratch.pref 0 ∧
+      st_frozen.parent = p₀ ∧
+      st_frozen.dose = st_live.dose ∧
+      -- Exact discard restoration on the live witness itself
+      st_live_disc.parent = st₀.parent ∧
+      st_live_disc.scratch = st₀.scratch ∧
+      st_live_disc.trace = st₀.trace ∧
+      st_live_disc.dose = 3 / 5 ∧
       -- Illegal feedback breaks parent invariance
       st_bad.parent ≠ p₀ ∧ st_bad.parent.K = k_live ∧
-      -- Legitimate externalCommit & realAdmission move parent and increment authEpoch
+      -- Trusted externalCommit & realAdmission move parent and increment authEpoch
       st_ext.parent.K = k_live ∧ st_ext.parent.K ≠ p₀.K ∧
       st_ext.parent.authEpoch = p₀.authEpoch + 1 ∧
       st_adm.parent.K = k_live ∧ st_adm.parent.phi = ![Real.pi, 0] ∧
       st_adm.parent.authEpoch = p₀.authEpoch + 1)) := by
   refine ⟨⟨?_, ?_, ?_⟩, ⟨?_, ?_⟩, ⟨?_, ?_, ?_⟩⟩
-  · -- (1a) All three exact selRisk biconditionals & gateSpec equivalence
+  · -- (1a) All three exact selRisk biconditionals & Boolean selected-loss identity
     intro ι _ w L₀ L₁ c g q
     dsimp only
     have hq := selRisk_sub_const w L₀ L₁ c g q
@@ -1594,7 +1752,7 @@ theorem selective_depth_risk_and_parent_noninterference :
         -avg w (fun i => (1 - g i) * depthBenefit L₀ L₁ c i) := by
       unfold avg; rw [← Finset.sum_neg_distrib]
       refine Finset.sum_congr rfl fun i _ => by ring
-    refine ⟨?_, ?_, ?_, fun gb => selRisk_eq_gateSpec_bool w L₀ L₁ c gb⟩
+    refine ⟨?_, ?_, ?_, fun gb => selRisk_eq_bool_selected_loss w L₀ L₁ c gb⟩
     · simp only [sub_zero] at h0
       constructor <;> intro h <;> linarith
     · rw [hneg1, neg_neg] at h1
@@ -1659,16 +1817,37 @@ theorem selective_depth_risk_and_parent_noninterference :
           ∑ k : κ, g_opt k * (cellMass w H k * condMean w D H k) :=
         Finset.sum_lt_sum (fun k _ => hterm_le g_H hg k) ⟨k₀, Finset.mem_univ k₀, hstrict_k₀⟩
       linarith
-  · -- (2a) Concrete 4-state & 8-state mirrored positive & reversed-loss witnesses
+  · -- (2a) Concrete 4-state & 8-state action-level role-mirrored positive & reversed-loss witnesses
     dsimp only
-    refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+    let π : Fin 2 ≃ Fin 2 := Equiv.swap 0 1
+    let lossBase : Fin 4 → Fin 2 → ℝ := fun s a => if s = 0 ∧ a = 0 then 1 else 0
+    let lossMirr : Bool → Fin 4 → Fin 2 → ℝ := fun r s a => if r then lossBase s (π a) else lossBase s a
+    let act₀ : Bool → Fin 4 → Fin 2 := fun r _ => if r then π 0 else 0
+    let act₁ : Bool → Fin 4 → Fin 2 := fun r _ => if r then π 1 else 1
+    have hloss_eq : ∀ r s a, lossMirr (!r) s (π a) = lossMirr r s a := by
+      intro r s a
+      cases r <;> simp [lossMirr, π, Equiv.swap_apply_self]
+    have hact0_eq : ∀ r s, act₀ (!r) s = π (act₀ r s) := by
+      intro r s
+      cases r <;> simp [act₀, π]
+    have hact1_eq : ∀ r s, act₁ (!r) s = π (act₁ r s) := by
+      intro r s
+      cases r <;> simp [act₁, π]
+    refine ⟨?_, ?_, ?_, ?_, ?_, ?_, hloss_eq, hact0_eq, hact1_eq, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
     · unfold selRisk depthBenefit avg; simp [Fin.sum_univ_four]; norm_num
     · unfold selRisk depthBenefit avg; simp [Fin.sum_univ_four]
     · unfold selRisk depthBenefit avg; simp [Fin.sum_univ_four]; norm_num
     · unfold selRisk depthBenefit avg; simp [Fin.sum_univ_four]; norm_num
     · unfold selRisk depthBenefit avg; simp [Fin.sum_univ_four]; norm_num
     · unfold selRisk depthBenefit avg; simp [Fin.sum_univ_four]
+    · intro r s
+      cases r <;> simp
     · unfold selRisk depthBenefit avg; simp [Fintype.sum_prod_type, Fin.sum_univ_four]; norm_num
+    · unfold selRisk depthBenefit avg; simp [Fintype.sum_prod_type, Fin.sum_univ_four]; norm_num
+    · unfold selRisk depthBenefit avg; simp [Fintype.sum_prod_type, Fin.sum_univ_four]; norm_num
+    · unfold selRisk depthBenefit avg; simp [Fintype.sum_prod_type, Fin.sum_univ_four]; norm_num
+    · unfold selRisk depthBenefit avg; simp [Fintype.sum_prod_type, Fin.sum_univ_four]; norm_num
+    · unfold selRisk depthBenefit avg; simp [Fintype.sum_prod_type, Fin.sum_univ_four]
     · unfold selRisk depthBenefit avg; simp [Fintype.sum_prod_type, Fin.sum_univ_four]; norm_num
     · unfold selRisk depthBenefit avg; simp [Fintype.sum_prod_type, Fin.sum_univ_four]; norm_num
   · -- (2b) Role-mirrored omitted-reply model-error harm witness
@@ -1696,28 +1875,55 @@ theorem selective_depth_risk_and_parent_noninterference :
     · simp [Equiv.swap_apply_left, Equiv.swap_apply_right]
     · simp [hardBackup, hinf2, Equiv.swap_apply_left]
     · simp [hardBackup, hinf2, Equiv.swap_apply_right]
-  · -- (3a) Inductive parent projection invariance & dose additivity
+  · -- (3a) Inductive parent projection invariance, dose additivity, & nonneg-cost monotonicity
     intro V E A ops st
-    obtain ⟨hp, hd⟩ := runInternal_invariants ops st
-    exact ⟨hp, congrArg ParentState.authEpoch hp, hd⟩
-  · -- (3b) Exact restoration after discard
+    obtain ⟨hp, hd, hmono⟩ := runInternal_invariants ops st
+    exact ⟨hp, congrArg ParentState.authEpoch hp, hd, hmono⟩
+  · -- (3b) Exact restoration after discard from clean resting state
     intro V E A ops st c_disc hscr htr
     dsimp only
     rw [runInternal_append]
-    obtain ⟨hp, hd⟩ := runInternal_invariants ops st
+    obtain ⟨hp, hd, _⟩ := runInternal_invariants ops st
     simp [runInternal, stepInternal, hp, hd, hscr, htr, add_assoc]
-  · -- (3c) Nonempty living scratch-reversal witness, illegal-feedback violation, & legitimate externalCommit
+  · -- (3c) Causal living vs frozen scratch witness (common readout, consistent phase Δ = π, clean discard), illegal feedback, & external commit
     dsimp only
     obtain ⟨hR0pos, hR0lt1⟩ := JointCoherenceAscent.R0_pos_lt_self 1 zero_lt_one
-    have hk_eq : 1 + Spine.clr (1 / 4) (1 / 4) Real.pi 1 = 7 / 8 - Foundation.Bessel.R0 1 / 4 := by
-      unfold Spine.clr; rw [Real.cos_pi]; ring
-    have hk_pos : 0 < 1 + Spine.clr (1 / 4) (1 / 4) Real.pi 1 := by linarith
-    have hk_ne : 1 + Spine.clr (1 / 4) (1 / 4) Real.pi 1 ≠ 1 := by linarith
-    refine ⟨by simpa using hk_pos, by simpa using hk_ne, by norm_num, ?_, ?_, ?_, ?_, ?_, rfl, rfl, ?_, rfl, rfl, rfl, rfl⟩
-    · simp [runInternal, stepInternal]
-    · simp [runInternal, stepInternal]
-    · simp [runInternal, stepInternal]
-    · simp [runInternal, stepInternal]; norm_num
+    have hz_diff : (![0, Real.pi] : Fin 2 → ℝ) 1 - (![0, Real.pi] : Fin 2 → ℝ) 0 = Real.pi := by
+      simp
+    have hk_live_eq : 1 + Spine.clr (1 / 4) (1 / 4) ((![0, Real.pi] : Fin 2 → ℝ) 1 - (![0, Real.pi] : Fin 2 → ℝ) 0) 1 =
+        7 / 8 - Foundation.Bessel.R0 1 / 4 := by
+      rw [hz_diff]; unfold Spine.clr; rw [Real.cos_pi]; ring
+    have hk_froz_eq : 1 + Spine.clr 0 (1 / 4) ((![0, Real.pi] : Fin 2 → ℝ) 1 - (![0, Real.pi] : Fin 2 → ℝ) 0) 1 = 1 := by
+      unfold Spine.clr; ring
+    have hk_pos : 0 < 1 + Spine.clr (1 / 4) (1 / 4) ((![0, Real.pi] : Fin 2 → ℝ) 1 - (![0, Real.pi] : Fin 2 → ℝ) 0) 1 := by
+      linarith
+    have hk_ne : 1 + Spine.clr (1 / 4) (1 / 4) ((![0, Real.pi] : Fin 2 → ℝ) 1 - (![0, Real.pi] : Fin 2 → ℝ) 0) 1 ≠ 1 := by
+      linarith
+    have hk_froz_vec :
+        (![1 + Spine.clr 0 (1 / 4) ((![0, Real.pi] : Fin 2 → ℝ) 1 - (![0, Real.pi] : Fin 2 → ℝ) 0) 1] : Fin 1 → ℝ) = ![1] := by
+      ext i; fin_cases i; simpa using hk_froz_eq
+    refine ⟨rfl, rfl, hz_diff,
+      by simp [runInternal, stepInternal], ?_, by simp [runInternal, stepInternal],
+      by simpa using hk_pos, by simpa using hk_ne,
+      by simp [runInternal, stepInternal], by simp [runInternal, stepInternal],
+      by simp [runInternal, stepInternal], ?_,
+      by simp [runInternal, stepInternal], by simp [runInternal, stepInternal],
+      by simp [runInternal, stepInternal]; norm_num,
+      hk_froz_vec,
+      by simp [runInternal, stepInternal], by simp [runInternal, stepInternal, Spine.clr],
+      by simp [runInternal, stepInternal], ?_,
+      by simp [runInternal, stepInternal], by simp [runInternal, stepInternal],
+      by simp [runInternal, stepInternal], by simp [runInternal, stepInternal],
+      by simp [runInternal, stepInternal], by simp [runInternal, stepInternal]; norm_num,
+      ?_, rfl, rfl, ?_, rfl, rfl, rfl, rfl⟩
+    · simp only [runInternal, stepInternal, scratchBondPref, Matrix.cons_val_zero, Matrix.cons_val_one]
+      norm_num
+    · simp only [runInternal, stepInternal, List.cons_append, List.nil_append, scratchBondPref,
+        Matrix.cons_val_zero, Matrix.cons_val_one, sub_zero]
+      unfold Spine.clr; rw [Real.cos_pi]; linarith
+    · simp only [runInternal, stepInternal, List.cons_append, List.nil_append, scratchBondPref,
+        Matrix.cons_val_zero, Matrix.cons_val_one]
+      unfold Spine.clr; norm_num
     · intro hEq
       have hK := congrFun (congrArg ParentState.K hEq) 0
       simp only [illegalFeedbackStep, Matrix.cons_val_zero] at hK
@@ -1734,20 +1940,20 @@ end Target3
 def node_living_relational_separation_and_grade_two_recovery : NodeMeta :=
   { decl := ``living_relational_separation_and_grade_two_recovery,
     rung := 0, kind := .proven, root := .mathematics,
-    title := "LIVING RELATIONAL SEPARATION & EXTERIOR GRADE-2 RECOVERY: proves zero mixed finite difference for arbitrary real unary additive models on binary factors, impossibility of strict XOR separation (both orientations, margin δ > 0) preserved under arbitrary strictly increasing calibration StrictMono φ; proves unique role-odd/role-even decomposition, exact orthogonality under role-symmetric weights, and linear independence of role-odd x(2y²-1) vs role-even xy; proves exterior bivector contraction ⟨a∧b, e∧f⟩ = (a·e)(b·f)-(a·f)(b·e), full O(D) invariance including explicit det = -1 reflection, collinear zero-wedge and one-sided rectifier orientation-swap failures with exact signed recovery posPart(a∧b) - posPart(b∧a) = a∧b; and constructs the living Spine.clr witness (η = 1/4, λ = 1/4, 0 < m < 1, p - m = R₀(1)/2 > 0 via R0_pos_lt_self, exact XOR margin R₀(1)/2) paired with frozen-rate (η = 0) and identical-exposure negative controls",
-    paper := "docs/ADVERSARIAL_BASIN_ESCAPE_PLANNING_LAWS.md (§1); docs/PURE_PHYSICS_PLANNING_BASIN_ESCAPE_AND_OTHELLO_DESIGN.md (§4.1)" }
+    title := "LIVING RELATIONAL SEPARATION & EXTERIOR GRADE-2 RECOVERY: proves zero mixed finite difference for arbitrary real unary additive models on binary factors, impossibility of strict XOR separation (both orientations, margin δ > 0) preserved under arbitrary strictly increasing calibration StrictMono φ; proves unique role-odd/role-even decomposition (existence and uniqueness), exact orthogonality under role-symmetric weights, and linear independence of role-odd x(2y²-1) vs role-even xy; proves exterior bivector contraction ⟨a∧b, e∧f⟩ = (a·e)(b·f)-(a·f)(b·e), full O(D) invariance including explicit det = -1 reflection, collinear zero-wedge and one-sided rectifier orientation-swap failures with exact signed recovery posPart(a∧b) - posPart(b∧a) = a∧b; and constructs the living Spine.clr witness (η = 1/4, λ = 1/4, 0 < m < 1, p - m = R₀(1)/2 > 0 via R0_pos_lt_self, exact XOR margin R₀(1)/2) paired with frozen-rate (η = 0) and identical-exposure (cos θ₁ = cos θ₂) zero-contrast negative controls",
+    paper := "docs/ADVERSARIAL_BASIN_ESCAPE_PLANNING_LAWS.md (§1); mother-repo docs/PURE_PHYSICS_PLANNING_BASIN_ESCAPE_AND_OTHELLO_DESIGN.md (§4.1)" }
 
 def node_adversarial_wave_duality_valley_and_stopping : NodeMeta :=
   { decl := ``adversarial_wave_duality_valley_and_stopping,
     rung := 0, kind := .proven, root := .mathematics,
-    title := "ADVERSARIAL WAVE DUALITY, CLAMPED OSCILLATOR FLOW, CONTINGENT-PLAN VALLEY ESCAPE & TELESCOPING STOPPING: proves explicit-actor fuel-indexed RoleExchanged structural induction (leaf negation, all-actor flip, arbitrary per-node child bijection, transported base measure) giving exact negation of hardVal and softVal τ, optimizer-set transport, folded-pass singleton-turn equivalence, and constant-shift invariance; proves local sharp bounds, 1-Lipschitz stability, recursive d τ log(1/p_min) error bound, τ → 0⁺ convergence, robust winner preservation, and symmetric-tie impossibility of equivariant singleton selection; proves exact clamped-amplitude normalized oscillator tangent flow (u̇_a = ½ u_a(σ q_a - ∑ u_b² σ q_b), ℓ̇ = ∑ u_b² σ q_b, bridge to TimeAsDepthAndAdaptiveSettling.oscContAmp, σ τ ℓ(1/τ) = softBackup); proves minimal 2×2 contingent-plan valley witness (+1/10 → -2/5 → +1, fixed B column failure, 2τ log 2 < 1 sign preservation, plus forced-loss positive-softVal counterexample) paired with the changing-bond ProspectiveBasinCorrelatedSurvivalAndRimStability witness (shared departure -2 charged work, recovery +4, k₂ ≠ k₀, live beats myopic, cut=1 external isolation, separate observables); and proves nested certificate telescoping bound ⌊(1-P₀)/c⌋ plus flat-shell greedy-stopping counterexample",
-    paper := "docs/ADVERSARIAL_BASIN_ESCAPE_PLANNING_LAWS.md (§2); docs/PURE_PHYSICS_PLANNING_BASIN_ESCAPE_AND_OTHELLO_DESIGN.md (§4.2)" }
+    title := "ADVERSARIAL WAVE DUALITY, CLAMPED OSCILLATOR FLOW, CONTINGENT-PLAN VALLEY ESCAPE & TELESCOPING STOPPING: proves explicit-actor fuel-indexed RoleExchanged structural induction (leaf negation, all-actor flip, arbitrary per-node child bijection, transported base measure) giving exact negation of hardVal and softVal τ, optimizer-set transport, folded-pass singleton-turn equivalence, and constant-shift invariance; proves directed local sharp bounds for all j ∈ optActions, 1-Lipschitz stability, recursive d τ log(1/p_min) error bound, τ → 0⁺ convergence, robust winner preservation, and symmetric-tie impossibility of equivariant singleton selection; proves exact clamped-amplitude normalized oscillator tangent flow (u̇_a = ½ u_a(σ q_a - ∑ u_b² σ q_b), ℓ̇ = ∑ u_b² σ q_b, Boltzmann weight role-exchange equivariance, bridge to TimeAsDepthAndAdaptiveSettling.oscContAmp, σ τ ℓ(1/τ) = softBackup); proves minimal 2×2 contingent-plan valley witness (+1/10 → -2/5 → +1, fixed B column failure, 2τ log 2 < 1 sign preservation, plus forced-loss positive-softVal counterexample) paired with the changing-bond ProspectiveBasinCorrelatedSurvivalAndRimStability witness (shared departure -2 charged work, recovery +4, k₂ r ≠ k₀ and live beats myopic for both r : Fin 2, cut=1 external isolation, separate observables); and proves nested certificate telescoping bound ⌊(1-P₀)/c⌋ plus flat-shell greedy-stopping counterexample",
+    paper := "docs/ADVERSARIAL_BASIN_ESCAPE_PLANNING_LAWS.md (§2); mother-repo docs/PURE_PHYSICS_PLANNING_BASIN_ESCAPE_AND_OTHELLO_DESIGN.md (§4.2)" }
 
 def node_selective_depth_risk_and_parent_noninterference : NodeMeta :=
   { decl := ``selective_depth_risk_and_parent_noninterference,
     rung := 0, kind := .proven, root := .mathematics,
-    title := "SELECTIVE DEPTH RISK BICONDITIONALS & INDUCTIVE 10-CONSTRUCTOR PARENT NONINTERFERENCE: proves all three exact selective-depth risk biconditionals (R(g) < R(0) ↔ E[g D] > 0, R(g) < R(1) ↔ E[(1-g) D] < 0, R(g) < R(q) ↔ E[(g-q) D] > 0), exact gateSpec equivalence, unequal-cost matched randomized baseline q = E[g c]/E[c] ∈ [0,1], and weak/strict optimality of cell-mean sign gating; constructs all three role-mirrored nonvacuity witnesses (positive 1/16 < 1/4 = 1/4 = 1/4, reversed-loss harm 5/16 > 0, and omitted-reply model-error harm -1 < 0 under nontrivial action swap); and proves inductive parent projection invariance, zero fresh authEpoch, exact dose additivity, and exact discard restoration across every finite list of internal deliberation constructors, alongside a living Spine.clr scratch-reversal witness, an explicit illegal-feedback invariant violation, and a legitimate externalCommit witness moving parent K",
-    paper := "docs/ADVERSARIAL_BASIN_ESCAPE_PLANNING_LAWS.md (§3); docs/PURE_PHYSICS_PLANNING_BASIN_ESCAPE_AND_OTHELLO_DESIGN.md (§4.3)" }
+    title := "SELECTIVE DEPTH RISK BICONDITIONALS & INDUCTIVE 10-CONSTRUCTOR PARENT NONINTERFERENCE: proves all three exact selective-depth risk biconditionals (R(g) < R(0) ↔ E[g D] > 0, R(g) < R(1) ↔ E[(1-g) D] < 0, R(g) < R(q) ↔ E[(g-q) D] > 0), exact Boolean selected-loss expectation identity, unequal-cost matched randomized baseline q = E[g c]/E[c] ∈ [0,1], and weak/strict optimality of cell-mean sign gating; constructs all three action-level role-mirrored nonvacuity witnesses under nontrivial bijection Equiv.swap 0 1 (positive 1/16 < 1/4 = 1/4 = 1/4 with all mirrored baselines, reversed-loss harm 5/16 > 0 with all mirrored baselines, and omitted-reply model-error harm -1 < 0); and proves inductive parent projection invariance, zero fresh authEpoch, exact dose additivity and nonneg-cost monotonicity, and clean-start (scratch = cleanScratch parent ∧ trace = []) discard restoration across every finite list of internal constructors, alongside a causal living Spine.clr vs matched frozen control witness (common scratchBondPref readout, consistent phase Δ = π, exact discard restoration), an explicit illegal-feedback violation, and trusted externalCommit/realAdmission witnesses",
+    paper := "docs/ADVERSARIAL_BASIN_ESCAPE_PLANNING_LAWS.md (§3); mother-repo docs/PURE_PHYSICS_PLANNING_BASIN_ESCAPE_AND_OTHELLO_DESIGN.md (§4.3)" }
 
 end
 end Foundation.Rung0.AdversarialBasinEscapePlanningLaws
