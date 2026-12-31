@@ -70,13 +70,21 @@ drift `Foundation.Rung0.clrDrift` (`dK/dt ≠ 0`):
 HARD BOUNDARY (do not round up):
 - Pure Rung-0 mathematics (`root := .mathematics`, `rung := 0`, zero `sorry`, zero `admit`,
   zero `native_decide`, standard Lean axioms `[propext, Classical.choice, Quot.sound]` only).
-- Formalizes exact finite-dimensional vector, Finset, participation-ratio, and `clrDrift`
-  identities. Empirical LLM retrieval accuracy, BPE tokenization statistics, and GPU latency
-  are established separately by audited benchmark receipts in `coherence-llm/results/`.
+- Formalizes exact finite-dimensional vector, Finset, participation-ratio, permutation-invariance,
+  semantic-asymmetry, and `clrDrift` identities under their stated mathematical premises:
+  * Theorem 1(b) models the unpadded runner-up (`Finset.univ.erase b₁`); runtime `pad = 1`
+    additionally excludes adjacent neighbors (`|b - b₁| ≤ 1`).
+  * Theorem 3(a) proves set-union inclusion given membership in `rarePairHits`, not unbounded
+    scanner recall or shortlist capacity.
+  * Theorem 4(e) proves equilibrium zero-drift and `c = 0` Euler contraction on `clrDrift`;
+    runtime unrelated-target immunity also relies on skipping cooling when classification rejects.
+  * Empirical LLM retrieval accuracy, BPE tokenization statistics, and GPU latency are
+    established separately by audited benchmark receipts in `coherence-llm/results/`.
 -/
 import Mathlib
 import Foundation.Meta
 import Foundation.Rung0_Substrate.CLR
+import Foundation.Rung0_Substrate.ProjectedAscent
 import Foundation.Rung0_Substrate.JointCoherenceConvergence
 
 set_option linter.unusedVariables.analyzeTactics true
@@ -167,6 +175,10 @@ def PassesPurityLaw {N : ℕ} {U : Type*} [DecidableEq U]
 /-- Discrete forward-Euler living `CLR` bond-strength update `K' = K + dt * clrDrift η r c K`. -/
 def clrEulerStep (η r c dt K : ℝ) : ℝ :=
   K + dt * clrDrift η r c K
+
+/-- Normalized semantic `Q3` predicate asymmetry margin `(s₁ - s₂) / s₁` between top-2 sibling blocks. -/
+def q3Margin (s₁ s₂ : ℝ) : ℝ :=
+  if s₁ = 0 then 0 else (s₁ - s₂) / s₁
 
 /-! ## Section 1 — Helper Lemmas -/
 
@@ -444,18 +456,22 @@ theorem coarse_centroid_dilution_and_two_mention_unicity_failure :
     · rw [hsec, hgate, zero_mul]
     · rw [hsec, hgate, zero_mul]
 
-/-- **FAILURE THEOREM 2 — Symmetric Rare-Set Mutual-Subsumption Deadlock & Indistinguishability.**
-Proves BOTH grounding-side failure mechanisms of `v1.5`'s strict pairwise rare-set non-subsumption:
+/-- **FAILURE THEOREM 2 — Symmetric Rare-Set Mutual-Subsumption Deadlock & Permutation Obstructions.**
+Proves THREE grounding-side obstructions:
 1. **(a) Subset Rejection & Mutual-Subsumption Deadlock:**
    - Whenever `b₁ ≠ b₂` and `M b₁ ⊆ M b₂`, `passesV15 M b₁` is strictly false.
    - Whenever a genuine two-mention entity shares identical probe-matched rare sets
      `M b₁ = M b₂` on `b₁ ≠ b₂`, BOTH mentions are rejected simultaneously
      (`¬ passesV15 M b₁ ∧ ¬ passesV15 M b₂`).
-2. **(b) Information-Theoretic Indistinguishability Obstruction:**
+2. **(b) Matched-Set Extensional Indistinguishability:**
    Any predicate `F : (Fin N → Finset U) → Fin N → Prop` that inspects ONLY the probe-matched
-   rare-set profile `M` yields identical verdicts on a same-entity two-mention archive and a
-   different-entity twin-template archive whenever `∀ b, M₁ b = M₂ b`; in particular, no such
-   functional can accept the former while rejecting the latter. -/
+   rare-set profile `M` yields identical verdicts whenever `∀ b, M₁ b = M₂ b`.
+3. **(c) Complete-Predicate `S_out = ∅` Permutation-Symmetry Obstruction:**
+   For ANY token bijection `σ : U ≃ U`, relabeling `R' b = (R b).map σ.toEmbedding` and
+   `P' = P.map σ.toEmbedding` leaves `couplingPurity` and `PassesPurityLaw` strictly invariant.
+   Consequently, on an opaque token alphabet without semantic/surprisal asymmetry, a complete
+   shared predicate (`S_out = ∅, π = 1`) and a two-mention same-entity pair (`S_out = ∅, π = 1`)
+   are strictly indistinguishable by `PassesPurityLaw` alone. -/
 theorem symmetric_rare_subsumption_deadlock_and_indistinguishability_failure
     {N : ℕ} {U : Type*} [DecidableEq U] :
     (∀ (M : Fin N → Finset U) (b₁ b₂ : Fin N),
@@ -467,8 +483,14 @@ theorem symmetric_rare_subsumption_deadlock_and_indistinguishability_failure
     (∀ (F : (Fin N → Finset U) → Fin N → Prop)
        (M_same M_twin : Fin N → Finset U) (c : Fin N),
       (∀ b : Fin N, M_same b = M_twin b) →
-      (F M_same c ↔ F M_twin c)) := by
-  refine ⟨?_, ?_, ?_⟩
+      (F M_same c ↔ F M_twin c))
+    ∧
+    (∀ (σ : U ≃ U) (R : Fin N → Finset U) (P : Finset U) (τ : ℝ) (c b : Fin N),
+      let R' : Fin N → Finset U := fun idx => (R idx).map σ.toEmbedding
+      let P' : Finset U := P.map σ.toEmbedding
+      couplingPurity R' P' c b = couplingPurity R P c b ∧
+      (PassesPurityLaw R' P' τ c ↔ PassesPurityLaw R P τ c)) := by
+  refine ⟨?_, ?_, ?_, ?_⟩
   · intro M b₁ b₂ hne hsub hpass
     exact hpass.2 b₂ hne.symm hsub
   · intro M b₁ b₂ hne heq
@@ -480,6 +502,37 @@ theorem symmetric_rare_subsumption_deadlock_and_indistinguishability_failure
   · intro F M_same M_twin c heq
     have hfun : M_same = M_twin := funext heq
     rw [hfun]
+  · intro σ R P τ c b
+    dsimp only
+    let R' : Fin N → Finset U := fun idx => (R idx).map σ.toEmbedding
+    let P' : Finset U := P.map σ.toEmbedding
+    have hpi : ∀ x y : Fin N, couplingPurity R' P' x y = couplingPurity R P x y := by
+      intro x y
+      have hin : (sharedInProbe R' P' x y).card = (sharedInProbe R P x y).card := by
+        unfold sharedInProbe
+        dsimp only [R', P']
+        rw [← Finset.map_inter, ← Finset.map_inter, Finset.card_map]
+      have hout : (sharedOutProbe R' P' x y).card = (sharedOutProbe R P x y).card := by
+        unfold sharedOutProbe
+        dsimp only [R', P']
+        rw [← Finset.map_inter, ← Finset.map_sdiff, Finset.card_map]
+      unfold couplingPurity
+      dsimp only
+      rw [hin, hout]
+    have htwin : ∀ y : Fin N, IsTwinTemplateSubsumer R' P' τ c y ↔ IsTwinTemplateSubsumer R P τ c y := by
+      intro y
+      unfold IsTwinTemplateSubsumer
+      dsimp only [R', P']
+      rw [← Finset.map_inter, ← Finset.map_inter, Finset.map_subset_map, hpi c y]
+    refine ⟨hpi c b, ?_⟩
+    unfold PassesPurityLaw
+    dsimp only [R', P']
+    rw [← Finset.map_inter, Finset.map_nonempty]
+    constructor
+    · rintro ⟨hne, hall⟩
+      exact ⟨hne, fun y hy => hall y ((htwin y).mpr hy)⟩
+    · rintro ⟨hne, hall⟩
+      exact ⟨hne, fun y hy => hall y ((htwin y).mp hy)⟩
 
 /-! ## Section 3 — Success Theorems (The `v1.5.1` Pure-Geometry Solution) -/
 
@@ -662,8 +715,15 @@ theorem coupling_purity_disambiguation_and_immunity_law
        clrDrift η r 0 K = -(2 * η * K / r) ∧
        clrDrift η r 0 K < 0 ∧
        (0 < dt → 2 * η * dt / r < 1 →
-         0 < clrEulerStep η r 0 dt K ∧ clrEulerStep η r 0 dt K < K))) := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+         0 < clrEulerStep η r 0 dt K ∧ clrEulerStep η r 0 dt K < K)))
+    ∧
+    -- (f) Semantic Q3 asymmetry & Shannon surprisal tie-breaker for S_out = ∅ collisions
+    (∀ (s₁ s₂ τ_q3 h_pred h_ent τ_nll : ℝ),
+      0 < s₁ → 0 < τ_q3 →
+      (s₁ = s₂ → q3Margin s₁ s₂ < τ_q3) ∧
+      (s₂ ≤ (1 - τ_q3) * s₁ → τ_q3 ≤ q3Margin s₁ s₂) ∧
+      (h_pred < τ_nll → τ_nll ≤ h_ent → h_pred < h_ent)) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
   · -- (a)
     intro R P c b
     have hcard := card_sharedIn_add_sharedOut R P c b
@@ -807,26 +867,43 @@ theorem coupling_purity_disambiguation_and_immunity_law
     constructor
     · exact mul_pos (by linarith) hK
     · nlinarith
+  · -- (f)
+    intro s₁ s₂ τ_q3 h_pred h_ent τ_nll hs1 hτq
+    have hs1ne : s₁ ≠ 0 := ne_of_gt hs1
+    refine ⟨?_, ?_, ?_⟩
+    · intro heq
+      unfold q3Margin
+      rw [if_neg hs1ne, heq, sub_self, zero_div]
+      exact hτq
+    · intro hle
+      unfold q3Margin
+      rw [if_neg hs1ne, le_div_iff₀ hs1]
+      linarith
+    · intro hp he
+      linarith
 
 /-! ## Section 4 — Concrete Finite Non-Vacuity Witness (Discharging All Empirical Regimes) -/
 
 /-- **THEOREM 5 — Concrete Non-Vacuity Witness for Theorems 1–4.**
-Kernel-checks explicit finite witnesses matching the empirical `v1.5` → `v1.5.1` regimes:
-1. Dilution witness (`B = 32, D = 2, m = 2, α = 1, δ = 1/4, K = 64, M_coarse = 48`):
-   coarse centroid gives `1/16 < 1/4` (strictly inverting rank and evicting target from top-48),
-   while token-max gives `1 > 1/4` (strictly recovering target).
-2. Two-mention tie witness (`N = 16`): unicity sharpness collapses to `0` (`sh^4 = 0`), while
-   basin energy yields exact `PR = 2`, `conc = 1/2 > 0`, and `basinEnergy = 1/2 > 0` on both
-   mentions vs `0` on all `14` background blocks.
+Kernel-checks explicit finite witnesses for all stated regimes of Theorems 1–4:
+1. Illustrative dilution witness (`B = 32, D = 2, m = 2, α = 1, δ = 1/4`):
+   coarse centroid gives `1/16 < 1/4` while token-max gives `1 > 1/4`.
+2. Illustrative two-mention tie witness (`N = 16`): unpadded unicity sharpness collapses to `0`
+   (`sh^4 = 0`), while basin energy yields exact `PR = 2`, `conc = 1/2 > 0`, and `basinEnergy = 1/2`
+   on both mentions vs `0` on background blocks.
 3. Exact purity separation witness at `τ = 2/3` over `N = 2` blocks:
-   - Same-entity two-mention (`|S_in| = 2, |S_out| = 0`, matching `Prism Foundation`):
-     `passesV15` rejects BOTH blocks, whereas `PassesPurityLaw` gives `π = 1 ≥ 2/3` and ACCEPTS BOTH;
-   - Twin-template unrelated revision (`|S_in| = 2, |S_out| = 4`, matching `Lighthouse`):
-     `π = 1/3 < 2/3` and `PassesPurityLaw` REJECTS;
-   - Twin-template absent query (`|S_in| = 3, |S_out| = 4`, matching `Dr. Zephryn Kael`):
-     `π = 3/7 < 2/3` and `PassesPurityLaw` REJECTS.
-4. Living `CLR` cooling witness (`η = 1, r = 6, dt = 1, K = 12/5`): `clrDrift = -4/5 < 0` and
-   `clrEulerStep = 8/5 ∈ (0, 12/5)`. -/
+   - Pure same-entity two-mention (`|S_in| = 2, |S_out| = 0`): `passesV15` rejects BOTH blocks,
+     whereas `PassesPurityLaw` gives `π = 1 ≥ 2/3` and ACCEPTS BOTH;
+   - Boundary same-entity with 1 stray shared word (`|S_in| = 2, |S_out| = 1`): `π = 2/3 ≥ 2/3` ACCEPTS;
+   - Twin-template unrelated revision (`|S_in| = 2, |S_out| = 4`): `π = 1/3 < 2/3` REJECTS;
+   - Twin-template absent query (`|S_in| = 3, |S_out| = 4`): `π = 3/7 < 2/3` REJECTS.
+4. Runtime-parameter living `CLR` witness (`η = 65/100`, `r = 692/100`, `dt = 1`, `K = 12/5`):
+   - Attainable keep-alignment `c_keep = 1 ∈ [0, 1]`: by `scha_fixed_point_exists` (`r/2 = 346/100 > 2`),
+     there exists `K* > 0` with `clrDrift (65/100) (692/100) 1 K* = 0` and `clrEulerStep = K*`;
+   - Contradicted cooling (`c = 0`) from `K = 12/5`: exact first Euler step `3372 / 1730`
+     (`≈ 1.949133`) strictly in `(0, 12/5)`;
+   - Semantic `Q3` tie-breaker at `τ_q3 = 22/100`: symmetric `q3Margin 1 1 = 0 < 22/100` vs
+     two-role asymmetric `q3Margin 1 (1/3) = 2/3 ≥ 22/100`. -/
 theorem persistent_memory_v151_concrete_nonvacuity_witness :
     -- 1. Dilution inversion vs token-max recovery (B=32, m=2, α=1, δ=1/4)
     (let q := e0 (by decide : 0 < 2)
@@ -837,7 +914,7 @@ theorem persistent_memory_v151_concrete_nonvacuity_witness :
      centroidScore q tgt < centroidScore q dist ∧
      tokenMaxScore (by decide : 0 < 32) q dist < tokenMaxScore (by decide : 0 < 32) q tgt)
     ∧
-    -- 2. Two-mention unicity collapse (0) vs basin concentration (1/2) at N=16
+    -- 2. Two-mention unpadded unicity collapse (0) vs basin concentration (1/2) at N=16
     (let ex : Fin 16 → ℝ := fun b => if b = ⟨0, by decide⟩ ∨ b = ⟨5, by decide⟩ then 1 else 0
      unicityGate 1 1 (1 / 1000 : ℝ) = 0 ∧
      participationRatioVec (fun b => (ex b) ^ 2) = 2 ∧
@@ -846,9 +923,10 @@ theorem persistent_memory_v151_concrete_nonvacuity_witness :
      basinEnergy ex ⟨5, by decide⟩ = 1 / 2 ∧
      basinEnergy ex ⟨1, by decide⟩ = 0)
     ∧
-    -- 3. Same-entity two-mention (Prism: π = 1, deadlock broken!) vs twin-template Lighthouse (π = 1/3) & Absent (π = 3/7)
+    -- 3. Same-entity (π = 1 and boundary π = 2/3) vs twin-template Lighthouse (π = 1/3) & Absent (π = 3/7)
     (let P_same : Finset ℕ := {0, 1}
      let R_same : Fin 2 → Finset ℕ := fun b => if b = 0 then {0, 1, 10} else {0, 1, 20}
+     let R_bnd : Fin 2 → Finset ℕ := fun b => if b = 0 then {0, 1, 2, 10} else {0, 1, 2, 20}
      let P_lh : Finset ℕ := {0, 1, 99}
      let R_lh : Fin 2 → Finset ℕ := fun b => if b = 0 then {0, 1, 2, 3, 4, 5, 10} else {0, 1, 2, 3, 4, 5, 20}
      let P_abs : Finset ℕ := {0, 1, 2, 99}
@@ -857,14 +935,20 @@ theorem persistent_memory_v151_concrete_nonvacuity_witness :
      (couplingPurity R_same P_same 0 1 = 1 ∧
       PassesPurityLaw R_same P_same (2 / 3 : ℝ) 0 ∧
       PassesPurityLaw R_same P_same (2 / 3 : ℝ) 1) ∧
+     (couplingPurity R_bnd P_same 0 1 = 2 / 3 ∧ PassesPurityLaw R_bnd P_same (2 / 3 : ℝ) 0) ∧
      (couplingPurity R_lh P_lh 0 1 = 1 / 3 ∧ ¬ PassesPurityLaw R_lh P_lh (2 / 3 : ℝ) 0) ∧
      (couplingPurity R_abs P_abs 0 1 = 3 / 7 ∧ ¬ PassesPurityLaw R_abs P_abs (2 / 3 : ℝ) 0))
     ∧
-    -- 4. Living CLR cooling witness (η = 1, r = 6, dt = 1, K = 12/5 -> 8/5)
-    (clrDrift 1 6 0 (12 / 5 : ℝ) = -(4 / 5 : ℝ) ∧
-     clrEulerStep 1 6 0 1 (12 / 5 : ℝ) = 8 / 5 ∧
-     0 < clrEulerStep 1 6 0 1 (12 / 5 : ℝ) ∧
-     clrEulerStep 1 6 0 1 (12 / 5 : ℝ) < (12 / 5 : ℝ)) := by
+    -- 4. Runtime-parameter living CLR witness (η = 65/100, r = 692/100, attainable c_keep = 1 ∈ [0, 1]) + Q3 tie-breaker
+    ((∃ K_star : ℝ, 0 < K_star ∧
+        clrDrift (65 / 100 : ℝ) (692 / 100 : ℝ) 1 K_star = 0 ∧
+        clrEulerStep (65 / 100 : ℝ) (692 / 100 : ℝ) 1 1 K_star = K_star) ∧
+     clrDrift (65 / 100 : ℝ) (692 / 100 : ℝ) 0 (12 / 5 : ℝ) = -(156 / 346 : ℝ) ∧
+     clrEulerStep (65 / 100 : ℝ) (692 / 100 : ℝ) 0 1 (12 / 5 : ℝ) = 3372 / 1730 ∧
+     0 < clrEulerStep (65 / 100 : ℝ) (692 / 100 : ℝ) 0 1 (12 / 5 : ℝ) ∧
+     clrEulerStep (65 / 100 : ℝ) (692 / 100 : ℝ) 0 1 (12 / 5 : ℝ) < (12 / 5 : ℝ) ∧
+     q3Margin (1 : ℝ) 1 < (22 / 100 : ℝ) ∧
+     (22 / 100 : ℝ) ≤ q3Margin (1 : ℝ) (1 / 3 : ℝ)) := by
   refine ⟨?_, ?_, ?_, ?_⟩
   · -- 1
     have h1 := coarse_centroid_dilution_and_two_mention_unicity_failure.1
@@ -885,6 +969,7 @@ theorem persistent_memory_v151_concrete_nonvacuity_witness :
   · -- 3
     let P_same : Finset ℕ := {0, 1}
     let R_same : Fin 2 → Finset ℕ := fun b => if b = 0 then {0, 1, 10} else {0, 1, 20}
+    let R_bnd : Fin 2 → Finset ℕ := fun b => if b = 0 then {0, 1, 2, 10} else {0, 1, 2, 20}
     let P_lh : Finset ℕ := {0, 1, 99}
     let R_lh : Fin 2 → Finset ℕ := fun b => if b = 0 then {0, 1, 2, 3, 4, 5, 10} else {0, 1, 2, 3, 4, 5, 20}
     let P_abs : Finset ℕ := {0, 1, 2, 99}
@@ -896,6 +981,18 @@ theorem persistent_memory_v151_concrete_nonvacuity_witness :
       R_same P_same (τ := (2 / 3 : ℝ)) (by norm_num) (by norm_num) 0 1 (by decide)
       (by decide) hM_same (by decide)
       (fun b h0 h1 => by fin_cases b <;> contradiction)
+    have hbnd_in : (sharedInProbe R_bnd P_same 0 1).card = 2 := by decide
+    have hbnd_out : (sharedOutProbe R_bnd P_same 0 1).card = 1 := by decide
+    have hbnd_pi : couplingPurity R_bnd P_same 0 1 = 2 / 3 := by
+      unfold couplingPurity; dsimp only; rw [hbnd_in, hbnd_out]; norm_num
+    have hbnd_pass : PassesPurityLaw R_bnd P_same (2 / 3 : ℝ) 0 := by
+      refine ⟨by decide, ?_⟩
+      intro b hsub
+      fin_cases b
+      · exact hsub.1 rfl
+      · have hlt : couplingPurity R_bnd P_same 0 1 < 2 / 3 := hsub.2.2
+        rw [hbnd_pi] at hlt
+        linarith
     have hlh_in : (sharedInProbe R_lh P_lh 0 1).card = 2 := by decide
     have hlh_out : (sharedOutProbe R_lh P_lh 0 1).card = 4 := by decide
     have hlh_pi : couplingPurity R_lh P_lh 0 1 = 1 / 3 := by
@@ -910,22 +1007,27 @@ theorem persistent_memory_v151_concrete_nonvacuity_witness :
     have habs_rej := (coupling_purity_disambiguation_and_immunity_law.2.2.1
       R_abs P_abs (τ := (2 / 3 : ℝ)) (by norm_num) 0 1 (by decide) (by decide)
       (by rw [habs_in, habs_out]; norm_num)).2.2
-    exact ⟨hdead, ⟨hsame.1, hsame.2.2.1, hsame.2.2.2⟩, ⟨hlh_pi, hlh_rej⟩, ⟨habs_pi, habs_rej⟩⟩
+    exact ⟨hdead, ⟨hsame.1, hsame.2.2.1, hsame.2.2.2⟩, ⟨hbnd_pi, hbnd_pass⟩, ⟨hlh_pi, hlh_rej⟩, ⟨habs_pi, habs_rej⟩⟩
   · -- 4
-    have h4 := (coupling_purity_disambiguation_and_immunity_law (N := 1) (U := ℕ)).2.2.2.2
-      (1 : ℝ) 6 (2 * (12 / 5 : ℝ) / (6 * Bessel.R0 (12 / 5 : ℝ))) 1 (12 / 5 : ℝ)
-      (by norm_num) (by norm_num) (by norm_num)
-      (by
-        have hR0_pos : 0 < Bessel.R0 (12 / 5 : ℝ) :=
-          JointCoherenceConvergence.R0_pos_of_pos (12 / 5 : ℝ) (by norm_num)
-        have hR0_ne : Bessel.R0 (12 / 5 : ℝ) ≠ 0 := ne_of_gt hR0_pos
-        field_simp [hR0_ne])
-    have hd : clrDrift 1 6 0 (12 / 5 : ℝ) = -(4 / 5 : ℝ) := by
-      rw [h4.2.2.1]; norm_num
-    have he : clrEulerStep 1 6 0 1 (12 / 5 : ℝ) = 8 / 5 := by
-      unfold clrEulerStep; rw [hd]; norm_num
-    have hst := h4.2.2.2.2 (by norm_num) (by norm_num)
-    exact ⟨hd, he, hst.1, hst.2⟩
+    obtain ⟨K_star, hKpos, hKeq⟩ := Foundation.Rung0.scha_fixed_point_exists (c := (692 / 100 : ℝ) / 2) (by norm_num)
+    have hFP_star : (1 : ℝ) * Bessel.R0 K_star = 2 * K_star / (692 / 100 : ℝ) := by
+      calc (1 : ℝ) * Bessel.R0 K_star
+          = Bessel.R0 K_star := one_mul _
+        _ = 2 * ((692 / 100 : ℝ) / 2 * Bessel.R0 K_star) / (692 / 100 : ℝ) := by ring
+        _ = 2 * K_star / (692 / 100 : ℝ) := by rw [← hKeq]
+    have hstar := (coupling_purity_disambiguation_and_immunity_law (N := 1) (U := ℕ)).2.2.2.2.1
+      (65 / 100 : ℝ) (692 / 100 : ℝ) 1 1 K_star (by norm_num) (by norm_num) hKpos hFP_star
+    have hcool_drv : clrDrift (65 / 100 : ℝ) (692 / 100 : ℝ) 0 (12 / 5 : ℝ) = -(156 / 346 : ℝ) := by
+      unfold clrDrift; norm_num
+    have hcool_step : clrEulerStep (65 / 100 : ℝ) (692 / 100 : ℝ) 0 1 (12 / 5 : ℝ) = 3372 / 1730 := by
+      unfold clrEulerStep; rw [hcool_drv]; norm_num
+    have hq3 := (coupling_purity_disambiguation_and_immunity_law (N := 1) (U := ℕ)).2.2.2.2.2
+      (1 : ℝ) 1 (22 / 100 : ℝ) 1 5 (35 / 10 : ℝ) (by norm_num) (by norm_num)
+    have hq3_a := (coupling_purity_disambiguation_and_immunity_law (N := 1) (U := ℕ)).2.2.2.2.2
+      (1 : ℝ) (1 / 3 : ℝ) (22 / 100 : ℝ) 1 5 (35 / 10 : ℝ) (by norm_num) (by norm_num)
+    refine ⟨⟨K_star, hKpos, hstar.1, hstar.2.1⟩, hcool_drv, hcool_step, ?_, ?_, hq3.1 rfl, hq3_a.2.1 (by norm_num)⟩
+    · rw [hcool_step]; norm_num
+    · rw [hcool_step]; norm_num
 
 /-! ## Section 5 — Foundation NodeMeta Declarations (`root := .mathematics`, `rung := 0`) -/
 
@@ -935,35 +1037,35 @@ def node_coarse_centroid_dilution_and_two_mention_unicity_failure : NodeMeta :=
   { decl := ``coarse_centroid_dilution_and_two_mention_unicity_failure,
     rung := 0, kind := .proven, root := .mathematics,
     imports := [],
-    title := "FAILURE THEOREM 1 (v1.5 REVISION SEARCH): coarse 1/B block-centroid averaging strictly inverts target vs uniform-distractor rank whenever (m/B)α < δ < α (evicting the target from any top-M_coarse coarse pool when K ≥ M_coarse distractors exist, even while tokenMaxScore strictly favors target α > δ), AND any two-mention tie at global max E > 0 collapses unicity sharpness sh = 0 and sh^4 unicity energy to 0 identically",
+    title := "FAILURE THEOREM 1 (FINITE-DIM CENTROID DILUTION & UNPADDED UNICITY TIE): 1/B block-mean averaging strictly inverts target vs uniform-distractor rank whenever (m/B)α < δ < α (placing K ≥ M_coarse distractors above target while tokenMaxScore strictly favors target α > δ), AND any two-mention tie at global max E > 0 collapses unpadded (erase b₁) unicity sharpness sh = 0 and sh^4 energy to 0 identically",
     paper := "Foundation/Rung0_Substrate/PersistentMemoryRevisionAndCoMentionLaws.lean (Part 1)" }
 
 def node_symmetric_rare_subsumption_deadlock_and_indistinguishability_failure : NodeMeta :=
   { decl := ``symmetric_rare_subsumption_deadlock_and_indistinguishability_failure,
     rung := 0, kind := .proven, root := .mathematics,
     imports := [],
-    title := "FAILURE THEOREM 2 (v1.5 RARE-SET SUBSUMPTION): strict pairwise rare-set non-subsumption rejects any subset mention (M b₁ ⊆ M b₂) and simultaneously deadlocks BOTH mentions of a two-mention entity (M b₁ = M b₂); moreover, any functional depending solely on probe-matched rare sets M cannot distinguish two mentions of one entity from two entities sharing a generic template",
+    title := "FAILURE THEOREM 2 (PAIRWISE SUBSUMPTION DEADLOCK & PERMUTATION-SYMMETRY OBSTRUCTION): strict pairwise non-subsumption rejects any subset mention (M b₁ ⊆ M b₂) and deadlocks both mentions when M b₁ = M b₂; matched-set functionals are extensionally blind; moreover couplingPurity and PassesPurityLaw are strictly invariant under any token bijection σ : U ≃ U (showing S_out = ∅ complete-predicate ties require semantic/surprisal asymmetry)",
     paper := "Foundation/Rung0_Substrate/PersistentMemoryRevisionAndCoMentionLaws.lean (Part 1)" }
 
 def node_fine_grained_token_and_basin_recovery_law : NodeMeta :=
   { decl := ``fine_grained_token_and_basin_recovery_law,
     rung := 0, kind := .proven, root := .mathematics,
     imports := [],
-    title := "SUCCESS THEOREM 3 (v1.5.1 REVISION SEARCH RECOVERY): exact token-level max scoring eliminates 1/B centroid dilution (tokenMaxScore b* = α > δ for every B ≥ 2, 1 ≤ m ≤ B) and unioning with exact rare-pair hits retains b* at arbitrary distractor count; on any N ≥ 9 archive with uniform excess x > 0 on two mentions b₁ ≠ b₂, PR = 2 < N/4 yields exact basin concentration 1 - 8/N > 0 and strictly positive basin energy (1 - 8/N)x² on both mentions vs 0 on all background blocks",
+    title := "SUCCESS THEOREM 3 (TOKEN-MAX SEPARATION, UNION RETENTION & PR=2 BASIN CONCENTRATION): exact token-max scoring eliminates 1/B centroid dilution (tokenMaxScore b* = α > δ) and set-union with rarePairHits preserves membership of any hit b*; on N ≥ 9 blocks with uniform excess x > 0 on two mentions b₁ ≠ b₂, PR = 2 yields exact basin concentration 1 - 8/N > 0 and positive basin energy (1 - 8/N)x² on both mentions vs 0 on background",
     paper := "Foundation/Rung0_Substrate/PersistentMemoryRevisionAndCoMentionLaws.lean (Part 2)" }
 
 def node_coupling_purity_disambiguation_and_immunity_law : NodeMeta :=
   { decl := ``coupling_purity_disambiguation_and_immunity_law,
     rung := 0, kind := .proven, root := .mathematics,
     imports := [],
-    title := "SUCCESS THEOREM 4 (v1.5.1 COUPLING PURITY & LIVING CLR COOLING ISOLATION): defines cross-block coupling purity π = |S_in|/(|S_in|+|S_out|) ∈ [0,1]; proves π = 1 iff S_in ≠ ∅ ∧ S_out = ∅, breaking the two-mention mutual-subsumption deadlock on BOTH mentions across distinct contexts while strictly rejecting twin-template distractors ((1-τ)|S_in| < τ|S_out| → π < τ) and zero-match absent entities; directly links via Foundation.Rung0.clrDrift to zero collateral cooling (clrDrift = 0) on rejected unrelated blocks and strict monotone cooling (clrDrift = -2ηK/r < 0, 0 < K' < K) on confirmed contradicted blocks",
+    title := "SUCCESS THEOREM 4 (COUPLING PURITY, Q3/SURPRISAL TIE-BREAKER & CLR COOLING): defines π = |S_in|/(|S_in|+|S_out|) ∈ [0,1]; proves π = 1 iff S_in ≠ ∅ ∧ S_out = ∅ (breaking two-mention deadlock when no other twin-template subsumer exists) while rejecting twin-template subsumers ((1-τ)|S_in| < τ|S_out|) and zero-match probes; pairs with Q3 semantic asymmetry & surprisal separation for S_out = ∅ ties, plus Foundation.Rung0.clrDrift equilibrium zero-drift and c = 0 Euler contraction",
     paper := "Foundation/Rung0_Substrate/PersistentMemoryRevisionAndCoMentionLaws.lean (Part 2)" }
 
 def node_persistent_memory_v151_concrete_nonvacuity_witness : NodeMeta :=
   { decl := ``persistent_memory_v151_concrete_nonvacuity_witness,
     rung := 0, kind := .proven, root := .mathematics,
     imports := [],
-    title := "CONCRETE NON-VACUITY WITNESS (v1.5 -> v1.5.1 LAWS): kernel-checks B=32/m=2/α=1/δ=1/4 dilution inversion vs token-max recovery, N=16 two-mention unicity collapse (0) vs basin recovery (PR=2, conc=1/2), τ=2/3 exact purity cliff (Prism same-entity π=1 breaks v1.5 deadlock vs Lighthouse π=1/3 and absent-query π=3/7 rejections), and living CLR cooling 12/5 -> 8/5",
+    title := "CONCRETE NON-VACUITY WITNESS (THEOREMS 1-4): kernel-checks illustrative B=32 dilution inversion vs token-max, N=16 unpadded unicity (0) vs basin (PR=2, conc=1/2), τ=2/3 purity cliff (π=1 and boundary π=2/3 accept vs π=1/3 and π=3/7 reject), Q3 tie-breaker (0 < 0.22 ≤ 2/3), and literal runtime CLR parameters (η=0.65, r=6.92, attainable c_keep=1 fixed point via scha_fixed_point_exists, and c=0 step 12/5 -> 3372/1730 ≈ 1.949133)",
     paper := "Foundation/Rung0_Substrate/PersistentMemoryRevisionAndCoMentionLaws.lean (Part 3)" }
 
 end RegisteredNodes
