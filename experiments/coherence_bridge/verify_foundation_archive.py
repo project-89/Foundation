@@ -73,7 +73,7 @@ def verify_confirmatory_sidecars() -> tuple[int, int, list[str]]:
     errors: list[str] = []
     for dname in CONFIRMATORY_DIRS:
         cdir = RECEIPTS / dname
-        sidecars = sorted(cdir.glob("*.sha256"))
+        sidecars = sorted(cdir.rglob("*.sha256"))
         if not sidecars:
             errors.append(f"{dname}: no .sha256 sidecars found")
             continue
@@ -144,7 +144,7 @@ else:
     raise SystemExit(mod.main())
 """
     proc = subprocess.run(
-        [sys.executable, "-c", code],
+        [sys.executable, "-B", "-c", code],
         cwd=str(HERE),
         capture_output=True,
         text=True,
@@ -237,11 +237,11 @@ def main() -> int:
     study_results = [
         run_native_study_audit(
             "CB-012A",
-            [sys.executable, str(HERE / "dipole_sym_study.py"), "--audit-only", "--out-dir", str(RECEIPTS / "cb-012a"), *flag],
+            [sys.executable, "-B", str(HERE / "dipole_sym_study.py"), "--audit-only", "--out-dir", "receipts/cb-012a", *flag],
         ),
         run_native_study_audit(
             "CB-012B",
-            [sys.executable, str(HERE / "thermo_study.py"), "--audit-only", str(RECEIPTS / "cb-012b"), *flag],
+            [sys.executable, "-B", str(HERE / "thermo_study.py"), "--audit-only", "receipts/cb-012b", *flag],
         ),
         run_shimmed_git_study_audit(
             "CB-013", "micro_bridge_study", RECEIPTS / "cb-013", args.require_clean_git
@@ -251,19 +251,19 @@ def main() -> int:
         ),
         run_native_study_audit(
             "CB-014",
-            [sys.executable, str(HERE / "spin2_gapless_study.py"), "--audit-only", str(RECEIPTS / "cb-014"), *flag],
+            [sys.executable, "-B", str(HERE / "spin2_gapless_study.py"), "--audit-only", "receipts/cb-014", *flag],
         ),
         run_native_study_audit(
             "CB-014B",
-            [sys.executable, str(HERE / "intrinsic_spin2_study.py"), "--audit-only", str(RECEIPTS / "cb-014b"), *flag],
+            [sys.executable, "-B", str(HERE / "intrinsic_spin2_study.py"), "--audit-only", "receipts/cb-014b", *flag],
         ),
         run_native_study_audit(
             "CB-015",
-            [sys.executable, str(HERE / "tension_metric_study.py"), "--audit-only", str(RECEIPTS / "cb-015"), *flag],
+            [sys.executable, "-B", str(HERE / "tension_metric_study.py"), "--audit-only", "receipts/cb-015", *flag],
         ),
         run_native_study_audit(
             "CB-016",
-            [sys.executable, str(HERE / "resonant_energy_study.py"), "--audit-only", str(RECEIPTS / "cb-016"), *flag],
+            [sys.executable, "-B", str(HERE / "resonant_energy_study.py"), "--audit-only", "receipts/cb-016", *flag],
         ),
     ]
 
