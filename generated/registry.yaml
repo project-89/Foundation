@@ -17568,7 +17568,7 @@ nodes:
     kind: proven
     axiom_basis: [propext, Classical.choice, Quot.sound]
     sorry: false
-    title: "FAILURE THEOREM 1 (v1.5 REVISION SEARCH): coarse 1/B block-centroid averaging strictly inverts target vs uniform-distractor rank whenever (m/B)α < δ < α (evicting the target from any top-M_coarse coarse pool when K ≥ M_coarse distractors exist, even while tokenMaxScore strictly favors target α > δ), AND any two-mention tie at global max E > 0 collapses unicity sharpness sh = 0 and sh^4 unicity energy to 0 identically"
+    title: "FAILURE THEOREM 1 (FINITE-DIM CENTROID DILUTION & UNPADDED UNICITY TIE): 1/B block-mean averaging strictly inverts target vs uniform-distractor rank whenever (m/B)α < δ < α (placing K ≥ M_coarse distractors above target while tokenMaxScore strictly favors target α > δ), AND any two-mention tie at global max E > 0 collapses unpadded (erase b₁) unicity sharpness sh = 0 and sh^4 energy to 0 identically"
     root: mathematics
     imports: []
   - decl: Foundation.Rung0.PersistentMemoryRevisionAndCoMentionLaws.coupling_purity_disambiguation_and_immunity_law
@@ -17576,7 +17576,7 @@ nodes:
     kind: proven
     axiom_basis: [propext, Classical.choice, Quot.sound]
     sorry: false
-    title: "SUCCESS THEOREM 4 (v1.5.1 COUPLING PURITY & LIVING CLR COOLING ISOLATION): defines cross-block coupling purity π = |S_in|/(|S_in|+|S_out|) ∈ [0,1]; proves π = 1 iff S_in ≠ ∅ ∧ S_out = ∅, breaking the two-mention mutual-subsumption deadlock on BOTH mentions across distinct contexts while strictly rejecting twin-template distractors ((1-τ)|S_in| < τ|S_out| → π < τ) and zero-match absent entities; directly links via Foundation.Rung0.clrDrift to zero collateral cooling (clrDrift = 0) on rejected unrelated blocks and strict monotone cooling (clrDrift = -2ηK/r < 0, 0 < K' < K) on confirmed contradicted blocks"
+    title: "SUCCESS THEOREM 4 (COUPLING PURITY, Q3/SURPRISAL TIE-BREAKER & CLR COOLING): defines π = |S_in|/(|S_in|+|S_out|) ∈ [0,1]; proves π = 1 iff S_in ≠ ∅ ∧ S_out = ∅ (breaking two-mention deadlock when no other twin-template subsumer exists) while rejecting twin-template subsumers ((1-τ)|S_in| < τ|S_out|) and zero-match probes; pairs with Q3 semantic asymmetry & surprisal separation for S_out = ∅ ties, plus Foundation.Rung0.clrDrift equilibrium zero-drift and c = 0 Euler contraction"
     root: mathematics
     imports: []
   - decl: Foundation.Rung0.PersistentMemoryRevisionAndCoMentionLaws.fine_grained_token_and_basin_recovery_law
@@ -17584,7 +17584,7 @@ nodes:
     kind: proven
     axiom_basis: [propext, Classical.choice, Quot.sound]
     sorry: false
-    title: "SUCCESS THEOREM 3 (v1.5.1 REVISION SEARCH RECOVERY): exact token-level max scoring eliminates 1/B centroid dilution (tokenMaxScore b* = α > δ for every B ≥ 2, 1 ≤ m ≤ B) and unioning with exact rare-pair hits retains b* at arbitrary distractor count; on any N ≥ 9 archive with uniform excess x > 0 on two mentions b₁ ≠ b₂, PR = 2 < N/4 yields exact basin concentration 1 - 8/N > 0 and strictly positive basin energy (1 - 8/N)x² on both mentions vs 0 on all background blocks"
+    title: "SUCCESS THEOREM 3 (TOKEN-MAX SEPARATION, UNION RETENTION & PR=2 BASIN CONCENTRATION): exact token-max scoring eliminates 1/B centroid dilution (tokenMaxScore b* = α > δ) and set-union with rarePairHits preserves membership of any hit b*; on N ≥ 9 blocks with uniform excess x > 0 on two mentions b₁ ≠ b₂, PR = 2 yields exact basin concentration 1 - 8/N > 0 and positive basin energy (1 - 8/N)x² on both mentions vs 0 on background"
     root: mathematics
     imports: []
   - decl: Foundation.Rung0.PersistentMemoryRevisionAndCoMentionLaws.persistent_memory_v151_concrete_nonvacuity_witness
@@ -17592,15 +17592,15 @@ nodes:
     kind: proven
     axiom_basis: [propext, Classical.choice, Quot.sound]
     sorry: false
-    title: "CONCRETE NON-VACUITY WITNESS (v1.5 -> v1.5.1 LAWS): kernel-checks B=32/m=2/α=1/δ=1/4 dilution inversion vs token-max recovery, N=16 two-mention unicity collapse (0) vs basin recovery (PR=2, conc=1/2), τ=2/3 exact purity cliff (Prism same-entity π=1 breaks v1.5 deadlock vs Lighthouse π=1/3 and absent-query π=3/7 rejections), and living CLR cooling 12/5 -> 8/5"
+    title: "CONCRETE NON-VACUITY WITNESS (THEOREMS 1-4): kernel-checks illustrative B=32 dilution inversion vs token-max, N=16 unpadded unicity (0) vs basin (PR=2, conc=1/2), τ=2/3 purity cliff (π=1 and boundary π=2/3 accept vs π=1/3 and π=3/7 reject), Q3 tie-breaker (0 < 0.22 ≤ 2/3), and literal runtime CLR parameters (η=0.65, r=6.92, attainable c_keep=1 fixed point via scha_fixed_point_exists, and c=0 step 12/5 -> 3372/1730 ≈ 1.949133)"
     root: mathematics
     imports: []
   - decl: Foundation.Rung0.PersistentMemoryRevisionAndCoMentionLaws.symmetric_rare_subsumption_deadlock_and_indistinguishability_failure
     rung: 0
     kind: proven
-    axiom_basis: [propext, Quot.sound]
+    axiom_basis: [propext, Classical.choice, Quot.sound]
     sorry: false
-    title: "FAILURE THEOREM 2 (v1.5 RARE-SET SUBSUMPTION): strict pairwise rare-set non-subsumption rejects any subset mention (M b₁ ⊆ M b₂) and simultaneously deadlocks BOTH mentions of a two-mention entity (M b₁ = M b₂); moreover, any functional depending solely on probe-matched rare sets M cannot distinguish two mentions of one entity from two entities sharing a generic template"
+    title: "FAILURE THEOREM 2 (PAIRWISE SUBSUMPTION DEADLOCK & PERMUTATION-SYMMETRY OBSTRUCTION): strict pairwise non-subsumption rejects any subset mention (M b₁ ⊆ M b₂) and deadlocks both mentions when M b₁ = M b₂; matched-set functionals are extensionally blind; moreover couplingPurity and PassesPurityLaw are strictly invariant under any token bijection σ : U ≃ U (showing S_out = ∅ complete-predicate ties require semantic/surprisal asymmetry)"
     root: mathematics
     imports: []
   - decl: Foundation.Rung0.PhaseBellSeparation.hear_turn_aligned
