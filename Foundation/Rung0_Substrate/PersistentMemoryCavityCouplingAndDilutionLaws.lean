@@ -68,9 +68,22 @@ bifurcation `c* = 4 / r` via `Foundation.Rung0.clrDrift` and `Foundation.Bessel.
 HARD BOUNDARY (do not round up):
 - Pure Rung-0 mathematics (`root := .mathematics`, `rung := 0`, zero `sorry`, zero `admit`,
   zero `native_decide`, standard Lean axioms `[propext, Classical.choice, Quot.sound]` only).
-- Formalizes exact algebraic, Finset, softmax-dilution, and modified-Bessel `clrDrift` laws
-  under their stated mathematical premises; empirical LLM BPE surprisals, multi-hop accuracy,
-  and GPU latency are certified separately by audited receipts in `coherence-llm/results/`.
+- Formalizes exact algebraic, Finset, normalized softmax-mass, and scalar modified-Bessel
+  `clrDrift` laws strictly under their stated mathematical premises:
+  * `PassesSymmetricBridgeLaw` certifies the boundary-divergence predicate on a supplied diagonal
+    and boundary surprisal values (not runtime diagonal extraction or multi-diagonal resolution).
+  * The wired-revision branch assumes supercritical cavity alignment `4 < c_r * r` (it does not
+    derive supercritical alignment from adding an arbitrary graph edge).
+  * Unrelated-revision immunity assumes empty subject intersection (`R_core b ∩ P_subj = ∅`);
+    runtime subject extraction and framing rejection are verified separately by tests.
+  * Step 2a bystander immunity assumes a covering non-excluded control block (causal provenance
+    scoping `blk_c ∈ source_blocks` is a runtime requirement); Step 2b's formal predicate assumes
+    `coldConfirmed` (HOT-only runtime behavior is verified separately).
+  * `softmaxMass` models normalized positive attention mass; runtime `raw_pk` uses
+    percentile-subtracted sharpness-weighted layer energy (`kernels.py`) with a scale-free noise
+    floor verified empirically.
+- Empirical LLM BPE surprisals, multi-hop accuracy, and GPU latency are certified separately by
+  audited receipts in `coherence-llm/results/`.
 -/
 import Mathlib
 import Foundation.Meta
@@ -510,11 +523,11 @@ Kernel-checks explicit finite witnesses matching EVERY measured `Qwen2.5-3B-Inst
    - Dominant target `a_tgt = 1 > δ = 1/2` with sink `a_sink = 3` yields `softmaxMass = 2/19 < 16/100`
      (falsely aborted by fixed `0.16` floor), whereas `0 < softmaxMass` holds unconditionally.
 4. **Step 2a Co-Derived Stale-HOT Deadlock vs Cold-Archive-Unique Recovery (`Valparaiso`/`Oulu`):**
-   - `V_old = {10}` unique to cooled `blk_c = 0`, carried by both `e₀ = 0` and `e₁ = 1`, with
-     bystander `e_byst = 2` sharing only boilerplate `{20}` covered by `b_ctrl = 1`:
-     * Legacy `PassesSiblingVetoStep2a` fails on BOTH `e₀` and `e₁`;
-     * `v1.5.3` `PassesColdUniqueStep2a` cools BOTH `e₀` and `e₁` (with `clrDrift η r 0 1 < 0`)
-       while strictly sparing bystander `e_byst = 2`! -/
+5. **Symmetric Twin-Template Divergence & Lineage-Safe Cold-Verified Step 2b Witnesses:**
+   - Explicit finite witnesses for `PassesSymmetricBridgeLaw` (rejecting divergent high-surprisal
+     boundary slots `6.1, 6.2 >= 5.5` while accepting low-surprisal boundary `1.5 < 5.5`) and
+     `PassesLineageColdVerifiedStep2b` (cooling lineage-linked parent/child `e₀, e₁` when
+     `coldConfirmed = True`, while rejecting both unconfirmed `False` and disjoint bystander `e_byst`). -/
 theorem persistent_memory_v153_concrete_nonvacuity_witness :
     -- 1. Boilerplate distractor locks under blanket bwd floor vs melts when severed (η=0.65, r=6.92)
     (let fwd_d : ℝ := (9 / 10 : ℝ) * max (75 / 100 : ℝ) (9 / 10 : ℝ)
@@ -554,8 +567,22 @@ theorem persistent_memory_v153_concrete_nonvacuity_witness :
      PassesColdUniqueStep2a R_cold R_hot 0 0 ∧
      PassesColdUniqueStep2a R_cold R_hot 0 1 ∧
      ¬ PassesColdUniqueStep2a R_cold R_hot 0 2 ∧
-     clrDrift (65 / 100 : ℝ) (692 / 100 : ℝ) 0 1 < 0) := by
-  refine ⟨?_, ?_, ?_, ?_⟩
+     clrDrift (65 / 100 : ℝ) (692 / 100 : ℝ) 0 1 < 0)
+    ∧
+    -- 5. Symmetric bridge predicate & lineage-safe cold-verified Step 2b witnesses
+    (let h_slot : ℕ → ℝ := fun t => if t = 1 then 61 / 10 else if t = 2 then 62 / 10 else 15 / 10
+     let R_hot2 : Fin 3 → Finset ℕ := fun e =>
+       if e = 0 then {100, 101}
+       else if e = 1 then {100, 102}
+       else {200}
+     let lin2 : Fin 3 → Fin 3 → Prop := fun a b => (a = 0 ∧ b = 1) ∨ (a = 1 ∧ b = 0)
+     ¬ PassesSymmetricBridgeLaw ({1} : Finset ℕ) h_slot 1 2 (55 / 10) ∧
+     PassesSymmetricBridgeLaw ({1} : Finset ℕ) h_slot 0 2 (55 / 10) ∧
+     PassesLineageColdVerifiedStep2b R_hot2 lin2 ({100} : Finset ℕ) True 0 ∧
+     PassesLineageColdVerifiedStep2b R_hot2 lin2 ({100} : Finset ℕ) True 1 ∧
+     ¬ PassesLineageColdVerifiedStep2b R_hot2 lin2 ({100} : Finset ℕ) False 0 ∧
+     ¬ PassesLineageColdVerifiedStep2b R_hot2 lin2 ({100} : Finset ℕ) True 2) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · -- 1
     have hsqrt_lb : (7 / 10 : ℝ) ≤ Real.sqrt (((9 / 10 : ℝ) * max (75 / 100 : ℝ) (9 / 10 : ℝ)) * ((85 / 100 : ℝ) * (9 / 10 : ℝ))) := by
       have hmax : max (75 / 100 : ℝ) (9 / 10 : ℝ) = (9 / 10 : ℝ) := max_eq_right (by norm_num)
@@ -619,6 +646,34 @@ theorem persistent_memory_v153_concrete_nonvacuity_witness :
       (65 / 100 : ℝ) (692 / 100 : ℝ) 1 1
       (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
     exact ⟨hdead.1, hdead.2, hrec.1, hrec.2.1, hrec.2.2, hcool.1⟩
+  · -- 5
+    let h_slot : ℕ → ℝ := fun t => if t = 1 then 61 / 10 else if t = 2 then 62 / 10 else 15 / 10
+    let R_hot2 : Fin 3 → Finset ℕ := fun e =>
+      if e = 0 then {100, 101}
+      else if e = 1 then {100, 102}
+      else {200}
+    let lin2 : Fin 3 → Fin 3 → Prop := fun a b => (a = 0 ∧ b = 1) ∨ (a = 1 ∧ b = 0)
+    have hbr_rej := ((entity_coupled_cavity_wiring_dilution_free_and_archive_grounded_recovery_law (N := 1) (H := 1) (U := ℕ)).1
+      ({1} : Finset ℕ) h_slot 1 2 (55 / 10)).1 (by dsimp only [h_slot]; norm_num)
+    have hbr_acc := ((entity_coupled_cavity_wiring_dilution_free_and_archive_grounded_recovery_law (N := 1) (H := 1) (U := ℕ)).1
+      ({1} : Finset ℕ) h_slot 0 2 (55 / 10)).2 (by decide) (Or.inl (by dsimp only [h_slot]; norm_num))
+    have hs2b_t := (entity_coupled_cavity_wiring_dilution_free_and_archive_grounded_recovery_law (N := 1) (H := 3) (U := ℕ)).2.2.2.2.2.2
+      R_hot2 lin2 ({100} : Finset ℕ) True 0 1 2
+    have hs2b_ok := hs2b_t.1 trivial (by decide) (by decide) (Or.inl ⟨rfl, rfl⟩) (Or.inr ⟨rfl, rfl⟩)
+      (fun o ho hnl => by
+        fin_cases o
+        · exact absurd rfl ho
+        · exact absurd (Or.inl ⟨rfl, rfl⟩) hnl
+        · decide)
+      (fun o ho hnl => by
+        fin_cases o
+        · exact absurd (Or.inr ⟨rfl, rfl⟩) hnl
+        · exact absurd rfl ho
+        · decide)
+    have hs2b_f := ((entity_coupled_cavity_wiring_dilution_free_and_archive_grounded_recovery_law (N := 1) (H := 3) (U := ℕ)).2.2.2.2.2.2
+      R_hot2 lin2 ({100} : Finset ℕ) False 0 1 2).2.1 (by exact not_false)
+    have hs2b_byst := hs2b_t.2.2 (by decide)
+    exact ⟨hbr_rej, hbr_acc, hs2b_ok.1, hs2b_ok.2, hs2b_f, hs2b_byst⟩
 
 /-! ## Section 4 — Foundation NodeMeta Declarations (`root := .mathematics`, `rung := 0`) -/
 
@@ -649,14 +704,14 @@ def node_entity_coupled_cavity_wiring_dilution_free_and_archive_grounded_recover
   { decl := ``entity_coupled_cavity_wiring_dilution_free_and_archive_grounded_recovery_law,
     rung := 0, kind := .proven, root := .mathematics,
     imports := [],
-    title := "SUCCESS THEOREM 4 (TWIN-TEMPLATE DIVERGENCE GATE, SUBJECT-WIRED REVISION CAVITY LOCK, SCALE-FREE LOCALIZATION & COLD-ARCHIVE-UNIQUE HOT RECOVERY): PassesSymmetricBridgeLaw severs boilerplate edges (melting distractors via clrDrift < 0) while verified (u->rev) edges lock revisions onto unique K* > 0 above c*=4/r; scale-free positive softmax mass eliminates dilution abstention while preserving unrelated immunity; and cold-archive-unique Step 2a + lineage-safe cold-verified Step 2b cool co-derived stale HOT entries while sparing bystanders",
+    title := "SUCCESS THEOREM 4 (SYMMETRIC BRIDGE PREDICATE, SUPERCRITICAL CAVITY LOCK, POSITIVE SOFTMAX MASS & COLD-ARCHIVE-UNIQUE STEP 2 PREDICATES): certifies PassesSymmetricBridgeLaw on supplied diagonals, CLR melting vs unique K*>0 given supercritical cavity alignment 4 < c_r*r, positive normalized softmaxMass > 0, empty-intersection subject immunity, and PassesColdUniqueStep2a / PassesLineageColdVerifiedStep2b under stated control-block and coldConfirmed premises",
     paper := "Foundation/Rung0_Substrate/PersistentMemoryCavityCouplingAndDilutionLaws.lean (Part 2)" }
 
 def node_persistent_memory_v153_concrete_nonvacuity_witness : NodeMeta :=
   { decl := ``persistent_memory_v153_concrete_nonvacuity_witness,
     rung := 0, kind := .proven, root := .mathematics,
     imports := [],
-    title := "CONCRETE NON-VACUITY WITNESS (v1.5.3 THEOREMS 1-4): kernel-checks boilerplate cavity lock vs severed melting and unwired (q3=0.4923) melting vs wired revision lock at literal runtime CLR (η=0.65, r=6.92), M=11 softmax mass dilution (2/19 < 0.16 vs > 0), and Valparaiso/Oulu Step 2a co-derived deadlock vs cold-archive-unique recovery with bystander immunity",
+    title := "CONCRETE NON-VACUITY WITNESS (v1.5.3 THEOREMS 1-4): kernel-checks boilerplate cavity lock vs severed melting, unwired (q3=0.4923) melting vs supercritical wired lock at literal CLR (η=0.65, r=6.92), M=11 softmax mass dilution (2/19 < 0.16 vs > 0), Step 2a co-derived deadlock vs recovery, PassesSymmetricBridgeLaw accept/reject, and PassesLineageColdVerifiedStep2b recovery/immunity",
     paper := "Foundation/Rung0_Substrate/PersistentMemoryCavityCouplingAndDilutionLaws.lean (Part 3)" }
 
 end RegisteredNodes
