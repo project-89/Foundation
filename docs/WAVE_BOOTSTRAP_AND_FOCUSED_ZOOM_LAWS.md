@@ -26,7 +26,7 @@
    - **Monotonicity:** `(∀ s, u s ≤ v s) → evalWave mode t u ≤ evalWave mode t v`.
    - **Sign duality:** `evalWave mode (negWaveTree t) (fun s => -v s) = -evalWave mode t v`.
    - **Sup nonexpansion:** `0 ≤ ε → (∀ s, |v s - u s| ≤ ε) → |evalWave mode t v - evalWave mode t u| ≤ ε`, derived inductively from monotonicity and local additive translation equivariance even in the presence of `.terminal` leaves.
-2. **Anchored Operator Contraction on `[-1, 1]^S` (§2.3):** For finite `[Fintype S]`, `0 ≤ ρ < 1`, `∀ s, 0 ≤ lam s ≤ ρ`, `yTerm` clamped on terminals, `a s ∈ [-1, 1]`, and valid fixed-support trees `tree s`:
+2. **Anchored Operator Contraction on `[-1, 1]^S` (§2.3):** For finite `[Fintype S]`, `0 ≤ ρ < 1`, `ModeValid mode`, `∀ s, 0 ≤ lam s ≤ ρ`, `yTerm` clamped to `[-1, 1]` on terminals, `a s ∈ [-1, 1]`, and trees `tree s` satisfying **both** `ValidSupport (tree s)` and `TerminalInCube (tree s)`:
    - `T := anchoredOp mode isTerm yTerm a lam tree` maps `ClosedCube S` into `ClosedCube S`;
    - Exact sup-norm contraction: `‖T v - T u‖ ≤ ρ * ‖v - u‖` for all `v, u : S → ℝ`;
    - Existence and uniqueness of `v* ∈ ClosedCube S` with `T v* = v*` (via Mathlib `ContractingWith` on complete `S → ℝ` and closedness of `ClosedCube S`);
@@ -42,13 +42,13 @@
 **Theorem:** `Foundation.Rung0.WaveBootstrapAndFocusedZoomLaws.anchor_gap_and_false_fixed_point` (`root := .mathematics`)
 
 ### Proved Conclusions
-1. **Two-State Fixed-Point Lower Bound & Common-Continuation Strengthening:** At any two nonterminal states `s₁, s₂` sharing weight `λ ∈ [0, 1)` on a closed-cube fixed point `v*`:
+1. **Two-State Fixed-Point Lower Bound & Common-Continuation Strengthening:** At any two nonterminal states `s₁, s₂` sharing weight `λ ∈ [0, 1)` on a closed-cube fixed point `v* ∈ ClosedCube S`, under `ModeValid mode`, `ValidSupport (tree sᵢ)`, and `TerminalInCube (tree sᵢ)` for `i ∈ {1, 2}`:
    - `(1 - λ) * (a s₁ - a s₂) - 2 * λ ≤ v* s₁ - v* s₂`;
    - If `evalWave mode (tree s₁) v* = evalWave mode (tree s₂) v*`, this strengthens to exact equality `v* s₁ - v* s₂ = (1 - λ) * (a s₁ - a s₂)`.
 2. **Three Concrete Finite Witnesses (§2.3):**
    - **Strict `±1/2` interior separation:** `S = Fin 2`, `λ = 1/2`, `a = ![1, -1]`, common `.terminal 0` continuation → unique fixed point `![1/2, -1/2]`, gap `= 1`.
    - **Complete cancellation:** `S = Fin 2`, `λ = 1/2`, `a = ![1, -1]`, opposite continuations `![.terminal (-1), .terminal 1]` → unique fixed point `![0, 0]`, attaining `(1 - 1/2) * 2 - 2 * (1/2) = 0`.
-   - **Wrong-sign `1/4`-contracting fixed point:** `S = Fin 2` with clamped winning terminal `yTerm 1 = 1`, nonterminal state `0` with anchor `-1`, `λ = 1/4`, and `tree 0 = .leaf 1` → exact `1/4`-contraction uniquely converging to `v* 0 = -1/2 < 0` despite the true winning continuation `+1`.
+   - **Wrong-sign `1/4`-contracting fixed point:** `S = Fin 2` with clamped winning terminal `yTerm 1 = 1`, nonterminal state `0` with anchor `-1`, `λ = 1/4`, and `tree 0 = .leaf 1` → proves exact `1/4`-contraction and unique fixed point `v* = ![-1/2, 1]` (so iterative convergence to `v* 0 = -1/2 < 0` follows directly from `anchoredWave_contracts` despite the true winning continuation `+1`).
 3. **Finite-Rank Exact Terminal Propagation (`λ = 1`):** Under an acyclic rank function `rank : S → ℕ` bounded by `R` with strict descent (`isTerm s = false → TreeRankLt rank (rank s) (tree s)`), `pureOp` admits a unique fixed point `vExact = P^[R + 1] 0` reached from every initial table in at most `R + 1` steps (and in at most `R` steps when terminals are already clamped and nonterminals satisfy `0 < rank s`).
 4. **Missing-Coverage Self-Loop Counterexample:** On `S = Fin 1` with `isTerm 0 = false` and `tree 0 = .leaf 0`, `pureOp (fun _ => c) = fun _ => c` for every `c : ℝ` (including `-1, 0, +1`), destroying uniqueness and blocking terminal propagation.
 
@@ -94,12 +94,16 @@
 1. **Local Partition-Ratio & Absolute Bounds (§3.2):** For finite fixed full support (`∀ a, 0 < p a`), `τ > 0`, `δ ≥ 0`, omitted subset `O`, and vectors agreeing outside `O` with `|q' a - q a| ≤ δ` on `O`:
    - `1 - ε + ε e^{-δ/τ} ≤ Z(q') / Z(q) ≤ 1 - ε + ε e^{δ/τ}`;
    - `|softBackup actor τ p q' - softBackup actor τ p q| ≤ τ log(1 + ε (e^{δ/τ} - 1))`, derived cleanly via the exact product identity `A · B - 1 = ε(1 - ε)(e^{δ/(2τ)} - e^{-δ/(2τ)})² ≥ 0`.
-2. **Finite-Tree Lift:** On any valid `FocusedDiffTree d`, `|softVal τ T.fullTree - softVal τ T.hybTree| ≤ focusedTreeBound τ T` (summing each node's post-active-update local bound with the maximum propagated child error), strengthened to `≤ min 2 (focusedTreeBound τ T)` when all leaf values lie in `[-1, 1]`.
-3. **Simultaneous Packet Substitution Interval Containment & Strict Gap Certification:** Replacing frontier leaves simultaneously by packet subtrees whose envelopes refine `[L, U]` preserves monotone containment `L_old ≤ L_new ≤ V_true ≤ U_new ≤ U_old` for both sharp and soft backups; whenever `certifiesGap actor L U w` holds, `w` is the unique exact optimal action across every completion `q ∈ [L, U]`.
+2. **Finite-Tree Lift:** On any valid `FocusedDiffTree d`, `|softVal τ T.fullTree - softVal τ T.hybTree| ≤ focusedTreeBound τ T`, where at each node the omitted Gibbs mass `ε` is evaluated on the **post-active-update** mixed vector `qMid` (`qMid a = hyb` for `a ∈ O` and `qMid a = full` for `a ∉ O`), added to the maximum propagated active-child error; when all leaf values lie in `[-1, 1]`, applying the range bound at the root tightens this to `≤ min 2 (focusedTreeBound τ T)` (the cap at `2` is applied at the root, not per internal node).
+3. **Single-Packet Frontier-to-Root Interval Containment, Explicit Two-Placement Packet Witness, & Strict Gap Certification:**
+   - For a **single** valid-support packet map `pkt : S → WaveTree S` substituting frontier leaves of `t`, assuming frontier leaf containment `L' s' ≤ Vtrue s' ≤ U' s'` together with the explicit outer envelope refinement premise `L s ≤ evalWave mode (pkt s) L'` and `evalWave mode (pkt s) U' ≤ U s`, the theorem **derives** the two inner packet-root inequalities `evalWave mode (pkt s) L' ≤ evalWave mode (pkt s) Vtrue ≤ evalWave mode (pkt s) U'` directly by monotonicity of `evalWave` and proves full 5-term nesting `L_old ≤ L_new ≤ V_true ≤ U_new ≤ U_old` for both `.sharp` and `.soft τ` (`τ > 0`).
+   - Exhibits an explicit `IsSimultaneousTwoStepSubst` two-placement packet witness on `Fin 2` (replacing leaf `0` by a complete 2-placement `.opp → .own` subtree while leaving unselected sibling `1` as `.leaf 1`), proving full containment across all valid modes and exact sharp tightening `[-1, 1] → [1/2, 1]`.
+   - Whenever `certifiesGap actor L U w` holds, `w` is the unique exact optimal action across every completion `q ∈ [L, U]`.
 4. **Child-Bijection Equivariance with Transported Ties:** Under any child bijection `π : Fin (k + 1) ≃ Fin (k + 1)` transporting weights, scores, intervals, and injective tie-break keys `tie`, `localBackup`, `omittedMass`, `certifiesGap`, and the unique tie-broken selector `IsBestWithTie` are strictly equivariant.
 
 ### Explicit Non-Claims
-- Local focused-mass bounds require `ε` evaluated at the post-active-update hybrid vector `q` and at the actual positive backup temperature `τ > 0`, not a pre-update mass or a sharp planner's scheduling weight.
+- Local focused-mass bounds require `ε` evaluated at the post-active-update vector `qMid` (after active children `a ∉ O` have been updated, while omitted children `a ∈ O` retain their hybrid values) and at the actual positive backup temperature `τ > 0`, not a pre-update hybrid mass or a sharp planner's scheduling weight.
+- Outer envelope refinement (`L s ≤ evalWave mode (pkt s) L'` and `evalWave mode (pkt s) U' ≤ U s`) is an explicit premise reflecting sound coarse bounds at the replaced frontier leaves, whereas inner packet containment (`eval(L') ≤ eval(Vtrue) ≤ eval(U')`) is derived from frontier containment `L' ≤ Vtrue ≤ U'`.
 
 ---
 
@@ -122,13 +126,16 @@
 **Theorem:** `Foundation.Rung0.WaveBootstrapAndFocusedZoomLaws.packet_parent_noninterference` (`root := .mathematics`)
 
 ### Proved Conclusions
-Models `parent`, `workspace`, `published`, `meter`, and `authority` as five distinct fields of `PacketMachine P`.
+Models `parent`, `workspace` (carrying structural obligation/coverage sets `required`, `examined`, `terminalItems` and base-anchored ply counter `baseDepth`, `plySteps`), `published` checkpoint, `meter`, and `authority` as five distinct fields of `PacketMachine P`. No packet constructor accepts untrusted completeness/terminal Booleans or arbitrary target depths.
 1. **Inductive 10-Constructor Safety:** Across every finite sequence of `begin`, `expand`, `pass`, `cache`, `refine`, `interrupt`, `timeout`, `invalidDescriptor`, `commit`, and `abort`:
    - `parent` and `authority` remain identically unchanged;
    - `meter.work` and `meter.timeTicks` are monotone and exactly additive;
-   - `PublishedEvenComplete` is preserved (every published nonterminal checkpoint has even depth and complete packet coverage; odd or incomplete commits fail closed).
-2. **One-Shot Real-Ticket Authority:** Only `stepRealTicket` writes `parent`; a fresh `eventId` writes once and records itself in `authority.consumedEvents`, while any replay of that `eventId` returns `accepted = false` without changing `parent` or `authority`.
+   - `published.depth` is non-regressing (`st.published.depth ≤ st'.published.depth`);
+   - `PublishedEvenComplete` is preserved structurally: every published checkpoint satisfies `required.Nonempty ∧ examined = required` (`isComplete`), and every nonterminal published checkpoint satisfies `Even depth`; exact terminal closure requires structural evidence `terminalItems = required` across the entire nonempty packet, and advancing a ply via `.expand` clears prior-ply examination sets.
+2. **Arbitrary-History Mixed-Trace One-Shot Real-Ticket Authority:** Over `MixedOp P` interleaving arbitrary packet operations and arbitrary real tickets (`runMixed`), `consumedEvents`, `writeCount`, `meter`, and `published.depth` are monotone and `PublishedEvenComplete` is preserved. After a fresh `eventId` writes `parent` once, **any** replay of that `eventId` following **any** arbitrary finite mixed trace of intervening packet operations and other fresh real tickets is rejected (`accepted = false`) with zero mutation of `parent` or `authority`.
 3. **Concrete Witnesses:**
-   - Odd incomplete `.expand 3 false false` followed by `.commit` fails closed and retains the prior depth-2 checkpoint, while complete even `.refine 4 false true` followed by `.commit` advances to depth 4 (both keeping `parent = 0`);
-   - Replay of `eventId = 7` after first write `0 → 1` is rejected (`accepted = false`, `parent = 1 ≠ 2`);
+   - Odd nonterminal complete packet (`depth = 3`, `{0, 1}` both examined) followed by `.commit` fails closed (`published = pub₀`, `parent = 0`);
+   - Even incomplete packet (`depth = 4`, only `0` of `{0, 1}` examined) followed by `.commit` fails closed (`published = pub₀`, `parent = 0`);
+   - Even complete 2-ply extension (`depth = 4`, `{0, 1}` both examined) publishes cleanly (`parent = 0`), and structural terminal closure (`depth = 3`, `{0, 1}` both resolved to `TerminalSign.win`) publishes cleanly (`parent = 0`);
+   - Multi-step mixed-trace replay of `eventId = 7` after intervening packet commit (`depth = 4`) and fresh real ticket `eventId = 8` (`1 → 2`) is rejected (`accepted = false`, `parent = 2 ≠ 99`, `writeCount = 2`);
    - Negative countermodel `speculativeWriteCountermodel` mutates `parent` from `0` to `1` while `authority.consumedEvents = ∅`, explicitly demonstrating the violation excluded by the machine invariants.

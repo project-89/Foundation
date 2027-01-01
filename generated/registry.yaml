@@ -25480,7 +25480,7 @@ nodes:
     kind: proven
     axiom_basis: [propext, Classical.choice, Quot.sound]
     sorry: false
-    title: "FOCUSED-MASS PARTITION BOUNDS, TREE LIFT, SHADOW INTERVAL CONTAINMENT & BIJECTION EQUIVARIANCE (STAGE 5.7 §4.5): derives both partition-ratio inequalities 1-ε+ε e^{-δ/τ} ≤ Z(q')/Z(q) ≤ 1-ε+ε e^{δ/τ} and absolute error |ΔW| ≤ τ log(1+ε(e^{δ/τ}-1)) on finite fixed full support (δ ≥ 0, τ > 0), lifts inductively to finite trees with [-1, 1] cap 2, proves monotone interval nesting under simultaneous packet substitution and strict gap certification, and proves equivariance of backups, omitted mass, certificates, and tie-broken selection under child bijections with transported ties"
+    title: "FOCUSED-MASS PARTITION BOUNDS, TREE LIFT, SINGLE-PACKET FRONTIER CONTAINMENT & BIJECTION EQUIVARIANCE (STAGE 5.7 §4.5): derives both partition-ratio inequalities 1-ε+ε e^{-δ/τ} ≤ Z(q')/Z(q) ≤ 1-ε+ε e^{δ/τ} and absolute error |ΔW| ≤ τ log(1+ε(e^{δ/τ}-1)) on finite fixed full support (δ ≥ 0, τ > 0), lifts inductively to finite trees with root [-1, 1] cap 2, derives inner packet-root containment from frontier bounds L' ≤ Vtrue ≤ U' on a single valid-support packet tree (under explicit outer envelope refinement) with an explicit simultaneous two-placement packet witness and strict gap certification, and proves equivariance of backups, omitted mass, certificates, and tie-broken selection under child bijections with transported ties"
     root: mathematics
     imports: []
   - decl: Foundation.Rung0.WaveBootstrapAndFocusedZoomLaws.living_contrast_response
@@ -25512,7 +25512,7 @@ nodes:
     kind: proven
     axiom_basis: [propext, Classical.choice, Quot.sound]
     sorry: false
-    title: "PACKET-PLANNER 10-CONSTRUCTOR PARENT NONINTERFERENCE, EVEN CHECKPOINTS & ONE-SHOT REAL TICKETS (STAGE 5.7 §4.7): models parent, workspace, published even checkpoint, meter, and real-event authority as five distinct values; proves by induction over begin, expand, pass, cache, refine, interrupt, timeout, invalidDescriptor, commit, and abort that protected parent and authority stay unchanged, meter is monotone, and every published nonterminal extension is even and complete within its packet; proves only a separate one-shot real ticket writes once; and exhibits odd-commit rejection, rejected replay, and a speculative-write countermodel"
+    title: "PACKET-PLANNER 10-CONSTRUCTOR PARENT NONINTERFERENCE, STRUCTURAL EVEN CHECKPOINTS & MIXED-TRACE ONE-SHOT REAL TICKETS (STAGE 5.7 §4.7): models parent, workspace (structural required/examined/terminalItems sets and base-anchored ply counter), published checkpoint, meter, and real-event authority as five distinct values; proves by induction over begin, expand, pass, cache, refine, interrupt, timeout, invalidDescriptor, commit, and abort that protected parent and authority stay unchanged, meter and published depth are monotone, and every published checkpoint is structurally complete (nonterminal extensions even; terminal closures structurally witnessed); proves consumedEvents monotonicity and replay rejection across arbitrary interleaved mixed traces of packets and fresh tickets; and exhibits odd-complete rejection, even-incomplete rejection, even-complete publish, structural terminal closure, multi-step mixed-trace replay rejection, and a speculative-write countermodel"
     root: mathematics
     imports: []
   - decl: Foundation.Rung0.WearHorizon.budget_cap

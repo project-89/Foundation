@@ -244,6 +244,32 @@ def substPackets {S : Type} (pkt : S → WaveTree S) : WaveTree S → WaveTree S
   | .pass t => .pass (substPackets pkt t)
   | .branch actor k p child => .branch actor k p (fun a => substPackets pkt (child a))
 
+/-- Explicit structural predicate for a complete two-placement packet (`§3.1 / §4.5`): a finite
+nonempty first-placement `.branch` whose every legal child is either a clamped `.terminal`, a
+second-placement `.branch` (opponent reply) terminating in terminals or frontier leaves, or a
+forced `.pass` followed by such a second-placement `.branch`. -/
+def IsTwoPlacementPacket {S : Type} : WaveTree S → Prop
+  | .branch _ _ _ ch1 =>
+      ∀ a, match ch1 a with
+        | .terminal _ => True
+        | .branch _ _ _ ch2 => ∀ b, match ch2 b with
+            | .terminal _ => True
+            | .leaf _ => True
+            | _ => False
+        | .pass (.branch _ _ _ ch2) => ∀ b, match ch2 b with
+            | .terminal _ => True
+            | .leaf _ => True
+            | _ => False
+        | _ => False
+  | _ => False
+
+/-- Simultaneous two-step packet substitution predicate: selected frontier leaves (`sel s = true`)
+are replaced by valid-support complete two-placement packets, while unselected leaves
+(`sel s = false`) remain untouched as `.leaf s` (retaining original probability mass and bounds). -/
+def IsSimultaneousTwoStepSubst {S : Type} (sel : S → Bool) (pkt : S → WaveTree S) : Prop :=
+  ∀ s, ValidSupport (pkt s) ∧
+    (if sel s then IsTwoPlacementPacket (pkt s) else pkt s = .leaf s)
+
 /-- Actor-oriented lower endpoint of an interval `[l, u]`: `+l` for `.own`, `-u` for `.opp`. -/
 def optLower (actor : Actor) (l u : ℝ) : ℝ :=
   match actor with
@@ -269,31 +295,52 @@ def IsBestWithTie (actor : Actor) {k : ℕ} (q tie : Fin (k + 1) → ℝ) (w : F
     actor.sign * q b < actor.sign * q w ∨
     (actor.sign * q b = actor.sign * q w ∧ tie b ≤ tie w)
 
-/-! ### Target 7 Definitions: Packet Planner Machine, Even Checkpoints, & One-Shot Real Tickets -/
+/-! ### Target 7 Definitions: Structural Packet Coverage, Even Checkpoints, & Mixed-Trace Real Tickets -/
 
-/-- Private speculative packet workspace (strictly disjoint from protected parent state). -/
+/-- Exact root-oriented terminal sign used as structural evidence for terminal closure. -/
+inductive TerminalSign : Type
+  | loss : TerminalSign
+  | draw : TerminalSign
+  | win : TerminalSign
+  deriving DecidableEq
+
+/-- Private speculative packet workspace with explicit structural coverage sets (`required`,
+`examined`, `terminalItems`) and base-anchored non-regressing ply counter (`baseDepth`, `plySteps`),
+strictly disjoint from protected parent state and real-event authority. -/
 structure PacketWorkspace where
   active : Bool
-  inFlightDepth : ℕ
-  inFlightComplete : Bool
-  inFlightIsTerminal : Bool
+  baseDepth : ℕ
+  plySteps : ℕ
+  required : Finset ℕ
+  examined : Finset ℕ
+  terminalItems : Finset ℕ
   inFlightActor : Actor
   cacheEntries : ℕ
   dirty : Bool
   deriving DecidableEq
 
-/-- Published checkpoint state (the sole planner output visible to decision consumers). -/
+/-- Published checkpoint state (the sole planner output visible to decision consumers), storing
+its structural coverage sets rather than untrusted Booleans. -/
 structure PublishedCheckpoint where
   depth : ℕ
-  isTerminal : Bool
-  packetComplete : Bool
+  required : Finset ℕ
+  examined : Finset ℕ
+  terminalItems : Finset ℕ
   epoch : ℕ
   deriving DecidableEq
 
-/-- Published nonterminal-even-complete invariant: every nonterminal published checkpoint has
-even depth and complete sibling coverage within its packet. -/
+/-- Structural packet completeness: nonempty obligation set with every required sibling/reply examined. -/
+def PublishedCheckpoint.isComplete (pub : PublishedCheckpoint) : Prop :=
+  pub.required.Nonempty ∧ pub.examined = pub.required
+
+/-- Structural terminal closure: complete packet whose every required sibling resolved to a terminal sign. -/
+def PublishedCheckpoint.isTerminalClosed (pub : PublishedCheckpoint) : Prop :=
+  pub.isComplete ∧ pub.terminalItems = pub.required
+
+/-- Published even-complete invariant: every published checkpoint is structurally complete within
+its packet, and every nonterminal published checkpoint has even depth. -/
 def PublishedEvenComplete (pub : PublishedCheckpoint) : Prop :=
-  pub.isTerminal = false → Even pub.depth ∧ pub.packetComplete = true
+  pub.isComplete ∧ (¬ pub.isTerminalClosed → Even pub.depth)
 
 /-- Separate monotonic computational meter tracking cumulative work units and time ticks. -/
 structure WorkMeter where
@@ -318,22 +365,25 @@ structure PacketMachine (P : Type) where
 /-- Resting clean workspace anchored to the current published checkpoint. -/
 def cleanWorkspace (pub : PublishedCheckpoint) : PacketWorkspace :=
   { active := false,
-    inFlightDepth := pub.depth,
-    inFlightComplete := true,
-    inFlightIsTerminal := pub.isTerminal,
+    baseDepth := pub.depth,
+    plySteps := 0,
+    required := ∅,
+    examined := ∅,
+    terminalItems := ∅,
     inFlightActor := .own,
     cacheEntries := 0,
     dirty := false }
 
 /-- Exact 10-constructor packet-planner operation alphabet (`§4.7`):
 `begin`, `expand`, `pass`, `cache`, `refine`, `interrupt`, `timeout`, `invalidDescriptor`,
-`commit`, and `abort`. -/
+`commit`, and `abort`. No constructor accepts untrusted completeness/terminal Booleans or
+arbitrary target depths. -/
 inductive PacketOp : Type
-  | begin (cost ticks : ℕ)
-  | expand (d : ℕ) (isTerm complete : Bool) (cost ticks : ℕ)
+  | begin (required : Finset ℕ) (cost ticks : ℕ)
+  | expand (cost ticks : ℕ)
   | pass (cost ticks : ℕ)
   | cache (cost ticks : ℕ)
-  | refine (targetDepth : ℕ) (isTerm complete : Bool) (cost ticks : ℕ)
+  | refine (item : ℕ) (termSign : Option TerminalSign) (cost ticks : ℕ)
   | interrupt (cost ticks : ℕ)
   | timeout (cost ticks : ℕ)
   | invalidDescriptor (cost ticks : ℕ)
@@ -342,11 +392,11 @@ inductive PacketOp : Type
 
 /-- Work cost of a packet operation. -/
 def PacketOp.workCost : PacketOp → ℕ
-  | .begin c _ => c
-  | .expand _ _ _ c _ => c
+  | .begin _ c _ => c
+  | .expand c _ => c
   | .pass c _ => c
   | .cache c _ => c
-  | .refine _ _ _ c _ => c
+  | .refine _ _ c _ => c
   | .interrupt c _ => c
   | .timeout c _ => c
   | .invalidDescriptor c _ => c
@@ -355,11 +405,11 @@ def PacketOp.workCost : PacketOp → ℕ
 
 /-- Time-tick cost of a packet operation. -/
 def PacketOp.tickCost : PacketOp → ℕ
-  | .begin _ t => t
-  | .expand _ _ _ _ t => t
+  | .begin _ _ t => t
+  | .expand _ t => t
   | .pass _ t => t
   | .cache _ t => t
-  | .refine _ _ _ _ t => t
+  | .refine _ _ _ t => t
   | .interrupt _ t => t
   | .timeout _ t => t
   | .invalidDescriptor _ t => t
@@ -370,29 +420,50 @@ def PacketOp.tickCost : PacketOp → ℕ
 def chargeMeter (m : WorkMeter) (w t : ℕ) : WorkMeter :=
   { work := m.work + w, timeTicks := m.timeTicks + t }
 
-/-- Atomic commit publication predicate: accepts exact terminal closures OR complete even packets. -/
-def canPublish (ws : PacketWorkspace) : Bool :=
-  ws.active && (ws.inFlightIsTerminal || (ws.inFlightDepth % 2 == 0 && ws.inFlightComplete))
+/-- Derived atomic commit publication gate: requires active workspace, nonempty required sibling
+set, exact structural coverage `examined = required`, non-regressing depth
+`pub.depth ≤ baseDepth + plySteps`, and either structural terminal closure
+(`terminalItems = required`) or even depth (`(baseDepth + plySteps) % 2 == 0`). -/
+def canPublish (pub : PublishedCheckpoint) (ws : PacketWorkspace) : Bool :=
+  ws.active &&
+  decide (ws.required ≠ ∅) &&
+  decide (ws.examined = ws.required) &&
+  decide (pub.depth ≤ ws.baseDepth + ws.plySteps) &&
+  (decide (ws.terminalItems = ws.required) || ((ws.baseDepth + ws.plySteps) % 2 == 0))
 
 /-- Single-step transition for the 10 packet-planner constructors (zero authority to modify
-`parent` or `authority`). -/
+`parent` or `authority`). Advancing a ply via `.expand` increments `plySteps` by `1` and clears
+prior-ply examination sets; `.refine` examines one required sibling at a time; `.commit` publishes
+only when `canPublish` holds structurally. -/
 def stepPacket {P : Type} (op : PacketOp) (st : PacketMachine P) : PacketMachine P :=
   let m' := chargeMeter st.meter op.workCost op.tickCost
   match op with
-  | .begin _ _ =>
-      { st with
-        workspace := { cleanWorkspace st.published with active := true },
-        meter := m' }
-  | .expand d isTerm complete _ _ =>
+  | .begin req _ _ =>
       { st with
         workspace :=
-          { st.workspace with
-            inFlightDepth := d,
-            inFlightIsTerminal := isTerm,
-            inFlightComplete := complete,
-            inFlightActor := st.workspace.inFlightActor.flip,
-            dirty := true },
+          { active := true,
+            baseDepth := st.published.depth,
+            plySteps := 0,
+            required := req,
+            examined := ∅,
+            terminalItems := ∅,
+            inFlightActor := .own,
+            cacheEntries := 0,
+            dirty := false },
         meter := m' }
+  | .expand _ _ =>
+      if st.workspace.active then
+        { st with
+          workspace :=
+            { st.workspace with
+              plySteps := st.workspace.plySteps + 1,
+              examined := ∅,
+              terminalItems := ∅,
+              inFlightActor := st.workspace.inFlightActor.flip,
+              dirty := true },
+          meter := m' }
+      else
+        { st with meter := m' }
   | .pass _ _ =>
       { st with
         workspace :=
@@ -407,15 +478,20 @@ def stepPacket {P : Type} (op : PacketOp) (st : PacketMachine P) : PacketMachine
             cacheEntries := st.workspace.cacheEntries + 1,
             dirty := true },
         meter := m' }
-  | .refine d isTerm complete _ _ =>
-      { st with
-        workspace :=
-          { st.workspace with
-            inFlightDepth := d,
-            inFlightIsTerminal := isTerm,
-            inFlightComplete := complete,
-            dirty := true },
-        meter := m' }
+  | .refine item termSign _ _ =>
+      if st.workspace.active && decide (item ∈ st.workspace.required) then
+        let term' := match termSign with
+          | some _ => insert item st.workspace.terminalItems
+          | none => st.workspace.terminalItems
+        { st with
+          workspace :=
+            { st.workspace with
+              examined := insert item st.workspace.examined,
+              terminalItems := term',
+              dirty := true },
+          meter := m' }
+      else
+        { st with meter := m' }
   | .interrupt _ _ =>
       { st with
         workspace := cleanWorkspace st.published,
@@ -429,11 +505,12 @@ def stepPacket {P : Type} (op : PacketOp) (st : PacketMachine P) : PacketMachine
         workspace := cleanWorkspace st.published,
         meter := m' }
   | .commit _ _ =>
-      if canPublish st.workspace then
+      if canPublish st.published st.workspace then
         let pub' : PublishedCheckpoint :=
-          { depth := st.workspace.inFlightDepth,
-            isTerminal := st.workspace.inFlightIsTerminal,
-            packetComplete := st.workspace.inFlightComplete,
+          { depth := st.workspace.baseDepth + st.workspace.plySteps,
+            required := st.workspace.required,
+            examined := st.workspace.examined,
+            terminalItems := st.workspace.terminalItems,
             epoch := st.published.epoch + 1 }
         { st with
           workspace := cleanWorkspace pub',
@@ -474,6 +551,23 @@ def stepRealTicket {P : Type} (tk : RealTicket P) (st : PacketMachine P) :
        authority :=
          { consumedEvents := insert tk.eventId st.authority.consumedEvents,
            writeCount := st.authority.writeCount + 1 } }, true)
+
+/-- Mixed operation alphabet interleaving speculative packet-planner steps and separate real-event
+tickets in arbitrary order (`R1-P1-B`). -/
+inductive MixedOp (P : Type) : Type
+  | packet (op : PacketOp) : MixedOp P
+  | ticket (tk : RealTicket P) : MixedOp P
+
+/-- Single-step mixed transition returning updated machine state and acceptance bit (`true` only
+for a fresh real-ticket write). -/
+def stepMixed {P : Type} (op : MixedOp P) (st : PacketMachine P) : PacketMachine P × Bool :=
+  match op with
+  | .packet pop => (stepPacket pop st, false)
+  | .ticket tk => stepRealTicket tk st
+
+/-- Fold an arbitrary finite mixed trace of interleaved packet and real-ticket operations. -/
+def runMixed {P : Type} (ops : List (MixedOp P)) (st : PacketMachine P) : PacketMachine P :=
+  ops.foldl (fun s op => (stepMixed op s).1) st
 
 /-- Negative countermodel: an unauthorized speculative write that leaks directly into `parent`
 without consuming any real-event ticket. -/
@@ -1793,14 +1887,17 @@ private lemma existsUnique_bestWithTie (actor : Actor) {k : ℕ} (q tie : Fin (k
    `δ ≥ 0`, `τ > 0`, and hybrid vs. full scores agreeing outside `O` and differing by `≤ δ` on `O`:
    `1 - ε + ε e^{-δ/τ} ≤ Z(q')/Z(q) ≤ 1 - ε + ε e^{δ/τ}` and
    `|W(q') - W(q)| ≤ τ log(1 + ε (e^{δ/τ} - 1))`.
-2. **Finite-Tree Lift (with `[-1, 1]` Cap at `2`):** Recursive error propagation adding each node's
-   post-active-update focused-mass bound to the maximum propagated child error, capped at `2` on
-   `[-1, 1]`.
-3. **Simultaneous Two-Step Packet Substitution Containment & Strict Gap Certification:** Replacing
-   frontier leaves simultaneously by packets whose envelopes refine `[L, U]` preserves monotone
-   interval nesting `L_old ≤ L_new ≤ V_true ≤ U_new ≤ U_old` for both sharp and soft backups;
-   strict gap `certifiesGap actor L U w` certifies `w` as the unique exact optimal action for all
-   true completions inside `[L, U]`.
+2. **Finite-Tree Lift (with Root `[-1, 1]` Cap at `2`):** Recursive error propagation adding each
+   node's post-active-update (`qMid`) focused-mass bound to the maximum propagated child error,
+   capped at `2` at the root when all leaves lie in `[-1, 1]`.
+3. **Single-Packet Frontier-to-Root Interval Containment, Explicit Two-Placement Packet Witness, &
+   Strict Gap Certification:** For a SINGLE valid-support packet substitution map `pkt : S → WaveTree S`,
+   given frontier leaf containment `L' ≤ Vtrue ≤ U'` and explicit outer envelope refinement
+   `L s ≤ evalWave mode (pkt s) L'` and `evalWave mode (pkt s) U' ≤ U s`, derives the two inner
+   packet-root inequalities `eval(L') ≤ eval(Vtrue) ≤ eval(U')` directly by monotonicity and proves
+   full 5-term nesting `L_old ≤ L_new ≤ V_true ≤ U_new ≤ U_old` for both sharp and soft backups,
+   together with an explicit `IsSimultaneousTwoStepSubst` two-placement packet witness; strict gap
+   `certifiesGap actor L U w` certifies `w` as the unique exact optimal action for all `q ∈ [L, U]`.
 4. **Child-Bijection Equivariance with Transported Ties:** Under any `π : Fin (k+1) ≃ Fin (k+1)`
    transporting weights, scores, intervals, and injective tie keys, backup values, omitted Gibbs
    mass, interval certificates, and the unique tie-broken selector are strictly equivariant. -/
@@ -1824,18 +1921,42 @@ theorem focused_mass_error_and_shadow :
       |softVal τ T.fullTree - softVal τ T.hybTree| ≤ focusedTreeBound τ T ∧
       (FocusedDiffInCube T →
         |softVal τ T.fullTree - softVal τ T.hybTree| ≤ min 2 (focusedTreeBound τ T))) ∧
-    -- (3) Simultaneous packet substitution interval containment & strict gap certificate
-    ((∀ {S : Type} (mode : BackupMode) (t : WaveTree S)
-        (pktL pktTrue pktU : S → WaveTree S) (L U L' Vtrue U' : S → ℝ),
-        ModeValid mode → ValidSupport t →
-        (∀ s, L s ≤ evalWave mode (pktL s) L' ∧
-              evalWave mode (pktL s) L' ≤ evalWave mode (pktTrue s) Vtrue ∧
-              evalWave mode (pktTrue s) Vtrue ≤ evalWave mode (pktU s) U' ∧
-              evalWave mode (pktU s) U' ≤ U s) →
-        evalWave mode t L ≤ evalWave mode (substPackets pktL t) L' ∧
-        evalWave mode (substPackets pktL t) L' ≤ evalWave mode (substPackets pktTrue t) Vtrue ∧
-        evalWave mode (substPackets pktTrue t) Vtrue ≤ evalWave mode (substPackets pktU t) U' ∧
-        evalWave mode (substPackets pktU t) U' ≤ evalWave mode t U) ∧
+    -- (3) Single-packet frontier containment + explicit 2-placement packet witness & strict gap certificate
+    (((∀ {S : Type} (mode : BackupMode) (t : WaveTree S)
+          (pkt : S → WaveTree S) (L U L' Vtrue U' : S → ℝ),
+          ModeValid mode → ValidSupport t → (∀ s, ValidSupport (pkt s)) →
+          (∀ s', L' s' ≤ Vtrue s' ∧ Vtrue s' ≤ U' s') →
+          (∀ s, L s ≤ evalWave mode (pkt s) L' ∧ evalWave mode (pkt s) U' ≤ U s) →
+          (∀ s, evalWave mode (pkt s) L' ≤ evalWave mode (pkt s) Vtrue ∧
+                evalWave mode (pkt s) Vtrue ≤ evalWave mode (pkt s) U') ∧
+          evalWave mode t L ≤ evalWave mode (substPackets pkt t) L' ∧
+          evalWave mode (substPackets pkt t) L' ≤ evalWave mode (substPackets pkt t) Vtrue ∧
+          evalWave mode (substPackets pkt t) Vtrue ≤ evalWave mode (substPackets pkt t) U' ∧
+          evalWave mode (substPackets pkt t) U' ≤ evalWave mode t U) ∧
+       (let p2 : Fin 2 → ℝ := fun _ => 1 / 2
+        let tBase : WaveTree (Fin 2) := .branch .own 1 p2 ![.leaf 0, .leaf 1]
+        let sel : Fin 2 → Bool := ![true, false]
+        let pkt2 : Fin 2 → WaveTree (Fin 2) :=
+          ![.branch .opp 1 p2
+              ![.branch .own 1 p2 ![.leaf 0, .terminal 1],
+                .branch .own 1 p2 ![.terminal (1 / 2), .leaf 1]],
+            .leaf 1]
+        let Lold : Fin 2 → ℝ := ![-1, -1]
+        let Uold : Fin 2 → ℝ := ![1, 1]
+        let L' : Fin 2 → ℝ := ![1 / 4, -1]
+        let Vtrue : Fin 2 → ℝ := ![1 / 2, 0]
+        let U' : Fin 2 → ℝ := ![3 / 4, 1]
+        IsSimultaneousTwoStepSubst sel pkt2 ∧
+        (∀ mode : BackupMode, ModeValid mode →
+          evalWave mode tBase Lold ≤ evalWave mode (substPackets pkt2 tBase) L' ∧
+          evalWave mode (substPackets pkt2 tBase) L' ≤ evalWave mode (substPackets pkt2 tBase) Vtrue ∧
+          evalWave mode (substPackets pkt2 tBase) Vtrue ≤ evalWave mode (substPackets pkt2 tBase) U' ∧
+          evalWave mode (substPackets pkt2 tBase) U' ≤ evalWave mode tBase Uold) ∧
+        evalWave .sharp tBase Lold = -1 ∧
+        evalWave .sharp (substPackets pkt2 tBase) L' = 1 / 2 ∧
+        evalWave .sharp (substPackets pkt2 tBase) Vtrue = 1 / 2 ∧
+        evalWave .sharp (substPackets pkt2 tBase) U' = 1 ∧
+        evalWave .sharp tBase Uold = 1)) ∧
      (∀ (actor : Actor) {k : ℕ} (L q U : Fin (k + 1) → ℝ) (w : Fin (k + 1)),
         (∀ a, L a ≤ q a ∧ q a ≤ U a) →
         certifiesGap actor L U w →
@@ -1853,7 +1974,7 @@ theorem focused_mass_error_and_shadow :
       (∀ w, certifiesGap actor L' U' (π w) ↔ certifiesGap actor L U w) ∧
       (∃! w, IsBestWithTie actor q tie w) ∧
       (∀ w, IsBestWithTie actor q' tie' (π w) ↔ IsBestWithTie actor q tie w)) := by
-  refine ⟨?_, ?_, ⟨?_, ?_⟩, ?_⟩
+  refine ⟨?_, ?_, ⟨⟨?_, ?_⟩, ?_⟩, ?_⟩
   · -- (1) Local partition-ratio & log-bound
     intro actor k τ δ p q q' O hτ hδ hp hagree hdev
     exact local_focused_mass_bounds actor τ δ p q q' O hτ hδ hp hagree hdev
@@ -1863,13 +1984,111 @@ theorem focused_mass_error_and_shadow :
     refine ⟨hmain, fun hc => le_min ?_ hmain⟩
     have hbox := focused_softVal_in_cube T hτ hv hc
     rw [abs_le]; constructor <;> linarith [hbox.1.1, hbox.1.2, hbox.2.1, hbox.2.2]
-  · -- (3a) Simultaneous packet substitution containment
-    intro S mode t pktL pktTrue pktU L U L' Vtrue U' hm ht hleaf
+  · -- (3a-i) Single-packet frontier-to-root containment (inner packet inequalities derived by monotonicity)
+    intro S mode t pkt L U L' Vtrue U' hm ht hpkt hfront hrefine
+    have hinner : ∀ s, evalWave mode (pkt s) L' ≤ evalWave mode (pkt s) Vtrue ∧
+        evalWave mode (pkt s) Vtrue ≤ evalWave mode (pkt s) U' := fun s =>
+      ⟨evalWave_mono mode (pkt s) L' Vtrue hm (hpkt s) (fun s' => (hfront s').1),
+       evalWave_mono mode (pkt s) Vtrue U' hm (hpkt s) (fun s' => (hfront s').2)⟩
     rw [evalWave_substPackets_eq, evalWave_substPackets_eq, evalWave_substPackets_eq]
-    exact ⟨evalWave_mono mode t _ _ hm ht (fun s => (hleaf s).1),
-      evalWave_mono mode t _ _ hm ht (fun s => (hleaf s).2.1),
-      evalWave_mono mode t _ _ hm ht (fun s => (hleaf s).2.2.1),
-      evalWave_mono mode t _ _ hm ht (fun s => (hleaf s).2.2.2)⟩
+    exact ⟨hinner,
+      evalWave_mono mode t _ _ hm ht (fun s => (hrefine s).1),
+      evalWave_mono mode t _ _ hm ht (fun s => (hinner s).1),
+      evalWave_mono mode t _ _ hm ht (fun s => (hinner s).2),
+      evalWave_mono mode t _ _ hm ht (fun s => (hrefine s).2)⟩
+  · -- (3a-ii) Explicit simultaneous two-placement packet substitution witness
+    dsimp only
+    let p2 : Fin 2 → ℝ := fun _ => 1 / 2
+    have hp2_nn : ∀ a : Fin 2, 0 ≤ p2 a := fun _ => by norm_num [p2]
+    have hp2_sum : ∑ a : Fin 2, p2 a = 1 := by simp [p2]
+    let tBase : WaveTree (Fin 2) := .branch .own 1 p2 ![.leaf 0, .leaf 1]
+    let sel : Fin 2 → Bool := ![true, false]
+    let pkt0 : WaveTree (Fin 2) :=
+      .branch .opp 1 p2
+        ![.branch .own 1 p2 ![.leaf 0, .terminal 1],
+          .branch .own 1 p2 ![.terminal (1 / 2), .leaf 1]]
+    let pkt2 : Fin 2 → WaveTree (Fin 2) := ![pkt0, .leaf 1]
+    have hBaseSup : ValidSupport tBase :=
+      ⟨hp2_nn, hp2_sum, fun a => by fin_cases a <;> trivial⟩
+    have hpkt0Sup : ValidSupport pkt0 :=
+      ⟨hp2_nn, hp2_sum, fun a => by
+        fin_cases a
+        · exact ⟨hp2_nn, hp2_sum, fun b => by fin_cases b <;> trivial⟩
+        · exact ⟨hp2_nn, hp2_sum, fun b => by fin_cases b <;> trivial⟩⟩
+    have hpkt0Cube : TerminalInCube pkt0 := fun a => by
+      fin_cases a
+      · intro b; fin_cases b
+        · trivial
+        · exact ⟨by norm_num, by norm_num⟩
+      · intro b; fin_cases b
+        · exact ⟨by norm_num, by norm_num⟩
+        · trivial
+    have hSubst : IsSimultaneousTwoStepSubst sel pkt2 := by
+      intro s; fin_cases s
+      · refine ⟨hpkt0Sup, ?_⟩
+        intro a; fin_cases a <;> (intro b; fin_cases b <;> trivial)
+      · exact ⟨trivial, rfl⟩
+    have hAllModes : ∀ mode : BackupMode, ModeValid mode →
+        evalWave mode tBase ![-1, -1] ≤ evalWave mode (substPackets pkt2 tBase) ![1 / 4, -1] ∧
+        evalWave mode (substPackets pkt2 tBase) ![1 / 4, -1] ≤ evalWave mode (substPackets pkt2 tBase) ![1 / 2, 0] ∧
+        evalWave mode (substPackets pkt2 tBase) ![1 / 2, 0] ≤ evalWave mode (substPackets pkt2 tBase) ![3 / 4, 1] ∧
+        evalWave mode (substPackets pkt2 tBase) ![3 / 4, 1] ≤ evalWave mode tBase ![1, 1] := by
+      intro mode hm
+      have hfront : ∀ s' : Fin 2,
+          (![1 / 4, -1] : Fin 2 → ℝ) s' ≤ (![1 / 2, 0] : Fin 2 → ℝ) s' ∧
+          (![1 / 2, 0] : Fin 2 → ℝ) s' ≤ (![3 / 4, 1] : Fin 2 → ℝ) s' := by
+        intro s'; fin_cases s' <;> norm_num
+      have hLcube : (![1 / 4, -1] : Fin 2 → ℝ) ∈ ClosedCube (Fin 2) := fun i => by fin_cases i <;> norm_num
+      have hUcube : (![3 / 4, 1] : Fin 2 → ℝ) ∈ ClosedCube (Fin 2) := fun i => by fin_cases i <;> norm_num
+      have hrefine : ∀ s : Fin 2,
+          (![-1, -1] : Fin 2 → ℝ) s ≤ evalWave mode (pkt2 s) ![1 / 4, -1] ∧
+          evalWave mode (pkt2 s) ![3 / 4, 1] ≤ (![1, 1] : Fin 2 → ℝ) s := by
+        intro s; fin_cases s
+        · exact ⟨(evalWave_in_cube mode pkt0 _ hm hpkt0Sup hpkt0Cube hLcube).1,
+                 (evalWave_in_cube mode pkt0 _ hm hpkt0Sup hpkt0Cube hUcube).2⟩
+        · simp [pkt2, evalWave]
+      have hpktSup : ∀ s : Fin 2, ValidSupport (pkt2 s) := fun s => (hSubst s).1
+      rw [evalWave_substPackets_eq, evalWave_substPackets_eq, evalWave_substPackets_eq]
+      exact ⟨evalWave_mono mode tBase _ _ hm hBaseSup (fun s => (hrefine s).1),
+        evalWave_mono mode tBase _ _ hm hBaseSup (fun s =>
+          evalWave_mono mode (pkt2 s) _ _ hm (hpktSup s) (fun s' => (hfront s').1)),
+        evalWave_mono mode tBase _ _ hm hBaseSup (fun s =>
+          evalWave_mono mode (pkt2 s) _ _ hm (hpktSup s) (fun s' => (hfront s').2)),
+        evalWave_mono mode tBase _ _ hm hBaseSup (fun s => (hrefine s).2)⟩
+    have hfn2 : ∀ (f : Fin 2 → ℝ), f = ![f 0, f 1] := fun f => by ext i; fin_cases i <;> rfl
+    have heval_pkt0 : ∀ (v : Fin 2 → ℝ), evalWave .sharp pkt0 v = min (max (v 0) 1) (max (1 / 2) (v 1)) := by
+      intro v
+      change hardBackup .opp (fun a => evalWave .sharp
+        ((![.branch .own 1 p2 ![.leaf 0, .terminal 1],
+            .branch .own 1 p2 ![.terminal (1 / 2), .leaf 1]] : Fin 2 → WaveTree (Fin 2)) a) v) = _
+      rw [hfn2 (fun a => evalWave .sharp
+        ((![.branch .own 1 p2 ![.leaf 0, .terminal 1],
+            .branch .own 1 p2 ![.terminal (1 / 2), .leaf 1]] : Fin 2 → WaveTree (Fin 2)) a) v)]
+      have h0 : evalWave .sharp (.branch .own 1 p2 ![.leaf 0, .terminal 1]) v = max (v 0) 1 := by
+        change hardBackup .own (fun b => evalWave .sharp ((![.leaf 0, .terminal 1] : Fin 2 → WaveTree (Fin 2)) b) v) = _
+        rw [hfn2 (fun b => evalWave .sharp ((![.leaf 0, .terminal 1] : Fin 2 → WaveTree (Fin 2)) b) v)]
+        simp only [Matrix.cons_val_zero, Matrix.cons_val_one, evalWave, hardBackup_fin2_own]
+      have h1 : evalWave .sharp (.branch .own 1 p2 ![.terminal (1 / 2), .leaf 1]) v = max (1 / 2) (v 1) := by
+        change hardBackup .own (fun b => evalWave .sharp ((![.terminal (1 / 2), .leaf 1] : Fin 2 → WaveTree (Fin 2)) b) v) = _
+        rw [hfn2 (fun b => evalWave .sharp ((![.terminal (1 / 2), .leaf 1] : Fin 2 → WaveTree (Fin 2)) b) v)]
+        simp only [Matrix.cons_val_zero, Matrix.cons_val_one, evalWave, hardBackup_fin2_own]
+      simp only [Matrix.cons_val_zero, Matrix.cons_val_one, h0, h1, hardBackup_fin2_opp]
+    have heval_base : ∀ (v : Fin 2 → ℝ), evalWave .sharp tBase v = max (v 0) (v 1) := by
+      intro v
+      change hardBackup .own (fun a => evalWave .sharp ((![.leaf 0, .leaf 1] : Fin 2 → WaveTree (Fin 2)) a) v) = _
+      rw [hfn2 (fun a => evalWave .sharp ((![.leaf 0, .leaf 1] : Fin 2 → WaveTree (Fin 2)) a) v)]
+      simp only [Matrix.cons_val_zero, Matrix.cons_val_one, evalWave, hardBackup_fin2_own]
+    have heval_sub : ∀ (v : Fin 2 → ℝ),
+        evalWave .sharp (substPackets pkt2 tBase) v = max (min (max (v 0) 1) (max (1 / 2) (v 1))) (v 1) := by
+      intro v
+      rw [evalWave_substPackets_eq, heval_base]
+      simp only [pkt2, Matrix.cons_val_zero, Matrix.cons_val_one, heval_pkt0, evalWave]
+    refine ⟨hSubst, hAllModes, ?_, ?_, ?_, ?_, ?_⟩
+    · rw [heval_base]; norm_num
+    · rw [heval_sub]; norm_num
+    · rw [heval_sub]; norm_num
+    · rw [heval_sub]; norm_num
+    · rw [heval_base]; norm_num
   · -- (3b) Strict gap certification
     intro actor k L q U w hq hcert
     have hstrict : ∀ b, b ≠ w → actor.sign * q b < actor.sign * q w := by
@@ -2123,58 +2342,121 @@ private lemma stepPacket_invariants {P : Type} (op : PacketOp) (st : PacketMachi
     (stepPacket op st).authority = st.authority ∧
     (stepPacket op st).meter.work = st.meter.work + op.workCost ∧
     (stepPacket op st).meter.timeTicks = st.meter.timeTicks + op.tickCost ∧
+    st.published.depth ≤ (stepPacket op st).published.depth ∧
     PublishedEvenComplete (stepPacket op st).published := by
   cases op with
-  | begin c t =>
-      exact ⟨rfl, rfl, rfl, rfl, hpub⟩
-  | expand d isTerm complete c t =>
-      exact ⟨rfl, rfl, rfl, rfl, hpub⟩
+  | begin req c t =>
+      exact ⟨rfl, rfl, rfl, rfl, le_rfl, hpub⟩
+  | expand c t =>
+      simp only [stepPacket, PacketOp.workCost, PacketOp.tickCost, chargeMeter]
+      split_ifs <;> exact ⟨rfl, rfl, rfl, rfl, le_rfl, hpub⟩
   | pass c t =>
-      exact ⟨rfl, rfl, rfl, rfl, hpub⟩
+      exact ⟨rfl, rfl, rfl, rfl, le_rfl, hpub⟩
   | cache c t =>
-      exact ⟨rfl, rfl, rfl, rfl, hpub⟩
-  | refine d isTerm complete c t =>
-      exact ⟨rfl, rfl, rfl, rfl, hpub⟩
+      exact ⟨rfl, rfl, rfl, rfl, le_rfl, hpub⟩
+  | refine item termSign c t =>
+      simp only [stepPacket, PacketOp.workCost, PacketOp.tickCost, chargeMeter]
+      split_ifs <;> exact ⟨rfl, rfl, rfl, rfl, le_rfl, hpub⟩
   | interrupt c t =>
-      exact ⟨rfl, rfl, rfl, rfl, hpub⟩
+      exact ⟨rfl, rfl, rfl, rfl, le_rfl, hpub⟩
   | timeout c t =>
-      exact ⟨rfl, rfl, rfl, rfl, hpub⟩
+      exact ⟨rfl, rfl, rfl, rfl, le_rfl, hpub⟩
   | invalidDescriptor c t =>
-      exact ⟨rfl, rfl, rfl, rfl, hpub⟩
+      exact ⟨rfl, rfl, rfl, rfl, le_rfl, hpub⟩
   | abort c t =>
-      exact ⟨rfl, rfl, rfl, rfl, hpub⟩
+      exact ⟨rfl, rfl, rfl, rfl, le_rfl, hpub⟩
   | commit c t =>
       simp only [stepPacket, PacketOp.workCost, PacketOp.tickCost, chargeMeter]
       split_ifs with hcan
-      · refine ⟨rfl, rfl, rfl, rfl, ?_⟩
-        intro hnonterm
-        dsimp only at hnonterm ⊢
-        simp only [canPublish, Bool.and_eq_true, Bool.or_eq_true, beq_iff_eq] at hcan
-        rcases hcan with ⟨_, hterm | ⟨hmod, hcomp⟩⟩
-        · rw [hnonterm] at hterm; exact absurd hterm (by decide)
-        · exact ⟨Nat.even_iff.mpr hmod, hcomp⟩
-      · exact ⟨rfl, rfl, rfl, rfl, hpub⟩
+      · simp only [canPublish, Bool.and_eq_true, Bool.or_eq_true, decide_eq_true_eq,
+          beq_iff_eq] at hcan
+        rcases hcan with ⟨⟨⟨⟨_, hne⟩, hexam⟩, hdepth⟩, hterm | hmod⟩
+        · have hcomp : PublishedCheckpoint.isComplete
+              { depth := st.workspace.baseDepth + st.workspace.plySteps,
+                required := st.workspace.required,
+                examined := st.workspace.examined,
+                terminalItems := st.workspace.terminalItems,
+                epoch := st.published.epoch + 1 } :=
+            ⟨Finset.nonempty_iff_ne_empty.mpr hne, hexam⟩
+          have hclosed : PublishedCheckpoint.isTerminalClosed
+              { depth := st.workspace.baseDepth + st.workspace.plySteps,
+                required := st.workspace.required,
+                examined := st.workspace.examined,
+                terminalItems := st.workspace.terminalItems,
+                epoch := st.published.epoch + 1 } :=
+            ⟨hcomp, hterm⟩
+          exact ⟨rfl, rfl, rfl, rfl, hdepth, ⟨hcomp, fun hnt => absurd hclosed hnt⟩⟩
+        · have hcomp : PublishedCheckpoint.isComplete
+              { depth := st.workspace.baseDepth + st.workspace.plySteps,
+                required := st.workspace.required,
+                examined := st.workspace.examined,
+                terminalItems := st.workspace.terminalItems,
+                epoch := st.published.epoch + 1 } :=
+            ⟨Finset.nonempty_iff_ne_empty.mpr hne, hexam⟩
+          exact ⟨rfl, rfl, rfl, rfl, hdepth, ⟨hcomp, fun _ => Nat.even_iff.mpr hmod⟩⟩
+      · exact ⟨rfl, rfl, rfl, rfl, le_rfl, hpub⟩
+
+private lemma stepMixed_invariants {P : Type} (op : MixedOp P) (st : PacketMachine P)
+    (hpub : PublishedEvenComplete st.published) :
+    st.authority.consumedEvents ⊆ (stepMixed op st).1.authority.consumedEvents ∧
+    st.authority.writeCount ≤ (stepMixed op st).1.authority.writeCount ∧
+    st.meter.work ≤ (stepMixed op st).1.meter.work ∧
+    st.meter.timeTicks ≤ (stepMixed op st).1.meter.timeTicks ∧
+    st.published.depth ≤ (stepMixed op st).1.published.depth ∧
+    PublishedEvenComplete (stepMixed op st).1.published := by
+  cases op with
+  | packet pop =>
+      dsimp only [stepMixed]
+      have h := stepPacket_invariants pop st hpub
+      refine ⟨by rw [h.2.1], by rw [h.2.1], by omega, by omega,
+        h.2.2.2.2.1, h.2.2.2.2.2⟩
+  | ticket tk =>
+      simp only [stepMixed, stepRealTicket, chargeMeter]
+      split_ifs
+      · exact ⟨Finset.Subset.refl _, le_rfl, Nat.le_add_right _ _, Nat.le_add_right _ _, le_rfl, hpub⟩
+      · exact ⟨Finset.subset_insert _ _, Nat.le_succ _, Nat.le_add_right _ _, Nat.le_add_right _ _, le_rfl, hpub⟩
+
+private lemma runMixed_invariants {P : Type} (ops : List (MixedOp P)) (st : PacketMachine P)
+    (hpub : PublishedEvenComplete st.published) :
+    st.authority.consumedEvents ⊆ (runMixed ops st).authority.consumedEvents ∧
+    st.authority.writeCount ≤ (runMixed ops st).authority.writeCount ∧
+    st.meter.work ≤ (runMixed ops st).meter.work ∧
+    st.meter.timeTicks ≤ (runMixed ops st).meter.timeTicks ∧
+    st.published.depth ≤ (runMixed ops st).published.depth ∧
+    PublishedEvenComplete (runMixed ops st).published := by
+  induction ops generalizing st with
+  | nil =>
+      exact ⟨Finset.Subset.refl _, le_rfl, le_rfl, le_rfl, le_rfl, hpub⟩
+  | cons op rest ih =>
+      have h1 := stepMixed_invariants op st hpub
+      have h2 := ih (stepMixed op st).1 h1.2.2.2.2.2
+      simp only [runMixed, List.foldl_cons] at h2 ⊢
+      exact ⟨h1.1.trans h2.1, h1.2.1.trans h2.2.1, h1.2.2.1.trans h2.2.2.1,
+        h1.2.2.2.1.trans h2.2.2.2.1, h1.2.2.2.2.1.trans h2.2.2.2.2.1, h2.2.2.2.2.2⟩
 
 /-- **Target 7 (`packet_parent_noninterference`, §4.7 / §2.1, §3.1, `.mathematics`):**
-Models `parent`, `workspace`, `published` even checkpoint, `meter`, and `authority` as five
-distinct values and proves:
+Models `parent`, `workspace` (with structural sibling coverage `required`/`examined`/`terminalItems`
+and base-anchored ply counter `baseDepth`/`plySteps`), `published` checkpoint, `meter`, and
+`authority` as five distinct values and proves:
 1. **Inductive 10-Constructor Safety:** Across EVERY finite list `ops : List PacketOp` of
    `begin`, `expand`, `pass`, `cache`, `refine`, `interrupt`, `timeout`, `invalidDescriptor`,
    `commit`, and `abort`:
    - `parent` and `authority` are identically unchanged;
    - `meter.work` and `meter.timeTicks` are monotone (with exact additive sum);
-   - `PublishedEvenComplete` is preserved (every published nonterminal extension has even depth and
-     complete sibling coverage within its packet, rejecting partial/odd commits atomically).
-2. **One-Shot Real-Event Ticket Authority:** Only `stepRealTicket` writes `parent`, succeeds once for
-   a fresh `eventId`, and rejects every replay of that `eventId` without modifying `parent` or
-   `authority`.
-3. **Concrete Witnesses (Odd-Commit Rejection, Rejected Replay, & Speculative-Write Countermodel):**
-   - An incomplete/odd commit attempt fails closed and preserves the prior even checkpoint;
-   - Explicit replay of `eventId = 7` is rejected (`accepted = false`, `parent` stays `1 ≠ 2`);
-   - Explicit countermodel `speculativeWriteCountermodel` leaks `0 → 1` into `parent` with empty
-     `consumedEvents`, violating parent noninterference. -/
+   - `published.depth` never regresses (`st.published.depth ≤ st'.published.depth`) and
+     `PublishedEvenComplete` is preserved structurally (every published checkpoint satisfies
+     `required.Nonempty ∧ examined = required`, and every nonterminal published extension has even
+     depth; untrusted completeness/terminal Booleans and depth regressions are structurally excluded).
+2. **Arbitrary-History Mixed-Trace One-Shot Real-Ticket Authority (`R1-P1-B`):** Across ANY finite
+   mixed trace `mid : List (MixedOp P)` interleaving arbitrary packet operations and arbitrary
+   fresh real tickets, `consumedEvents` is monotone, so after consuming a fresh `eventId` once,
+   ANY subsequent replay of that `eventId` after `mid` is rejected (`accepted = false`) with zero
+   mutation of `parent` or `authority`.
+3. **Concrete Witnesses (Odd Complete Rejection, Even Incomplete Rejection, Even Complete Extension,
+   Structural Terminal Closure, Multi-Step Mixed-Trace Replay Rejection, & Speculative-Write
+   Countermodel):** Verifies every positive and negative boundary explicitly on `PacketMachine ℕ`. -/
 theorem packet_parent_noninterference :
-    -- (1) Inductive 10-constructor invariance: parent/authority unchanged, meter monotone, published even & complete
+    -- (1) Inductive 10-constructor invariance: parent/authority unchanged, meter & depth monotone, structural even-complete publication
     (∀ {P : Type} (ops : List PacketOp) (st : PacketMachine P),
       PublishedEvenComplete st.published →
       let st' := runPacketOps ops st
@@ -2184,59 +2466,96 @@ theorem packet_parent_noninterference :
       st.meter.timeTicks ≤ st'.meter.timeTicks ∧
       st'.meter.work = st.meter.work + (ops.map PacketOp.workCost).sum ∧
       st'.meter.timeTicks = st.meter.timeTicks + (ops.map PacketOp.tickCost).sum ∧
+      st.published.depth ≤ st'.published.depth ∧
       PublishedEvenComplete st'.published) ∧
-    -- (2) General one-shot real-ticket authority: fresh succeeds once, replay is rejected
-    (∀ {P : Type} (tk₁ tk₂ : RealTicket P) (st : PacketMachine P),
-      tk₁.eventId ∉ st.authority.consumedEvents →
-      tk₂.eventId = tk₁.eventId →
-      let r₁ := stepRealTicket tk₁ st
-      let r₂ := stepRealTicket tk₂ r₁.1
-      r₁.2 = true ∧ r₁.1.parent = tk₁.newParent ∧
-      tk₁.eventId ∈ r₁.1.authority.consumedEvents ∧
-      r₁.1.authority.writeCount = st.authority.writeCount + 1 ∧
-      r₂.2 = false ∧ r₂.1.parent = r₁.1.parent ∧
-      r₂.1.authority = r₁.1.authority ∧
-      st.meter.work ≤ r₁.1.meter.work ∧ r₁.1.meter.work ≤ r₂.1.meter.work) ∧
-    -- (3) Concrete witnesses: odd-commit rejection, rejected replay, and speculative-write countermodel
-    (let pub₀ : PublishedCheckpoint := { depth := 2, isTerminal := false, packetComplete := true, epoch := 1 }
+    -- (2) Arbitrary-history mixed-trace monotonicity & replay rejection (interleaving arbitrary packets & fresh tickets)
+    ((∀ {P : Type} (ops : List (MixedOp P)) (st : PacketMachine P),
+        PublishedEvenComplete st.published →
+        st.authority.consumedEvents ⊆ (runMixed ops st).authority.consumedEvents ∧
+        st.authority.writeCount ≤ (runMixed ops st).authority.writeCount ∧
+        st.meter.work ≤ (runMixed ops st).meter.work ∧
+        st.meter.timeTicks ≤ (runMixed ops st).meter.timeTicks ∧
+        st.published.depth ≤ (runMixed ops st).published.depth ∧
+        PublishedEvenComplete (runMixed ops st).published) ∧
+     (∀ {P : Type} (tk₁ tk₂ : RealTicket P) (mid : List (MixedOp P)) (st : PacketMachine P),
+        PublishedEvenComplete st.published →
+        tk₁.eventId ∉ st.authority.consumedEvents →
+        tk₂.eventId = tk₁.eventId →
+        let r₁ := stepRealTicket tk₁ st
+        let stMid := runMixed mid r₁.1
+        let r₂ := stepRealTicket tk₂ stMid
+        r₁.2 = true ∧ r₁.1.parent = tk₁.newParent ∧
+        tk₁.eventId ∈ r₁.1.authority.consumedEvents ∧
+        r₁.1.authority.writeCount = st.authority.writeCount + 1 ∧
+        tk₁.eventId ∈ stMid.authority.consumedEvents ∧
+        r₂.2 = false ∧ r₂.1.parent = stMid.parent ∧
+        r₂.1.authority = stMid.authority ∧
+        st.meter.work ≤ r₁.1.meter.work ∧
+        r₁.1.meter.work ≤ stMid.meter.work ∧
+        stMid.meter.work ≤ r₂.1.meter.work)) ∧
+    -- (3) Concrete witnesses: odd complete rejection, even incomplete rejection, even complete publish,
+    --     structural terminal closure, multi-step mixed-trace replay rejection, & speculative-write countermodel
+    (let pub₀ : PublishedCheckpoint :=
+       { depth := 2, required := {0, 1}, examined := {0, 1}, terminalItems := ∅, epoch := 1 }
      let st₀ : PacketMachine ℕ :=
        { parent := 0, workspace := cleanWorkspace pub₀, published := pub₀,
          meter := { work := 0, timeTicks := 0 },
          authority := { consumedEvents := ∅, writeCount := 0 } }
-     let st_odd := runPacketOps [.begin 1 1, .expand 3 false false 5 2, .commit 1 1] st₀
-     let st_even := runPacketOps [.begin 1 1, .refine 4 false true 8 3, .commit 1 1] st₀
+     let st_odd_comp := runPacketOps
+       [.begin {0, 1} 1 1, .expand 2 1, .refine 0 none 2 1, .refine 1 none 2 1, .commit 1 1] st₀
+     let st_even_incomp := runPacketOps
+       [.begin {0, 1} 1 1, .expand 2 1, .expand 2 1, .refine 0 none 2 1, .commit 1 1] st₀
+     let st_even_comp := runPacketOps
+       [.begin {0, 1} 1 1, .expand 2 1, .expand 2 1, .refine 0 none 2 1, .refine 1 none 2 1, .commit 1 1] st₀
+     let st_term_closed := runPacketOps
+       [.begin {0, 1} 1 1, .expand 2 1, .refine 0 (some .win) 2 1, .refine 1 (some .win) 2 1, .commit 1 1] st₀
      let tk₁ : RealTicket ℕ := { eventId := 7, newParent := 1, cost := 2, ticks := 1 }
-     let tk_rep : RealTicket ℕ := { eventId := 7, newParent := 2, cost := 2, ticks := 1 }
+     let tk_mid : RealTicket ℕ := { eventId := 8, newParent := 2, cost := 2, ticks := 1 }
+     let tk_rep : RealTicket ℕ := { eventId := 7, newParent := 99, cost := 2, ticks := 1 }
+     let midTrace : List (MixedOp ℕ) :=
+       [.packet (.begin {0, 1} 1 1), .packet (.expand 2 1), .packet (.expand 2 1),
+        .packet (.refine 0 none 2 1), .packet (.refine 1 none 2 1), .packet (.commit 1 1),
+        .ticket tk_mid]
      let r₁ := stepRealTicket tk₁ st₀
-     let r₂ := stepRealTicket tk_rep r₁.1
+     let stMid := runMixed midTrace r₁.1
+     let r₂ := stepRealTicket tk_rep stMid
      let st_bug := speculativeWriteCountermodel 1 1 1 st₀
-     -- Odd incomplete commit rejected; complete even commit published; both leave parent = 0
-     st_odd.published = pub₀ ∧ st_odd.parent = 0 ∧
-     st_even.published.depth = 4 ∧ st_even.published.packetComplete = true ∧ st_even.parent = 0 ∧
-     -- Replay of eventId = 7 rejected
+     PublishedEvenComplete pub₀ ∧
+     -- Odd nonterminal complete commit rejected; even incomplete commit rejected
+     st_odd_comp.published = pub₀ ∧ st_odd_comp.parent = 0 ∧
+     st_even_incomp.published = pub₀ ∧ st_even_incomp.parent = 0 ∧
+     -- Complete even 2-ply extension published; structural terminal closure published; both leave parent = 0
+     st_even_comp.published.depth = 4 ∧ st_even_comp.published.isComplete ∧ st_even_comp.parent = 0 ∧
+     st_term_closed.published.depth = 3 ∧ st_term_closed.published.isTerminalClosed ∧ st_term_closed.parent = 0 ∧
+     -- Multi-step mixed-trace replay of eventId = 7 after intervening packet commit + fresh eventId = 8 rejected
      r₁.2 = true ∧ r₁.1.parent = 1 ∧
-     r₂.2 = false ∧ r₂.1.parent = 1 ∧ r₂.1.parent ≠ 2 ∧
+     stMid.parent = 2 ∧ stMid.published.depth = 4 ∧
+     r₂.2 = false ∧ r₂.1.parent = 2 ∧ r₂.1.parent ≠ 99 ∧ r₂.1.authority.writeCount = 2 ∧
      -- Countermodel permits unauthorized speculative write into parent
      st_bug.parent = 1 ∧ st_bug.parent ≠ st₀.parent ∧ st_bug.authority.consumedEvents = ∅) := by
-  refine ⟨?_, ?_, ?_⟩
+  refine ⟨?_, ⟨?_, ?_⟩, ?_⟩
   · -- (1) Induction over List PacketOp
     intro P ops
     induction ops with
     | nil =>
         intro st hpub
-        exact ⟨rfl, rfl, le_rfl, le_rfl, by simp [runPacketOps], by simp [runPacketOps], hpub⟩
+        exact ⟨rfl, rfl, le_rfl, le_rfl, by simp [runPacketOps], by simp [runPacketOps], le_rfl, hpub⟩
     | cons op rest ih =>
         intro st hpub
         have hstep := stepPacket_invariants op st hpub
-        have hrest := ih (stepPacket op st) hstep.2.2.2.2
+        have hrest := ih (stepPacket op st) hstep.2.2.2.2.2
         simp only [runPacketOps, List.foldl_cons, List.map_cons, List.sum_cons] at hrest ⊢
-        refine ⟨hrest.1.trans hstep.1, hrest.2.1.trans hstep.2.1, ?_, ?_, ?_, ?_, hrest.2.2.2.2.2.2⟩
+        refine ⟨hrest.1.trans hstep.1, hrest.2.1.trans hstep.2.1, ?_, ?_, ?_, ?_,
+          hstep.2.2.2.2.1.trans hrest.2.2.2.2.2.2.1, hrest.2.2.2.2.2.2.2⟩
         · omega
         · omega
         · rw [hrest.2.2.2.2.1, hstep.2.2.1]; omega
         · rw [hrest.2.2.2.2.2.1, hstep.2.2.2.1]; omega
-  · -- (2) One-shot real-ticket authority
-    intro P tk₁ tk₂ st hfresh heq
+  · -- (2a) Arbitrary-history mixed-trace monotonicity
+    intro P ops st hpub
+    exact runMixed_invariants ops st hpub
+  · -- (2b) Arbitrary-history replay rejection after any intervening mixed trace
+    intro P tk₁ tk₂ mid st hpub hfresh heq
     dsimp only
     have hr1 : stepRealTicket tk₁ st =
         ({ st with
@@ -2246,69 +2565,91 @@ theorem packet_parent_noninterference :
              { consumedEvents := insert tk₁.eventId st.authority.consumedEvents,
                writeCount := st.authority.writeCount + 1 } }, true) := by
       unfold stepRealTicket; rw [if_neg hfresh]
-    have hmem : tk₂.eventId ∈ (stepRealTicket tk₁ st).1.authority.consumedEvents := by
-      rw [hr1, heq]; exact Finset.mem_insert_self _ _
-    have hr2 : stepRealTicket tk₂ (stepRealTicket tk₁ st).1 =
-        ({ (stepRealTicket tk₁ st).1 with
-           meter := chargeMeter (stepRealTicket tk₁ st).1.meter tk₂.cost tk₂.ticks }, false) := by
-      rw [stepRealTicket, if_pos hmem]
-    rw [hr2, hr1]
-    refine ⟨rfl, rfl, Finset.mem_insert_self _ _, rfl, rfl, rfl, rfl, ?_, ?_⟩
-    · simp [chargeMeter]
-    · simp [chargeMeter]
+    have hpub1 : PublishedEvenComplete (stepRealTicket tk₁ st).1.published := by
+      rw [hr1]; exact hpub
+    have hmid := runMixed_invariants mid (stepRealTicket tk₁ st).1 hpub1
+    have hmem1 : tk₁.eventId ∈ (stepRealTicket tk₁ st).1.authority.consumedEvents := by
+      rw [hr1]; exact Finset.mem_insert_self _ _
+    have hmemMid : tk₁.eventId ∈ (runMixed mid (stepRealTicket tk₁ st).1).authority.consumedEvents :=
+      hmid.1 hmem1
+    have hmem2 : tk₂.eventId ∈ (runMixed mid (stepRealTicket tk₁ st).1).authority.consumedEvents := by
+      rw [heq]; exact hmemMid
+    have hr2 : stepRealTicket tk₂ (runMixed mid (stepRealTicket tk₁ st).1) =
+        ({ runMixed mid (stepRealTicket tk₁ st).1 with
+           meter := chargeMeter (runMixed mid (stepRealTicket tk₁ st).1).meter tk₂.cost tk₂.ticks }, false) := by
+      rw [stepRealTicket, if_pos hmem2]
+    refine ⟨by rw [hr1], by rw [hr1], hmem1, by rw [hr1], hmemMid,
+      by rw [hr2], by rw [hr2], by rw [hr2],
+      by rw [hr1]; simp [chargeMeter], hmid.2.2.1,
+      by rw [hr2]; simp [chargeMeter]⟩
   · -- (3) Concrete witnesses
     dsimp only
-    have hodd : runPacketOps [.begin 1 1, .expand 3 false false 5 2, .commit 1 1]
-        { parent := (0 : ℕ),
-          workspace := cleanWorkspace { depth := 2, isTerminal := false, packetComplete := true, epoch := 1 },
-          published := { depth := 2, isTerminal := false, packetComplete := true, epoch := 1 },
-          meter := { work := 0, timeTicks := 0 },
-          authority := { consumedEvents := ∅, writeCount := 0 } } =
-        { parent := 0,
-          workspace := cleanWorkspace { depth := 2, isTerminal := false, packetComplete := true, epoch := 1 },
-          published := { depth := 2, isTerminal := false, packetComplete := true, epoch := 1 },
-          meter := { work := 7, timeTicks := 4 },
-          authority := { consumedEvents := ∅, writeCount := 0 } } := by
-      rfl
-    have heven : runPacketOps [.begin 1 1, .refine 4 false true 8 3, .commit 1 1]
-        { parent := (0 : ℕ),
-          workspace := cleanWorkspace { depth := 2, isTerminal := false, packetComplete := true, epoch := 1 },
-          published := { depth := 2, isTerminal := false, packetComplete := true, epoch := 1 },
-          meter := { work := 0, timeTicks := 0 },
-          authority := { consumedEvents := ∅, writeCount := 0 } } =
-        { parent := 0,
-          workspace := cleanWorkspace { depth := 4, isTerminal := false, packetComplete := true, epoch := 2 },
-          published := { depth := 4, isTerminal := false, packetComplete := true, epoch := 2 },
-          meter := { work := 10, timeTicks := 5 },
-          authority := { consumedEvents := ∅, writeCount := 0 } } := by
-      rfl
-    have htk1 : stepRealTicket { eventId := 7, newParent := (1 : ℕ), cost := 2, ticks := 1 }
-        { parent := (0 : ℕ),
-          workspace := cleanWorkspace { depth := 2, isTerminal := false, packetComplete := true, epoch := 1 },
-          published := { depth := 2, isTerminal := false, packetComplete := true, epoch := 1 },
-          meter := { work := 0, timeTicks := 0 },
-          authority := { consumedEvents := ∅, writeCount := 0 } } =
-        ({ parent := 1,
-           workspace := cleanWorkspace { depth := 2, isTerminal := false, packetComplete := true, epoch := 1 },
-           published := { depth := 2, isTerminal := false, packetComplete := true, epoch := 1 },
+    set pub₀ : PublishedCheckpoint :=
+      { depth := 2, required := {0, 1}, examined := {0, 1}, terminalItems := ∅, epoch := 1 }
+    set st₀ : PacketMachine ℕ :=
+      { parent := 0, workspace := cleanWorkspace pub₀, published := pub₀,
+        meter := { work := 0, timeTicks := 0 },
+        authority := { consumedEvents := ∅, writeCount := 0 } }
+    have hpub0 : PublishedEvenComplete pub₀ :=
+      ⟨⟨⟨0, by simp [pub₀]⟩, rfl⟩, fun _ => ⟨1, rfl⟩⟩
+    have hset : ({1, 0} : Finset ℕ) = {0, 1} := by decide
+    have h0ne : (∅ : Finset ℕ) ≠ {0, 1} := by decide
+    have hodd : (runPacketOps [.begin {0, 1} 1 1, .expand 2 1, .refine 0 none 2 1, .refine 1 none 2 1, .commit 1 1] st₀).published = pub₀ ∧
+        (runPacketOps [.begin {0, 1} 1 1, .expand 2 1, .refine 0 none 2 1, .refine 1 none 2 1, .commit 1 1] st₀).parent = 0 := by
+      simp [runPacketOps, stepPacket, canPublish, cleanWorkspace, chargeMeter, st₀, pub₀, hset, h0ne]
+    have hincomp : (runPacketOps [.begin {0, 1} 1 1, .expand 2 1, .expand 2 1, .refine 0 none 2 1, .commit 1 1] st₀).published = pub₀ ∧
+        (runPacketOps [.begin {0, 1} 1 1, .expand 2 1, .expand 2 1, .refine 0 none 2 1, .commit 1 1] st₀).parent = 0 := by
+      have hne : ({0} : Finset ℕ) ≠ {0, 1} := by decide
+      simp [runPacketOps, stepPacket, canPublish, cleanWorkspace, chargeMeter, st₀, pub₀, hne]
+    have heven : (runPacketOps [.begin {0, 1} 1 1, .expand 2 1, .expand 2 1, .refine 0 none 2 1, .refine 1 none 2 1, .commit 1 1] st₀).published =
+        { depth := 4, required := {0, 1}, examined := {0, 1}, terminalItems := ∅, epoch := 2 } ∧
+        (runPacketOps [.begin {0, 1} 1 1, .expand 2 1, .expand 2 1, .refine 0 none 2 1, .refine 1 none 2 1, .commit 1 1] st₀).parent = 0 := by
+      simp [runPacketOps, stepPacket, canPublish, cleanWorkspace, chargeMeter, st₀, pub₀, hset]
+    have hterm : (runPacketOps [.begin {0, 1} 1 1, .expand 2 1, .refine 0 (some .win) 2 1, .refine 1 (some .win) 2 1, .commit 1 1] st₀).published =
+        { depth := 3, required := {0, 1}, examined := {0, 1}, terminalItems := {0, 1}, epoch := 2 } ∧
+        (runPacketOps [.begin {0, 1} 1 1, .expand 2 1, .refine 0 (some .win) 2 1, .refine 1 (some .win) 2 1, .commit 1 1] st₀).parent = 0 := by
+      simp [runPacketOps, stepPacket, canPublish, cleanWorkspace, chargeMeter, st₀, pub₀, hset]
+    have hr1 : stepRealTicket { eventId := 7, newParent := (1 : ℕ), cost := 2, ticks := 1 } st₀ =
+        ({ parent := 1, workspace := cleanWorkspace pub₀, published := pub₀,
            meter := { work := 2, timeTicks := 1 },
            authority := { consumedEvents := {7}, writeCount := 1 } }, true) := by
-      simp [stepRealTicket, chargeMeter]
-    have htk2 : stepRealTicket { eventId := 7, newParent := (2 : ℕ), cost := 2, ticks := 1 }
-        (stepRealTicket { eventId := 7, newParent := (1 : ℕ), cost := 2, ticks := 1 }
-          { parent := (0 : ℕ),
-            workspace := cleanWorkspace { depth := 2, isTerminal := false, packetComplete := true, epoch := 1 },
-            published := { depth := 2, isTerminal := false, packetComplete := true, epoch := 1 },
-            meter := { work := 0, timeTicks := 0 },
-            authority := { consumedEvents := ∅, writeCount := 0 } }).1 =
-        ({ parent := 1,
-           workspace := cleanWorkspace { depth := 2, isTerminal := false, packetComplete := true, epoch := 1 },
-           published := { depth := 2, isTerminal := false, packetComplete := true, epoch := 1 },
-           meter := { work := 4, timeTicks := 2 },
-           authority := { consumedEvents := {7}, writeCount := 1 } }, false) := by
-      rw [htk1]; simp [stepRealTicket, chargeMeter]
-    rw [hodd, heven, htk2, htk1]
-    refine ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, by decide, rfl, by decide, rfl⟩
+      simp [stepRealTicket, chargeMeter, st₀]
+    set st1 := (stepRealTicket { eventId := 7, newParent := (1 : ℕ), cost := 2, ticks := 1 } st₀).1
+    have hmid_eq : runMixed
+        [.packet (.begin {0, 1} 1 1), .packet (.expand 2 1), .packet (.expand 2 1),
+         .packet (.refine 0 none 2 1), .packet (.refine 1 none 2 1), .packet (.commit 1 1),
+         .ticket { eventId := 8, newParent := (2 : ℕ), cost := 2, ticks := 1 }] st1 =
+        { parent := 2,
+          workspace := cleanWorkspace { depth := 4, required := {0, 1}, examined := {0, 1}, terminalItems := ∅, epoch := 2 },
+          published := { depth := 4, required := {0, 1}, examined := {0, 1}, terminalItems := ∅, epoch := 2 },
+          meter := { work := 14, timeTicks := 8 },
+          authority := { consumedEvents := {8, 7}, writeCount := 2 } } := by
+      have h87 : (8 : ℕ) ∉ ({7} : Finset ℕ) := by decide
+      simp [st1, runMixed, stepMixed, stepPacket, stepRealTicket, canPublish, cleanWorkspace,
+        chargeMeter, PacketOp.workCost, PacketOp.tickCost, st₀, pub₀, hset, h87]
+    have hr2 : stepRealTicket { eventId := 7, newParent := (99 : ℕ), cost := 2, ticks := 1 }
+        (runMixed [.packet (.begin {0, 1} 1 1), .packet (.expand 2 1), .packet (.expand 2 1),
+          .packet (.refine 0 none 2 1), .packet (.refine 1 none 2 1), .packet (.commit 1 1),
+          .ticket { eventId := 8, newParent := (2 : ℕ), cost := 2, ticks := 1 }] st1) =
+        ({ parent := 2,
+           workspace := cleanWorkspace { depth := 4, required := {0, 1}, examined := {0, 1}, terminalItems := ∅, epoch := 2 },
+           published := { depth := 4, required := {0, 1}, examined := {0, 1}, terminalItems := ∅, epoch := 2 },
+           meter := { work := 16, timeTicks := 9 },
+           authority := { consumedEvents := {8, 7}, writeCount := 2 } }, false) := by
+      rw [hmid_eq]
+      have h7in : (7 : ℕ) ∈ ({8, 7} : Finset ℕ) := by decide
+      simp [stepRealTicket, chargeMeter, h7in]
+    refine ⟨hpub0, hodd.1, hodd.2, hincomp.1, hincomp.2,
+      by rw [heven.1], by rw [heven.1]; exact ⟨⟨0, by simp⟩, rfl⟩, heven.2,
+      by rw [hterm.1], by rw [hterm.1]; exact ⟨⟨⟨0, by simp⟩, rfl⟩, rfl⟩, hterm.2,
+      by rw [hr1], by dsimp [st1]; rw [hr1],
+      by rw [hmid_eq],
+      by rw [hmid_eq],
+      by rw [hr2],
+      by rw [hr2],
+      by rw [hr2]; decide,
+      by rw [hr2],
+      rfl, by simp [speculativeWriteCountermodel, st₀], rfl⟩
 
 end Target7
 
@@ -2341,7 +2682,7 @@ def node_opponent_reply_horizon_flip : NodeMeta :=
 def node_focused_mass_error_and_shadow : NodeMeta :=
   { decl := ``focused_mass_error_and_shadow,
     rung := 0, kind := .proven, root := .mathematics,
-    title := "FOCUSED-MASS PARTITION BOUNDS, TREE LIFT, SHADOW INTERVAL CONTAINMENT & BIJECTION EQUIVARIANCE (STAGE 5.7 §4.5): derives both partition-ratio inequalities 1-ε+ε e^{-δ/τ} ≤ Z(q')/Z(q) ≤ 1-ε+ε e^{δ/τ} and absolute error |ΔW| ≤ τ log(1+ε(e^{δ/τ}-1)) on finite fixed full support (δ ≥ 0, τ > 0), lifts inductively to finite trees with [-1, 1] cap 2, proves monotone interval nesting under simultaneous packet substitution and strict gap certification, and proves equivariance of backups, omitted mass, certificates, and tie-broken selection under child bijections with transported ties",
+    title := "FOCUSED-MASS PARTITION BOUNDS, TREE LIFT, SINGLE-PACKET FRONTIER CONTAINMENT & BIJECTION EQUIVARIANCE (STAGE 5.7 §4.5): derives both partition-ratio inequalities 1-ε+ε e^{-δ/τ} ≤ Z(q')/Z(q) ≤ 1-ε+ε e^{δ/τ} and absolute error |ΔW| ≤ τ log(1+ε(e^{δ/τ}-1)) on finite fixed full support (δ ≥ 0, τ > 0), lifts inductively to finite trees with root [-1, 1] cap 2, derives inner packet-root containment from frontier bounds L' ≤ Vtrue ≤ U' on a single valid-support packet tree (under explicit outer envelope refinement) with an explicit simultaneous two-placement packet witness and strict gap certification, and proves equivariance of backups, omitted mass, certificates, and tie-broken selection under child bijections with transported ties",
     paper := "docs/WAVE_BOOTSTRAP_AND_FOCUSED_ZOOM_LAWS.md (§5); mother-repo docs/STAGE57_WAVE_BOOTSTRAP_AND_FOCUSED_ZOOM_DESIGN.md (§3.2, §4)" }
 
 def node_omitted_sacrifice_regret : NodeMeta :=
@@ -2353,7 +2694,7 @@ def node_omitted_sacrifice_regret : NodeMeta :=
 def node_packet_parent_noninterference : NodeMeta :=
   { decl := ``packet_parent_noninterference,
     rung := 0, kind := .proven, root := .mathematics,
-    title := "PACKET-PLANNER 10-CONSTRUCTOR PARENT NONINTERFERENCE, EVEN CHECKPOINTS & ONE-SHOT REAL TICKETS (STAGE 5.7 §4.7): models parent, workspace, published even checkpoint, meter, and real-event authority as five distinct values; proves by induction over begin, expand, pass, cache, refine, interrupt, timeout, invalidDescriptor, commit, and abort that protected parent and authority stay unchanged, meter is monotone, and every published nonterminal extension is even and complete within its packet; proves only a separate one-shot real ticket writes once; and exhibits odd-commit rejection, rejected replay, and a speculative-write countermodel",
+    title := "PACKET-PLANNER 10-CONSTRUCTOR PARENT NONINTERFERENCE, STRUCTURAL EVEN CHECKPOINTS & MIXED-TRACE ONE-SHOT REAL TICKETS (STAGE 5.7 §4.7): models parent, workspace (structural required/examined/terminalItems sets and base-anchored ply counter), published checkpoint, meter, and real-event authority as five distinct values; proves by induction over begin, expand, pass, cache, refine, interrupt, timeout, invalidDescriptor, commit, and abort that protected parent and authority stay unchanged, meter and published depth are monotone, and every published checkpoint is structurally complete (nonterminal extensions even; terminal closures structurally witnessed); proves consumedEvents monotonicity and replay rejection across arbitrary interleaved mixed traces of packets and fresh tickets; and exhibits odd-complete rejection, even-incomplete rejection, even-complete publish, structural terminal closure, multi-step mixed-trace replay rejection, and a speculative-write countermodel",
     paper := "docs/WAVE_BOOTSTRAP_AND_FOCUSED_ZOOM_LAWS.md (§7); mother-repo docs/STAGE57_WAVE_BOOTSTRAP_AND_FOCUSED_ZOOM_DESIGN.md (§2.1, §3.1, §4)" }
 
 end
